@@ -56,6 +56,9 @@ final class AdtsInput extends ByteAudioInput {
 }
 
 /// Raw AAC-LC access units. ASC is copied; codec validation is native.
+/// Native implementations currently accept canonical two-byte ASC, indexed
+/// 8–96 kHz, mono/stereo, and 1024-sample frames without extensions.
+/// Each packet must be one complete access unit of at most 8192 bytes.
 final class AacPacketInput extends AudioInput {
   AacPacketInput({required Uint8List audioSpecificConfig}) {
     if (audioSpecificConfig.length < 2 || audioSpecificConfig.length > 64) {

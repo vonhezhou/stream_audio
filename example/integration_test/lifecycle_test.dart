@@ -7,7 +7,7 @@ void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();
 
   testWidgets(
-    'native handles are independent, reusable, and explicitly reject unsupported raw AAC',
+    'native handles are independent, reusable, and explicitly reject unsupported AAC profile',
     (tester) async {
       final first = await StreamAudioPlayer.create();
       final second = await StreamAudioPlayer.create();
@@ -16,7 +16,7 @@ void main() {
           first.start(
             AudioStreamConfig(
               input: AacPacketInput(
-                audioSpecificConfig: Uint8List.fromList([0x13, 0x08]),
+                audioSpecificConfig: Uint8List.fromList([0x2b, 0x08]),
               ),
             ),
           ),
@@ -34,7 +34,7 @@ void main() {
           second.start(
             AudioStreamConfig(
               input: AacPacketInput(
-                audioSpecificConfig: Uint8List.fromList([0x13, 0x08]),
+                audioSpecificConfig: Uint8List.fromList([0x2b, 0x08]),
               ),
             ),
           ),

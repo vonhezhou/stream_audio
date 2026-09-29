@@ -2,7 +2,7 @@
 
 日期：2026-09-29。M0–M2 完成；M1 提交 `a05b7d8`，M2 提交 `91dfad2`。
 M3 MP3 / AAC-ADTS 已完成当前验收，三平台各 18 项集成测试通过。
-M3 工作区变更尚未提交；未配置远端。
+M3 已提交 `1fa3701`；M4 已接入，工作区变更尚未提交；未配置远端。
 
 ## 已实现
 
@@ -15,9 +15,11 @@ M3 工作区变更尚未提交；未配置远端。
 - compressed parser / codec 输入共用容量预算；PCM 输入与已调度内容共用 decoded
   预算，另有一个有上限的解码输出块。暂停/stop/dispose 可解除等待。
 - 原创 mono/stereo MP3/AAC fixture；示例选择 PCM、MP3、AAC-ADTS，并支持暂停、
-  恢复、停止、随机切块和抖动。裸 AAC packets 留待 M4。
+  恢复、停止、随机切块和抖动。新增 AAC packets 选项。
+- M4 双字节 AAC-LC ASC、完整 access unit 批量输入、原生有界 packet 队列，
+  直接配置 AVAudioConverter / MediaCodec，不补 ADTS 头。
 
-## 本轮验证
+## M3 基线验证
 
 - 30 项 Dart 契约回归、静态分析通过。
 - macOS 本机、iOS 27 模拟器：最终各 18 项集成测试通过（9 项既有 + 9 项压缩格式）。
@@ -29,6 +31,16 @@ M3 工作区变更尚未提交；未配置远端。
 - Swift 独立分帧检查通过；Android JVM 7 项通过，含不同切块、跨容量 ID3、
   截断/非法同步头、格式变化和既有容量/生命周期测试。
 - 三平台 release 构建通过；iOS 未签名、Android 使用模板 debug key，均不是发布配置。
+
+## M4 本轮验证
+
+- macOS / iOS 27 模拟器各 22 项完整集成测试通过。
+- 裸 AAC 24 kHz mono / 48 kHz stereo，1/3/整批写入与同源 ADTS 的帧数、hash、
+  position 完全一致；错误 ASC/envelope、批次上限、暂停 EOF、背压取消与重启通过。
+- 30 项 Dart、9 项 JVM、Swift ASC/队列独立检查通过。
+- Android 最终22项通过，单/双声道各额外重复4轮3包批次亦通过。
+  前一轮出现一次 mono 完成超时，尚未复现/定位，保留为 M5 待追踪项；详见 VALIDATION。
+- 三平台 release 构建通过（iOS 未签名，Android 模板 debug key）；静态分析通过。
 
 ## 边界
 
@@ -43,8 +55,8 @@ M3 工作区变更尚未提交；未配置远端。
 
 ## 下一步
 
-1. M3 变更尚未提交；当前验收已补齐。
-2. M4 裸 AAC packets + ASC；M5 路由/焦点和长时资源压力。
+1. M4 功能与当前测试矩阵已完成，变更尚未提交。
+2. M5 优先追踪 Android 偶发完成超时，再做路由/焦点和长时资源压力。
 
 记录：[VALIDATION](VALIDATION.md)、[PLAN](PLAN.md)、
-[PCM 边界](decisions/0003-pcm-output.md)、[压缩流边界](decisions/0004-compressed-streams.md)。
+[PCM 边界](decisions/0003-pcm-output.md)、[压缩流边界](decisions/0004-compressed-streams.md)、[裸 AAC 边界](decisions/0005-aac-packets.md)。

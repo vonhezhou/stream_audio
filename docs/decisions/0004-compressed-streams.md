@@ -18,7 +18,7 @@ FFmpeg 仅用于开发时生成原创测试音，不打包进插件。
   报 truncatedInput。系统解码器报错转为失败，不将错误吞掉后继续播放。
 - 不声称能检测每种压缩 payload 损坏：系统 codec 可能做错误隐藏；CRC/音频语义完整性、
   ADTS 隐式 SBR 等扩展没有完整 bitstream 验证。支持承诺针对这里定义的有效流。
-- 裸 AAC packets + ASC 留在 M4，目前仍返回 unsupportedFormat。
+- 裸 AAC packets + ASC 在 M4 接入，范围见 [0005](0005-aac-packets.md)。
 
 ## 数据流与 EOF
 

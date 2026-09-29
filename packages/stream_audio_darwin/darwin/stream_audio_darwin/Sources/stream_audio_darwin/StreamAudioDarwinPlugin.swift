@@ -61,7 +61,7 @@ public class StreamAudioDarwinPlugin: NSObject, FlutterPlugin {
       guard let config = args["config"] as? [String: Any] else {
         result(FlutterError(code: "invalidInput", message: "Missing config", details: nil)); return
       }
-      let compressed = ["mp3", "adts"].contains((config["input"] as? [String: Any])?["kind"] as? String ?? "")
+      let compressed = ["mp3", "adts", "aacPackets"].contains((config["input"] as? [String: Any])?["kind"] as? String ?? "")
       if let code = compressed ? CompressedOutput.validate(config) : PcmOutput.validate(config) {
         result(FlutterError(code: code, message: "Unsupported or invalid stream config", details: nil)); return
       }
@@ -79,7 +79,9 @@ public class StreamAudioDarwinPlugin: NSObject, FlutterPlugin {
       guard generation == player.generation, let output = player.output else {
         result(FlutterError(code: "inputClosed", message: "No matching stream", details: nil)); return
       }
-      output.call(call.method, bytes: (args["bytes"] as? FlutterStandardTypedData)?.data, result: result)
+      if call.method == "writePackets" {
+        output.writePackets((args["packets"] as? [FlutterStandardTypedData])?.map { $0.data }, result: result)
+      } else { output.call(call.method, bytes: (args["bytes"] as? FlutterStandardTypedData)?.data, result: result) }
     }
   }
 

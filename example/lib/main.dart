@@ -48,6 +48,9 @@ class _StreamAudioExampleState extends State<StreamAudioExample> {
           input: switch (_format) {
             'MP3' => const Mp3Input(),
             'AAC-ADTS' => const AdtsInput(),
+            'AAC packets' => AacPacketInput(
+              audioSpecificConfig: Uint8List.fromList([0x13, 0x08]),
+            ),
             _ => PcmInput(sampleRate: 24000, channels: 1),
           },
         ),
@@ -65,9 +68,22 @@ class _StreamAudioExampleState extends State<StreamAudioExample> {
             )).buffer.asUint8List();
       final random = Random(42);
       for (var offset = 0; offset < data.length;) {
-        final end = min(data.length, offset + 1 + random.nextInt(4096));
-        await stream.write(Uint8List.sublistView(data, offset, end));
-        offset = end;
+        if (_format == 'AAC packets') {
+          // This fixture has 7-byte ADTS headers; the public API receives only
+          // complete raw access units and the matching fixed ASC above.
+          final length =
+              ((data[offset + 3] & 3) << 11) |
+              (data[offset + 4] << 3) |
+              (data[offset + 5] >> 5);
+          await stream.writePackets([
+            Uint8List.sublistView(data, offset + 7, offset + length),
+          ]);
+          offset += length;
+        } else {
+          final end = min(data.length, offset + 1 + random.nextInt(4096));
+          await stream.write(Uint8List.sublistView(data, offset, end));
+          offset = end;
+        }
         if (_jitter) {
           await Future<void>.delayed(
             Duration(milliseconds: random.nextInt(180)),
@@ -130,6 +146,7 @@ class _StreamAudioExampleState extends State<StreamAudioExample> {
               'PCM',
               'MP3',
               'AAC-ADTS',
+              'AAC packets',
             ].map((f) => DropdownMenuItem(value: f, child: Text(f))).toList(),
             onChanged: _running
                 ? null

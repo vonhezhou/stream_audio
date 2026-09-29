@@ -60,7 +60,7 @@ class StreamAudioAndroidPlugin : FlutterPlugin, MethodChannel.MethodCallHandler 
         if (generation < 1) { result.error("invalidInput", "Missing generation", null); return }
         if (call.method == "open") {
             val config = args["config"] as? Map<*, *>
-            val compressed = (config?.get("input") as? Map<*, *>)?.get("kind") in listOf("mp3", "adts")
+            val compressed = (config?.get("input") as? Map<*, *>)?.get("kind") in listOf("mp3", "adts", "aacPackets")
             val invalid = if (config == null) "invalidInput" else if (compressed) CompressedOutput.validate(config) else PcmOutput.validate(config)
             if (config == null || invalid != null) {
                 result.error(invalid ?: "invalidInput", "Unsupported or invalid stream config", null); return
@@ -78,7 +78,11 @@ class StreamAudioAndroidPlugin : FlutterPlugin, MethodChannel.MethodCallHandler 
             if (generation != player.generation || player.output == null) {
                 result.error("inputClosed", "No matching stream", null); return
             }
-            player.output!!.call(call.method, args["bytes"] as? ByteArray, result)
+            if (call.method == "writePackets") {
+                val raw = args["packets"] as? List<*>
+                val packets = if (raw != null && raw.all { it is ByteArray }) raw.map { it as ByteArray } else null
+                player.output!!.writePackets(packets, result)
+            } else player.output!!.call(call.method, args["bytes"] as? ByteArray, result)
         }
     }
 

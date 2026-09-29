@@ -17,7 +17,11 @@ internal class CompressedOutput(private val generation: Long, private val config
     private val kind = (config["input"] as Map<*, *>)["kind"] as String
     private val limits = config["buffers"] as Map<*, *>
     private val maxWrite = (limits["maxWriteBytes"] as Number).toInt()
-    private val parser = CompressedFramer(kind, (limits["inputCapacityBytes"] as Number).toInt())
+    private val capacity = (limits["inputCapacityBytes"] as Number).toInt()
+    private val rawFormat = if (kind == "aacPackets") AacConfig.parse((config["input"] as Map<*, *>)["asc"] as? ByteArray) else null
+    private val packets = AacPacketQueue()
+    private val parser = CompressedFramer(kind, if (rawFormat == null) capacity else 1)
+    private var pendingPackets: Pair<List<ByteArray>, MethodChannel.Result>? = null
     private var pending: Pair<ByteArray, MethodChannel.Result>? = null
     private var offset = 0
     private var writeBusy = false // main thread
@@ -50,6 +54,7 @@ internal class CompressedOutput(private val generation: Long, private val config
     }
     override fun call(method: String, bytes: ByteArray?, incoming: MethodChannel.Result) {
         if (method == "write") {
+            if (rawFormat != null) { incoming.error("invalidInput", "Use writePackets for raw AAC", null); return }
             if (bytes == null || bytes.size > maxWrite) { incoming.error(if (bytes == null) "invalidInput" else "inputTooLarge", "Invalid encoded write", null); return }
             if (writeBusy) { incoming.error("busy", "Write pending", null); return }; writeBusy = true
         }
@@ -67,7 +72,7 @@ internal class CompressedOutput(private val generation: Long, private val config
                     pending = bytes!! to result; admit()
                 }
                 "endInput" -> {
-                    if (pending != null) { reject(result, "busy", "Write pending"); return@post }
+                    if (pending != null || pendingPackets != null) { reject(result, "busy", "Write pending"); return@post }
                     ended = true; reply(result)
                 }
                 "pause", "resume" -> {
@@ -79,9 +84,32 @@ internal class CompressedOutput(private val generation: Long, private val config
             safelyPump()
         }
     }
+    override fun writePackets(packets: List<ByteArray>?, incoming: MethodChannel.Result) {
+        if (rawFormat == null || packets == null || packets.any { it.isEmpty() || (it.size > 1 && it[0].toInt() and 255 == 255 && it[1].toInt() and 240 == 240) }) {
+            incoming.error("invalidInput", "Expected nonempty raw AAC packets without ADTS headers", null); return
+        }
+        if (packets.size > (limits["maxPacketsPerWrite"] as Number).toInt() || packets.any { it.size > 8192 } || packets.sumOf { it.size.toLong() } > maxWrite) {
+            incoming.error("inputTooLarge", "Packet batch exceeds limits", null); return
+        }
+        if (writeBusy) { incoming.error("busy", "Write pending", null); return }
+        writeBusy = true
+        val result = object : MethodChannel.Result {
+            override fun success(value: Any?) { writeBusy = false; incoming.success(value) }
+            override fun error(code: String, message: String?, details: Any?) { writeBusy = false; incoming.error(code, message, details) }
+            override fun notImplemented() { error("invalidInput", "Unknown operation", null) }
+        }
+        worker.post {
+            if (closed || ended) { reject(result, "inputClosed", "Stream ended"); return@post }
+            pendingPackets = packets to result; admit(); safelyPump()
+        }
+    }
     private fun reply(result: MethodChannel.Result) { main.post { result.success(null) } }
     private fun reject(result: MethodChannel.Result, code: String, message: String) { main.post { result.error(code, message, null) } }
     private fun admit() {
+        pendingPackets?.let { p ->
+            while (offset < p.first.size && packets.offer(p.first[offset], capacity - (packet?.bytes?.size ?: 0) - inputBytes.values.sum())) offset++
+            if (offset == p.first.size) { pendingPackets = null; offset = 0; reply(p.second) }
+        }
         val p = pending ?: return
         offset += parser.append(p.first, offset, parser.capacity - parser.size - (packet?.bytes?.size ?: 0) - inputBytes.values.sum())
         if (offset == p.first.size) { pending = null; offset = 0; reply(p.second) }
@@ -95,8 +123,12 @@ internal class CompressedOutput(private val generation: Long, private val config
     }
     private fun pump() {
         if (closed || transferring) return
-        if (packet == null && !eosSent) { packet = parser.next(ended && pending == null); admit() }
-        val f = parser.format
+        if (packet == null && !eosSent) { packet = if (rawFormat != null) packets.poll()?.let { EncodedPacket(it, rawFormat) } else parser.next(ended && pending == null); admit() }
+        val f = rawFormat ?: parser.format
+        if (rawFormat != null && !pcmOpening && packet == null) {
+            if (ended && pendingPackets == null && packets.bytes == 0) { snapshot("completed"); shutdown() }
+            return
+        }
         if (f == null) {
             if (ended && parser.size == 0 && pending == null) { snapshot("completed"); shutdown() }
             return
@@ -144,7 +176,7 @@ internal class CompressedOutput(private val generation: Long, private val config
             if (!eofForwarded) { eofForwarded = true; main.post { pcm?.call("endInput", null, completion {}) } }
             return
         }
-        if (packet != null || (ended && pending == null && parser.size == 0 && !eosSent)) {
+        if (packet != null || (ended && pending == null && pendingPackets == null && packets.bytes == 0 && parser.size == 0 && !eosSent)) {
             val input = freeInputs.pollFirst() ?: -1
             if (input >= 0) {
                 val p = packet
@@ -161,7 +193,7 @@ internal class CompressedOutput(private val generation: Long, private val config
         pcmOpening = true
         val mime = if (kind == "mp3") "audio/mpeg" else "audio/mp4a-latm"
         val media = MediaFormat.createAudioFormat(mime, f.rate, f.channels)
-        if (kind == "adts") {
+        if (kind != "mp3") {
             val asc = (2 shl 11) or (f.aacIndex shl 7) or (f.channels shl 3)
             media.setByteBuffer("csd-0", ByteBuffer.wrap(byteArrayOf((asc shr 8).toByte(), asc.toByte())))
         }
@@ -206,7 +238,7 @@ internal class CompressedOutput(private val generation: Long, private val config
     private fun shutdown() {
         if (closed) return
         closed = true; worker.removeCallbacks(tick); freeInputs.clear(); inputBytes.clear()
-        pending?.let { reject(it.second, "cancelled", "Stream stopped") }; pending = null; packet = null; parser.clear()
+        pending?.let { reject(it.second, "cancelled", "Stream stopped") }; pending = null; pendingPackets?.let { reject(it.second, "cancelled", "Stream stopped") }; pendingPackets = null; packets.clear(); packet = null; parser.clear()
         codec?.let { try { it.stop() } catch (_: IllegalStateException) { /* Codec may already be invalidated. */ } finally { it.release() } }; codec = null
         main.post { closePCM(null) }
     }
@@ -226,7 +258,7 @@ internal class CompressedOutput(private val generation: Long, private val config
         val wasClosed = closed
         if (!wasClosed) {
             closed = true; worker.removeCallbacks(tick); freeInputs.clear(); inputBytes.clear()
-            pending?.let { reject(it.second, "cancelled", "Stream stopped") }; pending = null; packet = null; parser.clear()
+            pending?.let { reject(it.second, "cancelled", "Stream stopped") }; pending = null; pendingPackets?.let { reject(it.second, "cancelled", "Stream stopped") }; pendingPackets = null; packets.clear(); packet = null; parser.clear()
             codec?.let { try { it.stop() } catch (_: IllegalStateException) { /* Codec may already be invalidated. */ } finally { it.release() } }; codec = null
         }
         main.post { closePCM(done) }
@@ -236,9 +268,13 @@ internal class CompressedOutput(private val generation: Long, private val config
     companion object {
         fun validate(config: Map<*, *>): String? {
             val kind = (config["input"] as? Map<*, *>)?.get("kind")
-            if (kind != "mp3" && kind != "adts") return "unsupportedFormat"
+            if (kind != "mp3" && kind != "adts" && kind != "aacPackets") return "unsupportedFormat"
+            val raw = try { if (kind == "aacPackets") AacConfig.parse((config["input"] as Map<*, *>)["asc"] as? ByteArray) else null }
+                catch (e: StreamFailure) { return e.code }
+            val count = ((config["buffers"] as? Map<*, *>)?.get("maxPacketsPerWrite") as? Number)?.toInt() ?: return "invalidInput"
+            if (count !in 1..1024) return "invalidInput"
             val replacement = mapOf("buffers" to config["buffers"], "input" to
-                mapOf("kind" to "pcm", "sampleRate" to 24000, "channels" to 2, "sampleFormat" to "s16le", "layout" to "interleaved"))
+                mapOf("kind" to "pcm", "sampleRate" to (raw?.rate ?: 24000), "channels" to (raw?.channels ?: 2), "sampleFormat" to "s16le", "layout" to "interleaved"))
             val error = PcmOutput.validate(replacement)
             if (error != null) return error
             if (((config["buffers"] as Map<*, *>)["inputCapacityBytes"] as Number).toInt() < 8192) return "invalidInput"

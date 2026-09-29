@@ -223,3 +223,45 @@ fixture / 输入切块与到达时间 / 配置 / 结果 / 日志 / 未验证项�
 release 构建命令：在 example 运行 `flutter build macos --release`、
 `flutter build ios --release --no-codesign`、`flutter build apk --release`。
 未签名 iOS 构建不是设备运行验证。开发调试权限不代表播放器要求网络权限。
+
+## M4 原始 AAC packets 验证（2026-09-29，基于 1fa3701）
+
+新增范围见 [0005](decisions/0005-aac-packets.md)。从 M3 原创 ADTS fixture 去掉每帧
+头部导出 access units，保持编码内容不变，未引入新来源音频。
+
+| 检查 | 结果 | 日志（build/validation） |
+| --- | --- | --- |
+| macOS 完整集成 | 22 项通过 | m4-macos.log |
+| iOS 27 模拟器完整集成 | 22 项通过 | m4-ios.log |
+| Android 16 真机完整集成 | 最终22项通过，含额外批次重复 | m4-android-diagnostic.log |
+| Dart 契约 | 30 项通过 | m4-dart.log |
+| Kotlin/JVM | 9 项通过 | m4-android-unit.log |
+| Swift ASC/packet queue | 通过 | m4-swift.log |
+| 静态分析 | 通过 | m4-analyze.log |
+| macOS release | 通过 | m4-macos-release.log |
+| iOS release（未签名） | 通过 | m4-ios-release.log |
+| Android release | 通过（模板debug key） | m4-android-release.log |
+
+新增 4 项集成测试覆盖两种声道的 packet 批次等价性、原生协议错误、暂停 EOF 和
+背压取消/重新开流。1/3/整批（上限64）写入与 ADTS 基线比较 decodedFrames、
+pcmHash、positionUs，要求同平台精确相等；不把跨平台 decoder hash 当作一致性指标。
+
+| 平台 | AAC mono 帧数 / hash | AAC stereo 帧数 / hash |
+| --- | --- | --- |
+| macOS / iOS | 9216 / 1198566256 | 16384 / 3731515442 |
+| Android | 9216 / 3290405245 | 16384 / 3758369825 |
+
+单声道位置384000μs；双声道341333μs。延续 M3 的 priming/padding 处理，未裁剪。
+非法 ASC 覆盖截断、HE profile、960标志、显式频率和额外扩展；packet envelope 覆盖
+空包、非 bytes、ADTS 前缀、单包8192上限、批次数量与聚合字节上限，以及误用 write。
+这不是完整 raw AAC 语义校验；payload 损坏仍可能被系统 codec 隐藏。
+
+原生单元检查独立覆盖队列字节预算、完整包 FIFO、1024包上限、三轮环绕与clear。
+iOS 真机、最低版本、更多采样率、长时 RSS/资源和音频路由/焦点仍未在 M4 验收。
+
+Android 执行历史：m4-android-device.log 为安装被拒绝；用户允许安装后，
+m4-android-device-retry.log 跑出21通过/1超时，失败在 mono 的3包批次等待最终事件。
+为超时补充最后一条原生快照，并对每种声道额外重复4轮3包写入后，
+m4-android-diagnostic.log 的22项全部通过，帧数/hash均一致。该次超时未复现、
+原因未定位，不能宣称已修复；作为 M5 长时/反复开流测试的已知待追踪项。
+本轮没有为通过测试而增加15秒完成超时或修改 native 排空逻辑。

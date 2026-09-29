@@ -12,8 +12,11 @@ const control = MethodChannel('dev.streamaudio/control');
 Future<Map<dynamic, dynamic>> decode(
   String kind,
   Uint8List data,
-  int chunk,
-) async {
+  int chunk, {
+  Uint8List? asc,
+  List<Uint8List>? packets,
+}) async {
+  Map<dynamic, dynamic>? lastSnapshot;
   final id = await control.invokeMethod<int>('create', {'protocol': 1});
   final ready = Completer<void>(),
       terminal = Completer<Map<dynamic, dynamic>>();
@@ -21,6 +24,7 @@ Future<Map<dynamic, dynamic>> decode(
       .receiveBroadcastStream()
       .listen((dynamic value) {
         final event = value as Map<dynamic, dynamic>;
+        lastSnapshot = event;
         if (event['type'] == 'ready') {
           if (!ready.isCompleted) ready.complete();
         } else if (['completed', 'failed'].contains(event['state']) &&
@@ -38,9 +42,20 @@ Future<Map<dynamic, dynamic>> decode(
     await ready.future.timeout(const Duration(seconds: 5));
     await call('open', {
       'config': AudioStreamConfig(
-        input: kind == 'mp3' ? const Mp3Input() : const AdtsInput(),
+        input: asc != null
+            ? AacPacketInput(audioSpecificConfig: asc)
+            : kind == 'mp3'
+            ? const Mp3Input()
+            : const AdtsInput(),
       ).toMessage(),
     });
+    if (packets != null) {
+      for (var i = 0; i < packets.length; i += chunk) {
+        await call('writePackets', {
+          'packets': packets.sublist(i, min(i + chunk, packets.length)),
+        }).timeout(const Duration(seconds: 10));
+      }
+    }
     final random = Random(42);
     for (var offset = 0; offset < data.length;) {
       final n = chunk == 0
@@ -55,7 +70,11 @@ Future<Map<dynamic, dynamic>> decode(
       offset = end;
     }
     await call('endInput');
-    return await terminal.future.timeout(const Duration(seconds: 15));
+    return await terminal.future.timeout(
+      const Duration(seconds: 15),
+      onTimeout: () =>
+          throw TimeoutException('Decoder did not complete: $lastSnapshot'),
+    );
   } finally {
     await call('stop');
     await subscription.cancel();

@@ -13,6 +13,11 @@ final class CompressedOutput: NativeOutput {
   private let event: ([String: Any]) -> Void
   private let kind: String
   private let maxWrite: Int
+  private let capacity: Int
+  private let maxPackets: Int
+  private let rawFormat: EncodedFormat?
+  private let packets = AacPacketQueue()
+  private var pendingPackets: ([Data], FlutterResult)?
   private let parser: CompressedFramer
   private var pending: (Data, FlutterResult)?
   private var offset = 0
@@ -44,13 +49,20 @@ final class CompressedOutput: NativeOutput {
     kind = (config["input"] as! [String: Any])["kind"] as! String
     let limits = config["buffers"] as! [String: Any]
     maxWrite = (limits["maxWriteBytes"] as! NSNumber).intValue
-    parser = CompressedFramer(kind: kind, capacity: (limits["inputCapacityBytes"] as! NSNumber).intValue)
+    capacity = (limits["inputCapacityBytes"] as! NSNumber).intValue
+    maxPackets = (limits["maxPacketsPerWrite"] as! NSNumber).intValue
+    rawFormat = kind == "aacPackets" ? try! AacConfig.parse(((config["input"] as! [String: Any])["asc"] as? FlutterStandardTypedData)?.data) : nil
+    parser = CompressedFramer(kind: kind, capacity: kind == "aacPackets" ? 1 : capacity)
     paused = config["startPaused"] as? Bool ?? false
   }
   static func validate(_ config: [String: Any]) -> String? {
-    guard let kind = (config["input"] as? [String: Any])?["kind"] as? String, ["mp3", "adts"].contains(kind) else { return "unsupportedFormat" }
+    guard let kind = (config["input"] as? [String: Any])?["kind"] as? String, ["mp3", "adts", "aacPackets"].contains(kind) else { return "unsupportedFormat" }
+    var raw: EncodedFormat?
+    do { if kind == "aacPackets" { raw = try AacConfig.parse(((config["input"] as? [String: Any])?["asc"] as? FlutterStandardTypedData)?.data) } }
+    catch let e as StreamFailure { return e.code } catch { return "invalidInput" }
+    guard let count = (config["buffers"] as? [String: Any])?["maxPacketsPerWrite"] as? NSNumber, (1...1024).contains(count.intValue) else { return "invalidInput" }
     var copy = config
-    copy["input"] = ["kind": "pcm", "sampleRate": 24000, "channels": 2, "sampleFormat": "s16le", "layout": "interleaved"]
+    copy["input"] = ["kind": "pcm", "sampleRate": raw?.rate ?? 24000, "channels": raw?.channels ?? 2, "sampleFormat": "s16le", "layout": "interleaved"]
     if let error = PcmOutput.validate(copy) { return error }
     guard let limits = config["buffers"] as? [String: Any], (limits["inputCapacityBytes"] as? NSNumber)?.intValue ?? 0 >= 8192 else { return "invalidInput" }
     return nil
@@ -67,6 +79,7 @@ final class CompressedOutput: NativeOutput {
   }
   func call(_ method: String, bytes: Data?, result incoming: @escaping FlutterResult) {
     if method == "write" {
+      guard rawFormat == nil else { incoming(FlutterError(code: "invalidInput", message: "Use writePackets for raw AAC", details: nil)); return }
       guard let bytes = bytes, bytes.count <= maxWrite else { incoming(FlutterError(code: bytes == nil ? "invalidInput" : "inputTooLarge", message: "Invalid encoded write", details: nil)); return }
       guard !writeBusy else { incoming(FlutterError(code: "busy", message: "Write pending", details: nil)); return }
       writeBusy = true
@@ -79,7 +92,7 @@ final class CompressedOutput: NativeOutput {
         if ended { reply(result, code: "inputClosed", message: "EOF accepted"); return }
         pending = (bytes!, result); admit()
       case "endInput":
-        if pending != nil { reply(result, code: "busy", message: "Write pending"); return }
+        if pending != nil || pendingPackets != nil { reply(result, code: "busy", message: "Write pending"); return }
         ended = true; reply(result)
       case "pause", "resume":
         paused = method == "pause"
@@ -93,10 +106,30 @@ final class CompressedOutput: NativeOutput {
       safelyPump()
     }
   }
+  func writePackets(_ packets: [Data]?, result incoming: @escaping FlutterResult) {
+    guard rawFormat != nil, let packets = packets,
+      !packets.contains(where: { $0.isEmpty || ($0.count > 1 && $0[0] == 255 && $0[1] & 240 == 240) }) else {
+      incoming(FlutterError(code: "invalidInput", message: "Expected nonempty raw AAC packets without ADTS headers", details: nil)); return
+    }
+    guard packets.count <= maxPackets, !packets.contains(where: { $0.count > 8192 }), packets.reduce(0, { $0 + $1.count }) <= maxWrite else {
+      incoming(FlutterError(code: "inputTooLarge", message: "Packet batch exceeds limits", details: nil)); return
+    }
+    guard !writeBusy else { incoming(FlutterError(code: "busy", message: "Write pending", details: nil)); return }
+    writeBusy = true
+    let result: FlutterResult = { value in self.writeBusy = false; incoming(value) }
+    queue.async { [self] in
+      if closed || ended { reply(result, code: "inputClosed", message: "Stream ended"); return }
+      pendingPackets = (packets, result); admit(); safelyPump()
+    }
+  }
   private func reply(_ result: @escaping FlutterResult, code: String? = nil, message: String? = nil) {
     DispatchQueue.main.async { result(code.map { FlutterError(code: $0, message: message, details: nil) }) }
   }
   private func admit() {
+    if let (batch, result) = pendingPackets {
+      while offset < batch.count && packets.offer(batch[offset], budget: capacity - (packet?.bytes.count ?? 0)) { offset += 1 }
+      if offset == batch.count { pendingPackets = nil; offset = 0; reply(result) }
+    }
     guard let (bytes, result) = pending else { return }
     offset += parser.append(bytes, offset: offset, limit: parser.capacity - parser.size - (packet?.bytes.count ?? 0))
     if offset == bytes.count { pending = nil; offset = 0; reply(result) }
@@ -113,8 +146,16 @@ final class CompressedOutput: NativeOutput {
       if !eofForwarded { eofForwarded = true; DispatchQueue.main.async { [self] in pcm?.call("endInput", bytes: nil, result: completion {}) } }
       return
     }
-    if packet == nil { packet = try parser.next(eof: ended && pending == nil); admit() }
-    guard let f = parser.format else {
+    if packet == nil {
+      if let f = rawFormat { packet = packets.poll().map { EncodedPacket(bytes: $0, format: f) } }
+      else { packet = try parser.next(eof: ended && pending == nil) }
+      admit()
+    }
+    if rawFormat != nil && !pcmOpening && packet == nil {
+      if ended && pendingPackets == nil && packets.bytes == 0 { snapshot("completed"); shutdown() }
+      return
+    }
+    guard let f = rawFormat ?? parser.format else {
       if ended && parser.size == 0 && pending == nil { snapshot("completed"); shutdown() }
       return
     }
@@ -165,7 +206,7 @@ final class CompressedOutput: NativeOutput {
       let converter = AVAudioConverter(from: input, to: output) else { throw StreamFailure(code: "unsupportedFormat", message: "Decoder unavailable") }
     inputFormat = input; outputFormat = output; self.converter = converter
     converter.primeMethod = .none
-    if kind == "adts" {
+    if kind != "mp3" {
       let asc = (2 << 11) | (f.aacIndex << 7) | (f.channels << 3)
       converter.magicCookie = Data([UInt8(asc >> 8), UInt8(asc & 255)])
     }
@@ -209,6 +250,7 @@ final class CompressedOutput: NativeOutput {
     guard !closed else { return }; closed = true
     timer?.cancel(); timer = nil; converter = nil; packet = nil; parser.clear()
     if let (_, result) = pending { reply(result, code: "cancelled", message: "Stream stopped") }; pending = nil
+    if let (_, result) = pendingPackets { reply(result, code: "cancelled", message: "Stream stopped") }; pendingPackets = nil; packets.clear()
     DispatchQueue.main.async { self.closePCM(nil) }
   }
   private func closePCM(_ done: (() -> Void)?) {

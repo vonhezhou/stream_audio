@@ -7,10 +7,11 @@ M1 提交 a05b7d8；M2 提交 91dfad2，三平台 PCM 已验收。
 M3 已接入 MP3/AAC-ADTS 增量分帧与持续解码，阅读 0004-compressed-streams.md。
 Apple 最终各 18 项集成、三平台 release、30 项 Dart 和 7 项 JVM 测试通过。
 Android 最终 18 项真机测试全部通过，覆盖双声道和收紧后的输入槽预算。
-M3 当前验收完成，变更尚未提交。
-裸 AAC packets + ASC 尚未实现，留在 M4。
+M3 当前验收完成，已提交 1fa3701。
+M4 裸 AAC packets + ASC 已接入，三平台各22项集成、release、30项Dart/9项JVM通过。
+M4 尚未提交，阅读 0005-aac-packets.md；一次 Android 完成超时未复现，详见 VALIDATION。
 
-下一阶段推进 M4 裸 AAC packets + ASC，保留 M1–M3 回归测试。
+下一阶段 M5 先追踪 Android 偶发超时，再补路由/焦点和长时压力；保留 M1–M4 回归测试。
 从 PLAN 中第一个未完成里程碑开始，按可审查的逻辑变更推进。
 优先复用合适的原生输出代码，保留来源与许可证；不要未经审查整体 fork。
 

@@ -3,7 +3,7 @@
 通用 Flutter 流式音频播放器，采用 Federated Plugin 架构。
 接收持续到达的音频字节或编码 packets，通过原生解码器和播放器输出。
 
-**当前状态：M2 已提交（91dfad2）；M3 MP3 / AAC-LC ADTS 增量解码已完成当前验收，三平台各 18 项集成测试通过。裸 AAC packets 留待 M4。**
+**当前状态：M3 已提交（1fa3701）；M4 裸 AAC-LC packets + ASC 已接入，三平台各22项集成测试及 release 构建通过；Android 有一次未复现的超时，详见验收记录。**
 
 首期目标：iOS、macOS、Android；raw PCM、MP3、AAC/ADTS、裸 AAC-LC + ASC。
 后续接入 Windows/Linux。独立于 tts_flow、网络协议和具体 TTS Provider。
@@ -43,7 +43,7 @@ flutter run -d macos
 - [原生基础与互操作评估](docs/decisions/0001-native-foundations.md)
 - [公共 API、背压与生命周期契约](docs/decisions/0002-stream-contracts.md)
 
-M1–M3 已完成当前验收；下一阶段为 M4，压缩格式边界见 [0004](docs/decisions/0004-compressed-streams.md)。功能实现前不强制 FFI、零拷贝或共享内存。
+M1–M4 已通过当前功能矩阵；M5 继续可靠性验收，压缩格式边界见 [0004](docs/decisions/0004-compressed-streams.md)。功能实现前不强制 FFI、零拷贝或共享内存。
 背压、缓冲上限、取消和内存所有权属于首期正确性要求。
 
 ## 发布状态
@@ -75,3 +75,18 @@ try {
 ```
 
 契约测试：`flutter test packages/stream_audio/test packages/stream_audio_platform_interface/test`。
+
+裸 AAC 使用独立的完整 packet 入口，ASC 在开流时固定：
+
+```dart
+final stream = await player.start(AudioStreamConfig(
+  input: AacPacketInput(audioSpecificConfig: Uint8List.fromList([0x13, 0x08])), // 24 kHz mono AAC-LC
+));
+await for (final packets in packetBatches) {
+  await stream.writePackets(packets); // 每个元素是一个完整 access unit，不能任意切块
+}
+await stream.endInput();
+await stream.done;
+```
+
+支持的 ASC、packet 大小和背压范围见 [0005](docs/decisions/0005-aac-packets.md)。

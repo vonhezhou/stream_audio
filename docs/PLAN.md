@@ -1,6 +1,7 @@
 # 开发计划
 
-状态：M0–M3 已完成当前验收（M2 提交 91dfad2，M3 尚未提交）；M4–M6 未开始。
+状态：M0–M4 已通过当前功能矩阵（M3 提交 1fa3701，M4 尚未提交）；M5–M6 未开始。
+M4 Android 曾出现一次完成超时，额外重复未复现；M5 优先追踪，未宣称修复。
 每个里程碑通过验收后再标记完成。
 一期交付 M1–M5；M6 是功能完成后的性能优化；Windows/Linux 为后续阶段。
 
@@ -77,6 +78,12 @@
 （记录数值容差和 encoder delay/padding），无重复、丢帧或尾部截断。
 
 ## M4 — 裸 AAC packets + ASC
+
+- [x] 双字节 AAC-LC ASC 校验、完整 packet 有界队列、两端原生 decoder 映射。
+- [x] macOS 22 项集成测试通过，含 mono/stereo 同源 ADTS 精确比对。
+- [x] JVM 9 项、Swift ASC/队列独立检查与 30 项 Dart 测试通过。
+- [x] iOS / Android 各22项完整集成回归与三平台 release 构建。
+- Android 前轮1次完成超时原因未定位，最终重复通过；记录在 VALIDATION，M5追踪。
 
 建议提交：`aac-packet-input` → `aac-platform-mapping`。
 
