@@ -3,7 +3,7 @@
 通用 Flutter 流式音频播放器，采用 Federated Plugin 架构。
 接收持续到达的音频字节或编码 packets，通过原生解码器和播放器输出。
 
-**当前状态：M1 已提交；M2 三平台 s16le PCM 原生输出已完成当前验收，三平台各 9 项集成测试通过。MP3/AAC 尚未实现。**
+**当前状态：M2 已提交（91dfad2）；M3 MP3 / AAC-LC ADTS 增量解码已完成当前验收，三平台各 18 项集成测试通过。裸 AAC packets 留待 M4。**
 
 首期目标：iOS、macOS、Android；raw PCM、MP3、AAC/ADTS、裸 AAC-LC + ASC。
 后续接入 Windows/Linux。独立于 tts_flow、网络协议和具体 TTS Provider。
@@ -43,7 +43,7 @@ flutter run -d macos
 - [原生基础与互操作评估](docs/decisions/0001-native-foundations.md)
 - [公共 API、背压与生命周期契约](docs/decisions/0002-stream-contracts.md)
 
-M1、M2 已完成当前验收，下一步为 M3 压缩格式。功能实现前不强制 FFI、零拷贝或共享内存。
+M1–M3 已完成当前验收；下一阶段为 M4，压缩格式边界见 [0004](docs/decisions/0004-compressed-streams.md)。功能实现前不强制 FFI、零拷贝或共享内存。
 背压、缓冲上限、取消和内存所有权属于首期正确性要求。
 
 ## 发布状态
@@ -51,11 +51,12 @@ M1、M2 已完成当前验收，下一步为 M3 压缩格式。功能实现前�
 所有包暂设 publish_to: none。尚未选择本项目许可证、注册包名或配置远端。
 复用第三方代码前记录版本、许可证和修改范围，并保留相应许可与署名。
 
-## PCM 使用入口
+## 使用入口
 
 ```dart
 final player = await StreamAudioPlayer.create();
 try {
+  // MP3/ADTS 改用 Mp3Input()/AdtsInput()，数据入口仍为 write(bytes)。
   final stream = await player.start(AudioStreamConfig(
     input: PcmInput(sampleRate: 24000, channels: 1),
   ));

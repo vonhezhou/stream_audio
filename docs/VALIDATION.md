@@ -128,6 +128,55 @@ m2-ios-release.log、m2-android-release.log，JVM 日志为 m2-android-unit.log�
 系统输出判定与容量边界见 [0003](decisions/0003-pcm-output.md)。
 测试不包含声学回环、逐样本录音对比、最低版本设备或长时间内存测量。
 
+## M3 压缩流验证（2026-09-29，基于 91dfad2）
+
+| 检查 | 结果 | 日志（build/validation） |
+| --- | --- | --- |
+| Dart 契约 | 30 项通过 | m3-dart-final.log |
+| 静态分析 | 通过 | m3-analyze-final.log |
+| Swift 分帧 | 7 种切块同 packets、截断拒绝、跨容量 ID3 通过 | m3-swift-framer.log |
+| Android JVM | 7 项通过，含格式变化拒绝 | m3-android-unit-final.log |
+| macOS / iOS 模拟器 | 最终各 18 项集成通过 | m3-macos-final.log / m3-ios-final.log |
+| Android 16 真机初测 | 5 项 mono 压缩格式通过 | m3-android-retry.log |
+| Android 最终扩展测试 | 18 项全部通过，23117RK66C / Android 16 API 36，debug；含双声道及输入槽预算 | m3-android-device-verified.log |
+| macOS release | 通过，40.2 MB | m3-macos-release.log |
+| iOS release | 通过，未签名，15.1 MB | m3-ios-release.log |
+| Android release | 通过，模板 debug key，46.1 MB | m3-android-release.log |
+
+Android 最终测试版已成功安装并通过全部测试，补齐 M3 当前验收。此前安装被拒绝的
+日志 m3-android-all.log 保留为历史记录，不计为运行结果。
+
+18 项为 9 项既有回归 + 9 项压缩流测试。四种 fixture 各比较整块、单字节与固定
+种子 42 的随机切块；同一平台原生 PCM hash/帧数/position 完全相等，容差为零。
+另测截断最后一字节、非法同步字、暂停空 EOF、满队列取消及 decoded 内容上限。
+未将 PCM bytes 回传 Dart；测试读取 native 的帧数、FNV-1a hash 与 peak 诊断。
+
+| fixture | 解码帧数 | Apple hash | Android 最终 hash |
+| --- | ---: | ---: | ---: |
+| mono MP3（24 kHz） | 8640 | 3001680924 | 3525751261 |
+| mono ADTS（24 kHz） | 9216 | 1198566256 | 3290405245 |
+| stereo MP3（48 kHz） | 16128 | 1782426381 | 4104743597 |
+| stereo ADTS（48 kHz） | 16384 | 3731515442 | 3758369825 |
+
+跨平台系统 codec 不同，hash 不相等不作为错误；本轮不做跨 codec 波形误差认证。
+源信号时长 0.3 s，mono 为 440 Hz，stereo 左 440 Hz/右 660 Hz；解码帧数包含
+encoder priming/padding，未解析 gapless 元数据或裁尾，不能直接等同源的 7200/14400 帧。
+
+生成：`sh tool/m3/generate_fixtures.sh`（FFmpeg 9.0.2；libmp3lame、AAC-LC 编码器）。
+脚本与原始压缩 fixture 均入库，无第三方录音；FFmpeg 不随插件分发。
+
+| 文件（example/assets/audio） | SHA256 |
+| --- | --- |
+| tone.mp3 | d4ae463914ae2d0d315a388250226cb4007d9416613efab1e37b695a0dbbea32 |
+| tone.aac | 5083ea10cac98278ca79cdc0285948f8aa93d574c9e4722761a45883f661ed92 |
+| tone_stereo.mp3 | 453ab5b5f5c12db2427ac798bdbf3f49c037a70e4c6fc2694683a6ae7aca8504 |
+| tone_stereo.aac | 7c07e35c5e870a00e406df8bac19226e54ba5cab7eb8e5e9c214743142be3bf9 |
+
+复跑统一入口仍为 example 中 `flutter test integration_test/all_test.dart -d <device-id>`。
+独立 Swift 分帧：以 swiftc 一起编译平台包的 CompressedFramer.swift 与
+`tool/m3/FramerCheck.swift`，运行时传仓库绝对路径；JVM 命令沿用上节。
+支持边界、容量与 EOF 决策见 [0004](decisions/0004-compressed-streams.md)。
+
 ## 必测矩阵
 
 每个格式在 iOS / macOS / Android 分别记录：

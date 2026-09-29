@@ -1,8 +1,8 @@
 import 'dart:async';
 import 'dart:math';
-import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:stream_audio/stream_audio.dart';
 
 import 'fixtures/pcm_tone.dart';
@@ -20,8 +20,8 @@ class _StreamAudioExampleState extends State<StreamAudioExample> {
   AudioStream? _stream;
   bool _running = false;
   bool _jitter = false;
-  String _status =
-      'Play a quiet, generated PCM tone. MP3/AAC are not supported yet.';
+  String _format = 'PCM';
+  String _status = 'Choose a format and play the generated test tone.';
 
   void _show(String status) {
     if (mounted) {
@@ -44,7 +44,13 @@ class _StreamAudioExampleState extends State<StreamAudioExample> {
         return;
       }
       final stream = await player.start(
-        AudioStreamConfig(input: PcmInput(sampleRate: 24000, channels: 1)),
+        AudioStreamConfig(
+          input: switch (_format) {
+            'MP3' => const Mp3Input(),
+            'AAC-ADTS' => const AdtsInput(),
+            _ => PcmInput(sampleRate: 24000, channels: 1),
+          },
+        ),
       );
       _stream = stream;
       subscription = stream.snapshots.listen(
@@ -52,7 +58,11 @@ class _StreamAudioExampleState extends State<StreamAudioExample> {
           '${s.state.name} · position ${s.position.inMilliseconds} ms · buffered ${s.buffered.inMilliseconds} ms',
         ),
       );
-      final data = pcmTone(frames: 72000);
+      final data = _format == 'PCM'
+          ? pcmTone(frames: 72000)
+          : (await rootBundle.load(
+              'assets/audio/tone.${_format == 'MP3' ? 'mp3' : 'aac'}',
+            )).buffer.asUint8List();
       final random = Random(42);
       for (var offset = 0; offset < data.length;) {
         final end = min(data.length, offset + 1 + random.nextInt(4096));
@@ -106,7 +116,7 @@ class _StreamAudioExampleState extends State<StreamAudioExample> {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(title: const Text('stream_audio · PCM')),
+    appBar: AppBar(title: const Text('stream_audio')),
     body: Padding(
       padding: const EdgeInsets.all(24),
       child: Column(
@@ -114,6 +124,19 @@ class _StreamAudioExampleState extends State<StreamAudioExample> {
         children: [
           Text(_status),
           const SizedBox(height: 24),
+          DropdownButton<String>(
+            value: _format,
+            items: [
+              'PCM',
+              'MP3',
+              'AAC-ADTS',
+            ].map((f) => DropdownMenuItem(value: f, child: Text(f))).toList(),
+            onChanged: _running
+                ? null
+                : (value) => setState(() {
+                    _format = value!;
+                  }),
+          ),
           SwitchListTile(
             title: const Text('Simulate irregular input'),
             value: _jitter,
@@ -128,7 +151,7 @@ class _StreamAudioExampleState extends State<StreamAudioExample> {
             children: [
               FilledButton(
                 onPressed: _running ? null : _play,
-                child: const Text('Play PCM'),
+                child: const Text('Play'),
               ),
               OutlinedButton(
                 onPressed: _running ? _togglePause : null,

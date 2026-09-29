@@ -1,0 +1,173 @@
+import 'dart:async';
+import 'dart:math';
+
+import 'package:flutter/services.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:integration_test/integration_test.dart';
+import 'package:stream_audio/stream_audio.dart';
+
+const control = MethodChannel('dev.streamaudio/control');
+
+// Test-only observation of native counters/hashes; decoded audio never crosses Dart.
+Future<Map<dynamic, dynamic>> decode(
+  String kind,
+  Uint8List data,
+  int chunk,
+) async {
+  final id = await control.invokeMethod<int>('create', {'protocol': 1});
+  final ready = Completer<void>(),
+      terminal = Completer<Map<dynamic, dynamic>>();
+  final subscription = EventChannel('dev.streamaudio/events/$id')
+      .receiveBroadcastStream()
+      .listen((dynamic value) {
+        final event = value as Map<dynamic, dynamic>;
+        if (event['type'] == 'ready') {
+          if (!ready.isCompleted) ready.complete();
+        } else if (['completed', 'failed'].contains(event['state']) &&
+            !terminal.isCompleted) {
+          terminal.complete(event);
+        }
+      });
+  Future<void> call(String method, [Map<String, Object> extra = const {}]) =>
+      control.invokeMethod<void>(method, {
+        'playerId': id,
+        'generation': 1,
+        ...extra,
+      });
+  try {
+    await ready.future.timeout(const Duration(seconds: 5));
+    await call('open', {
+      'config': AudioStreamConfig(
+        input: kind == 'mp3' ? const Mp3Input() : const AdtsInput(),
+      ).toMessage(),
+    });
+    final random = Random(42);
+    for (var offset = 0; offset < data.length;) {
+      final n = chunk == 0
+          ? data.length
+          : chunk < 0
+          ? 1 + random.nextInt(511)
+          : chunk;
+      final end = min(data.length, offset + n);
+      await call('write', {
+        'bytes': Uint8List.sublistView(data, offset, end),
+      }).timeout(const Duration(seconds: 10));
+      offset = end;
+    }
+    await call('endInput');
+    return await terminal.future.timeout(const Duration(seconds: 15));
+  } finally {
+    await call('stop');
+    await subscription.cancel();
+    await control.invokeMethod<void>('dispose', {'playerId': id});
+  }
+}
+
+void main() {
+  IntegrationTestWidgetsFlutterBinding.ensureInitialized();
+  for (final variant in ['mp3', 'adts', 'mp3_stereo', 'adts_stereo']) {
+    final kind = variant.split('_').first;
+    final stem = variant.endsWith('_stereo') ? 'tone_stereo' : 'tone';
+    testWidgets(
+      '$variant decoder output is invariant to whole, single-byte and random chunks',
+      (_) async {
+        final data = (await rootBundle.load(
+          'assets/audio/$stem.${kind == 'mp3' ? 'mp3' : 'aac'}',
+        )).buffer.asUint8List();
+        Map<dynamic, dynamic>? baseline;
+        for (final chunk in [0, 1, -1]) {
+          final result = await decode(kind, data, chunk);
+          expect(result['state'], 'completed', reason: '$result');
+          expect(result['decodedFrames'], greaterThan(6000));
+          expect(result['pcmPeak'], greaterThan(100));
+          if (baseline != null) {
+            expect(result['decodedFrames'], baseline['decodedFrames']);
+            expect(result['pcmHash'], baseline['pcmHash']);
+            expect(result['positionUs'], baseline['positionUs']);
+          }
+          baseline = result;
+          // Keep codec-specific priming/frame counts in the validation log.
+          // ignore: avoid_print
+          print(
+            '$variant chunk=$chunk frames=${result['decodedFrames']} hash=${result['pcmHash']} position=${result['positionUs']}',
+          );
+        }
+      },
+    );
+    testWidgets('$variant truncated EOF and invalid sync fail explicitly', (
+      _,
+    ) async {
+      final data = (await rootBundle.load(
+        'assets/audio/$stem.${kind == 'mp3' ? 'mp3' : 'aac'}',
+      )).buffer.asUint8List();
+      for (final bytes in [
+        Uint8List.sublistView(data, 0, data.length - 1),
+        Uint8List.fromList(List.filled(12, 0)),
+      ]) {
+        final player = await StreamAudioPlayer.create();
+        try {
+          final stream = await player.start(
+            AudioStreamConfig(
+              input: kind == 'mp3' ? const Mp3Input() : const AdtsInput(),
+            ),
+          );
+          try {
+            await stream.write(bytes);
+            await stream.endInput();
+          } on AudioException catch (_) {
+            /* Terminal event owns the diagnostic. */
+          }
+          final result = await stream.done.timeout(const Duration(seconds: 10));
+          expect(result.outcome, AudioOutcome.failed);
+          expect(result.error!.code, anyOf('truncatedInput', 'malformedInput'));
+        } finally {
+          await player.dispose();
+        }
+      }
+    });
+  }
+  testWidgets('compressed empty paused EOF completes and paused writes cancel', (
+    _,
+  ) async {
+    final player = await StreamAudioPlayer.create();
+    try {
+      var s = await player.start(
+        AudioStreamConfig(input: const Mp3Input(), startPaused: true),
+      );
+      await s.endInput();
+      expect((await s.done).outcome, AudioOutcome.completed);
+      s = await player.start(
+        AudioStreamConfig(
+          input: const AdtsInput(),
+          startPaused: true,
+          buffers: AudioBufferLimits(
+            maxWriteBytes: 8192,
+            inputCapacityBytes: 8192,
+          ),
+        ),
+      );
+      // Repeated valid frames fill the bounded paused decoder/output pipeline.
+      final source = (await rootBundle.load('assets/audio/tone.aac')).buffer
+          .asUint8List();
+      var stopped = false;
+      final writing = () async {
+        try {
+          for (var i = 0; i < 100; i++) {
+            await s.write(source);
+          }
+        } on AudioException catch (e) {
+          expect(e.code, 'cancelled');
+          stopped = true;
+        }
+      }();
+      await Future<void>.delayed(const Duration(milliseconds: 400));
+      expect(s.snapshot.position, Duration.zero);
+      expect(s.snapshot.buffered.inMicroseconds, lessThanOrEqualTo(500000));
+      await s.stop();
+      await writing.timeout(const Duration(seconds: 3));
+      expect(stopped, true);
+    } finally {
+      await player.dispose();
+    }
+  });
+}

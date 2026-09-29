@@ -61,12 +61,14 @@ public class StreamAudioDarwinPlugin: NSObject, FlutterPlugin {
       guard let config = args["config"] as? [String: Any] else {
         result(FlutterError(code: "invalidInput", message: "Missing config", details: nil)); return
       }
-      if let code = PcmOutput.validate(config) {
+      let compressed = ["mp3", "adts"].contains((config["input"] as? [String: Any])?["kind"] as? String ?? "")
+      if let code = compressed ? CompressedOutput.validate(config) : PcmOutput.validate(config) {
         result(FlutterError(code: code, message: "Unsupported or invalid stream config", details: nil)); return
       }
       player.output?.close()
       player.generation = generation
-      let output = PcmOutput(generation: generation, config: config) { [weak player] data in player?.emit(data) }
+      let emit: ([String: Any]) -> Void = { [weak player] data in player?.emit(data) }
+      let output: NativeOutput = compressed ? CompressedOutput(generation: generation, config: config, event: emit) : PcmOutput(generation: generation, config: config, event: emit)
       player.output = output
       output.open(result)
     } else if call.method == "stop" {
@@ -99,7 +101,7 @@ public class StreamAudioDarwinPlugin: NSObject, FlutterPlugin {
 }
 
 private final class PlayerEvents: NSObject, FlutterStreamHandler {
-  var output: PcmOutput?
+  var output: NativeOutput?
   var generation: Int64 = 0
   func emit(_ data: [String: Any]) {
     guard (data["generation"] as? Int64) == generation else { return }

@@ -71,7 +71,7 @@ Swift FFI、Kotlin 2.4 JNI 最小调用已通过；Pigeon FFI 生成/Swift 编�
 Android 使用 Android 16 真机；iOS 使用模拟器；macOS 使用本机。
 
 M2 已接入 native PCM 容量/残余/水位/完成判定，实现边界见 [0003](decisions/0003-pcm-output.md)；
-设备验收见 STATUS。M3 决定压缩 parser 与 codec 支持细节；
+设备验收见 STATUS。M3 parser / codec 与支持边界见 [0004](decisions/0004-compressed-streams.md)；
 M5 验证设备路由和音频资源清理。部署目标为 iOS 15 / macOS 12 / Android 24，
 当前 Apple 构建验收 SPM；最低 OS 设备和 CocoaPods 未验证。
 

@@ -1,6 +1,6 @@
 # 开发计划
 
-状态：M0–M2 已完成当前验收（M1 提交 a05b7d8，M2 尚未提交）；M3–M6 未开始。
+状态：M0–M3 已完成当前验收（M2 提交 91dfad2，M3 尚未提交）；M4–M6 未开始。
 每个里程碑通过验收后再标记完成。
 一期交付 M1–M5；M6 是功能完成后的性能优化；Windows/Linux 为后续阶段。
 
@@ -58,6 +58,13 @@
 暂停队列满后仍能停止；长时间供数不足可恢复；内存有界。
 
 ## M3 — MP3 / AAC-ADTS 字节输入
+
+- [x] MP3/ADTS 增量分帧、标签/配置变化/截断边界，Swift/Kotlin 原生检查。
+- [x] AVAudioConverter / MediaCodec 持续解码，共用有界 PCM 输出。
+- [x] 原创 mono/stereo fixture，Apple 两平台各 18 项最终集成测试与三平台 release。
+- [x] Android 首轮 5 项 mono 压缩格式运行验证。
+- [x] Android 16 真机最终 18 项回归全部通过，含双声道与收紧后的输入槽预算。
+
 
 建议提交：`incremental-framing` → `decode-darwin` → `decode-android`。
 

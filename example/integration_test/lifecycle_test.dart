@@ -7,13 +7,19 @@ void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();
 
   testWidgets(
-    'native handles are independent, reusable, and explicitly unsupported for playback',
+    'native handles are independent, reusable, and explicitly reject unsupported raw AAC',
     (tester) async {
       final first = await StreamAudioPlayer.create();
       final second = await StreamAudioPlayer.create();
       try {
         await expectLater(
-          first.start(AudioStreamConfig(input: const AdtsInput())),
+          first.start(
+            AudioStreamConfig(
+              input: AacPacketInput(
+                audioSpecificConfig: Uint8List.fromList([0x13, 0x08]),
+              ),
+            ),
+          ),
           throwsA(
             isA<AudioException>().having(
               (e) => e.code,
@@ -25,7 +31,13 @@ void main() {
         await first.dispose();
         // Disposing another player cannot unregister this player's native handle.
         await expectLater(
-          second.start(AudioStreamConfig(input: const Mp3Input())),
+          second.start(
+            AudioStreamConfig(
+              input: AacPacketInput(
+                audioSpecificConfig: Uint8List.fromList([0x13, 0x08]),
+              ),
+            ),
+          ),
           throwsA(
             isA<AudioException>().having(
               (e) => e.code,

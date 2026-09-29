@@ -7,8 +7,9 @@ flutter run -d macos
 flutter run -d <ios-or-android-device-id>
 ```
 
-当前可播放原创 440 Hz PCM 测试音，提供暂停/恢复/停止、随机切块、抖动注入、
-缓冲量和进度显示。fixture 由 lib/fixtures/pcm_tone.dart 确定性生成。主包通过 default_package 关联原生插件。
+当前可选择 PCM、MP3、AAC-ADTS 原创测试音，提供暂停/恢复/停止、随机切块、抖动注入、
+缓冲量和进度显示。PCM fixture 由 lib/fixtures/pcm_tone.dart 生成；压缩 fixture 的生成脚本为
+../tool/m3/generate_fixtures.sh，解码/标签边界见 ../docs/decisions/0004-compressed-streams.md。主包通过 default_package 关联原生插件。
 应用标识 dev.streamaudio 是开发占位，不代表已注册域名或发布身份。
 
 

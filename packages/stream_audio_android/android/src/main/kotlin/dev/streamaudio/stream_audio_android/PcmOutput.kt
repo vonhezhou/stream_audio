@@ -10,7 +10,7 @@ import io.flutter.plugin.common.MethodChannel
 
 /** All queue and AudioTrack operations run on one non-realtime worker. */
 internal class PcmOutput(private val generation: Long, config: Map<*, *>,
-                         private val event: (Map<String, Any>) -> Unit) {
+                         private val event: (Map<String, Any>) -> Unit) : NativeOutput {
     private val main = Handler(Looper.getMainLooper())
     private val thread = HandlerThread("stream-audio-$generation").apply { start() }
     private val worker = Handler(thread.looper)
@@ -19,6 +19,7 @@ internal class PcmOutput(private val generation: Long, config: Map<*, *>,
     private val rate = (input["sampleRate"] as Number).toInt()
     private val channels = (input["channels"] as Number).toInt()
     private val frame = channels * 2
+    private val boundedDecodedInput = config["boundedDecodedInput"] == true
     private val maxWrite = (limits["maxWriteBytes"] as Number).toInt()
     private val capacity = (limits["inputCapacityBytes"] as Number).toInt()
     private val decoded = framesForMicros((limits["decodedCapacityUs"] as Number).toLong(), rate)
@@ -45,7 +46,7 @@ internal class PcmOutput(private val generation: Long, config: Map<*, *>,
     private var lastState = ""
     private var lastEvent = 0L
 
-    fun open(result: MethodChannel.Result) { worker.post {
+    override fun open(result: MethodChannel.Result) { worker.post {
         try {
             val mask = if (channels == 1) AudioFormat.CHANNEL_OUT_MONO else AudioFormat.CHANNEL_OUT_STEREO
             val minimum = AudioTrack.getMinBufferSize(rate, mask, AudioFormat.ENCODING_PCM_16BIT)
@@ -64,7 +65,7 @@ internal class PcmOutput(private val generation: Long, config: Map<*, *>,
         } catch (e: Exception) { error(result, "nativeFailure", e.toString()); shutdown() }
     } }
 
-    fun call(method: String, bytes: ByteArray?, incoming: MethodChannel.Result) {
+    override fun call(method: String, bytes: ByteArray?, incoming: MethodChannel.Result) {
         if (method == "write") {
             if (bytes == null || bytes.size > maxWrite) { incoming.error(if (bytes == null) "invalidInput" else "inputTooLarge", "Invalid PCM write", null); return }
             if (writeInFlight) { incoming.error("busy", "Write pending", null); return }
@@ -107,7 +108,8 @@ internal class PcmOutput(private val generation: Long, config: Map<*, *>,
 
     private fun admit() {
         val p = pending ?: return
-        val count = minOf(p.first.size - pendingOffset, capacity - size)
+        val free = if (boundedDecodedInput) minOf(capacity - size, (decoded - (written - played)).toInt() * frame - size).coerceAtLeast(0) else capacity - size
+        val count = minOf(p.first.size - pendingOffset, free)
         for (i in pendingOffset until pendingOffset + count) { ring[(head + size) % capacity] = p.first[i]; size++ }
         totalBytes += count; pendingOffset += count
         if (pendingOffset == p.first.size) { pending = null; pendingOffset = 0; reply(p.second) }
@@ -125,6 +127,7 @@ internal class PcmOutput(private val generation: Long, config: Map<*, *>,
         if (raw < lastHead) wraps += 1L shl 32
         lastHead = raw
         played = minOf(written, wraps + raw)
+        admit()
         var outstanding = written - played
         if (running && outstanding == 0L && size < frame) { t.pause(); running = false }
         // Transfer only complete frames; the ring retains 0..frame-1 residual bytes.
@@ -181,7 +184,7 @@ internal class PcmOutput(private val generation: Long, config: Map<*, *>,
         size = 0; ring = ByteArray(0)
         // Keep worker available for the eventual stop/dispose acknowledgement.
     }
-    fun dispose(done: (() -> Unit)? = null) { worker.post { shutdown(); thread.quitSafely(); if (done != null) main.post(done) } }
+    override fun dispose(done: (() -> Unit)?) { worker.post { shutdown(); thread.quitSafely(); if (done != null) main.post(done) } }
 
     companion object {
         internal fun framesForMicros(micros: Long, rate: Int): Int = (micros * rate / 1_000_000L).toInt()

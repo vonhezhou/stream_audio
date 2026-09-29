@@ -7,13 +7,14 @@ import FlutterMacOS
 #endif
 
 /// Serial control/conversion queue; the audio render callback never touches input storage.
-final class PcmOutput {
+final class PcmOutput: NativeOutput {
   private let queue = DispatchQueue(label: "dev.streamaudio.pcm")
   private let generation: Int64
   private let event: ([String: Any]) -> Void
   private let rate: Int
   private let channels: Int
   private let frame: Int
+  private let boundedDecodedInput: Bool
   private let maxWrite: Int
   private let capacity: Int
   private let decoded: Int
@@ -60,6 +61,7 @@ final class PcmOutput {
     let i = config["input"] as! [String: Any], b = config["buffers"] as! [String: Any]
     rate = (i["sampleRate"] as! NSNumber).intValue
     channels = (i["channels"] as! NSNumber).intValue; frame = channels * 2
+    boundedDecodedInput = config["boundedDecodedInput"] as? Bool ?? false
     maxWrite = (b["maxWriteBytes"] as! NSNumber).intValue
     capacity = (b["inputCapacityBytes"] as! NSNumber).intValue
     decoded = (b["decodedCapacityUs"] as! NSNumber).intValue * rate / 1000000
@@ -127,13 +129,15 @@ final class PcmOutput {
   } }
   private func admit() {
     guard let (bytes, result) = pending else { return }
-    let count = min(bytes.count - pendingOffset, capacity - size)
+    let free = boundedDecodedInput ? max(0, min(capacity - size, (decoded - scheduled) * frame - size)) : capacity - size
+    let count = min(bytes.count - pendingOffset, free)
     for index in pendingOffset..<(pendingOffset + count) { ring[(head + size) % capacity] = bytes[index]; size += 1 }
     pendingOffset += count; totalBytes += Int64(count)
     if pendingOffset == bytes.count { pending = nil; pendingOffset = 0; reply(result) }
   }
   private func pump() {
     guard !closed, let node = node, let format = format else { return }
+    admit()
     if running && scheduled == 0 && size < frame { node.pause(); running = false }
     while size >= frame && scheduled < decoded {
       // Coalesce tiny writes before allocating system buffers. A small input

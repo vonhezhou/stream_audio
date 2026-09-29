@@ -60,13 +60,14 @@ class StreamAudioAndroidPlugin : FlutterPlugin, MethodChannel.MethodCallHandler 
         if (generation < 1) { result.error("invalidInput", "Missing generation", null); return }
         if (call.method == "open") {
             val config = args["config"] as? Map<*, *>
-            val invalid = if (config == null) "invalidInput" else PcmOutput.validate(config)
+            val compressed = (config?.get("input") as? Map<*, *>)?.get("kind") in listOf("mp3", "adts")
+            val invalid = if (config == null) "invalidInput" else if (compressed) CompressedOutput.validate(config) else PcmOutput.validate(config)
             if (config == null || invalid != null) {
                 result.error(invalid ?: "invalidInput", "Unsupported or invalid stream config", null); return
             }
             player.output?.dispose()
             player.generation = generation
-            val output = PcmOutput(generation, config) { data -> player.emit(data) }
+            val output: NativeOutput = if (compressed) CompressedOutput(generation, config) { data -> player.emit(data) } else PcmOutput(generation, config) { data -> player.emit(data) }
             player.output = output
             output.open(result)
         } else if (call.method == "stop") {
@@ -82,7 +83,7 @@ class StreamAudioAndroidPlugin : FlutterPlugin, MethodChannel.MethodCallHandler 
     }
 
     private class PlayerEvents(id: Long, messenger: BinaryMessenger) : EventChannel.StreamHandler {
-        var output: PcmOutput? = null
+        var output: NativeOutput? = null
         var generation = 0L
         fun emit(data: Map<String, Any>) {
             if (data["generation"] == generation) sink?.success(data + ("playerId" to playerId))

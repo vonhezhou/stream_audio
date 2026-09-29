@@ -11,7 +11,7 @@
 完成/失败/停止后可以开新流，但必须先等 native stop 清理确认。
 播放器之间状态独立；旧的流 handle 不能写入、暂停或停止新流。
 
-M1 已完成；M2 的 PCM start 已接入输出，压缩格式仍返回 `unsupportedFormat`。
+M1/M2 已完成；M3 MP3/ADTS 已接入持续解码；裸 AAC packets 仍返回 `unsupportedFormat`。
 以下写入和播放语义已由平台替身验证；M2–M4 必须由真实输出逐项兑现，
 不能把 Dart 测试通过视为音频格式已可用。
 

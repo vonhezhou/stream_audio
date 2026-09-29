@@ -1,0 +1,225 @@
+import Foundation
+import AVFoundation
+#if os(iOS)
+import Flutter
+#else
+import FlutterMacOS
+#endif
+
+final class CompressedOutput: NativeOutput {
+  private let queue = DispatchQueue(label: "dev.streamaudio.codec")
+  private let generation: Int64
+  private let config: [String: Any]
+  private let event: ([String: Any]) -> Void
+  private let kind: String
+  private let maxWrite: Int
+  private let parser: CompressedFramer
+  private var pending: (Data, FlutterResult)?
+  private var offset = 0
+  private var writeBusy = false // Flutter main thread
+  private var closed = false
+  private var ended = false
+  private var paused: Bool
+  private var timer: DispatchSourceTimer?
+  private var converter: AVAudioConverter?
+  private var inputFormat: AVAudioFormat?
+  private var outputFormat: AVAudioFormat?
+  private var packet: EncodedPacket?
+  private var pcm: PcmOutput? // main thread
+  private var pcmOpening = false
+  private var pcmReady = false
+  private var transferring = false
+  private var decodedFrames: Int64 = 0
+  private var hash: UInt32 = 2166136261
+  private var peak = 0
+  private var terminalSent = false // main thread
+  private var diagnostics: [String: Any] = [:] // main thread
+  private var decoderEnded = false
+  private var eofForwarded = false
+  private var pcmClosing = false // main thread
+  private var closeWaiters: [() -> Void] = []
+
+  init(generation: Int64, config: [String: Any], event: @escaping ([String: Any]) -> Void) {
+    self.generation = generation; self.config = config; self.event = event
+    kind = (config["input"] as! [String: Any])["kind"] as! String
+    let limits = config["buffers"] as! [String: Any]
+    maxWrite = (limits["maxWriteBytes"] as! NSNumber).intValue
+    parser = CompressedFramer(kind: kind, capacity: (limits["inputCapacityBytes"] as! NSNumber).intValue)
+    paused = config["startPaused"] as? Bool ?? false
+  }
+  static func validate(_ config: [String: Any]) -> String? {
+    guard let kind = (config["input"] as? [String: Any])?["kind"] as? String, ["mp3", "adts"].contains(kind) else { return "unsupportedFormat" }
+    var copy = config
+    copy["input"] = ["kind": "pcm", "sampleRate": 24000, "channels": 2, "sampleFormat": "s16le", "layout": "interleaved"]
+    if let error = PcmOutput.validate(copy) { return error }
+    guard let limits = config["buffers"] as? [String: Any], (limits["inputCapacityBytes"] as? NSNumber)?.intValue ?? 0 >= 8192 else { return "invalidInput" }
+    return nil
+  }
+  func open(_ result: @escaping FlutterResult) {
+    result(nil)
+    queue.async { [self] in
+      snapshot(paused ? "paused" : "buffering")
+      let timer = DispatchSource.makeTimerSource(queue: queue)
+      timer.schedule(deadline: .now(), repeating: .milliseconds(5))
+      timer.setEventHandler { [weak self] in self?.safelyPump() }
+      self.timer = timer; timer.resume()
+    }
+  }
+  func call(_ method: String, bytes: Data?, result incoming: @escaping FlutterResult) {
+    if method == "write" {
+      guard let bytes = bytes, bytes.count <= maxWrite else { incoming(FlutterError(code: bytes == nil ? "invalidInput" : "inputTooLarge", message: "Invalid encoded write", details: nil)); return }
+      guard !writeBusy else { incoming(FlutterError(code: "busy", message: "Write pending", details: nil)); return }
+      writeBusy = true
+    }
+    let result: FlutterResult = { value in if method == "write" { self.writeBusy = false }; incoming(value) }
+    queue.async { [self] in
+      if closed { reply(result, code: "inputClosed", message: "Stream ended"); return }
+      switch method {
+      case "write":
+        if ended { reply(result, code: "inputClosed", message: "EOF accepted"); return }
+        pending = (bytes!, result); admit()
+      case "endInput":
+        if pending != nil { reply(result, code: "busy", message: "Write pending"); return }
+        ended = true; reply(result)
+      case "pause", "resume":
+        paused = method == "pause"
+        let state = paused ? "paused" : "buffering"
+        DispatchQueue.main.async { [self] in
+          if let pcm = pcm { pcm.call(method, bytes: nil, result: result) }
+          else { result(nil); snapshot(state) }
+        }
+      default: reply(result, code: "invalidInput", message: "Encoded stream accepts bytes"); return
+      }
+      safelyPump()
+    }
+  }
+  private func reply(_ result: @escaping FlutterResult, code: String? = nil, message: String? = nil) {
+    DispatchQueue.main.async { result(code.map { FlutterError(code: $0, message: message, details: nil) }) }
+  }
+  private func admit() {
+    guard let (bytes, result) = pending else { return }
+    offset += parser.append(bytes, offset: offset, limit: parser.capacity - parser.size - (packet?.bytes.count ?? 0))
+    if offset == bytes.count { pending = nil; offset = 0; reply(result) }
+  }
+  private func safelyPump() {
+    if closed { return }
+    do { try pump() }
+    catch let e as StreamFailure { fail(e.code, e.message) }
+    catch { fail("malformedInput", "Decoder failure: \(error)") }
+  }
+  private func pump() throws {
+    if closed || transferring { return }
+    if decoderEnded {
+      if !eofForwarded { eofForwarded = true; DispatchQueue.main.async { [self] in pcm?.call("endInput", bytes: nil, result: completion {}) } }
+      return
+    }
+    if packet == nil { packet = try parser.next(eof: ended && pending == nil); admit() }
+    guard let f = parser.format else {
+      if ended && parser.size == 0 && pending == nil { snapshot("completed"); shutdown() }
+      return
+    }
+    if !pcmOpening { try setup(f); return }
+    guard pcmReady, let converter = converter, let inputFormat = inputFormat, let outputFormat = outputFormat else { return }
+    // A temporarily empty network queue is not decoder EOF.
+    if packet == nil && !ended { return }
+    let compressed: AVAudioCompressedBuffer?
+    if let packet = packet {
+      let buffer = AVAudioCompressedBuffer(format: inputFormat, packetCapacity: 1, maximumPacketSize: packet.bytes.count)
+      packet.bytes.withUnsafeBytes { if let base = $0.baseAddress { buffer.data.copyMemory(from: base, byteCount: packet.bytes.count) } }
+      buffer.byteLength = UInt32(packet.bytes.count); buffer.packetCount = 1
+      buffer.packetDescriptions?.pointee = AudioStreamPacketDescription(mStartOffset: 0, mVariableFramesInPacket: UInt32(f.samples), mDataByteSize: UInt32(packet.bytes.count))
+      compressed = buffer
+    } else { compressed = nil }
+    guard let output = AVAudioPCMBuffer(pcmFormat: outputFormat, frameCapacity: 4096) else { throw StreamFailure(code: "nativeFailure", message: "PCM allocation failed") }
+    var supplied = false
+    var error: NSError?
+    let status = converter.convert(to: output, error: &error) { _, inputStatus in
+      if let compressed = compressed, !supplied { supplied = true; inputStatus.pointee = .haveData; return compressed }
+      inputStatus.pointee = compressed == nil ? .endOfStream : .noDataNow
+      return nil
+    }
+    if supplied { packet = nil }
+    if status == .error { throw StreamFailure(code: "malformedInput", message: "Audio converter: \(String(describing: error))") }
+    if status == .endOfStream { decoderEnded = true }
+    if output.frameLength > 0 {
+      guard let samples = output.int16ChannelData else { throw StreamFailure(code: "nativeFailure", message: "Missing PCM samples") }
+      let data = Data(bytes: samples[0], count: Int(output.frameLength) * f.channels * 2)
+      decodedFrames += Int64(output.frameLength)
+      for byte in data { hash = (hash ^ UInt32(byte)) &* 16777619 }
+      for i in stride(from: 0, to: data.count, by: 2) {
+        let sample = Int16(bitPattern: UInt16(data[i]) | UInt16(data[i + 1]) << 8)
+        peak = max(peak, abs(Int(sample)))
+      }
+      let stats: [String: Any] = ["decodedFrames": decodedFrames, "pcmHash": Int64(hash), "pcmPeak": peak]
+      transferring = true
+      DispatchQueue.main.async { [self] in diagnostics = stats; pcm?.call("write", bytes: data, result: completion { self.transferring = false; self.safelyPump() }) }
+    }
+  }
+  private func setup(_ f: EncodedFormat) throws {
+    pcmOpening = true
+    var description = AudioStreamBasicDescription(mSampleRate: Double(f.rate), mFormatID: kind == "mp3" ? kAudioFormatMPEGLayer3 : kAudioFormatMPEG4AAC,
+      mFormatFlags: kind == "mp3" ? 0 : 2, mBytesPerPacket: 0, mFramesPerPacket: UInt32(f.samples), mBytesPerFrame: 0,
+      mChannelsPerFrame: UInt32(f.channels), mBitsPerChannel: 0, mReserved: 0)
+    guard let input = AVAudioFormat(streamDescription: &description),
+      let output = AVAudioFormat(commonFormat: .pcmFormatInt16, sampleRate: Double(f.rate), channels: AVAudioChannelCount(f.channels), interleaved: true),
+      let converter = AVAudioConverter(from: input, to: output) else { throw StreamFailure(code: "unsupportedFormat", message: "Decoder unavailable") }
+    inputFormat = input; outputFormat = output; self.converter = converter
+    converter.primeMethod = .none
+    if kind == "adts" {
+      let asc = (2 << 11) | (f.aacIndex << 7) | (f.channels << 3)
+      converter.magicCookie = Data([UInt8(asc >> 8), UInt8(asc & 255)])
+    }
+    var limits = config["buffers"] as! [String: Any]
+    limits["maxWriteBytes"] = 65536; limits["inputCapacityBytes"] = 65536
+    let pcmConfig: [String: Any] = ["input": ["kind": "pcm", "sampleRate": f.rate, "channels": f.channels, "sampleFormat": "s16le", "layout": "interleaved"], "buffers": limits, "startPaused": true, "boundedDecodedInput": true]
+    if let error = PcmOutput.validate(pcmConfig) { throw StreamFailure(code: error, message: "Output capacity cannot hold this format") }
+    DispatchQueue.main.async { [self] in
+      let pcm = PcmOutput(generation: generation, config: pcmConfig) { [weak self] data in
+        guard let self = self else { return }
+        self.forward(data.merging(self.diagnostics) { _, new in new })
+        if let state = data["state"] as? String, ["completed", "failed"].contains(state) { self.queue.async { self.shutdown() } }
+      }
+      self.pcm = pcm
+      pcm.open(completion {
+        self.pcmReady = true
+        let method = self.paused ? "pause" : "resume"
+        DispatchQueue.main.async { pcm.call(method, bytes: nil, result: self.completion { self.safelyPump() }) }
+      })
+    }
+  }
+  private func completion(_ success: @escaping () -> Void) -> FlutterResult {
+    { value in self.queue.async {
+      guard !self.closed else { return }
+      if let error = value as? FlutterError { self.fail(error.code, error.message ?? error.code) }
+      else { success() }
+    } }
+  }
+  private func snapshot(_ state: String, code: String? = nil, message: String? = nil) {
+    var data: [String: Any] = ["type": "snapshot", "generation": generation, "state": state, "positionUs": Int64(0), "bufferedUs": Int64(0)]
+    if let code = code { data["errorCode"] = code; data["errorMessage"] = message ?? code }
+    DispatchQueue.main.async { self.forward(data) }
+  }
+  private func forward(_ data: [String: Any]) {
+    if terminalSent { return }
+    if let state = data["state"] as? String, ["completed", "failed", "stopped"].contains(state) { terminalSent = true }
+    event(data)
+  }
+  private func fail(_ code: String, _ message: String) { if closed { return }; snapshot("failed", code: code, message: message); shutdown() }
+  private func shutdown() {
+    guard !closed else { return }; closed = true
+    timer?.cancel(); timer = nil; converter = nil; packet = nil; parser.clear()
+    if let (_, result) = pending { reply(result, code: "cancelled", message: "Stream stopped") }; pending = nil
+    DispatchQueue.main.async { self.closePCM(nil) }
+  }
+  private func closePCM(_ done: (() -> Void)?) {
+    if let done = done { closeWaiters.append(done) }
+    if pcmClosing { return }
+    guard let output = pcm else { let waiters = closeWaiters; closeWaiters.removeAll(); waiters.forEach { $0() }; return }
+    pcmClosing = true
+    output.close { [self] in
+      pcm = nil; pcmClosing = false
+      let waiters = closeWaiters; closeWaiters.removeAll(); waiters.forEach { $0() }
+    }
+  }
+  func close(_ done: (() -> Void)?) { queue.async { self.shutdown(); DispatchQueue.main.async { self.closePCM(done) } } }
+}

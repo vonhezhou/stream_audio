@@ -11,6 +11,8 @@ dependencies:
   stream_audio: ^0.0.1
 flutter:
   uses-material-design: true
+  assets:
+    - assets/audio/
 
 dev_dependencies:
   flutter_test:

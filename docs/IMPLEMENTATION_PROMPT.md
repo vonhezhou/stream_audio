@@ -3,14 +3,15 @@
 你正在实现 stream_audio：独立 Flutter Federated Plugin，首期覆盖 iOS、macOS、Android。
 先阅读 README.md、docs/STATUS.md、docs/ARCHITECTURE.md、docs/PLAN.md、docs/VALIDATION.md。
 并阅读 docs/decisions/0001-native-foundations.md 和 0002-stream-contracts.md。
-当前 M1 已完成验收：公共契约、原生实例生命周期、三平台 release 构建、
-macOS 本机/iOS 模拟器/Android 16 真机运行及 native 清理测试通过。
-M2 已接入 AVAudioEngine / AudioTrack PCM 输出及原创 fixture；Apple 平台各 9 项测试通过。
-Android 容量换算错误已修复，修复版真机 9 项测试全部通过；M2 当前验收完成，变更尚未提交。
-先读 docs/decisions/0003-pcm-output.md。MP3/AAC start 仍返回 unsupportedFormat。
+M1 提交 a05b7d8；M2 提交 91dfad2，三平台 PCM 已验收。
+M3 已接入 MP3/AAC-ADTS 增量分帧与持续解码，阅读 0004-compressed-streams.md。
+Apple 最终各 18 项集成、三平台 release、30 项 Dart 和 7 项 JVM 测试通过。
+Android 最终 18 项真机测试全部通过，覆盖双声道和收紧后的输入槽预算。
+M3 当前验收完成，变更尚未提交。
+裸 AAC packets + ASC 尚未实现，留在 M4。
 
+下一阶段推进 M4 裸 AAC packets + ASC，保留 M1–M3 回归测试。
 从 PLAN 中第一个未完成里程碑开始，按可审查的逻辑变更推进。
-下一阶段 M3 加入 MP3、AAC/ADTS，M4 加入裸 AAC-LC packets + ASC。
 优先复用合适的原生输出代码，保留来源与许可证；不要未经审查整体 fork。
 
 目标是连续输入、持续解码和原生播放；不使用 localhost HTTP、临时文件或
