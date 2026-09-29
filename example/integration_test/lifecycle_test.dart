@@ -13,9 +13,7 @@ void main() {
       final second = await StreamAudioPlayer.create();
       try {
         await expectLater(
-          first.start(
-            AudioStreamConfig(input: PcmInput(sampleRate: 24000, channels: 1)),
-          ),
+          first.start(AudioStreamConfig(input: const AdtsInput())),
           throwsA(
             isA<AudioException>().having(
               (e) => e.code,

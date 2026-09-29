@@ -1,6 +1,6 @@
 # 开发计划
 
-状态：M0、M1 已完成；M2–M6 未开始。
+状态：M0–M2 已完成当前验收（M1 提交 a05b7d8，M2 尚未提交）；M3–M6 未开始。
 每个里程碑通过验收后再标记完成。
 一期交付 M1–M5；M6 是功能完成后的性能优化；Windows/Linux 为后续阶段。
 
@@ -36,6 +36,15 @@
 公共契约足以实现 PCM，尚不声明压缩格式可用。
 
 ## M2 — 三平台 PCM 纵向链路
+
+当前进度：
+
+- [x] AVAudioEngine / AudioTrack 输出、半帧保留、有界队列与可取消写入。
+- [x] 原创 PCM fixture、暂停/恢复/停止与输入抖动示例。
+- [x] macOS / iOS 模拟器各 9 项 PCM + 生命周期集成测试通过。
+- [x] Android 修复版完整运行验收：Android 16 真机 9 项集成测试全部通过，
+  含容量换算回归、满队列取消和快速重启；三平台 release 构建均通过。
+
 
 建议提交：`pcm-darwin` → `pcm-android` → `pcm-example-and-contract-tests`。
 

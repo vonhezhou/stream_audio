@@ -5,9 +5,18 @@ import io.flutter.plugin.common.BinaryMessenger
 import io.flutter.plugin.common.MethodCall
 import io.flutter.plugin.common.MethodChannel
 import org.junit.Test
+import org.junit.Assert.assertEquals
 import org.mockito.Mockito.*
 
 class StreamAudioAndroidPluginTest {
+    @Test
+    fun microsecondCapacityDoesNotInflateThePausedQueue() {
+        // Regression: the 100 ms queue must hold 2,400 frames, not 12,000.
+        assertEquals(2400, PcmOutput.framesForMicros(100000, 24000))
+        assertEquals(1440, PcmOutput.framesForMicros(60000, 24000))
+        assertEquals(960000, PcmOutput.framesForMicros(5000000, 192000))
+    }
+
     @Test
     fun detachUnregistersEveryLivePlayerAndRejectsFurtherCreation() {
         val messenger = mock(BinaryMessenger::class.java)
@@ -45,7 +54,7 @@ class StreamAudioAndroidPluginTest {
         verify(messenger, never()).setMessageHandler("dev.streamaudio/events/2", null)
         val result = mock(MethodChannel.Result::class.java)
         plugin.onMethodCall(MethodCall("open", mapOf("playerId" to 2)), result)
-        verify(result).error("unsupportedFormat", "M1 provides lifecycle only; PCM arrives in M2", null)
+        verify(result).error("invalidInput", "Missing generation", null)
         plugin.onDetachedFromEngine(binding)
     }
 }

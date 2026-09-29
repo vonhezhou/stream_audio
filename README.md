@@ -3,7 +3,7 @@
 通用 Flutter 流式音频播放器，采用 Federated Plugin 架构。
 接收持续到达的音频字节或编码 packets，通过原生解码器和播放器输出。
 
-**当前状态：M1 已完成验收：公共 API、原生实例生命周期、三平台 release 构建与宿主运行验证通过；尚无可用音频播放能力。**
+**当前状态：M1 已提交；M2 三平台 s16le PCM 原生输出已完成当前验收，三平台各 9 项集成测试通过。MP3/AAC 尚未实现。**
 
 首期目标：iOS、macOS、Android；raw PCM、MP3、AAC/ADTS、裸 AAC-LC + ASC。
 后续接入 Windows/Linux。独立于 tts_flow、网络协议和具体 TTS Provider。
@@ -14,8 +14,8 @@
 | --- | --- |
 | packages/stream_audio | 应用入口，关联默认平台实现 |
 | packages/stream_audio_platform_interface | 共享模型、平台契约与通道适配器 |
-| packages/stream_audio_darwin | iOS/macOS 共用 Swift 实例生命周期 |
-| packages/stream_audio_android | Android Kotlin 实例生命周期 |
+| packages/stream_audio_darwin | iOS/macOS 共用 Swift / AVAudioEngine 输出 |
+| packages/stream_audio_android | Android Kotlin / AudioTrack 输出 |
 | example | 三平台开发和集成验证应用 |
 
 ## 开始开发
@@ -43,7 +43,7 @@ flutter run -d macos
 - [原生基础与互操作评估](docs/decisions/0001-native-foundations.md)
 - [公共 API、背压与生命周期契约](docs/decisions/0002-stream-contracts.md)
 
-M1 已完成，下一步推进 M2 PCM。功能实现前不强制 FFI、零拷贝或共享内存。
+M1、M2 已完成当前验收，下一步为 M3 压缩格式。功能实现前不强制 FFI、零拷贝或共享内存。
 背压、缓冲上限、取消和内存所有权属于首期正确性要求。
 
 ## 发布状态
@@ -51,15 +51,21 @@ M1 已完成，下一步推进 M2 PCM。功能实现前不强制 FFI、零拷贝
 所有包暂设 publish_to: none。尚未选择本项目许可证、注册包名或配置远端。
 复用第三方代码前记录版本、许可证和修改范围，并保留相应许可与署名。
 
-## M1 使用入口
+## PCM 使用入口
 
 ```dart
 final player = await StreamAudioPlayer.create();
 try {
-  // 当前 native start 返回 unsupportedFormat；PCM 输出在 M2 接入。
-  await player.start(AudioStreamConfig(
+  final stream = await player.start(AudioStreamConfig(
     input: PcmInput(sampleRate: 24000, channels: 1),
   ));
+  // pcmChunks 为应用提供的 s16le interleaved 字节流，可任意切块。
+  await for (final bytes in pcmChunks) {
+    await stream.write(bytes);
+  }
+  await stream.endInput();
+  final result = await stream.done;
+  print(result.outcome);
 } on AudioException catch (error) {
   print(error.code);
 } finally {

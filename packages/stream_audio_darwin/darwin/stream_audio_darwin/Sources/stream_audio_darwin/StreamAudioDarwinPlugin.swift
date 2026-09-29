@@ -5,7 +5,7 @@ import FlutterMacOS
 #endif
 import Foundation
 
-/// Owns per-engine player handles. Playback is deliberately unavailable in M1.
+/// Owns per-engine handles and generation-scoped PCM output.
 public class StreamAudioDarwinPlugin: NSObject, FlutterPlugin {
   private weak var messenger: FlutterBinaryMessenger?
   private var nextID: Int64 = 1
@@ -46,23 +46,38 @@ public class StreamAudioDarwinPlugin: NSObject, FlutterPlugin {
       return
     }
     if call.method == "dispose" {
-      players.removeValue(forKey: id)?.close()
-      result(nil)
+      if let player = players.removeValue(forKey: id) { player.close { result(nil) } }
+      else { result(nil) }
       return
     }
-    guard players[id] != nil else {
+    guard let player = players[id] else {
       result(FlutterError(code: "disposed", message: "Unknown or disposed player", details: nil))
       return
     }
-    switch call.method {
-    case "open":
-      result(FlutterError(code: "unsupportedFormat", message: "M1 provides lifecycle only; PCM arrives in M2", details: nil))
-    case "stop":
-      result(nil)
-    case "write", "writePackets", "pause", "resume", "endInput":
-      result(FlutterError(code: "inputClosed", message: "No active stream", details: nil))
-    default:
-      result(FlutterMethodNotImplemented)
+    guard let generation = (args["generation"] as? NSNumber)?.int64Value, generation > 0 else {
+      result(FlutterError(code: "invalidInput", message: "Missing generation", details: nil)); return
+    }
+    if call.method == "open" {
+      guard let config = args["config"] as? [String: Any] else {
+        result(FlutterError(code: "invalidInput", message: "Missing config", details: nil)); return
+      }
+      if let code = PcmOutput.validate(config) {
+        result(FlutterError(code: code, message: "Unsupported or invalid stream config", details: nil)); return
+      }
+      player.output?.close()
+      player.generation = generation
+      let output = PcmOutput(generation: generation, config: config) { [weak player] data in player?.emit(data) }
+      player.output = output
+      output.open(result)
+    } else if call.method == "stop" {
+      guard generation == player.generation else { result(nil); return }
+      let output = player.output; player.output = nil
+      if let output = output { output.close { result(nil) } } else { result(nil) }
+    } else {
+      guard generation == player.generation, let output = player.output else {
+        result(FlutterError(code: "inputClosed", message: "No matching stream", details: nil)); return
+      }
+      output.call(call.method, bytes: (args["bytes"] as? FlutterStandardTypedData)?.data, result: result)
     }
   }
 
@@ -84,6 +99,12 @@ public class StreamAudioDarwinPlugin: NSObject, FlutterPlugin {
 }
 
 private final class PlayerEvents: NSObject, FlutterStreamHandler {
+  var output: PcmOutput?
+  var generation: Int64 = 0
+  func emit(_ data: [String: Any]) {
+    guard (data["generation"] as? Int64) == generation else { return }
+    var data = data; data["playerId"] = id; sink?(data)
+  }
   private let id: Int64
   private let channel: FlutterEventChannel
   private var sink: FlutterEventSink?
@@ -104,9 +125,9 @@ private final class PlayerEvents: NSObject, FlutterStreamHandler {
     sink = nil
     return nil
   }
-  func close() {
-    // Explicit disposal cancels Dart's subscription after the control reply;
-    // no spurious backendDisconnected event is sent during normal disposal.
+  func close(_ done: (() -> Void)? = nil) {
+    let old = output; output = nil
+    if let old = old { old.close(done) } else { done?() }
     sink = nil
     channel.setStreamHandler(nil)
   }

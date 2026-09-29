@@ -1,6 +1,6 @@
 # 0002 — 公共输入、生命周期与平台契约
 
-日期：2026-09-29。状态：已实现 Dart 契约与 native 实例生命周期；原生播放尚未实现。
+日期：2026-09-29。状态：M1 契约已实现；M2 PCM 输出已接入，设备验证见 STATUS/VALIDATION。
 初始传输承接 [0001](0001-native-foundations.md)，协议版本为 1。
 
 ## 公共 API
@@ -11,7 +11,7 @@
 完成/失败/停止后可以开新流，但必须先等 native stop 清理确认。
 播放器之间状态独立；旧的流 handle 不能写入、暂停或停止新流。
 
-当前 M1 的 create/dispose 可以使用，start 一律返回 `unsupportedFormat`。
+M1 已完成；M2 的 PCM start 已接入输出，压缩格式仍返回 `unsupportedFormat`。
 以下写入和播放语义已由平台替身验证；M2–M4 必须由真实输出逐项兑现，
 不能把 Dart 测试通过视为音频格式已可用。
 
@@ -121,10 +121,10 @@ protocol、backendDisconnected、nativeFailure；具体输出错误可附独立�
 engine 清理：Android onDetachedFromEngine 清除控制/事件处理器和所有实例；
 iOS 发布插件以接收 detachFromEngine，再释放全部实例；当前 macOS FlutterPlugin
 无 detach 方法，以已发布插件的 deinit 清理。原生测试验证对应释放路径。
-当前实例只持有通道资源，AudioEngine/AudioTrack 与 decoder 资源验收属于 M2/M3。
+M2 实例持有 AVAudioEngine/AudioTrack 与有界 PCM 队列；decoder 资源验收属于 M3。
 
 ## 未覆盖项
 
-本契约不实现 PCM/压缩解码、物理播完判定、路由恢复、硬件音频焦点或性能保证。
-原生输入容量/残余处理还需 M2/M3 实测；不将模拟平台测试作为这些能力的证据。
+本契约不承诺压缩解码、路由恢复、硬件音频焦点或性能保证。
+PCM 原生实现、播放进度与容量计量见 0003；不将模拟平台测试作为设备能力证据。
 构建和设备结果另见 STATUS/VALIDATION，最低部署目标不等于最低版本设备已实测。

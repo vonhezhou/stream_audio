@@ -6,7 +6,7 @@ import io.flutter.plugin.common.EventChannel
 import io.flutter.plugin.common.MethodCall
 import io.flutter.plugin.common.MethodChannel
 
-/** Per-engine handles and event readiness; playback is deliberately unavailable in M1. */
+/** Per-engine handles with generation-scoped PCM output. */
 class StreamAudioAndroidPlugin : FlutterPlugin, MethodChannel.MethodCallHandler {
     private var messenger: BinaryMessenger? = null
     private var control: MethodChannel? = null
@@ -47,24 +47,46 @@ class StreamAudioAndroidPlugin : FlutterPlugin, MethodChannel.MethodCallHandler 
             return
         }
         if (call.method == "dispose") {
-            players.remove(id)?.close()
-            result.success(null)
+            val player = players.remove(id)
+            if (player == null) result.success(null) else player.close { result.success(null) }
             return
         }
         if (players[id] == null) {
             result.error("disposed", "Unknown or disposed player", null)
             return
         }
-        when (call.method) {
-            "open" -> result.error("unsupportedFormat", "M1 provides lifecycle only; PCM arrives in M2", null)
-            "stop" -> result.success(null)
-            "write", "writePackets", "pause", "resume", "endInput" ->
-                result.error("inputClosed", "No active stream", null)
-            else -> result.notImplemented()
+        val player = players[id]!!
+        val generation = (args["generation"] as? Number)?.toLong() ?: 0
+        if (generation < 1) { result.error("invalidInput", "Missing generation", null); return }
+        if (call.method == "open") {
+            val config = args["config"] as? Map<*, *>
+            val invalid = if (config == null) "invalidInput" else PcmOutput.validate(config)
+            if (config == null || invalid != null) {
+                result.error(invalid ?: "invalidInput", "Unsupported or invalid stream config", null); return
+            }
+            player.output?.dispose()
+            player.generation = generation
+            val output = PcmOutput(generation, config) { data -> player.emit(data) }
+            player.output = output
+            output.open(result)
+        } else if (call.method == "stop") {
+            if (generation != player.generation) { result.success(null); return }
+            val output = player.output; player.output = null
+            if (output == null) result.success(null) else output.dispose { result.success(null) }
+        } else {
+            if (generation != player.generation || player.output == null) {
+                result.error("inputClosed", "No matching stream", null); return
+            }
+            player.output!!.call(call.method, args["bytes"] as? ByteArray, result)
         }
     }
 
     private class PlayerEvents(id: Long, messenger: BinaryMessenger) : EventChannel.StreamHandler {
+        var output: PcmOutput? = null
+        var generation = 0L
+        fun emit(data: Map<String, Any>) {
+            if (data["generation"] == generation) sink?.success(data + ("playerId" to playerId))
+        }
         private val playerId = id
         private val channel = EventChannel(messenger, "dev.streamaudio/events/$id")
         private var sink: EventChannel.EventSink? = null
@@ -74,7 +96,9 @@ class StreamAudioAndroidPlugin : FlutterPlugin, MethodChannel.MethodCallHandler 
             events.success(mapOf("type" to "ready", "playerId" to playerId))
         }
         override fun onCancel(arguments: Any?) { sink = null }
-        fun close() {
+        fun close(done: (() -> Unit)? = null) {
+            val old = output; output = null
+            if (old == null) done?.invoke() else old.dispose(done)
             sink = null
             channel.setStreamHandler(null)
         }

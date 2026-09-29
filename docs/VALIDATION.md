@@ -87,6 +87,47 @@ mprotect Permission denied，显式加速/宿主 GPU 重试也未能上线。
 Apple 本轮只验证 SPM；CocoaPods、iOS 真机、所有音频播放、
 性能及音频系统资源压力测试仍未验证。
 
+## M2 PCM 验证（2026-09-29，基于 a05b7d8）
+
+本轮在 M1 提交上增加真实 PCM 输出；日志仍位于本机 build/validation/。
+
+| 检查 | 当前结果 | 日志 |
+| --- | --- | --- |
+| Dart 契约 | 30 项通过 | m2-dart-final.log |
+| 静态分析 | 通过 | m2-analyze-final.log |
+| macOS 本机 | 9 项集成通过 | m2-macos-final.log |
+| iOS 27 模拟器 | 9 项集成通过 | m2-ios-final.log |
+| Android 16 真机初测 | 4 项通过、1 项失败，发现容量换算错误 | m2-android-pcm-retry.log |
+| Android 修复版 | 9 项全部通过，23117RK66C / Android 16 API 36，debug | m2-android-device-verified.log |
+| macOS release | 通过，39.0 MB | m2-macos-release.log |
+| iOS release | 通过，未签名，14.5 MB | m2-ios-release.log |
+| Android release | 通过，模板 debug key，44.7 MB | m2-android-release.log |
+| Android JVM | 3 项通过，含容量换算回归 | m2-android-unit.log |
+
+9 项集成 = 2 项原生句柄生命周期 + 7 项 PCM 场景。测试使用原创 440 Hz fixture：
+24 kHz，mono/stereo，s16le interleaved，最大振幅 2000，首尾 120 帧淡入淡出；
+生成源 example/lib/fixtures/pcm_tone.dart。随机切块种子 42；含 1 字节和容量大小块。
+可从根目录运行 `dart run example/tool/generate_pcm_fixture.dart` 导出 6000 帧 raw PCM：
+
+- mono（12000 字节）SHA256：`b77a302a435c6ffafad820908815766b84b8b709656e529df2844198364a6965`
+- stereo（24000 字节）SHA256：`3af8c3caf65b1d09b8cd10a59560a60c05c4df02a3208633d5de97f5dd680442`
+
+精确断言内容帧数和终态，暂停 200 ms 验证 EOF 不抢先完成，650 ms 断供后恢复；
+暂停满队列要求 position=0、buffered=200 ms、第三个写入等待且可被 stop/dispose 取消。
+另做 10 轮快速停止/再开流，验证旧 handle 不影响新流。
+
+Android 初测容量单位错误已修复；JVM 回归明确断言 24 kHz × 100 ms = 2400 帧。
+修复版本已在 Android 16 真机安装并完整重跑，9 项全部通过，补齐 M2 当前验收。
+此前安装被拒绝的尝试仍保存在 m2-android-final.log，不计为运行结果。
+
+复跑：在 example 串行执行 `flutter test integration_test/all_test.dart -d <device-id>`。
+此统一入口只需每平台安装一次；不要同时再扫描目录运行其被导入的独立测试文件。
+release 与 JVM 命令沿用上节；最终构建日志分别为 m2-macos-release.log、
+m2-ios-release.log、m2-android-release.log，JVM 日志为 m2-android-unit.log。
+
+系统输出判定与容量边界见 [0003](decisions/0003-pcm-output.md)。
+测试不包含声学回环、逐样本录音对比、最低版本设备或长时间内存测量。
+
 ## 必测矩阵
 
 每个格式在 iOS / macOS / Android 分别记录：
