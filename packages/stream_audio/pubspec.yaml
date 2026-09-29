@@ -21,3 +21,7 @@ flutter:
         default_package: stream_audio_darwin
       android:
         default_package: stream_audio_android
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter

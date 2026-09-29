@@ -1,4 +1,20 @@
-/// App-facing API for incremental native audio playback.
-///
-/// Preparation scaffold only. Playback API and transport are not implemented.
+/// Incremental native audio playback with bounded input and explicit streams.
 library;
+
+export 'package:stream_audio_platform_interface/stream_audio_platform_interface.dart'
+    show
+        AudioInput,
+        ByteAudioInput,
+        PcmInput,
+        Mp3Input,
+        AdtsInput,
+        AacPacketInput,
+        AudioBufferLimits,
+        AudioStreamConfig,
+        AudioException,
+        AudioState,
+        AudioOutcome,
+        AudioResult,
+        AudioSnapshot;
+
+export 'src/player.dart';

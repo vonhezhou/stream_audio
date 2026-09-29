@@ -1,4 +1,5 @@
-/// Android implementation of stream_audio.
+/// Android native lifecycle implementation for stream_audio.
 ///
-/// Preparation scaffold only. Playback API and transport are not implemented.
+/// The shared platform-interface transport talks to the registered native plugin.
+/// Audio rendering is introduced in M2.
 library;

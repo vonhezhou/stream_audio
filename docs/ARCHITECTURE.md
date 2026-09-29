@@ -11,7 +11,7 @@
 - 同一编码流保留解析与解码状态；decoded PCM 在 native 内部交给播放器。
 - 包不认识 TtsChunk、requestKey、SSE、Base64 或 Provider；由上游适配。
 
-## 输入契约（待 M1 落实为代码）
+## 输入契约（M1 已落实为代码）
 
 | 输入 | 必需信息 | 首期边界 |
 | --- | --- | --- |
@@ -28,9 +28,9 @@ Opus/Ogg、seek、变速、转码、混音和自动修复损坏流暂不做。
 
 ## 生命周期
 
-初始设计：每个播放器一个活动流；多个实例独立；结束/停止后可开新流。
+当前契约：每个播放器一个活动流；多个实例独立；结束/停止后可开新流。
 input-open/closed 与 playing/paused/buffering/draining 等状态应分开建模，
-避免 endInput 隐式取消 pause。最终 API 在 M1 决定。
+避免 endInput 隐式取消 pause。完整 API 与限额见 [0002](decisions/0002-stream-contracts.md)。
 
 - 无数据不是 EOF；欠载保留解码器，后续数据可恢复。
 - endInput 关闭输入并 drain，返回不等于物理播放结束。
@@ -59,16 +59,20 @@ ring buffer / buffer pool / 原生共享内存均为候选。
 网络 Uint8List 到 native、codec 自有缓冲、系统播放端分别统计复制。
 不承诺端到端零拷贝，也不要求每一层必须 ring buffer。
 
-## M1 待定决策
+## 决策与后续边界
 
-1. 审查 audio_stream_player / flutter_pcm_sound 的原生输出、许可证、测试与漏洞边界；
-   选择性移植或自行实现，记录固定版本和原因，不先整体 fork。
-2. Swift ffigen / Kotlin jnigen / Pigeon Native Interop 的发布版本、生成和构建验证。
-   Swift 通常经 Objective-C 兼容接口，Kotlin/JVM 经 JNI；不要求手写 C wrapper。
-3. 传输先实现哪个方案，内部替换边界和输入所有权如何定义。
-4. 字节流 parser 的位置和复用策略；Android 不把网络 chunk 直接当 access unit。
-5. 最低 OS、Flutter/Dart、Swift/Kotlin/Gradle 版本与 CocoaPods/SPM 支持范围。
-6. startup/rebuffer 水位、容量上限、超大写入与 empty stream 语义。
+已完成的基础决策见 [0001](decisions/0001-native-foundations.md)：自行实现有界 PCM 核心，
+参考候选库的系统 API 用法；初版 MethodChannel/EventChannel，保留内部替换边界。
+Swift FFI、Kotlin 2.4 JNI 最小调用已通过；Pigeon FFI 生成/Swift 编译已通过。
+这些独立探针不等于三平台插件构建或播放验收。
+
+公共输入、所有权、容量与生命周期契约已由 [0002](decisions/0002-stream-contracts.md)
+固定。三平台 release、native 清理测试和宿主生命周期运行验证通过，M1 已完成。
+Android 使用 Android 16 真机；iOS 使用模拟器；macOS 使用本机。
+
+M2 落实 native PCM 容量/残余/水位/完成判定；M3 决定压缩 parser 与 codec 支持细节；
+M5 验证设备路由和音频资源清理。部署目标为 iOS 15 / macOS 12 / Android 24，
+当前 Apple 构建验收 SPM；最低 OS 设备和 CocoaPods 未验证。
 
 记录决策时使用 docs/decisions/NNNN-topic.md：问题、选项、决定、证据、影响。
 

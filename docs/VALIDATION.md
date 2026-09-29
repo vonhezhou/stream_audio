@@ -5,6 +5,88 @@
 M0 只检查依赖、格式、静态分析和工程结构，不写镜像实现的占位测试。
 原生构建能验证注册与打包，不能证明播放正确。后续真实功能必须有对应测试。
 
+M1 技术评估记录（2026-09-29，基于 `9297339`）：
+
+- `bash tool/m1_interop/run.sh` 完整复跑通过：Swift 字节调用、Kotlin 2.4 JNI
+  字节/空值调用、Pigeon FFI 生成及 Swift 编译。固定版本与环境见
+  [0001 决策记录](decisions/0001-native-foundations.md)。
+- 发布包 audio_stream_player 1.1.0 的 12 项 Dart mock 通道测试通过。
+- 仓库 `flutter analyze` 与 `git diff --check` 通过。
+- 均不包含真实播放、Android ART、iOS 运行或三平台 release 验证。
+
+## M1 公共契约与宿主验证（2026-09-29）
+
+本轮基于初始化提交 `9297339` 的工作区变更。Flutter 3.47.5、Dart 3.13.4、
+Xcode 27.0 (27A266a)、Swift 6.4；Android AGP 9.1.0 / Kotlin 2.4.0 / Gradle 9.3.1。
+测试代码与命令可复跑；完整本机日志在根目录 `build/validation/`（不入 Git）。
+
+| 检查 | 结果 | 日志 |
+| --- | --- | --- |
+| Dart 公共契约 + 通道 | 30 项通过 | dart-tests.log |
+| macOS release | 通过 | macos-release-final.log |
+| iOS release --no-codesign | 通过，未签名产物不是设备验证 | ios-release-final.log |
+| Android release APK | 通过，使用模板 debug key 签名，不是发布配置 | android-release-final.log |
+| macOS 本机集成 | 2 项通过，macOS 27 arm64 | macos-integration.log |
+| iOS 模拟器集成 | 2 项通过，iPhone 17e / iOS 27 | ios-integration.log |
+| macOS XCTest | 1 项通过，engine 释放连带清理插件 | macos-native-tests.log |
+| iOS XCTest | 1 项通过，detach 后 ID 失效且不能再创建 | ios-native-tests-final.log |
+| Android JVM 原生测试 | 2 项通过，mock messenger 验证真实插件清理 | android-unit.log |
+| Android 真机集成 | 2 项通过，debug；型号 23117RK66C / Android 16 API 36 | android-device-integration-final.log |
+| Android 隔离模拟器 | 未启动成功；Emulator 37.1.11 + API 36.1 arm64，offline | android-emulator-hvf.log |
+
+Dart 场景包括：输入复制、ASC/packet 边界、超大/并发写入拒绝、暂停满队列停止、
+销毁取消、停止确认后再开流、旧代次回调、互斥终态、EOF 与 done 区分、
+开流中销毁、恢复播放的事件/应答竞争、事件 ready/超时清理与协议错误。
+Dart 测试使用平台替身，不声称已经验证 native 音频缓冲或实际出声。
+
+宿主集成每次创建两个独立实例，验证 unsupportedFormat 路径、销毁隔离，
+再做 30 轮 create/dispose；另验证协议版本和 disposed ID。原生 XCTest/JVM
+验证通道资源清理，尚不涉及 AudioEngine/AudioTrack/decoder。
+
+### 复跑命令
+
+根目录：
+
+```sh
+flutter analyze
+flutter test packages/stream_audio/test packages/stream_audio_platform_interface/test
+```
+
+example 目录中逐个执行（不要并发运行各平台 Flutter 构建/测试）：
+
+```sh
+flutter build macos --release
+flutter build ios --release --no-codesign
+flutter build apk --release
+flutter test integration_test/lifecycle_test.dart -d macos
+flutter test integration_test/lifecycle_test.dart -d <ios-simulator-id>
+flutter test integration_test/lifecycle_test.dart -d <android-device-id>
+./android/gradlew -p android :stream_audio_android:testDebugUnitTest
+xcodebuild test -workspace macos/Runner.xcworkspace -scheme Runner \
+  -destination 'platform=macOS,arch=arm64' -only-testing:RunnerTests FLUTTER_TARGET=lib/main.dart
+xcodebuild test -workspace ios/Runner.xcworkspace -scheme Runner \
+  -destination 'platform=iOS Simulator,id=<simulator-id>' \
+  -parallel-testing-enabled NO -only-testing:RunnerTests FLUTTER_TARGET=lib/main.dart
+```
+
+Android CLI 原为禁用，本轮命令临时启用并在退出恢复。若使用的镜像缺少该引擎版本，
+对 Flutter **和 Gradle** 命令设置 `FLUTTER_STORAGE_BASE_URL=https://storage.googleapis.com`；
+不能只对 APK 构建设置而让 JVM 测试继续访问缺失的镜像 Maven 产物。
+
+集成测试会留下已删除的临时 Dart 入口，XCTest 显式指定 lib/main.dart。iOS XCTest
+使用默认模拟器签名并禁止并行克隆；测试引擎必须先 run 再注册插件。
+这些是本次复跑修复后的方式，失败尝试不计为通过。
+
+Android 真机首次安装返回 INSTALL_FAILED_USER_RESTRICTED（android-integration.log）。
+用户随后授权使用真机，重新安装成功，2 项生命周期集成测试通过；未修改设备安全策略。
+隔离 AVD 的 -accel-check 报 Hypervisor 可用，但实际启动仍报告 hvf 未启用和
+mprotect Permission denied，显式加速/宿主 GPU 重试也未能上线。
+模拟器失败保留为历史记录；Android 真机验证已补齐最后一项，M1 完成验收。
+
+部署目标选择 iOS 15 / macOS 12 / Android 24；最低 OS 实机没有验证。
+Apple 本轮只验证 SPM；CocoaPods、iOS 真机、所有音频播放、
+性能及音频系统资源压力测试仍未验证。
+
 ## 必测矩阵
 
 每个格式在 iOS / macOS / Android 分别记录：

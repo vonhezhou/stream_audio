@@ -1,4 +1,7 @@
-/// Shared contracts for stream_audio platform implementations.
-///
-/// Preparation scaffold only. Playback API and transport are not implemented.
+/// Platform contracts and shared value types for stream_audio.
 library;
+
+export 'src/models.dart';
+export 'src/platform.dart';
+export 'src/method_channel_connection.dart'
+    show MethodChannelStreamAudioPlatform;

@@ -1,0 +1,40 @@
+{
+  "review_date": "2026-09-29",
+  "packages": [
+    {
+      "package": "audio_stream_player",
+      "version": "1.1.0",
+      "archive_url": "https://pub.dev/api/archives/audio_stream_player-1.1.0.tar.gz",
+      "archive_sha256": "e79d63b5912c60e6e585e0dfcd1ae9fed16310c4ff36abc9f00c871867a24ec8",
+      "license_sha256": "4d44ef271efc73ce29c63a1c5d79373dfb715975bd5814036024953667ab5fc9"
+    },
+    {
+      "package": "flutter_pcm_sound",
+      "version": "3.3.3",
+      "archive_url": "https://pub.dev/api/archives/flutter_pcm_sound-3.3.3.tar.gz",
+      "archive_sha256": "15c6894da8195122001375084d51449bd77849579c93fca2800c00b615699dc0",
+      "license_sha256": "0e2df7932b11ac05c0833fdbaac72e572aaf11448431694e6af5d2b5df7db742"
+    },
+    {
+      "package": "ffigen",
+      "version": "22.0.0",
+      "archive_url": "https://pub.dev/api/archives/ffigen-22.0.0.tar.gz",
+      "archive_sha256": "31b2ca630cede89babbbf31688d20b735967c51bf60572b06ec16718e5a7f1ec",
+      "license_sha256": "7b0f62043efeab7b541af55c5261069eaef37ca3d2683ff0d4cfa787a26fafc3"
+    },
+    {
+      "package": "jnigen",
+      "version": "1.0.0",
+      "archive_url": "https://pub.dev/api/archives/jnigen-1.0.0.tar.gz",
+      "archive_sha256": "ad5f2aeb5e7fc83643c55adf7a1056748e49687e6d4edaee4b8c360a8fa7870f",
+      "license_sha256": "fc98245ea7c405c5d196ff9cd3a9379f591fc9dd296249d6b8adf08aac6e5ca6"
+    },
+    {
+      "package": "pigeon",
+      "version": "29.0.4",
+      "archive_url": "https://pub.dev/api/archives/pigeon-29.0.4.tar.gz",
+      "archive_sha256": "f1589719be0c559cbf563e777129a49e273d6579b1846d2eac5358db5ee9f8f7",
+      "license_sha256": "420f7739f169097f0aad1242045169cd643c8f1d94e62866fad265ae4c369b7d"
+    }
+  ]
+}

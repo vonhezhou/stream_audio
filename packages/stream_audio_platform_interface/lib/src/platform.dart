@@ -1,0 +1,26 @@
+import 'dart:typed_data';
+
+import 'method_channel_connection.dart';
+import 'models.dart';
+
+/// Platform seam; applications use StreamAudioPlayer instead.
+abstract class StreamAudioPlatform {
+  static StreamAudioPlatform instance = MethodChannelStreamAudioPlatform();
+  Future<AudioConnection> create();
+}
+
+/// Per-player connection. create must return only after event delivery is ready.
+/// All operations include a generation. Native open is transactional; failures
+/// must release partially allocated stream resources. Native stop/dispose must
+/// unblock pending writes and acknowledge only after old work is invalidated.
+abstract class AudioConnection {
+  Stream<AudioPlatformEvent> get events;
+  Future<void> open(int generation, AudioStreamConfig config);
+  Future<void> write(int generation, Uint8List bytes);
+  Future<void> writePackets(int generation, List<Uint8List> packets);
+  Future<void> pause(int generation);
+  Future<void> resume(int generation);
+  Future<void> endInput(int generation);
+  Future<void> stop(int generation);
+  Future<void> dispose();
+}

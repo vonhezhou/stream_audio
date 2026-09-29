@@ -2,10 +2,13 @@
 
 你正在实现 stream_audio：独立 Flutter Federated Plugin，首期覆盖 iOS、macOS、Android。
 先阅读 README.md、docs/STATUS.md、docs/ARCHITECTURE.md、docs/PLAN.md、docs/VALIDATION.md。
-当前仓库只有初始化骨架，不要把原生注册成功视为播放已实现。
+并阅读 docs/decisions/0001-native-foundations.md 和 0002-stream-contracts.md。
+当前 M1 已完成验收：公共契约、原生实例生命周期、三平台 release 构建、
+macOS 本机/iOS 模拟器/Android 16 真机运行及 native 清理测试通过。
+所有实际播放 start 仍返回 unsupportedFormat，不能视为播放已实现。
 
 从 PLAN 中第一个未完成里程碑开始，按可审查的逻辑变更推进。
-先完成现有 PCM 库审查、直接互操作构建验证、公共契约，再实现三平台 PCM，
+下一步实现 M2 三平台 PCM，
 随后加入 MP3、AAC/ADTS 和裸 AAC-LC packets + ASC。
 优先复用合适的原生输出代码，保留来源与许可证；不要未经审查整体 fork。
 
