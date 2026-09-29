@@ -1,0 +1,22 @@
+name: stream_audio_darwin
+description: Shared iOS and macOS implementation of stream_audio.
+version: 0.0.1
+publish_to: none
+resolution: workspace
+environment:
+  sdk: ^3.13.0
+  flutter: '>=3.47.0'
+dependencies:
+  flutter:
+    sdk: flutter
+  stream_audio_platform_interface: ^0.0.1
+flutter:
+  plugin:
+    implements: stream_audio
+    platforms:
+      ios:
+        pluginClass: StreamAudioDarwinPlugin
+        sharedDarwinSource: true
+      macos:
+        pluginClass: StreamAudioDarwinPlugin
+        sharedDarwinSource: true

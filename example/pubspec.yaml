@@ -1,0 +1,13 @@
+name: stream_audio_example
+description: Three-platform development harness for stream_audio.
+publish_to: none
+version: 0.0.1+1
+resolution: workspace
+environment:
+  sdk: ^3.13.0
+dependencies:
+  flutter:
+    sdk: flutter
+  stream_audio: ^0.0.1
+flutter:
+  uses-material-design: true

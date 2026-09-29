@@ -1,0 +1,84 @@
+# 开发计划
+
+状态：M0 已完成；M1–M6 未开始。每个里程碑通过验收后再更新状态。
+一期交付 M1–M5；M6 是功能完成后的性能优化；Windows/Linux 为后续阶段。
+
+## M0 — 仓库准备
+
+- [x] 四包 workspace、Darwin/Android 注册骨架、三平台示例。
+- [x] 架构、阶段、验收和接续 prompt。
+- [x] 依赖解析、格式、静态分析；记录实际验证与环境限制。
+
+## M1 — 技术验证和契约
+
+建议拆为三个可审查提交/PR：
+
+1. `evaluate-native-foundations`：审查两个 PCM 库的固定版本、许可证和测试；
+   记录哪些原生逻辑可复用。评估直接互操作工具链，避免仅依据 README 决策。
+2. `define-stream-contracts`：输入配置、bytes/packet 区分、控制、事件、所有权、
+   背压、空流、错误和互斥终态；平台契约测试；不暴露传输实现。
+3. `native-build-smoke`：三平台创建/销毁实例，选定最低版本和初始传输。
+   native 资源与 engine detach 清理可验证，记录 release 构建结果。
+
+验收：三平台构建与实例生命周期可验证；决策文档说明复用与传输选择；
+公共契约足以实现 PCM，尚不声明压缩格式可用。
+
+## M2 — 三平台 PCM 纵向链路
+
+建议提交：`pcm-darwin` → `pcm-android` → `pcm-example-and-contract-tests`。
+
+- s16le interleaved，显式输入参数；native 解码/渲染线程边界。
+- 任意字节切块的残余处理、有界缓冲、背压、启动/恢复水位。
+- pause/resume/stop/endInput/dispose，内容进度、欠载和 drain 完成。
+- 多实例、连续开新流、流代次过滤；stop 解锁等待者。
+- 示例提供 fixture 播放、切块和抖动、缓冲量/事件显示。
+
+验收：三平台确定性 PCM 连续播放；尾音完整，完成仅一次；
+暂停队列满后仍能停止；长时间供数不足可恢复；内存有界。
+
+## M3 — MP3 / AAC-ADTS 字节输入
+
+建议提交：`incremental-framing` → `decode-darwin` → `decode-android`。
+
+- 任意网络切块下保持增量解析状态，获取真实格式并持续解码。
+- MP3 帧与 AAC/ADTS 完整 access unit；配置、标签和错误处理范围明确。
+- 复用 PCM 输出；不让 decoded PCM 回到 Dart。
+- endInput 排空 parser/decoder；截断和损坏输入明确失败。
+
+验收：三平台 MP3/AAC-LC ADTS；不同切块同源解码结果一致
+（记录数值容差和 encoder delay/padding），无重复、丢帧或尾部截断。
+
+## M4 — 裸 AAC packets + ASC
+
+建议提交：`aac-packet-input` → `aac-platform-mapping`。
+
+- 完整 access unit + ASC，支持批量 packet 且保留边界。
+- ASC 转平台配置；明确不支持 profile 和参数变化错误。
+- 与同源 ADTS 输入比较样本数和内容；错误 ASC/packet 可诊断。
+
+验收：三平台裸 AAC-LC 可持续解码与播放；不依赖 ADTS 补头绕过协议。
+
+## M5 — 可靠性和一期验收
+
+建议提交：`platform-lifecycle` → `stress-and-release-matrix` → `public-docs`。
+
+- Apple 会话中断、路由；Android audio focus、路由和 engine detach。
+- 多实例、快速 stop/restart、取消/完成/错误交错、长时间运行。
+- 三平台 release 验证，设备、OS、采样参数和未验证项留档。
+- README 使用示例、支持矩阵、线程/内存契约、限制和错误码。
+
+验收：docs/VALIDATION.md 中必测矩阵通过；无无界内存、旧回调污染、
+死锁、重复完成。真机未验证必须明确，不能用模拟器结果代替。
+不自动发布 pub.dev；许可证、包名、维护者与发布身份另行确定。
+
+## M6 — 基于测量的性能优化
+
+- 先记录基线：复制次数、分配、跨语言调用、CPU、延迟、欠载。
+- 根据热点选择直接互操作、批处理、buffer pool、ring buffer、lease。
+- 新旧通道共用公共 API 与契约测试，逐项比较吞吐量和尾延迟。
+- 压力下验证所有权、环绕、回收和 dispose，不以吞吐量换数据正确性。
+
+## 后续平台
+
+Windows/Linux 添加独立实现包，沿用输入与生命周期契约；
+系统解码器/音频输出方案另做调查，不在首期创建无功能实现。

@@ -1,0 +1,19 @@
+name: stream_audio_android
+description: Android implementation of stream_audio.
+version: 0.0.1
+publish_to: none
+resolution: workspace
+environment:
+  sdk: ^3.13.0
+  flutter: '>=3.47.0'
+dependencies:
+  flutter:
+    sdk: flutter
+  stream_audio_platform_interface: ^0.0.1
+flutter:
+  plugin:
+    implements: stream_audio
+    platforms:
+      android:
+        package: dev.streamaudio.stream_audio_android
+        pluginClass: StreamAudioAndroidPlugin

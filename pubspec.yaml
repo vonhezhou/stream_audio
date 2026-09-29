@@ -1,0 +1,12 @@
+name: stream_audio_workspace
+publish_to: none
+environment:
+  sdk: ^3.13.0
+workspace:
+  - packages/stream_audio
+  - packages/stream_audio_platform_interface
+  - packages/stream_audio_darwin
+  - packages/stream_audio_android
+  - example
+dev_dependencies:
+  flutter_lints: ^6.0.0

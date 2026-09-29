@@ -1,0 +1,11 @@
+name: stream_audio_platform_interface
+description: Shared contracts for stream_audio platform implementations.
+version: 0.0.1
+publish_to: none
+resolution: workspace
+environment:
+  sdk: ^3.13.0
+  flutter: '>=3.47.0'
+dependencies:
+  flutter:
+    sdk: flutter

@@ -1,0 +1,16 @@
+.DS_Store
+.dart_tool/
+.packages
+build/
+.flutter-plugins
+.flutter-plugins-dependencies
+**/Flutter/ephemeral/
+**/flutter/ephemeral/
+**/Pods/
+**/.symlinks/
+**/xcuserdata/
+**/local.properties
+**/.gradle/
+*.iml
+.idea/
+.vscode/

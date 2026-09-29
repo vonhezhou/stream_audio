@@ -1,0 +1,23 @@
+name: stream_audio
+description: App-facing API for incremental native audio playback.
+version: 0.0.1
+publish_to: none
+resolution: workspace
+environment:
+  sdk: ^3.13.0
+  flutter: '>=3.47.0'
+dependencies:
+  flutter:
+    sdk: flutter
+  stream_audio_platform_interface: ^0.0.1
+  stream_audio_darwin: ^0.0.1
+  stream_audio_android: ^0.0.1
+flutter:
+  plugin:
+    platforms:
+      ios:
+        default_package: stream_audio_darwin
+      macos:
+        default_package: stream_audio_darwin
+      android:
+        default_package: stream_audio_android
