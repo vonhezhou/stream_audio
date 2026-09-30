@@ -760,3 +760,23 @@ M7仍进行中：Android成熟解析替换、Ogg额外校验层职责复核待�
 
 日志：build/validation/m7/media3-{jvm,jvm-retry,all-android,all-android-retry,android-release,analyze}.log。
 当前不能把新路径写成Android设备验收完成，后续重试结果另行追加。
+
+
+## 2026-09-30 — M7 第七轮：Ogg资源保护与格式职责分离
+
+最新策略见0013，替代第四轮的严格页错误保证。上游libogg/opusfile/libopus版本和源码未变。
+
+- 生产portable核心ASan+UBSan70组通过，每组30轮取消（2100轮）；包括原始切块、资源上限和新增
+  tailJunk/noEos/mapping1。固定完整夹具14400frames；截断/CRC坏尾由库丢弃后为14088frames；
+  无EOS标志为15048frames。各变体四种切块一致，非完整输入不承诺精确时长恢复。
+- 200KB metadata通过，300KB metadata/70KB audio packet仍以资源错误拒绝；单逻辑流范围保留。
+- 新mapping1 mono/stereo夹具由ogg_repack从原夹具构建；host和Apple PCM hash与原family0相同。
+- macOS27.0.1、iOS27模拟器各7项Ogg集成通过，含mapping1两项、恢复语义、错误后重用、暂停/断供/取消。
+- 最终三平台Release构建通过：AndroidAPK47.5MB、iOS Runner15.4MB（--no-codesign）、macOS40.8MB；
+  均为整体应用尺寸。此前Apple完整矩阵/MP3-ADTS断供记录继续有效，未因只改Ogg重复全矩阵。
+- Android当前新Media3和本轮Ogg的完整真机矩阵仍未执行成功，手机安装阻止未解除。
+  历史Android35项结果不代替这些最新变更的验收；最低OS/CocoaPods/iOS真机亦保持既有边界。
+- iOS模拟器已关闭；Android CLI由最终构建trap恢复false，源地址仅本次进程覆盖。
+
+归档：tool/m7/results/2026-09-30/ogg-resource-core.json；日志：build/validation/m7/ogg-resource-{macos,ios,android-release,ios-release,macos-release}.log。
+最终Android JVM记录为media3-jvm-final.log。M7未标记完成，等待Android安装配合后继续验证。

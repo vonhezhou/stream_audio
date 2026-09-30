@@ -4,7 +4,7 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-/* Internal native API: mono/stereo mapping-family 0, fixed 48kHz s16 output.
+/* Internal native API: mono/stereo, fixed 48kHz s16 output.
  * One caller owns feed/poll/end/destroy. cancel may run concurrently; destroy
  * requires exclusive ownership and joins the decoder worker (never call on UI).
  * feed copies accepted bytes; poll copies at most 5760*2 int16 samples.

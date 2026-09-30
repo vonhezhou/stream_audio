@@ -147,3 +147,12 @@ M6 已收尾并提交 `c1194f2`；更多性能覆盖延后，不阻塞 M7。
 - 新包真机安装再次被INSTALL_FAILED_USER_RESTRICTED拒绝，已请求解锁配合。
   当前不能把原实现的历史Android播放结果当作新路径已验收。
 - M7继续：Android真机矩阵及Ogg额外校验层复核未完成。
+
+
+## M7 Ogg职责复核
+
+- 保留libogg分配前预算，删除自行维护的页序号/continuation/残尾/EOS完整性策略。
+  CRC失步恢复和OP_HOLE按成熟库行为处理；不保证损坏输入必定失败。
+- 删除重复OpusHead解析及family0限定；mono/stereo mapping family1在macOS/iOS模拟器通过，PCM与family0一致。
+- Host ASan+UBSan70组、2100轮取消通过；macOS/iOS各7项Ogg集成通过；三平台最终Release构建通过。
+- Android新路径真机安装仍待用户解锁配合；M7保持进行中，不提前进入M8。

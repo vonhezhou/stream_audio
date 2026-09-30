@@ -31,8 +31,8 @@ for name in ['mono', 'stereo']:
     fixtures.append({'name': name, 'sha256': hashlib.sha256(data).hexdigest()})
     corrupt = bytearray(data)
     corrupt[-1] ^= 1
-    cases = [('complete', data, -1), ('truncated', data[:-1], -2),
-             ('crc', corrupt, -2), ('chained', data + data, -2), ('empty', b'', -1)]
+    cases = [('complete', data, -1), ('truncated', data[:-1], -1),
+             ('crc', corrupt, -1), ('tailJunk', data + bytes(128), -1), ('chained', data + data, -2), ('empty', b'', -1)]
     reference = None
     for variant, contents, expected in cases:
         path = work / f'ogg-core-{name}-{variant}.ogg'
@@ -40,7 +40,7 @@ for name in ['mono', 'stereo']:
         for chunk in (1, 17, 511, 8192):
             result = json.loads(subprocess.check_output([str(work / 'ogg-stream-check'), str(path), str(chunk)], text=True))
             assert result['status'] == expected, (variant, result)
-            if variant == 'complete':
+            if variant in ('complete', 'tailJunk'):
                 assert result['frames'] == 14400
                 signature = (result['frames'], result['channels'], result['hash'])
                 if reference is None: reference = signature
@@ -55,6 +55,22 @@ for mode, expected in [('tags200000', -1), ('tags300000', -4), ('largeAudio', -4
         assert result['status'] == expected, (mode, result)
         if expected == -1: assert result['frames'] == 14400
         rows.append(dict(name='mono', variant=mode, chunk=chunk, **result))
-print(json.dumps({'libraries': ['libogg 1.3.6', 'opusfile 0.12', 'portable libopus 1.6.1'],
+for name in ['mono', 'stereo']:
+    source = root / f'example/assets/audio/opus_{name}.ogg'
+    for mode in ['noEos', 'mapping1']:
+        path = work / f'ogg-core-{name}-{mode}.ogg'
+        subprocess.run([str(work / 'ogg-repack'), str(source), str(path), mode], check=True)
+        reference = None
+        for chunk in (1, 17, 511, 8192):
+            result = json.loads(subprocess.check_output([str(work / 'ogg-stream-check'), str(path), str(chunk)], text=True))
+            assert result['status'] == -1, (mode, result)
+            signature = (result['frames'], result['channels'], result['hash'])
+            if reference is None: reference = signature
+            assert signature == reference
+            if mode == 'mapping1':
+                original = next(r for r in rows if r['name'] == name and r['variant'] == 'complete')
+                assert signature == (original['frames'], original['channels'], original['hash'])
+            rows.append(dict(name=name, variant=mode, chunk=chunk, **result))
+print(json.dumps({'libraries' : ['libogg 1.3.6', 'opusfile 0.12', 'portable libopus 1.6.1'],
     'sanitizers': ['address', 'undefined'], 'cancelCyclesPerCase': 30,
     'fixtures': fixtures, 'cases': rows}, indent=2))

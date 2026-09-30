@@ -20,15 +20,14 @@ struct sa_ogg {
   /* Only the decoder thread touches fields below. */
   ogg_sync_state sync;
   ogg_stream_state stream;
-  int stream_ready, eos, input_seen, input_eof, strict_error;
-  uint32_t page_number;
+  int stream_ready, eos, input_seen, input_eof, adapter_error;
   int64_t packets;
   uint8_t page[PAGE_BYTES];
   int page_size, page_offset;
 };
 
 static int failure(sa_ogg *s, int status) {
-  s->strict_error = status;
+  s->adapter_error = status;
   return -1;
 }
 
@@ -51,29 +50,24 @@ static int ring_read(sa_ogg *s, char *data, int size) {
   return size;
 }
 
-/* Validate with libogg before exposing a page to opusfile. This second parser
- * enforces strict EOF/CRC/sequence policy and caps cross-page packet retention;
- * opusfile otherwise tolerates some truncation/re-sync and allocates metadata.
- * No Ogg lacing or Opus frame parser is implemented here. */
+/* Use libogg to enforce allocation budgets before opusfile can retain a large
+ * metadata/audio packet. This preflight remains necessary because opusfile has
+ * no public allocation-budget API. libogg owns sync/CRC/continuation recovery;
+ * opusfile owns codec headers, holes and tail semantics. No parallel strict
+ * sequence or truncation policy is imposed. Only one logical stream is selected. */
 static int next_page(sa_ogg *s) {
   ogg_page page;
   for (;;) {
     int result = ogg_sync_pageout(&s->sync, &page);
-    if (result < 0) return failure(s, SA_OGG_MALFORMED);
+    if (result < 0) continue; /* libogg discarded corrupt/unsynchronized bytes. */
     if (result > 0) {
       if (s->eos || ogg_page_version(&page)) return failure(s, SA_OGG_MALFORMED);
       if (!s->stream_ready) {
-        if (!ogg_page_bos(&page) || ogg_page_continued(&page))
-          return failure(s, SA_OGG_MALFORMED);
         if (ogg_stream_init(&s->stream, ogg_page_serialno(&page)))
           return failure(s, SA_OGG_NATIVE);
         s->stream_ready = 1;
       } else if (ogg_page_bos(&page)) return failure(s, SA_OGG_MALFORMED);
-      if (ogg_page_serialno(&page) != s->stream.serialno ||
-          (uint32_t)ogg_page_pageno(&page) != s->page_number++)
-        return failure(s, SA_OGG_MALFORMED);
-      int partial = s->stream.lacing_fill != s->stream.lacing_returned;
-      if (!!ogg_page_continued(&page) != partial)
+      if (ogg_page_serialno(&page) != s->stream.serialno)
         return failure(s, SA_OGG_MALFORMED);
       long retained = s->stream.body_fill - s->stream.body_returned;
       int limit = s->packets < 2 ? TAG_BYTES : AUDIO_BYTES;
@@ -85,23 +79,14 @@ static int next_page(sa_ogg *s) {
       if (ogg_stream_pagein(&s->stream, &page)) return failure(s, SA_OGG_NATIVE);
       ogg_packet packet;
       while ((result = ogg_stream_packetout(&s->stream, &packet)) != 0) {
-        if (result < 0) return failure(s, SA_OGG_MALFORMED);
+        if (result < 0) continue; /* Packet hole, handled again by opusfile. */
         if (packet.bytes > (s->packets < 2 ? TAG_BYTES : AUDIO_BYTES))
           return failure(s, SA_OGG_LIMIT);
-        if (s->packets == 0) {
-          OpusHead header;
-          if (opus_head_parse(&header, packet.packet, (size_t)packet.bytes))
-            return failure(s, SA_OGG_MALFORMED);
-          if (header.mapping_family != 0 || header.channel_count < 1 || header.channel_count > 2)
-            return failure(s, SA_OGG_UNSUPPORTED);
-        }
         s->packets++;
       }
       if (s->stream.body_fill - s->stream.body_returned >
           (s->packets < 2 ? TAG_BYTES : AUDIO_BYTES)) return failure(s, SA_OGG_LIMIT);
       s->eos = ogg_page_eos(&page) != 0;
-      if (s->eos && (s->packets < 3 || s->stream.lacing_fill != s->stream.lacing_returned))
-        return failure(s, SA_OGG_MALFORMED);
       s->page_size = (int)(page.header_len + page.body_len);
       if (s->page_size > PAGE_BYTES) return failure(s, SA_OGG_MALFORMED);
       memcpy(s->page, page.header, (size_t)page.header_len);
@@ -114,8 +99,6 @@ static int next_page(sa_ogg *s) {
     int bytes = ring_read(s, buffer, FEED_BYTES);
     if (bytes < 0) return failure(s, SA_OGG_CANCELLED);
     if (!bytes) {
-      if (s->sync.fill != s->sync.returned || (s->input_seen && !s->eos))
-        return failure(s, SA_OGG_MALFORMED);
       s->input_eof = 1;
       return 0;
     }
@@ -149,6 +132,7 @@ static void *decode_worker(void *opaque) {
     int16_t pcm[5760 * 2];
     for (;;) {
       int frames = op_read(file, pcm, 5760 * 2, NULL);
+      if (frames == OP_HOLE) continue; /* Mature decoder resumes at the next packet. */
       if (frames < 0) break;
       if (!frames) { status = s->input_eof ? SA_OGG_DONE : SA_OGG_MALFORMED; break; }
       int channels = op_channel_count(file, -1);
@@ -163,7 +147,7 @@ static void *decode_worker(void *opaque) {
     }
     op_free(file);
   } else if (!s->input_seen && s->input_eof) status = SA_OGG_DONE;
-  if (s->strict_error) status = s->strict_error;
+  if (s->adapter_error) status = s->adapter_error;
   if (s->stream_ready) ogg_stream_clear(&s->stream);
   ogg_sync_clear(&s->sync);
   pthread_mutex_lock(&s->mutex);

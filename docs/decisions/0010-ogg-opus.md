@@ -2,6 +2,9 @@
 
 日期：2026-09-30。状态：已实现，具体平台验收以 VALIDATION 为准。
 
+> 最新职责复核见 [0013](0013-ogg-parser-responsibility.md)：已移除额外严格错误策略，
+> 保留分配前资源限制；mapping family不再硬编码为0。下文严格错误部分为历史决策。
+
 ## 选择
 
 使用官方 libogg 1.3.6 + opusfile 0.12 + 已固定的 libopus 1.6.1。

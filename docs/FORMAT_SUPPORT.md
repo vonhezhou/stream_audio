@@ -14,7 +14,7 @@ Android 最低 API 24、iOS 15、macOS 12 是部署目标，不代表这些最�
 | AAC ADTS bytes | 已接入 | 已接入 | 已接入 | Android 改为 Media3 AdtsExtractor，当前承诺 AAC-LC mono/stereo（真机待测）；Apple 已改 AudioFileStream + 系统 ASBD/cookie，当前验证 AAC-LC，输出限 mono/stereo |
 | AAC packets + ASC | 已接入 | 已接入 | 已接入 | 双字节 AAC-LC ASC、索引频率 8–96 kHz、1/2 声道、1024 样本；配置解析／decoder 适配限制；每包≤8192 bytes |
 | Opus packets | 已接入 libopus | 已接入 libopus | 已接入 libopus | 完整有序包、48 kHz 输出、1/2 声道；不含容器 pre-skip/尾部裁剪，验收见 VALIDATION |
-| Ogg Opus bytes | 已接入 | 已接入 | 已接入 | libogg/opusfile/libopus；单逻辑流、mapping family 0、mono/stereo、48kHz；裁剪与gain；验收见 VALIDATION |
+| Ogg Opus bytes | 已接入 | 已接入 | 已接入 | libogg/opusfile/libopus；单逻辑流、mono/stereo（mapping family 0/1已在Apple验证，Android最新改动待验收）、48kHz；裁剪与gain；验收见 VALIDATION |
 | WebM Opus bytes | 未接入 | 未接入 | 未接入 | 另需 WebM demux，不能当作 Ogg 或裸 packets 输入 |
 
 MP3/ADTS 的输入可任意切块；AAC packets 必须保留 access unit 边界。
@@ -81,5 +81,7 @@ final result = await stream.done;
 ```
 
 不接受WebM、链式/多路Ogg；metadata packet≤256KiB、audio packet≤65536bytes，
-这是插件资源预算而非codec限制。CRC错误、缺页、截断、EOS后额外内容明确失败。
-初始化、裁剪与有界缓冲方案见 [0010](decisions/0010-ogg-opus.md)。
+这是插件资源预算而非codec限制。libogg/opusfile可能重同步或丢弃坏页/残尾，
+缺少EOS也可能完成且保留padding；completed不证明源完整。
+初始化、裁剪与有界缓冲方案见 [0010](decisions/0010-ogg-opus.md)，
+最新职责及错误边界见 [0013](decisions/0013-ogg-parser-responsibility.md)。

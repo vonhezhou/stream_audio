@@ -174,3 +174,13 @@ Media3固定1.9.3严格版本、Apache-2.0；BoundedMp3Extractor/BoundedId3Peeke
 JVM14项、AndroidRelease47.5MB和静态分析通过。新的真机debug包构建通过，但安装再次被手机拒绝；
 已用异步问题请用户解锁，当前等待回复。不要误用此前历史允许安装的成功记录覆盖本轮失败。
 Android开关由trap恢复false，官方源仅进程env。下一步真机37项矩阵、Ogg额外校验层职责复核。
+
+
+Android Media3接入已提交ba821eb，真实新包安装尚未成功，异步解锁问题仍待用户回答。
+随后Ogg职责复核已完成：libogg预检保留分配前预算，删除手写页序号/continuation/完整EOS残尾策略，
+CRC失步交给libogg继续同步，opusfile OP_HOLE继续读取；去掉重复OpusHead解析和mapping family0限定。
+仍单逻辑流、mono/stereo输出；链式/多路不支持。新mono/stereo mapping1夹具和原family0 PCM完全一致。
+Host ASan/UBSan70组+2100轮取消、macOS/iOS各7项Ogg集成及三平台最终Release通过，详见0013/VALIDATION第七轮。
+iOS模拟器已关闭。原完整Apple矩阵仍有效。Android最终待跑all_test.dart现共39项（新增mapping1两项），
+测试断供和EOF已按成熟库语义更新。先等用户解锁配合安装再重试，不把失败写成验收通过。
+M7整体尚未完成，不转M8；用户持续授权合理粒度提交和自动推进，不需要重复询问是否继续。

@@ -33,7 +33,17 @@ int main(int argc, char **argv) {
       ogg_packet packet;
       while (ogg_stream_packetout(&source, &packet) == 1) {
         unsigned char *replacement = NULL;
-        if (packet_no == 1 && !strncmp(argv[3], "tags", 4)) {
+        if (packet_no == 0 && !strcmp(argv[3], "mapping1")) {
+          assert(packet.bytes == 19);
+          int channels = packet.packet[9];
+          assert(channels == 1 || channels == 2);
+          replacement = calloc(1, 21 + channels); assert(replacement);
+          memcpy(replacement, packet.packet, 19);
+          replacement[18] = 1; replacement[19] = 1;
+          replacement[20] = channels == 2;
+          for (int i = 0; i < channels; i++) replacement[21 + i] = i;
+          packet.packet = replacement; packet.bytes = 21 + channels;
+        } else if (packet_no == 1 && !strncmp(argv[3], "tags", 4)) {
           int size = atoi(argv[3] + 4);
           assert(size >= 16);
           replacement = calloc(1, size);
@@ -45,6 +55,7 @@ int main(int argc, char **argv) {
           replacement = calloc(1, 70000); assert(replacement);
           packet.packet = replacement; packet.bytes = 70000;
         }
+        if (!strcmp(argv[3], "noEos")) packet.e_o_s = 0;
         assert(!ogg_stream_packetin(&target, &packet));
         /* Keep audio grouped so granule positions remain attached to the same
          * last packet; flush headers immediately, audio on its source page. */

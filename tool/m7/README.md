@@ -174,3 +174,17 @@ python3 tool/m7/vendor_media3.py build/validation/m7/sources
 完整格式解析继续来自Media3。该版本为严格约束，升级须复核package-private helper。
 生产适配器测试为Android Media3StreamParserTest，Gradle入口与原Android单元测试相同。
 真实安装/播放状态见VALIDATION；不能将JVM解析成功当作MediaCodec/AudioTrack设备验收。
+
+
+## Ogg职责复核（0013）
+
+`check_ogg_stream.py`当前验证70组 × 每组30轮取消（2100轮），以最新ogg-resource-core.json为准。
+保留分配前资源检查，损坏恢复交给libogg/opusfile；不再断言所有CRC/截断都报错。
+新增noEos、tailJunk和mapping1用例。mapping1 fixture用已构建的ogg-repack从原夹具重建：
+
+```sh
+build/validation/m7/ogg-repack example/assets/audio/opus_mono.ogg example/assets/audio/opus_mono_mapping1.ogg mapping1
+build/validation/m7/ogg-repack example/assets/audio/opus_stereo.ogg example/assets/audio/opus_stereo_mapping1.ogg mapping1
+```
+
+上文最初40组纯libogg严格探针为历史选型证据，不代表最新生产错误策略。

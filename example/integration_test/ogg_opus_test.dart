@@ -10,12 +10,14 @@ Future<Uint8List> fixture(String name) async =>
 
 void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();
-  for (final name in ['mono', 'stereo']) {
+  for (final name in ['mono', 'stereo', 'mono_mapping1', 'stereo_mapping1']) {
     testWidgets('Ogg Opus $name applies pre-skip and end trim across chunks', (
       _,
     ) async {
       final data = await fixture(name);
-      Map<dynamic, dynamic>? baseline;
+      Map<dynamic, dynamic>? baseline = name.contains('mapping1')
+          ? await decode('oggOpus', await fixture(name.split('_').first), 511)
+          : null;
       for (final chunk in [0, 1, -1]) {
         final result = await decode('oggOpus', data, chunk);
         expect(result['state'], 'completed', reason: '$result');
@@ -32,16 +34,23 @@ void main() {
     });
   }
   testWidgets(
-    'Ogg errors reject truncation, CRC damage and concatenated streams',
+    'Ogg library tail recovery and unsupported stream errors remain reusable',
     (_) async {
       final data = await fixture('mono');
       final corrupt = Uint8List.fromList(data)..[data.length - 1] ^= 1;
+      for (final bytes in [data.sublist(0, data.length - 1), corrupt]) {
+        final result = await decode('oggOpus', bytes, 17);
+        expect(result['state'], 'completed');
+        expect(
+          result['decodedFrames'],
+          14088,
+        ); // libogg drops the damaged tail page
+      }
       final player = await StreamAudioPlayer.create();
       try {
         for (final bytes in [
-          data.sublist(0, data.length - 1),
-          corrupt,
           Uint8List.fromList([...data, ...data]),
+          Uint8List(128),
         ]) {
           final stream = await player.start(
             AudioStreamConfig(input: const OggOpusInput()),
