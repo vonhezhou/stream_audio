@@ -155,3 +155,14 @@ Ogg平台功能提交6f2d9f4；三平台Ogg当前验收完成，接下来继续M
 用户明确优先BSD/MIT等宽松许可。mpg1231.33.7及minimp3固定提交ea99364f61c14656440e8d77e9c233ccf3124633
 目前只下载到忽略目录并做源码核查，未加入生产依赖、未替换现有MP3/ADTS路径。
 当前对话正在解释bytes与裸packet输入的职责边界，勿将讨论误记为已经完成生产替换。
+
+
+M7最新接续：用户理解并确认字节流/裸packet职责边界后授权继续。
+本轮AppleStreamParser已通过AudioFileStream替换Swift CompressedFramer；公共模型移到EncodedPacket.swift。
+用系统ASBD/cookie创建converter；非EOF累计64bytes、最多512bytes解析且保留32bytes，修复单字节MP3丢包。
+依系统语义容忍部分残尾/尾垃圾；异格式拼接可能只返回前段，不再承诺所有格式变化都会失败。
+阅读0011、FORMAT_SUPPORT和VALIDATION第五轮。完整macOS35项+新增断供2项、iOS模拟器37项、
+host ASan448组、Apple两平台Release和workspace analyze通过。iOS模拟器已关闭。
+Android生产解析未改，仍需成熟库接入；Ogg重复校验层待复核；M7未完成，不转M8。
+minimp3/dr_mp3仅源码筛选（高级读接口seek/预读/EOF适配成本），未vendoring；许可优先宽松。
+不要恢复严格手写错误检查作为选型前提，不重复M6性能测量。

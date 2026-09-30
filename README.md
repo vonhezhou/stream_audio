@@ -96,14 +96,15 @@ await stream.done;
 | 输入 | 当前支持 | 入口 |
 | --- | --- | --- |
 | PCM | s16le interleaved，8–192 kHz，mono/stereo | `write(bytes)`，可任意切块 |
-| MP3 | MPEG-1/2/2.5 Layer III，非 free-format | `write(bytes)`，增量分帧 |
-| AAC-ADTS | AAC-LC，8–96 kHz，mono/stereo，每帧一个 raw block | `write(bytes)`，增量分帧 |
+| MP3 | Android：MPEG-1/2/2.5 Layer III，非 free-format；Apple：系统 AudioFileStream | `write(bytes)`，增量解析 |
+| AAC-ADTS | AAC-LC mono/stereo 已验证；Apple 使用系统解析器，Android 仍有单 raw block 等限制 | `write(bytes)`，增量解析 |
 | 裸 AAC | 双字节 AAC-LC ASC，索引频率8–96 kHz，mono/stereo，1024样本 | `writePackets(packets)`，每包完整且≤8192字节 |
 | Ogg Opus | libogg + opusfile + libopus，48 kHz mono/stereo，单逻辑流，包含裁剪与gain | `OggOpusInput()` + `write` |
 | 裸 Opus | libopus 1.6.1，48 kHz mono/stereo 输出，完整2.5–120ms packets | `OpusPacketInput(channels: ...)` + `writePackets`，不含 Ogg/WebM |
 
 运行验证覆盖 PCM24k单声道/48k双声道，以及对应 MP3/AAC fixture。
 未覆盖的最低 OS、更多采样率、MPEG-2.5 与 CocoaPods 不视为已验收；iOS 真机已完成 Profile 对照，完整功能矩阵与真实中断仍保留边界。
+Apple 解析器可能丢弃残尾/不兼容后续数据，completed 不证明音源完整；[平台边界](docs/FORMAT_SUPPORT.md)。
 系统 decoder 可能隐藏 payload 损坏；不支持 seek、混音、流内换格式或 gapless 裁剪。
 
 ## 查询设备上的输入能力

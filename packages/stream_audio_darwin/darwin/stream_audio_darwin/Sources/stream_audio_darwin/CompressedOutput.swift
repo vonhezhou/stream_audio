@@ -21,7 +21,7 @@ final class CompressedOutput: NativeOutput {
   private let rawFormat: EncodedFormat?
   private let packets = AacPacketQueue()
   private var pendingPackets: ([Data], FlutterResult)?
-  private let parser: CompressedFramer
+  private let parser: AppleStreamParser
   private var pending: (Data, FlutterResult)?
   private var offset = 0
   private var writeBusy = false // Flutter main thread
@@ -62,7 +62,7 @@ final class CompressedOutput: NativeOutput {
     capacity = (limits["inputCapacityBytes"] as! NSNumber).intValue
     maxPackets = (limits["maxPacketsPerWrite"] as! NSNumber).intValue
     rawFormat = kind == "aacPackets" ? try! AacConfig.parse(((config["input"] as! [String: Any])["asc"] as? FlutterStandardTypedData)?.data) : kind == "opusPackets" ? EncodedFormat(rate: 48000, channels: ((config["input"] as! [String: Any])["channels"] as! NSNumber).intValue, samples: 0) : nil
-    parser = CompressedFramer(kind: kind, capacity: rawFormat != nil || kind == "oggOpus" ? 1 : capacity)
+    parser = AppleStreamParser(kind: kind, capacity: rawFormat != nil || kind == "oggOpus" ? 1 : capacity)
     paused = config["startPaused"] as? Bool ?? false
   }
   static func validate(_ config: [String: Any]) -> String? {
@@ -290,7 +290,7 @@ final class CompressedOutput: NativeOutput {
       guard opusDecoder != nil else { throw StreamFailure(code: "nativeFailure", message: "Cannot create Opus decoder") }
       opusSamples = [Int16](repeating: 0, count: 5760 * f.channels)
     } else if kind != "oggOpus" {
-      var description = AudioStreamBasicDescription(mSampleRate: Double(f.rate), mFormatID: kind == "mp3" ? kAudioFormatMPEGLayer3 : kAudioFormatMPEG4AAC,
+      var description = parser.description ?? AudioStreamBasicDescription(mSampleRate: Double(f.rate), mFormatID: kind == "mp3" ? kAudioFormatMPEGLayer3 : kAudioFormatMPEG4AAC,
         mFormatFlags: kind == "mp3" ? 0 : 2, mBytesPerPacket: 0, mFramesPerPacket: UInt32(f.samples), mBytesPerFrame: 0,
         mChannelsPerFrame: UInt32(f.channels), mBitsPerChannel: 0, mReserved: 0)
       guard let input = AVAudioFormat(streamDescription: &description),
@@ -298,7 +298,9 @@ final class CompressedOutput: NativeOutput {
         let converter = AVAudioConverter(from: input, to: output) else { throw StreamFailure(code: "unsupportedFormat", message: "Decoder unavailable") }
       inputFormat = input; outputFormat = output; self.converter = converter
       converter.primeMethod = .none
-      if kind != "mp3" {
+      if let cookie = parser.cookie {
+        converter.magicCookie = cookie
+      } else if kind == "aacPackets" {
         let asc = (2 << 11) | (f.aacIndex << 7) | (f.channels << 3)
         converter.magicCookie = Data([UInt8(asc >> 8), UInt8(asc & 255)])
       }

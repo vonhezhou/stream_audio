@@ -141,3 +141,22 @@ ffmpeg -f lavfi -i sine=frequency=660:sample_rate=48000:duration=0.3 -ac 2 \
 ```
 
 生产行为与内存/线程边界见docs/decisions/0010-ogg-opus.md。
+
+## Apple 系统增量解析（0011）
+
+生产路径已用 AudioFileStream 替换 Swift 手写分帧，ASBD/cookie 直接交给 converter。
+完整错误/资源边界见 docs/decisions/0011-apple-stream-parser.md。
+宿主回归使用生产代码，需在能够访问 Apple 音频组件的环境运行：
+
+```sh
+swiftc -module-cache-path build/validation/m7/module-cache -sanitize=address -g \
+  packages/stream_audio_darwin/darwin/stream_audio_darwin/Sources/stream_audio_darwin/EncodedPacket.swift \
+  packages/stream_audio_darwin/darwin/stream_audio_darwin/Sources/stream_audio_darwin/AppleStreamParser.swift \
+  tool/m7/AppleStreamParserCheck.swift -o build/validation/m7/apple-stream-parser-check
+build/validation/m7/apple-stream-parser-check .
+```
+
+4 fixtures × 4 variants × 14 chunk sizes × 2 ring capacities = 448 cases；
+另检验空流、无有效包输入、所有权、重复清理。截断/尾垃圾/异格式拼接按系统行为记录，
+不再断言所有损坏都失败。归档 apple-stream-parser.json；设备播放另见 VALIDATION。
+历史 M3/M6 Swift 手写分帧测试应在对应旧提交运行；不对新实现继续做旧分帧微基准。

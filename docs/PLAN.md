@@ -171,7 +171,11 @@ M7 目标是兼容性与可维护性，完成方案接入，不止于调研；�
   精确 profile/参数能力仍以支持矩阵为准，不将枚举结果作为任意配置可播放的保证。
 
 
-第一轮进展：能力接口与支持矩阵已落地；Apple AudioFileStream 与 libmpg123 宿主探针已完成。
+第五轮：Apple MP3/ADTS 已改为 AudioFileStream + 既有 AVAudioConverter，
+小块合并适配、所有权、EOF 行为和验证见 [0011](decisions/0011-apple-stream-parser.md)。
+Android 替换和 Ogg 重复校验层评估仍待推进，M7 尚未完成。
+
+历史第一轮进展：能力接口与支持矩阵已落地；Apple AudioFileStream 与 libmpg123 宿主探针已完成。
 发现 Apple 直接小切块／截断边界不满足现有契约，继续优先核查 libmpg123 feed。
 生产 MP3/ADTS 分帧器尚未替换，M7 未完成。首轮证据见 [0008](decisions/0008-format-capabilities.md)。
 第二轮已通过固定 libopus 接入三平台原始 Opus packets（[0009](decisions/0009-opus-packets.md)）；

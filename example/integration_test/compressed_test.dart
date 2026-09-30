@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:io';
 import 'dart:math';
 
 import 'package:flutter/services.dart';
@@ -16,6 +17,7 @@ Future<Map<dynamic, dynamic>> decode(
   Uint8List? asc,
   int? opusChannels,
   List<Uint8List>? packets,
+  Duration? inputGap,
 }) async {
   Map<dynamic, dynamic>? lastSnapshot;
   final id = await control.invokeMethod<int>('create', {'protocol': 1});
@@ -62,6 +64,7 @@ Future<Map<dynamic, dynamic>> decode(
       }
     }
     final random = Random(42);
+    var gapInserted = false;
     for (var offset = 0; offset < data.length;) {
       final n = chunk == 0
           ? data.length
@@ -73,6 +76,15 @@ Future<Map<dynamic, dynamic>> decode(
         'bytes': Uint8List.sublistView(data, offset, end),
       }).timeout(const Duration(seconds: 10));
       offset = end;
+      if (inputGap != null && !gapInserted && offset >= data.length ~/ 2) {
+        gapInserted = true;
+        await Future<void>.delayed(inputGap);
+        expect(
+          terminal.isCompleted,
+          false,
+          reason: 'Input starvation is not EOF',
+        );
+      }
     }
     await call('endInput');
     return await terminal.future.timeout(
@@ -118,39 +130,72 @@ void main() {
         }
       },
     );
-    testWidgets('$variant truncated EOF and invalid sync fail explicitly', (
-      _,
-    ) async {
-      final data = (await rootBundle.load(
-        'assets/audio/$stem.${kind == 'mp3' ? 'mp3' : 'aac'}',
-      )).buffer.asUint8List();
-      for (final bytes in [
-        Uint8List.sublistView(data, 0, data.length - 1),
-        Uint8List.fromList(List.filled(12, 0)),
-      ]) {
-        final player = await StreamAudioPlayer.create();
-        try {
-          final stream = await player.start(
-            AudioStreamConfig(
-              input: kind == 'oggOpus'
-                  ? const OggOpusInput()
-                  : kind == 'mp3'
-                  ? const Mp3Input()
-                  : const AdtsInput(),
-            ),
-          );
+    testWidgets(
+      '$variant reports parser EOF behavior and rejects invalid input',
+      (_) async {
+        final data = (await rootBundle.load(
+          'assets/audio/$stem.${kind == 'mp3' ? 'mp3' : 'aac'}',
+        )).buffer.asUint8List();
+        for (final bytes in [
+          Uint8List.sublistView(data, 0, data.length - 1),
+          Uint8List.fromList(List.filled(12, 0)),
+        ]) {
+          final player = await StreamAudioPlayer.create();
           try {
-            await stream.write(bytes);
-            await stream.endInput();
-          } on AudioException catch (_) {
-            /* Terminal event owns the diagnostic. */
+            final stream = await player.start(
+              AudioStreamConfig(
+                input: kind == 'oggOpus'
+                    ? const OggOpusInput()
+                    : kind == 'mp3'
+                    ? const Mp3Input()
+                    : const AdtsInput(),
+              ),
+            );
+            try {
+              await stream.write(bytes);
+              await stream.endInput();
+            } on AudioException catch (_) {
+              /* Terminal event owns the diagnostic. */
+            }
+            final result = await stream.done.timeout(
+              const Duration(seconds: 10),
+            );
+            if ((Platform.isIOS || Platform.isMacOS) &&
+                bytes.length == data.length - 1) {
+              // AudioFileStream tolerates a partial tail; this is not a claim
+              // that every encoded frame has been validated or recovered.
+              expect(result.outcome, AudioOutcome.completed);
+            } else {
+              expect(result.outcome, AudioOutcome.failed);
+              expect(
+                result.error!.code,
+                anyOf('truncatedInput', 'malformedInput'),
+              );
+            }
+          } finally {
+            await player.dispose();
           }
-          final result = await stream.done.timeout(const Duration(seconds: 10));
-          expect(result.outcome, AudioOutcome.failed);
-          expect(result.error!.code, anyOf('truncatedInput', 'malformedInput'));
-        } finally {
-          await player.dispose();
         }
+      },
+    );
+  }
+  for (final kind in ['mp3', 'adts']) {
+    testWidgets('$kind resumes after 200ms, 1s and 2s input gaps', (_) async {
+      final data = (await rootBundle.load(
+        'assets/audio/tone.${kind == 'mp3' ? 'mp3' : 'aac'}',
+      )).buffer.asUint8List();
+      final baseline = await decode(kind, data, 127);
+      for (final milliseconds in [200, 1000, 2000]) {
+        final actual = await decode(
+          kind,
+          data,
+          127,
+          inputGap: Duration(milliseconds: milliseconds),
+        );
+        expect(actual['state'], 'completed');
+        expect(actual['decodedFrames'], baseline['decodedFrames']);
+        expect(actual['pcmHash'], baseline['pcmHash']);
+        expect(actual['positionUs'], baseline['positionUs']);
       }
     });
   }

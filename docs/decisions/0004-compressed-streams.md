@@ -4,6 +4,9 @@
 不新增运行时解码依赖，不使用临时媒体文件、localhost HTTP 或播放列表。
 FFmpeg 仅用于开发时生成原创测试音，不打包进插件。
 
+> M7 更新：Apple 手写分帧已由系统 AudioFileStream 替换；本文严格同步、残尾和格式变化错误保证
+> 对 Apple 不再适用，见 [0011](0011-apple-stream-parser.md)。Android 暂保留本文路径。
+
 ## 支持边界
 
 - MP3：MPEG-1/2/2.5 Layer III，有 bitrate index 的 CBR/VBR；free-format、其他

@@ -721,3 +721,27 @@ M7仍未完成：Ogg/WebM解析、MP3/ADTS成熟解析／解码替换继续推�
 日志：build/validation/m7/ogg-{macos,all-macos,all-ios,all-android,all-android-retry,all-android-device,analyze,dart,jvm}.log；
 Release为ogg-{android,ios,macos}-release.log。归档ogg-stream-core.json、ogg-integration.json。
 M7仍进行中：MP3/ADTS手写分帧待替换，WebM未开放。
+
+
+## 2026-09-30 — M7 第五轮：Apple MP3/ADTS 系统解析替换
+
+实现和错误语义见0011；无新增生产第三方库。纯Swift分帧规则已删除，原生播放架构不变。
+
+- 生产AppleStreamParser以Swift ASan构建：4 fixtures × 4 variants × 14 chunks × 2 capacities = 448组通过。
+  对照packet内容/hash/format；127字节容量强制环绕；消费后修改调用者数据验证所有权。
+  另检验空流、12字节无效输入、临时空拉取和重复清理。ASan不覆盖闭源系统库内部实现。
+- 完整MP3 mono/stereo各15/14包，AAC-LC mono/stereo各9/16包；截断丢尾包、尾垃圾/异格式拼接
+  按系统实际行为记录，不以completed证明原始输入完整。归档apple-stream-parser.json。
+- macOS27.0.1压缩格式9项先通过，完整35项随后通过；增加断供测试后单独2项通过。
+- iOS27模拟器iPhone18 Pro Max完整37项通过，包括200ms/1s/2s断供后继续播放，PCM数量/hash/位置不变。
+- macOS MP3 mono8640frames/hash3001680924、stereo16128/hash1782426381；AAC mono9216/hash1198566256、
+  stereo16384/hash3731515442；整块/单字节/随机切块一致。未宣称不同OS解码位精确一致。
+- macOS Release40.7MB、iOS Release --no-codesign 15.4MB构建通过，为整体应用尺寸；workspace静态分析通过。
+- 额外macOS系统探针：8kHz MPEG-2.5和48kHz VBR能拆包；LAME400kbps stereo free-format只出1包且声道错误，
+  不列入支持。这里只验证系统拆包，不将新变体写成设备播放验收。
+- Android生产代码未改，本轮未重跑Android回归；新增通用断供用例尚待Android运行。
+- 本轮启动的iOS模拟器已关闭。iOS真机、最低OS、CocoaPods仍未验证。
+
+日志：build/validation/m7/apple-parser-{macos,all-macos,gaps-macos,all-ios,ios-release,macos-release,analyze-workspace}.log。
+宿主原始数据apple-stream-parser-check.json；命令见tool/m7/README.md。
+M7仍进行中：Android成熟解析替换、Ogg额外校验层职责复核待推进。

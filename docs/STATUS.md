@@ -128,3 +128,12 @@ M6 已收尾并提交 `c1194f2`；更多性能覆盖延后，不阻塞 M7。
 - mono/stereo、单逻辑流；metadata≤256KiB、audio packet≤65536bytes，边界来源见决策0010。
 - macOS、iOS27模拟器、Android16真机完整各35项通过，包含Ogg5项；三平台Release构建通过。
 - MP3/ADTS手写分帧尚未替换，WebM未接入；M7仍进行中。
+
+## M7 Apple 系统解析接入
+
+- iOS/macOS MP3/ADTS 手写分帧已替换为 AudioFileStream，系统 ASBD/cookie 用于 converter。
+- 适配器保留有界缓冲、所有权和 EOF/欠载边界；小块合并解决已复现的单字节 MP3 丢包。
+- macOS 完整35项 + 新增断供2项、iOS模拟器完整37项通过；Apple两平台Release和静态分析通过。
+- 宿主ASan448组切块/环绕/残尾/垃圾/格式变化观察通过，另有空流和无有效包测试。
+- Apple不再保证所有截断/格式变化都报错；系统可能丢弃后续数据，详见0011和FORMAT_SUPPORT。
+- Android仍使用原手写分帧器；Ogg额外校验层尚未调整。M7未完成，下一步继续Android成熟解析接入。

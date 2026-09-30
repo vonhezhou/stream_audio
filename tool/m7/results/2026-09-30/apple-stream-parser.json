@@ -1,0 +1,165 @@
+{
+  "os": "Version 27.0.1 (Build 26A434)",
+  "scope": "Production AudioFileStream adapter: packets, ownership, wraparound, EOF semantics; no playback",
+  "sanitizers": [
+    "address"
+  ],
+  "fixtures": {
+    "tone_stereo.aac": "7c07e35c5e870a00e406df8bac19226e54ba5cab7eb8e5e9c214743142be3bf9",
+    "tone.mp3": "d4ae463914ae2d0d315a388250226cb4007d9416613efab1e37b695a0dbbea32",
+    "tone.aac": "5083ea10cac98278ca79cdc0285948f8aa93d574c9e4722761a45883f661ed92",
+    "tone_stereo.mp3": "453ab5b5f5c12db2427ac798bdbf3f49c037a70e4c6fc2694683a6ae7aca8504"
+  },
+  "cases": [
+    {
+      "channels": 1,
+      "fixture": "tone.mp3",
+      "packetHash": "17965812566293015863",
+      "packets": 15,
+      "rate": 24000,
+      "variant": "complete"
+    },
+    {
+      "channels": 1,
+      "fixture": "tone.mp3",
+      "packetHash": "1251382477625444555",
+      "packets": 14,
+      "rate": 24000,
+      "variant": "truncated"
+    },
+    {
+      "channels": 1,
+      "fixture": "tone.mp3",
+      "packetHash": "17965812566293015863",
+      "packets": 15,
+      "rate": 24000,
+      "variant": "tailJunk"
+    },
+    {
+      "channels": 1,
+      "fixture": "tone.mp3",
+      "packetHash": "17965812566293015863",
+      "packets": 15,
+      "rate": 24000,
+      "variant": "formatChange"
+    },
+    {
+      "channels": 2,
+      "fixture": "tone_stereo.mp3",
+      "packetHash": "8731451129450011547",
+      "packets": 14,
+      "rate": 48000,
+      "variant": "complete"
+    },
+    {
+      "channels": 2,
+      "fixture": "tone_stereo.mp3",
+      "packetHash": "762133586437855395",
+      "packets": 13,
+      "rate": 48000,
+      "variant": "truncated"
+    },
+    {
+      "channels": 2,
+      "fixture": "tone_stereo.mp3",
+      "packetHash": "8731451129450011547",
+      "packets": 14,
+      "rate": 48000,
+      "variant": "tailJunk"
+    },
+    {
+      "channels": 2,
+      "fixture": "tone_stereo.mp3",
+      "packetHash": "8731451129450011547",
+      "packets": 14,
+      "rate": 48000,
+      "variant": "formatChange"
+    },
+    {
+      "channels": 1,
+      "fixture": "tone.aac",
+      "packetHash": "15169661604442176350",
+      "packets": 9,
+      "rate": 24000,
+      "variant": "complete"
+    },
+    {
+      "channels": 1,
+      "fixture": "tone.aac",
+      "packetHash": "18012031201562568286",
+      "packets": 8,
+      "rate": 24000,
+      "variant": "truncated"
+    },
+    {
+      "channels": 1,
+      "fixture": "tone.aac",
+      "packetHash": "15169661604442176350",
+      "packets": 9,
+      "rate": 24000,
+      "variant": "tailJunk"
+    },
+    {
+      "channels": 1,
+      "fixture": "tone.aac",
+      "packetHash": "15169661604442176350",
+      "packets": 9,
+      "rate": 24000,
+      "variant": "formatChange"
+    },
+    {
+      "channels": 2,
+      "fixture": "tone_stereo.aac",
+      "packetHash": "3322801361669100733",
+      "packets": 16,
+      "rate": 48000,
+      "variant": "complete"
+    },
+    {
+      "channels": 2,
+      "fixture": "tone_stereo.aac",
+      "packetHash": "16897093866427873029",
+      "packets": 15,
+      "rate": 48000,
+      "variant": "truncated"
+    },
+    {
+      "channels": 2,
+      "fixture": "tone_stereo.aac",
+      "packetHash": "3322801361669100733",
+      "packets": 16,
+      "rate": 48000,
+      "variant": "tailJunk"
+    },
+    {
+      "channels": 2,
+      "fixture": "tone_stereo.aac",
+      "packetHash": "3322801361669100733",
+      "packets": 16,
+      "rate": 48000,
+      "variant": "formatChange"
+    }
+  ],
+  "chunkSizes": [
+    1,
+    2,
+    7,
+    17,
+    31,
+    32,
+    33,
+    63,
+    64,
+    65,
+    511,
+    512,
+    513,
+    8192
+  ],
+  "capacities": [
+    127,
+    8192
+  ],
+  "caseCount": 448,
+  "additionalCases": "Empty input and invalid all-zero input for each of four fixtures"
+}
