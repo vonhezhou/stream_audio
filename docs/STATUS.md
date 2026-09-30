@@ -2,7 +2,7 @@
 
 日期：2026-09-30。M0–M2 完成；M1 提交 `a05b7d8`，M2 提交 `91dfad2`。
 M3 MP3 / AAC-ADTS 已完成当前验收，三平台各 18 项集成测试通过。
-M3 已提交 `1fa3701`；M4 已提交 `c4ceae7`；M5 已提交 `85bdcdf`；M6 已阶段收尾；M7 第一轮进行中，未配置远端。
+M3 已提交 `1fa3701`；M4 已提交 `c4ceae7`；M5 已提交 `85bdcdf`；M6 已阶段收尾；M7 进行中，未配置远端。
 
 ## 已实现
 
@@ -120,3 +120,11 @@ M6 已收尾并提交 `c1194f2`；更多性能覆盖延后，不阻塞 M7。
 
 记录：[VALIDATION](VALIDATION.md)、[PLAN](PLAN.md)、
 [PCM 边界](decisions/0003-pcm-output.md)、[压缩流边界](decisions/0004-compressed-streams.md)、[裸 AAC 边界](decisions/0005-aac-packets.md)。
+
+## M7 Ogg Opus 接入
+
+- libogg1.3.6 + opusfile0.12复用既有libopus，新增OggOpusInput字节入口与oggOpus能力标识。
+- 任意切块、pre-skip/尾部裁剪/gain、可取消reader、有界输入和输出；严格CRC/序号/EOS校验。
+- mono/stereo、单逻辑流；metadata≤256KiB、audio packet≤65536bytes，边界来源见决策0010。
+- macOS新增5项和完整35项通过；其余平台与最终构建以VALIDATION的本轮记录为准。
+- MP3/ADTS手写分帧尚未替换，WebM未接入；M7仍进行中。

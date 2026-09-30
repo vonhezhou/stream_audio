@@ -69,7 +69,7 @@ public class StreamAudioDarwinPlugin: NSObject, FlutterPlugin {
       guard let config = args["config"] as? [String: Any] else {
         result(FlutterError(code: "invalidInput", message: "Missing config", details: nil)); return
       }
-      let compressed = ["mp3", "adts", "aacPackets", "opusPackets"].contains((config["input"] as? [String: Any])?["kind"] as? String ?? "")
+      let compressed = ["mp3", "adts", "aacPackets", "opusPackets", "oggOpus"].contains((config["input"] as? [String: Any])?["kind"] as? String ?? "")
       if let code = compressed ? CompressedOutput.validate(config) : PcmOutput.validate(config) {
         result(FlutterError(code: code, message: "Unsupported or invalid stream config", details: nil)); return
       }

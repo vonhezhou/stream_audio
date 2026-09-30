@@ -1,6 +1,7 @@
 # M7 格式与成熟解析／解码核查
 
-本轮工具为选型探针，不替换生产解码器、不测试性能，不代表 M7 已完成。
+前半部分为选型探针；后半部分包含已接入生产的Opus/Ogg源码同步与回归工具。
+这些工具不测试性能，也不代表 M7 已完成。
 从仓库根目录执行；Apple 探针须能访问系统音频组件服务。沙箱中可能枚举不到
 已有 codec，不能据此得出该 OS 不支持解码的结论。
 
@@ -117,3 +118,26 @@ python3 tool/m7/check_ogg_probe.py > build/validation/m7/ogg-push-probe.json
 下一步接入必须处理[Ogg Opus规范](https://www.rfc-editor.org/rfc/rfc7845.html)中的
 pre-skip、initial granule、end trim及gain；当前探针不解码、不解析OpusHead，不能据此开放Ogg输入。
 优先核查成熟opusfile能否承担这些语义及其回调的欠载/取消适配成本，避免再次手写容器帧边界。
+
+## Ogg Opus 生产路径
+
+官方libogg1.3.6和opusfile0.12 archive与解包源码均放在build/validation/m7/sources。
+
+```sh
+python3 tool/m7/vendor_ogg.py build/validation/m7/sources
+python3 tool/m7/check_ogg_stream.py > build/validation/m7/ogg-stream-core.json
+cd example
+flutter test integration_test/ogg_opus_test.dart -d macos
+```
+
+check_ogg_stream使用包内完整portable源码编译ASan/UBSan测试，不链接本机Homebrew libopus。
+两份原创300ms fixture生成命令：
+
+```sh
+ffmpeg -f lavfi -i sine=frequency=440:sample_rate=48000:duration=0.3 -ac 1 \
+  -c:a libopus -page_duration 100000 -fflags +bitexact -flags:a +bitexact opus_mono.ogg
+ffmpeg -f lavfi -i sine=frequency=660:sample_rate=48000:duration=0.3 -ac 2 \
+  -c:a libopus -page_duration 100000 -fflags +bitexact -flags:a +bitexact opus_stereo.ogg
+```
+
+生产行为与内存/线程边界见docs/decisions/0010-ogg-opus.md。

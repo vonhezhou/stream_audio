@@ -23,10 +23,15 @@ internal class CompressedOutput(private val generation: Long, private val config
         "opusPackets" -> EncodedFormat(48000, ((config["input"] as Map<*, *>)["channels"] as Number).toInt(), 0)
         else -> null
     }
+    private var oggHandle = 0L
+    private val oggSamples = if (kind == "oggOpus") ByteArray(23040) else ByteArray(0)
+    private val oggChannels = IntArray(1)
+    private var oggPending: Pair<ByteArray, EncodedFormat>? = null
+    private var oggEnded = false
     private var opusHandle = 0L
     private val packetLimit = if (kind == "opusPackets") 65536 else 8192
     private val packets = AacPacketQueue()
-    private val parser = CompressedFramer(kind, if (rawFormat == null) capacity else 1)
+    private val parser = CompressedFramer(kind, if (rawFormat == null && kind != "oggOpus") capacity else 1)
     private var pendingPackets: Pair<List<ByteArray>, MethodChannel.Result>? = null
     private var pending: Pair<ByteArray, MethodChannel.Result>? = null
     private var offset = 0
@@ -57,7 +62,13 @@ internal class CompressedOutput(private val generation: Long, private val config
 
     override fun open(result: MethodChannel.Result) {
         result.success(null)
-        worker.post { snapshot(if (paused) "paused" else "buffering"); tick.run() }
+        worker.post {
+            if (kind == "oggOpus") {
+                oggHandle = NativeOgg.create(capacity)
+                if (oggHandle == 0L) { fail("nativeFailure", "Cannot create Ogg decoder"); return@post }
+            }
+            snapshot(if (paused) "paused" else "buffering"); tick.run()
+        }
     }
     override fun call(method: String, bytes: ByteArray?, incoming: MethodChannel.Result) {
         if (method == "write") {
@@ -118,7 +129,13 @@ internal class CompressedOutput(private val generation: Long, private val config
             if (offset == p.first.size) { pendingPackets = null; offset = 0; reply(p.second) }
         }
         val p = pending ?: return
-        offset += parser.append(p.first, offset, parser.capacity - parser.size - (packet?.bytes?.size ?: 0) - inputBytes.values.sum())
+        if (kind == "oggOpus") {
+            val accepted = NativeOgg.feed(oggHandle, p.first, offset)
+            if (accepted < 0) { fail(oggError(accepted), "Ogg input rejected"); return }
+            offset += accepted
+        } else {
+            offset += parser.append(p.first, offset, parser.capacity - parser.size - (packet?.bytes?.size ?: 0) - inputBytes.values.sum())
+        }
         if (offset == p.first.size) { pending = null; offset = 0; reply(p.second) }
     }
     private val tick = object : Runnable {
@@ -136,6 +153,7 @@ internal class CompressedOutput(private val generation: Long, private val config
     }
     private fun pump() {
         if (closed || transferring) return
+        if (kind == "oggOpus") { pumpOgg(); return }
         if (packet == null && !eosSent) { packet = if (rawFormat != null) packets.poll()?.let { EncodedPacket(it, rawFormat) } else parser.next(ended && pending == null); admit() }
         val f = rawFormat ?: parser.format
         if (rawFormat != null && !pcmOpening && packet == null) {
@@ -207,6 +225,33 @@ internal class CompressedOutput(private val generation: Long, private val config
             }
         }
     }
+    private fun oggError(status: Int): String = when (status) {
+        -3 -> "unsupportedFormat"
+        -4 -> "inputTooLarge"
+        -5 -> "cancelled"
+        -6 -> "nativeFailure"
+        else -> "malformedInput"
+    }
+    private fun pumpOgg() {
+        admit()
+        if (closed) return
+        if (ended && pending == null && !oggEnded) { oggEnded = true; NativeOgg.end(oggHandle) }
+        oggPending?.let { (data, format) ->
+            if (!pcmOpening) { setup(format); return }
+            if (!pcmReady) return
+            oggPending = null
+            transfer(data, format)
+            return
+        }
+        if (eofForwarded) return
+        val frames = NativeOgg.poll(oggHandle, oggSamples, oggChannels)
+        if (frames > 0) {
+            oggPending = oggSamples.copyOf(frames * oggChannels[0] * 2) to EncodedFormat(48000, oggChannels[0], 0)
+        } else if (frames == -1) {
+            if (!pcmOpening) { snapshot("completed"); shutdown() }
+            else { eofForwarded = true; main.post { pcm?.call("endInput", null, completion {}) } }
+        } else if (frames < 0) throw StreamFailure(oggError(frames), "Invalid or unsupported Ogg Opus stream")
+    }
     private fun transfer(data: ByteArray, f: EncodedFormat) {
         decodedFrames += data.size / (f.channels * 2)
         for (b in data) hash = ((hash xor (b.toLong() and 255)) * 16777619L) and 0xffffffffL
@@ -223,7 +268,7 @@ internal class CompressedOutput(private val generation: Long, private val config
         if (kind == "opusPackets") {
             opusHandle = NativeOpus.create(f.channels)
             if (opusHandle == 0L) throw StreamFailure("nativeFailure", "Cannot create Opus decoder")
-        } else {
+        } else if (kind != "oggOpus") {
             val mime = if (kind == "mp3") "audio/mpeg" else "audio/mp4a-latm"
             val media = MediaFormat.createAudioFormat(mime, f.rate, f.channels)
             if (kind != "mp3") {
@@ -273,6 +318,7 @@ internal class CompressedOutput(private val generation: Long, private val config
         if (closed) return
         closed = true; worker.removeCallbacks(tick); freeInputs.clear(); inputBytes.clear()
         pending?.let { reject(it.second, "cancelled", "Stream stopped") }; pending = null; pendingPackets?.let { reject(it.second, "cancelled", "Stream stopped") }; pendingPackets = null; packets.clear(); packet = null; parser.clear()
+        if (oggHandle != 0L) { NativeOgg.destroy(oggHandle); oggHandle = 0L; oggPending = null }
         if (opusHandle != 0L) { NativeOpus.destroy(opusHandle); opusHandle = 0L }
         codec?.let { try { it.stop() } catch (_: IllegalStateException) { /* Codec may already be invalidated. */ } finally { it.release() } }; codec = null
         main.post { closePCM(null) }
@@ -294,6 +340,7 @@ internal class CompressedOutput(private val generation: Long, private val config
         if (!wasClosed) {
             closed = true; worker.removeCallbacks(tick); freeInputs.clear(); inputBytes.clear()
             pending?.let { reject(it.second, "cancelled", "Stream stopped") }; pending = null; pendingPackets?.let { reject(it.second, "cancelled", "Stream stopped") }; pendingPackets = null; packets.clear(); packet = null; parser.clear()
+            if (oggHandle != 0L) { NativeOgg.destroy(oggHandle); oggHandle = 0L; oggPending = null }
             if (opusHandle != 0L) { NativeOpus.destroy(opusHandle); opusHandle = 0L }
             codec?.let { try { it.stop() } catch (_: IllegalStateException) { /* Codec may already be invalidated. */ } finally { it.release() } }; codec = null
         }
@@ -304,7 +351,7 @@ internal class CompressedOutput(private val generation: Long, private val config
     companion object {
         fun validate(config: Map<*, *>): String? {
             val kind = (config["input"] as? Map<*, *>)?.get("kind")
-            if (kind != "mp3" && kind != "adts" && kind != "aacPackets" && kind != "opusPackets") return "unsupportedFormat"
+            if (kind != "mp3" && kind != "adts" && kind != "aacPackets" && kind != "opusPackets" && kind != "oggOpus") return "unsupportedFormat"
             val raw = try { when (kind) {
                 "aacPackets" -> AacConfig.parse((config["input"] as Map<*, *>)["asc"] as? ByteArray)
                 "opusPackets" -> {

@@ -8,6 +8,7 @@ export 'package:stream_audio_platform_interface/stream_audio_platform_interface.
         ByteAudioInput,
         PacketAudioInput,
         OpusPacketInput,
+        OggOpusInput,
         PcmInput,
         Mp3Input,
         AdtsInput,

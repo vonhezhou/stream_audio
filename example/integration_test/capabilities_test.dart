@@ -24,7 +24,7 @@ void main() {
       );
       expect(before.inputs, contains('opusPackets'));
       expect(before.softwareDecoders, contains('opus'));
-      expect(before.inputs, isNot(contains('oggOpus')));
+      expect(before.inputs, contains('oggOpus'));
       final player = await StreamAudioPlayer.create();
       try {
         final stream = await player.start(

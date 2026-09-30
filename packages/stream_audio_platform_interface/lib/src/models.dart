@@ -55,6 +55,15 @@ final class AdtsInput extends ByteAudioInput {
   Map<String, Object> toMessage() => {'kind': 'adts'};
 }
 
+/// One continuous Ogg Opus logical stream, mono/stereo mapping family 0.
+/// Arbitrary byte chunks; native decoding applies pre-skip, gain and end trim.
+/// Chaining, multiplexing and metadata packets above 256 KiB are unsupported.
+final class OggOpusInput extends ByteAudioInput {
+  const OggOpusInput();
+  @override
+  Map<String, Object> toMessage() => {'kind': 'oggOpus'};
+}
+
 /// Encoded input whose complete packet boundaries are supplied by the caller.
 sealed class PacketAudioInput extends AudioInput {
   const PacketAudioInput();

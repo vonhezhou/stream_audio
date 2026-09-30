@@ -1,3 +1,4 @@
+import 'ogg_opus_test.dart' as ogg;
 import 'opus_packets_test.dart' as opus;
 import 'capabilities_test.dart' as capabilities;
 import 'lifecycle_test.dart' as lifecycle;
@@ -9,6 +10,7 @@ import 'reliability_test.dart' as reliability;
 void main() {
   capabilities.main();
   opus.main();
+  ogg.main();
   lifecycle.main();
   pcm.main();
   compressed.main();

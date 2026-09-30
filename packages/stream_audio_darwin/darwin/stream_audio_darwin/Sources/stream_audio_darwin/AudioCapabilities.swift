@@ -16,7 +16,7 @@ enum NativeAudioCapabilities {
     }
     let names: [(AudioFormatID, String)] = [(kAudioFormatMPEGLayer3, "mp3"), (kAudioFormatMPEG4AAC, "aac"), (kAudioFormatOpus, "opus")]
     let decoders = names.filter { formats.contains($0.0) }.map { $0.1 }
-    var inputs = ["pcm", "opusPackets"]
+    var inputs = ["pcm", "opusPackets", "oggOpus"]
     if decoders.contains("mp3") { inputs.append("mp3") }
     if decoders.contains("aac") { inputs.append(contentsOf: ["adts", "aacPackets"]) }
     #if os(iOS)

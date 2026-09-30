@@ -8,3 +8,7 @@ iOS detach 与 macOS engine 释放清理；SPM 路径参与构建验证。
 
 详见[公共契约](../../docs/decisions/0002-stream-contracts.md)、
 [开发计划](../../docs/PLAN.md)和[实际验证记录](../../docs/VALIDATION.md)。
+
+Opus使用固定libopus1.6.1；裸packets与Ogg字节入口均已接入。
+Ogg解析/裁剪采用libogg1.3.6和opusfile0.12；线程、资源上限与验证边界见
+[0010](../../docs/decisions/0010-ogg-opus.md)。第三方源码校验manifest及许可随包保留。

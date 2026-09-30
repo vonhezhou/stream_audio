@@ -99,6 +99,7 @@ await stream.done;
 | MP3 | MPEG-1/2/2.5 Layer III，非 free-format | `write(bytes)`，增量分帧 |
 | AAC-ADTS | AAC-LC，8–96 kHz，mono/stereo，每帧一个 raw block | `write(bytes)`，增量分帧 |
 | 裸 AAC | 双字节 AAC-LC ASC，索引频率8–96 kHz，mono/stereo，1024样本 | `writePackets(packets)`，每包完整且≤8192字节 |
+| Ogg Opus | libogg + opusfile + libopus，48 kHz mono/stereo，单逻辑流，包含裁剪与gain | `OggOpusInput()` + `write` |
 | 裸 Opus | libopus 1.6.1，48 kHz mono/stereo 输出，完整2.5–120ms packets | `OpusPacketInput(channels: ...)` + `writePackets`，不含 Ogg/WebM |
 
 运行验证覆盖 PCM24k单声道/48k双声道，以及对应 MP3/AAC fixture。
@@ -114,7 +115,7 @@ print(capabilities.systemDecoders); // 相关系统 codec；不等于插件支�
 ```
 
 查询不创建播放器或激活音频会话。当前是输入路径级查询，不保证任意 profile/采样率可用。
-原始 Opus packets 已通过 bundled libopus 接入，`softwareDecoders` 会报告 opus；Ogg/WebM 尚未接入。
+原始 Opus packets 已通过 bundled libopus 接入，`softwareDecoders` 会报告 opus；Ogg Opus 已经 libogg/opusfile 接入，使用 `OggOpusInput()` + `write`；WebM 尚未接入。
 完整的平台、格式、限制来源与验证边界见 [格式支持矩阵](docs/FORMAT_SUPPORT.md)。
 
 ## 写入、线程和所有权

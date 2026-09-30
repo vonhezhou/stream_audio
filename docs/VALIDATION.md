@@ -695,3 +695,28 @@ M7仍未完成：Ogg/WebM解析、MP3/ADTS成熟解析／解码替换继续推�
 错误策略及复跑步骤见tool/m7/README.md，结果见ogg-push-probe.json。
 此轮未改插件生产代码，未进行设备构建，不重复播放回归。
 尚未验证Opus容器裁剪和跨页巨型packet，不能视为Ogg播放验收或整体内存有界证明。
+
+## 2026-09-30 — M7 第四轮：Ogg Opus 生产接入
+
+核心提交51432ce：固定libogg1.3.6/opusfile0.12与现有portable libopus1.6.1，
+有界ring、可取消reader与严格页校验；公共输入为OggOpusInput，详见决策0010。
+
+- 随包完整源码以ASan+UBSan编译：46组host用例通过，每组30轮取消，共1380轮。
+  覆盖1/17/511/8192切块、精确样本数、CRC/截断/拼接/空流、200KB跨页metadata、
+  超额metadata/audio packet拒绝；不是所有损坏输入或整体无泄漏证明。
+- Dart35项、静态分析通过。Android JVM15项通过，1项原benchmark默认跳过。
+- macOS27.0.1：Ogg5项通过，随后完整35项通过。
+- iOS27模拟器iPhone18 Pro Max：完整35项通过，测试后恢复关闭。
+- 两Apple平台mono/stereo均14400frames、300000µs；whole/single-byte/random切块hash一致，
+  mono1403094840/stereo2911305825；与host portable核心结果一致，不承诺任意流跨平台位精确。
+- Android16真机：首次构建因配置镜像缺少Flutter引擎制品失败；本次进程切官方源后debug构建通过。
+  安装被手机以INSTALL_FAILED_USER_RESTRICTED拒绝，已请求用户配合，**本轮Ogg播放仍待验收**。
+- 三平台Release构建通过（iOS --no-codesign，Android模板签名不是发布包）。
+  Android原生库未压缩尺寸：arm64-v8a 462384、armeabi-v7a 345112、x86_64 526720 bytes；
+  iOS Runner15.4MB、macOS应用40.7MB为整体产物，不是库增量。
+- CocoaPods、最低OS及真实iOS Ogg播放未验证；不以模拟器替代实机中断/路由验收。
+- Android CLI开关恢复false，未修改全局下载源。
+
+日志：build/validation/m7/ogg-{macos,all-macos,all-ios,all-android,all-android-retry,analyze,dart,jvm}.log；
+Release为ogg-{android,ios,macos}-release.log。归档ogg-stream-core.json、ogg-integration.json。
+M7仍进行中：MP3/ADTS手写分帧待替换，WebM未开放。

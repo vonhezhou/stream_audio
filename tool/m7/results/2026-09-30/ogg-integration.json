@@ -1,0 +1,108 @@
+{
+  "date": "2026-09-30",
+  "platforms": {
+    "macos": {
+      "integrationTestsPassed": 35,
+      "oggRecords": [
+        {
+          "name": "mono",
+          "chunk": 0,
+          "frames": 14400,
+          "hash": 1403094840
+        },
+        {
+          "name": "mono",
+          "chunk": 1,
+          "frames": 14400,
+          "hash": 1403094840
+        },
+        {
+          "name": "mono",
+          "chunk": -1,
+          "frames": 14400,
+          "hash": 1403094840
+        },
+        {
+          "name": "stereo",
+          "chunk": 0,
+          "frames": 14400,
+          "hash": 2911305825
+        },
+        {
+          "name": "stereo",
+          "chunk": 1,
+          "frames": 14400,
+          "hash": 2911305825
+        },
+        {
+          "name": "stereo",
+          "chunk": -1,
+          "frames": 14400,
+          "hash": 2911305825
+        }
+      ]
+    },
+    "ios": {
+      "integrationTestsPassed": 35,
+      "oggRecords": [
+        {
+          "name": "mono",
+          "chunk": 0,
+          "frames": 14400,
+          "hash": 1403094840
+        },
+        {
+          "name": "mono",
+          "chunk": 1,
+          "frames": 14400,
+          "hash": 1403094840
+        },
+        {
+          "name": "mono",
+          "chunk": -1,
+          "frames": 14400,
+          "hash": 1403094840
+        },
+        {
+          "name": "stereo",
+          "chunk": 0,
+          "frames": 14400,
+          "hash": 2911305825
+        },
+        {
+          "name": "stereo",
+          "chunk": 1,
+          "frames": 14400,
+          "hash": 2911305825
+        },
+        {
+          "name": "stereo",
+          "chunk": -1,
+          "frames": 14400,
+          "hash": 2911305825
+        }
+      ]
+    },
+    "android": {
+      "integration": "pending: INSTALL_FAILED_USER_RESTRICTED; awaiting physical install acceptance",
+      "debugBuild": "passed",
+      "releaseBuild": "passed"
+    }
+  },
+  "releaseBuilds": {
+    "android": "passed",
+    "ios": "passed --no-codesign",
+    "macos": "passed"
+  },
+  "androidUncompressedNativeLibraryBytes": {
+    "lib/arm64-v8a/libstream_audio_opus.so": 462384,
+    "lib/armeabi-v7a/libstream_audio_opus.so": 345112,
+    "lib/x86_64/libstream_audio_opus.so": 526720
+  },
+  "hostCore": "ogg-stream-core.json",
+  "limitations": [
+    "Android Ogg playback not yet verified",
+    "iOS simulator is not a physical-device test",
+    "minimum OS and CocoaPods not tested"
+  ]
+}

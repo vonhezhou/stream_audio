@@ -139,3 +139,11 @@ Android用户已配合安装成功，不再等待旧安装确认。
 后续libogg1.3.6宿主40组push探针已通过（tool/m7/ogg_probe.c及check_ogg_probe.py），
 未引入生产依赖。下一步完成Ogg Opus语义/内存边界方案，优先核查opusfile复用，
 随后继续MP3/ADTS成熟库替换；M7仍未完成，不提前转M8。
+
+M7 Ogg核心已提交51432ce；libogg/opusfile承担成熟拆包/裁剪，平台已接OggOpusInput。
+本轮host46组ASan/UBSan、1380轮取消通过；macOS/iOS模拟器完整各35项通过，
+Dart35/JVM15/静态分析与三平台Release通过。
+Android本轮APK构建通过但安装再次被INSTALL_FAILED_USER_RESTRICTED拒绝，已发异步配合问题；
+需在用户方便接受手机提示后重试当前Ogg完整回归，不要把上一轮裸Opus的30项当作本轮证据。
+本次Flutter官方源仅通过进程env指定；Android开关false、iOS模拟器关闭已恢复。
+接下来先完成Android验证，再继续MP3/ADTS成熟库替换。详见0010与VALIDATION第四轮。

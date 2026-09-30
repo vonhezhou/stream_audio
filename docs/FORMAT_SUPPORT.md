@@ -1,6 +1,6 @@
 # 格式支持与能力查询
 
-更新：2026-09-30，M7 第一轮。下表描述当前插件，不是操作系统所有音频能力的列表。
+更新：2026-09-30，M7 Ogg 接入轮。下表描述当前插件，不是操作系统所有音频能力的列表。
 Android 最低 API 24、iOS 15、macOS 12 是部署目标，不代表这些最低版本已经实机验收。
 
 ## 当前插件输入
@@ -14,12 +14,12 @@ Android 最低 API 24、iOS 15、macOS 12 是部署目标，不代表这些最�
 | AAC ADTS bytes | 已接入 | 已接入 | 已接入 | AAC-LC、8–96 kHz 索引频率、1/2 声道、每帧一个 raw block；分帧器／输出限制 |
 | AAC packets + ASC | 已接入 | 已接入 | 已接入 | 双字节 AAC-LC ASC、索引频率 8–96 kHz、1/2 声道、1024 样本；配置解析／decoder 适配限制；每包≤8192 bytes |
 | Opus packets | 已接入 libopus | 已接入 libopus | 已接入 libopus | 完整有序包、48 kHz 输出、1/2 声道；不含容器 pre-skip/尾部裁剪，验收见 VALIDATION |
-| Ogg Opus bytes | 未接入 | 未接入 | 未接入 | 另需增量 Ogg demux、Opus 初始化与时序／尾部处理 |
+| Ogg Opus bytes | 已接入 | 已接入 | 已接入 | libogg/opusfile/libopus；单逻辑流、mapping family 0、mono/stereo、48kHz；裁剪与gain；验收见 VALIDATION |
 | WebM Opus bytes | 未接入 | 未接入 | 未接入 | 另需 WebM demux，不能当作 Ogg 或裸 packets 输入 |
 
 MP3/ADTS 的输入可任意切块；AAC packets 必须保留 access unit 边界。
 `Mp3Input` 不表示支持 MP4/WebM 中的音轨，`AdtsInput` 不表示支持 .m4a/MP4 或任意 AAC profile。
-当前仍拒绝流内参数变化，不做 gapless encoder delay/padding 裁剪。
+MP3/AAC 当前仍拒绝流内参数变化，不做 gapless encoder delay/padding 裁剪。
 MP3 标签支持、损坏流、截断和 raw AAC 的详细契约见决策 0004、0005。
 
 ## 系统能力与验证范围
@@ -42,7 +42,7 @@ final capabilities = await StreamAudioPlayer.capabilities();
 if (capabilities.inputs.contains('mp3')) {
   // 可以选择插件已接入的 MP3 路径；音源还须满足上表的格式范围。
 }
-// OS 与软件解码器分开报告；Opus packets 已接入不代表支持 Ogg/WebM。
+// OS 与软件解码器分开报告；分别查询 opusPackets / oggOpus 输入。
 print(capabilities.systemDecoders);
 print(capabilities.softwareDecoders);
 ```
@@ -68,3 +68,16 @@ final result = await stream.done;
 ```
 
 限制与依赖来源见 [0009](decisions/0009-opus-packets.md)。
+
+Ogg Opus 使用方式：
+
+```dart
+final stream = await player.start(AudioStreamConfig(input: const OggOpusInput()));
+await for (final chunk in responseBytes) { await stream.write(chunk); }
+await stream.endInput();
+final result = await stream.done;
+```
+
+不接受WebM、链式/多路Ogg；metadata packet≤256KiB、audio packet≤65536bytes，
+这是插件资源预算而非codec限制。CRC错误、缺页、截断、EOS后额外内容明确失败。
+初始化、裁剪与有界缓冲方案见 [0010](decisions/0010-ogg-opus.md)。

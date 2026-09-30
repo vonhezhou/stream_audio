@@ -29,6 +29,10 @@ final class CompressedOutput: NativeOutput {
   private var ended = false
   private var paused: Bool
   private var timer: DispatchSourceTimer?
+  private var oggDecoder: OpaquePointer?
+  private var oggSamples = [Int16]()
+  private var oggPending: (Data, EncodedFormat)?
+  private var oggEnded = false
   private var opusDecoder: UnsafeMutableRawPointer?
   private var opusSamples = [Int16]()
   private var converter: AVAudioConverter?
@@ -58,11 +62,11 @@ final class CompressedOutput: NativeOutput {
     capacity = (limits["inputCapacityBytes"] as! NSNumber).intValue
     maxPackets = (limits["maxPacketsPerWrite"] as! NSNumber).intValue
     rawFormat = kind == "aacPackets" ? try! AacConfig.parse(((config["input"] as! [String: Any])["asc"] as? FlutterStandardTypedData)?.data) : kind == "opusPackets" ? EncodedFormat(rate: 48000, channels: ((config["input"] as! [String: Any])["channels"] as! NSNumber).intValue, samples: 0) : nil
-    parser = CompressedFramer(kind: kind, capacity: rawFormat != nil ? 1 : capacity)
+    parser = CompressedFramer(kind: kind, capacity: rawFormat != nil || kind == "oggOpus" ? 1 : capacity)
     paused = config["startPaused"] as? Bool ?? false
   }
   static func validate(_ config: [String: Any]) -> String? {
-    guard let kind = (config["input"] as? [String: Any])?["kind"] as? String, ["mp3", "adts", "aacPackets", "opusPackets"].contains(kind) else { return "unsupportedFormat" }
+    guard let kind = (config["input"] as? [String: Any])?["kind"] as? String, ["mp3", "adts", "aacPackets", "opusPackets", "oggOpus"].contains(kind) else { return "unsupportedFormat" }
     var raw: EncodedFormat?
     do { if kind == "aacPackets" { raw = try AacConfig.parse(((config["input"] as? [String: Any])?["asc"] as? FlutterStandardTypedData)?.data) } }
     catch let e as StreamFailure { return e.code } catch { return "invalidInput" }
@@ -81,6 +85,11 @@ final class CompressedOutput: NativeOutput {
   func open(_ result: @escaping FlutterResult) {
     result(nil)
     queue.async { [self] in
+      if kind == "oggOpus" {
+        oggDecoder = sa_ogg_create(Int32(capacity))
+        guard oggDecoder != nil else { fail("nativeFailure", "Cannot create Ogg decoder"); return }
+        oggSamples = [Int16](repeating: 0, count: 5760 * 2)
+      }
       snapshot(paused ? "paused" : "buffering")
       let timer = DispatchSource.makeTimerSource(queue: queue)
       timer.schedule(deadline: .now(), repeating: .milliseconds(5))
@@ -142,7 +151,15 @@ final class CompressedOutput: NativeOutput {
       if offset == batch.count { pendingPackets = nil; offset = 0; reply(result) }
     }
     guard let (bytes, result) = pending else { return }
-    offset += parser.append(bytes, offset: offset, limit: parser.capacity - parser.size - (packet?.bytes.count ?? 0))
+    if kind == "oggOpus" {
+      let accepted = bytes.withUnsafeBytes { buffer in
+        sa_ogg_feed(oggDecoder, buffer.bindMemory(to: UInt8.self).baseAddress?.advanced(by: offset), Int32(bytes.count - offset))
+      }
+      if accepted < 0 { fail(oggError(accepted), "Ogg input rejected"); return }
+      offset += Int(accepted)
+    } else {
+      offset += parser.append(bytes, offset: offset, limit: parser.capacity - parser.size - (packet?.bytes.count ?? 0))
+    }
     if offset == bytes.count { pending = nil; offset = 0; reply(result) }
   }
   private func safelyPump() {
@@ -159,6 +176,7 @@ final class CompressedOutput: NativeOutput {
   }
   private func pump() throws {
     if closed || transferring { return }
+    if kind == "oggOpus" { try pumpOgg(); return }
     if decoderEnded {
       if !eofForwarded { eofForwarded = true; DispatchQueue.main.async { [self] in pcm?.call("endInput", bytes: nil, result: completion {}) } }
       return
@@ -223,6 +241,37 @@ final class CompressedOutput: NativeOutput {
       transfer(data, frames: Int(output.frameLength))
     }
   }
+  private func oggError(_ status: Int32) -> String {
+    switch status {
+    case -3: return "unsupportedFormat"
+    case -4: return "inputTooLarge"
+    case -5: return "cancelled"
+    case -6: return "nativeFailure"
+    default: return "malformedInput"
+    }
+  }
+  private func pumpOgg() throws {
+    admit()
+    if closed { return }
+    if ended && pending == nil && !oggEnded { oggEnded = true; sa_ogg_end(oggDecoder) }
+    if let (data, format) = oggPending {
+      if !pcmOpening { try setup(format); return }
+      if !pcmReady { return }
+      oggPending = nil
+      transfer(data, frames: data.count / (format.channels * 2))
+      return
+    }
+    if eofForwarded { return }
+    var channels: Int32 = 0
+    let frames = oggSamples.withUnsafeMutableBufferPointer { sa_ogg_poll(oggDecoder, $0.baseAddress, &channels) }
+    if frames > 0 {
+      let data = oggSamples.withUnsafeBytes { Data($0.prefix(Int(frames * channels * 2))) }
+      oggPending = (data, EncodedFormat(rate: 48000, channels: Int(channels), samples: 0))
+    } else if frames == -1 {
+      if !pcmOpening { snapshot("completed"); shutdown() }
+      else { eofForwarded = true; DispatchQueue.main.async { [self] in pcm?.call("endInput", bytes: nil, result: completion {}) } }
+    } else if frames < 0 { throw StreamFailure(code: oggError(frames), message: "Invalid or unsupported Ogg Opus stream") }
+  }
   private func transfer(_ data: Data, frames: Int) {
     decodedFrames += Int64(frames)
     for byte in data { hash = (hash ^ UInt32(byte)) &* 16777619 }
@@ -240,7 +289,7 @@ final class CompressedOutput: NativeOutput {
       opusDecoder = sa_opus_create(Int32(f.channels))
       guard opusDecoder != nil else { throw StreamFailure(code: "nativeFailure", message: "Cannot create Opus decoder") }
       opusSamples = [Int16](repeating: 0, count: 5760 * f.channels)
-    } else {
+    } else if kind != "oggOpus" {
       var description = AudioStreamBasicDescription(mSampleRate: Double(f.rate), mFormatID: kind == "mp3" ? kAudioFormatMPEGLayer3 : kAudioFormatMPEG4AAC,
         mFormatFlags: kind == "mp3" ? 0 : 2, mBytesPerPacket: 0, mFramesPerPacket: UInt32(f.samples), mBytesPerFrame: 0,
         mChannelsPerFrame: UInt32(f.channels), mBitsPerChannel: 0, mReserved: 0)
@@ -292,6 +341,7 @@ final class CompressedOutput: NativeOutput {
   private func fail(_ code: String, _ message: String) { if closed { return }; snapshot("failed", code: code, message: message); shutdown() }
   private func shutdown() {
     guard !closed else { return }; closed = true
+    sa_ogg_destroy(oggDecoder); oggDecoder = nil; oggPending = nil; oggSamples.removeAll()
     sa_opus_destroy(opusDecoder); opusDecoder = nil; opusSamples.removeAll()
     timer?.cancel(); timer = nil; converter = nil; packet = nil; parser.clear()
     if let (_, result) = pending { reply(result, code: "cancelled", message: "Stream stopped") }; pending = nil

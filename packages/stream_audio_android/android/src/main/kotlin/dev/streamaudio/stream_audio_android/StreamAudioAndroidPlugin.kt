@@ -68,7 +68,7 @@ class StreamAudioAndroidPlugin : FlutterPlugin, MethodChannel.MethodCallHandler 
         if (generation < 1) { result.error("invalidInput", "Missing generation", null); return }
         if (call.method == "open") {
             val config = args["config"] as? Map<*, *>
-            val compressed = (config?.get("input") as? Map<*, *>)?.get("kind") in listOf("mp3", "adts", "aacPackets", "opusPackets")
+            val compressed = (config?.get("input") as? Map<*, *>)?.get("kind") in listOf("mp3", "adts", "aacPackets", "opusPackets", "oggOpus")
             val invalid = if (config == null) "invalidInput" else if (compressed) CompressedOutput.validate(config) else PcmOutput.validate(config)
             if (config == null || invalid != null) {
                 result.error(invalid ?: "invalidInput", "Unsupported or invalid stream config", null); return

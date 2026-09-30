@@ -47,6 +47,8 @@ Future<Map<dynamic, dynamic>> decode(
             ? OpusPacketInput(channels: opusChannels)
             : asc != null
             ? AacPacketInput(audioSpecificConfig: asc)
+            : kind == 'oggOpus'
+            ? const OggOpusInput()
             : kind == 'mp3'
             ? const Mp3Input()
             : const AdtsInput(),
@@ -130,7 +132,11 @@ void main() {
         try {
           final stream = await player.start(
             AudioStreamConfig(
-              input: kind == 'mp3' ? const Mp3Input() : const AdtsInput(),
+              input: kind == 'oggOpus'
+                  ? const OggOpusInput()
+                  : kind == 'mp3'
+                  ? const Mp3Input()
+                  : const AdtsInput(),
             ),
           );
           try {

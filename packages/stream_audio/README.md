@@ -11,3 +11,6 @@ Dart 层实现输入复制、单写入背压入口、取消与互斥终态。
 
 原始 Opus packets 已通过固定 libopus 接入：`OpusPacketInput(channels: 1/2)` + `writePackets`，输出48kHz。
 不接收Ogg/WebM，不做pre-skip/尾部裁剪；见[0009](../../docs/decisions/0009-opus-packets.md)。
+
+Ogg Opus 使用 `OggOpusInput()` + `write`，支持任意切块并处理pre-skip与尾部裁剪；
+单逻辑流、mono/stereo，资源边界见[0010](../../docs/decisions/0010-ogg-opus.md)。WebM尚未接入。
