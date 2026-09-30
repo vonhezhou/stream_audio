@@ -2,3 +2,7 @@
 -keepclasseswithmembernames,includedescriptorclasses class dev.streamaudio.stream_audio_android.NativeOpus {
     native <methods>;
 }
+
+-keepclasseswithmembernames,includedescriptorclasses class dev.streamaudio.stream_audio_android.NativeOgg {
+    native <methods>;
+}

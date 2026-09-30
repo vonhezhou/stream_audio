@@ -1,0 +1,3 @@
+# Preserve byte-identical upstream archives, including their whitespace.
+packages/stream_audio_android/android/src/main/cpp/ogg_vendor/** -whitespace
+packages/stream_audio_darwin/darwin/stream_audio_darwin/Sources/StreamAudioOpus/ogg_vendor/** -whitespace
