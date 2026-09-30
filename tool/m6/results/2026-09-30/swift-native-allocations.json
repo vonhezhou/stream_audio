@@ -1,0 +1,68 @@
+{
+  "baseline": "85bdcdf",
+  "optimized": "bb24727",
+  "compiler": "swiftc -O -g",
+  "workload": {
+    "fixture": "example/assets/audio/tone.aac",
+    "rounds": 10000,
+    "packets": 90000,
+    "checksum": 43900000
+  },
+  "method": "Instruments Allocations; identical finite process workload, including startup; ad-hoc signed benchmark with get-task-allow",
+  "before": {
+    "persistent-bytes": 111664,
+    "count-persistent": 950,
+    "total-bytes": 175335776,
+    "transient-bytes": 175224112,
+    "count-events": 541264,
+    "count-transient": 270157,
+    "count-total": 271107
+  },
+  "after": {
+    "persistent-bytes": 111664,
+    "count-persistent": 950,
+    "total-bytes": 147335776,
+    "transient-bytes": 147224112,
+    "count-events": 361264,
+    "count-transient": 180157,
+    "count-total": 181107
+  },
+  "categoryDeltasAfterMinusBefore": {
+    "Malloc 320 Bytes": {
+      "count-total": -20000,
+      "total-bytes": -6400000
+    },
+    "Malloc 384 Bytes": {
+      "count-total": -20000,
+      "total-bytes": -7680000
+    },
+    "Malloc 448 Bytes": {
+      "count-total": 30000,
+      "total-bytes": 13440000
+    },
+    "Malloc 640 Bytes": {
+      "count-total": 10000,
+      "total-bytes": 6400000
+    },
+    "_ContiguousArrayStorage<UInt8>": {
+      "count-total": -90000,
+      "total-bytes": -33760000
+    }
+  },
+  "limitations": [
+    "Host Swift allocation workload, not whole playback or iOS allocations",
+    "Statistics include freed allocations; exported Allocations List defaults to persistent allocations, so no transient allocation stack claim"
+  ],
+  "sha256": {
+    "baselineSource": "fc19cc457bfc893156b071b74d67d6b07ff41116207dfd437d0f3401ecc87049",
+    "optimizedSource": "b768de0df2b01ec38357238241857481e9b75f55e4af8206d3b46e1d17aa7df0",
+    "fixture": "5083ea10cac98278ca79cdc0285948f8aa93d574c9e4722761a45883f661ed92",
+    "harness": "354f75aeddb7ef043110c4916f5680a8f6f2f374560c5af894b6b414cd925dc2",
+    "baselineStatistics": "ace6f0f5288d8a5249519d729ee69c400b6e7d5fd005fa92636486458ebdf1fc",
+    "optimizedStatistics": "8e1eca433c9d5131c54cc8327a9029a88e54872c1f36a4aa23ad29a31b1d545a"
+  },
+  "host": {
+    "os": "27.0.1",
+    "architecture": "arm64"
+  }
+}

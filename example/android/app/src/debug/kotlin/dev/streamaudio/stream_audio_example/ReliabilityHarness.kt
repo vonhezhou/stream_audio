@@ -17,6 +17,7 @@ object ReliabilityHarness {
         MethodChannel(host.dartExecutor.binaryMessenger, "dev.streamaudio/example-reliability").setMethodCallHandler { call, result ->
             if (call.method == "resources") {
                 result.success(mapOf(
+                    "processCpuUs" to android.os.Process.getElapsedCpuTime() * 1000L,
                     "nativeAllocatedBytes" to android.os.Debug.getNativeHeapAllocatedSize(),
                     "workers" to Thread.getAllStackTraces().keys.count { it.isAlive && it.name.startsWith("stream-audio-") }
                 ))

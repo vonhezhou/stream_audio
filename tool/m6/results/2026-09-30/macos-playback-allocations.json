@@ -1,0 +1,240 @@
+{
+  "workload": "optimized macOS Profile ADTS 8192, 64 batches, 24.576 s audio",
+  "instrumented": true,
+  "totals": {
+    "All Heap & Anonymous VM": {
+      "persistent-bytes": 32246528,
+      "count-persistent": 73701,
+      "total-bytes": 322463696,
+      "transient-bytes": 290217168,
+      "count-events": 566739,
+      "count-transient": 247038,
+      "count-total": 320739
+    },
+    "All Heap Allocations": {
+      "persistent-bytes": 14109440,
+      "count-persistent": 73697,
+      "total-bytes": 33286096,
+      "transient-bytes": 19176656,
+      "count-events": 536151,
+      "count-transient": 231746,
+      "count-total": 305443
+    },
+    "All Anonymous VM": {
+      "persistent-bytes": 18137088,
+      "count-persistent": 4,
+      "total-bytes": 289177600,
+      "transient-bytes": 271040512,
+      "count-events": 30588,
+      "count-transient": 15292,
+      "count-total": 15296
+    }
+  },
+  "topCategoriesByTotalBytes": [
+    {
+      "category": "VM: Allocation 16.00 KiB",
+      "persistent-bytes": 0,
+      "count-persistent": 0,
+      "total-bytes": 250085376,
+      "transient-bytes": 250085376,
+      "count-events": 30528,
+      "count-transient": 15264,
+      "count-total": 15264
+    },
+    {
+      "category": "VM: IOSurface",
+      "persistent-bytes": 15368192,
+      "count-persistent": 1,
+      "total-bytes": 15368192,
+      "transient-bytes": 0,
+      "count-events": 1,
+      "count-transient": 0,
+      "count-total": 1
+    },
+    {
+      "category": "VM: Allocation 14.66 MiB",
+      "persistent-bytes": 0,
+      "count-persistent": 0,
+      "total-bytes": 15368192,
+      "transient-bytes": 15368192,
+      "count-events": 2,
+      "count-transient": 1,
+      "count-total": 1
+    },
+    {
+      "category": "VM: Stack",
+      "persistent-bytes": 2768896,
+      "count-persistent": 3,
+      "total-bytes": 5537792,
+      "transient-bytes": 2768896,
+      "count-events": 9,
+      "count-transient": 3,
+      "count-total": 6
+    },
+    {
+      "category": "Malloc 48 Bytes",
+      "persistent-bytes": 742464,
+      "count-persistent": 15468,
+      "total-bytes": 2686416,
+      "transient-bytes": 1943952,
+      "count-events": 96226,
+      "count-transient": 40499,
+      "count-total": 55967
+    },
+    {
+      "category": "Malloc 64 Bytes",
+      "persistent-bytes": 572672,
+      "count-persistent": 8948,
+      "total-bytes": 2658112,
+      "transient-bytes": 2085440,
+      "count-events": 74118,
+      "count-transient": 32585,
+      "count-total": 41533
+    },
+    {
+      "category": "Malloc 2.00 MiB",
+      "persistent-bytes": 2097152,
+      "count-persistent": 1,
+      "total-bytes": 2097152,
+      "transient-bytes": 0,
+      "count-events": 1,
+      "count-transient": 0,
+      "count-total": 1
+    },
+    {
+      "category": "Malloc 32 Bytes",
+      "persistent-bytes": 613376,
+      "count-persistent": 19168,
+      "total-bytes": 1828352,
+      "transient-bytes": 1214976,
+      "count-events": 95104,
+      "count-transient": 37968,
+      "count-total": 57136
+    },
+    {
+      "category": "VM: Allocation 96.00 KiB",
+      "persistent-bytes": 0,
+      "count-persistent": 0,
+      "total-bytes": 1572864,
+      "transient-bytes": 1572864,
+      "count-events": 32,
+      "count-transient": 16,
+      "count-total": 16
+    },
+    {
+      "category": "Malloc 2.00 KiB",
+      "persistent-bytes": 276480,
+      "count-persistent": 135,
+      "total-bytes": 1486848,
+      "transient-bytes": 1210368,
+      "count-events": 1317,
+      "count-transient": 591,
+      "count-total": 726
+    },
+    {
+      "category": "Malloc 1.75 KiB",
+      "persistent-bytes": 69888,
+      "count-persistent": 39,
+      "total-bytes": 1202432,
+      "transient-bytes": 1132544,
+      "count-events": 1303,
+      "count-transient": 632,
+      "count-total": 671
+    },
+    {
+      "category": "_ContiguousArrayStorage<FlutterRunLoop.Task>",
+      "persistent-bytes": 0,
+      "count-persistent": 0,
+      "total-bytes": 1081008,
+      "transient-bytes": 1081008,
+      "count-events": 33680,
+      "count-transient": 16840,
+      "count-total": 16840
+    },
+    {
+      "category": "VM: Allocation 512.00 KiB",
+      "persistent-bytes": 0,
+      "count-persistent": 0,
+      "total-bytes": 1048576,
+      "transient-bytes": 1048576,
+      "count-events": 4,
+      "count-transient": 2,
+      "count-total": 2
+    },
+    {
+      "category": "Malloc 4.00 KiB",
+      "persistent-bytes": 561152,
+      "count-persistent": 137,
+      "total-bytes": 1007616,
+      "transient-bytes": 446464,
+      "count-events": 351,
+      "count-transient": 109,
+      "count-total": 246
+    },
+    {
+      "category": "_DictionaryStorage<String, Any>",
+      "persistent-bytes": 0,
+      "count-persistent": 0,
+      "total-bytes": 878144,
+      "transient-bytes": 878144,
+      "count-events": 3202,
+      "count-transient": 1601,
+      "count-total": 1601
+    },
+    {
+      "category": "Malloc 80 Bytes",
+      "persistent-bytes": 235440,
+      "count-persistent": 2943,
+      "total-bytes": 825280,
+      "transient-bytes": 589840,
+      "count-events": 17449,
+      "count-transient": 7373,
+      "count-total": 10316
+    },
+    {
+      "category": "Malloc 128 Bytes",
+      "persistent-bytes": 288768,
+      "count-persistent": 2256,
+      "total-bytes": 824064,
+      "transient-bytes": 535296,
+      "count-events": 10589,
+      "count-transient": 4182,
+      "count-total": 6438
+    },
+    {
+      "category": "Malloc 320 Bytes",
+      "persistent-bytes": 211200,
+      "count-persistent": 660,
+      "total-bytes": 808960,
+      "transient-bytes": 597760,
+      "count-events": 4396,
+      "count-transient": 1868,
+      "count-total": 2528
+    },
+    {
+      "category": "UnknownObjectType",
+      "persistent-bytes": 0,
+      "count-persistent": 0,
+      "total-bytes": 708176,
+      "transient-bytes": 708176,
+      "count-events": 37216,
+      "count-transient": 18608,
+      "count-total": 18608
+    },
+    {
+      "category": "Malloc 160 Bytes",
+      "persistent-bytes": 169600,
+      "count-persistent": 1060,
+      "total-bytes": 638240,
+      "transient-bytes": 468640,
+      "count-events": 6918,
+      "count-transient": 2929,
+      "count-total": 3989
+    }
+  ],
+  "limitations": [
+    "Single optimized playback capture; not a before/after reduction estimate",
+    "Includes Flutter, codec, output and measurement tooling",
+    "Native malloc/VM statistics do not count individual Dart managed object allocations"
+  ]
+}

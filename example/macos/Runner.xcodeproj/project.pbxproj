@@ -494,6 +494,7 @@
 					"@executable_path/../Frameworks",
 				);
 				PROVISIONING_PROFILE_SPECIFIER = "";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) PERF_HARNESS";
 				SWIFT_VERSION = 5.0;
 			};
 			name = Profile;

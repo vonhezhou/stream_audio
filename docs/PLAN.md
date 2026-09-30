@@ -119,21 +119,55 @@ M4 Android 曾出现一次完成超时，额外重复未复现；M5 优先追踪
 死锁、重复完成。真机未验证必须明确，不能用模拟器结果代替。
 不自动发布 pub.dev；许可证、包名、维护者与发布身份另行确定。
 
-## M6 — 基于测量的性能优化
+## M6 — 基于测量的性能优化（阶段收尾）
 
 - [x] Swift / 宿主 JVM 分帧微基准：固定 M5 基线、相同 fixture/切块、前后吞吐与结果核对。
 - [x] 两平台 ring 批量复制，Swift 移除 packet 临时数组；单字节路径与所有权保持。
 - [x] 新增74组环绕/CRC/输入限额/保留 packet 测试及回归，记录见 VALIDATION。
-- [ ] 端到端调用、分配、CPU、首播/写入尾延迟、欠载基线；Android ART / iOS 性能对照。
+- [x] 公共API Profile测试与macOS前后对照，记录调用次数、CPU、状态事件延迟、写入分位耗时和buffering转换。
+- [x] Android真机Profile前后各8组通过，与macOS对照一起归档（共32组）。
+- [x] Swift Instruments真实分配前后对照、macOS实际播放CPU/分配采样归因；没有证据宣称整体CPU收益。
+- [x] iOS真机Profile前后各8组通过；三平台合计48组，未证实整体CPU收益。
+- [ ] 更多格式和平台分配归因覆盖（本轮真实分配对照为Swift/macOS）。
 - [ ] 根据端到端热点决定是否进一步优化传输或批处理，并完成对应平台压力验收。
 
 本轮决策：[0007](decisions/0007-framer-performance.md)；复跑：[tool/m6](../tool/m6/README.md)。
-微基准吞吐不等于播放器整体 CPU/功耗收益，M6 尚未标记完成。
+微基准吞吐不等于播放器整体 CPU/功耗收益。用户于2026-09-30确认按现有成果收尾，
+剩余性能覆盖与进一步优化延后，不作为功能开发前置条件；不宣称原计划所有覆盖均已完成。
 
 - 先记录基线：复制次数、分配、跨语言调用、CPU、延迟、欠载。
 - 根据热点选择直接互操作、批处理、buffer pool、ring buffer、lease。
 - 新旧通道共用公共 API 与契约测试，逐项比较吞吐量和尾延迟。
 - 压力下验证所有权、环绕、回收和 dispose，不以吞吐量换数据正确性。
+
+## 功能完成后 — MP3 解析／解码方案优化（待评估）
+
+执行顺序（用户于2026-09-30确认）：先完成整体功能开发，再评估本项。
+本项不阻塞当前功能开发，不作为当前M6性能测量的前置条件；暂不替换生产实现。
+性质是兼容性与可维护性优化，目标是减少自写格式逻辑；不以吞吐提升作为主要验收标准。
+
+背景：用户曾在MiMo TTS排查中遇到疑似MP3扩展格式，担心手写分帧遗漏变体。
+旧tts_flow仓库保留Dart MP3帧头解析、约200ms断供后不恢复的记录，以及采样率/声道变化诊断。
+尚未找到能确认该扩展格式的原始MP3样本；不能把它认定为MPEG-2.5、free-format，
+也不能将格式兼容性问题与断供恢复问题直接归为同一根因。
+
+- [ ] 找回或重新采集MiMo MP3样本及chunk到达时序，确认格式与问题触发条件；样本不含凭据。
+- [ ] 优先验证libmpg123的feed模式：将MP3解析和连续解码交给成熟库，PCM接入现有原生输出。
+  同时评估原生构建/包体、许可证、CPU、首播延迟与内部缓冲边界；目前仅为候选，未选型。
+- [ ] 对照平台方案：Apple AudioFileStream + AVAudioConverter；Android Media3 Mp3Extractor + MediaCodec。
+  核查持续输入、格式覆盖与适配成本；成熟解析器也有支持边界，不能默认覆盖所有扩展。
+  minimp3作为轻量备选，重点核查同步所需数据量、短流/EOF与低延迟行为。
+- [ ] 用真实样本和已知变体比较完整输入、单字节/随机切块、200ms/1秒/更长断供后的续播。
+  补充流内参数变化、截断、损坏、尾音完整性、stop/restart/dispose及多实例回归。
+- [ ] 核对错误语义与现有契约：暂时缺数据不等于EOF；明确库的跳过损坏/重同步行为，
+  不静默放宽当前错误保证；输入、解码输出和库内部缓存均需有界，PCM不回传Dart。
+- [ ] 根据兼容性、维护成本与实测结果决定替换范围，再更新支持矩阵和决策记录。
+  AAC/PCM路径是否调整另行依据证据决定，不因MP3选型自动扩大范围。
+
+参考：[libmpg123 feed API](https://www.mpg123.de/api/group__mpg123__input.shtml)、
+[AudioFileStream](https://developer.apple.com/documentation/audiotoolbox/audio-file-stream-services)、
+[Media3 Mp3Extractor](https://developer.android.com/reference/androidx/media3/extractor/mp3/Mp3Extractor)、
+[minimp3](https://github.com/lieff/minimp3)。实施时复核固定版本源码、许可证与实际支持范围。
 
 ## 后续平台
 

@@ -2,7 +2,7 @@
 
 日期：2026-09-30。M0–M2 完成；M1 提交 `a05b7d8`，M2 提交 `91dfad2`。
 M3 MP3 / AAC-ADTS 已完成当前验收，三平台各 18 项集成测试通过。
-M3 已提交 `1fa3701`；M4 已提交 `c4ceae7`；M5 已提交 `85bdcdf`；M6 已开始，未配置远端。
+M3 已提交 `1fa3701`；M4 已提交 `c4ceae7`；M5 已提交 `85bdcdf`；M6 已阶段收尾，未配置远端。
 
 ## 已实现
 
@@ -67,18 +67,23 @@ M3 已提交 `1fa3701`；M4 已提交 `c4ceae7`；M5 已提交 `85bdcdf`；M6 �
 - 内存驱动默认关闭Timeline，保留显式对照开关；更新驱动已接入当前测试并正常收取通过结果。
   静态分析/格式通过，未改插件生产代码；真实耳机支持/验收按用户要求放到最后。
 
-## M6 本轮进度
+## M6 阶段收尾
 
-- 建立 Swift / 宿主 JVM 的 MP3/ADTS 分帧器基线与可复跑对照工具。
+- 分帧优化与微基准已提交 `bb24727`；建立 Swift / 宿主 JVM 的 MP3/ADTS 可复跑对照工具。
 - 两平台逐字节 ring 复制改为最多两段连续复制；Swift 去掉 packet 临时 map 数组。
 - 保留单字节快速路径、输入与 packet 的独立所有权、有界容量和公共 API。
 - 新增74组 CRC/小容量反复环绕与保留 packet 校验；性能与回归结果见 VALIDATION。
-- 这轮是分帧微基准，M6 尚未完成实际播放 CPU、分配、首播/写入尾延迟和欠载基线。
+- 新增公共API Profile基线：macOS、Android前后各8组全部通过（共32组），Android各组dispose后worker为0。
+- 已记录write次数/p50/p95/p99、playing事件延迟、进程CPU、堆/RSS和buffering转换；不将状态事件当声学延迟。
+- VM累计分配字段实际为current别名，已修正为只保留堆快照；已补Swift真实分配与macOS播放CPU归因，更多格式与其他平台分配仍待补充。
+
+- Instruments确认Swift 90,000包减少90,000次、净28MB分配；macOS实际播放分帧约0.1%采样权重，不宣称整体CPU收益。
+- iOS 27.0.1 / iPhone 12 Profile前后各8组通过；三平台共48组完整对照，缓冲≤500ms且播放后buffering转换为0。
 
 ## 边界
 
 - Flutter 3.47.5 / Dart 3.13.4；Xcode 27.0 / Swift 6.4；Android API 24 / compile 36。
-- Apple 验证 SPM；CocoaPods、iOS 真机、最低 OS 设备未测。
+- Apple 验证 SPM；iOS真机已完成本轮Profile性能对照，完整集成/真实中断验收仍未完成；CocoaPods、最低 OS 设备未测。
 - 不裁剪 encoder delay/padding；跨平台解码 hash 不同，不承诺位精确互换。
 - 无完整 bitstream 完整性/CRC 检查；系统 codec 可能隐藏压缩 payload 损坏。
 - audioSessionPolicy 为 external；宿主管理焦点。M5已接入输出失效处理，真实路由仍待验收。
@@ -89,9 +94,11 @@ M3 已提交 `1fa3701`；M4 已提交 `c4ceae7`；M5 已提交 `85bdcdf`；M6 �
 
 ## 下一步
 
-1. M5 已提交 `85bdcdf`；M6 第一轮分帧优化与测量记录待提交。
-2. 继续 M6 端到端 Profile 基线，基于实际热点决定批处理/传输优化；保留偶发完成超时追踪。
+1. M6 第一轮优化已提交 `bb24727`；本次归档公共API测量工具与记录，按用户安排阶段收尾。
+2. 优先推进功能开发；更多格式、其他平台分配覆盖及进一步性能优化延后，保留偶发完成超时追踪。
 3. 真实耳机留到最后；真实 iOS 中断、最低 OS 等硬件覆盖边界继续留档。
+4. 用户确认MP3解析／解码替代方案在整体功能开发完成后评估，属于兼容性与可维护性优化。
+   先保留现有实现；MiMo疑似扩展格式尚待原始样本确认，候选与验收清单见PLAN对应章节。
 
 记录：[VALIDATION](VALIDATION.md)、[PLAN](PLAN.md)、
 [PCM 边界](decisions/0003-pcm-output.md)、[压缩流边界](decisions/0004-compressed-streams.md)、[裸 AAC 边界](decisions/0005-aac-packets.md)。

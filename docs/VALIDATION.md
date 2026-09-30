@@ -498,3 +498,135 @@ Swift对照与最终JVM对照在其它构建/测试结束后运行；完整数�
 `jvm-tests.log`、`jvm-before.log`、`jvm-after.log`、`swift-asan.log`、`macos-integration.log`。
 本轮M6完成的是原生分帧微基准与局部优化；端到端调用/分配/CPU/首播和写入尾延迟、
 欠载、Android ART与iOS设备性能对照仍待完成，不能标记整个M6完成。
+
+
+## M6 第二轮：公共 API Profile 前后对照（2026-09-30）
+
+第一轮分帧优化已按用户要求提交为 `bb24727`。
+本轮新增公共API测量测试、驱动、示例CPU探针和报告工具；生产插件逻辑未再修改。
+基线在独立临时M5 `85bdcdf`副本构建，只覆盖相同测试/驱动及示例诊断文件，不回退当前工作区。
+macOS与Android各运行旧版/新版×2轮×4种供数方式，共32组；每组32批、12.288秒音频。
+每个进程先关闭Timeline再预热4批，第二轮反转用例顺序；不并行运行播放器或构建。
+Android为23117RK66C / Android 16，Flutter Profile AOT；macOS为arm64 / macOS 27.0.1。
+
+### 结果
+
+- 32组全部通过：每组位置精确12288000µs、最大decoded缓冲≤500ms，未观察到首个playing后、EOF前的buffering转换。
+- Android 16组每组dispose后worker都为0；短时RSS/native heap边界数据不构成小时级无泄漏证明。
+- macOS新版首次playing状态事件19.12–21.90ms；Android新版97.62–160.59ms。
+  起点为首次write前，终点为Dart收到状态事件，不是声学输出延迟。
+- write Future时间含背压：每批9包/整fixture只有32个样本，p99为本次样本最大值，不能当作稳定长尾估计。
+  同一数据每批拆17字节则有5440次write，数据输入完后仍需约1.6–1.8秒drain，不能省略等待done。
+
+| Android输入 | 每组write次数 | 旧版进程CPU % | 新版进程CPU % | 新版write p99 ms |
+| --- | ---: | ---: | ---: | ---: |
+| ADTS 17字节 | 5440 | 45.67–62.96 | 46.42–63.94 | 42.16–53.69 |
+| ADTS整fixture（2882字节） | 32 | 30.71–30.87 | 30.18–30.93 | 469.47–471.26 |
+| AAC每次1包 | 288 | 33.31–34.32 | 33.91–34.11 | 143.10–152.19 |
+| AAC每次9包 | 32 | 30.99–31.45 | 31.08–31.34 | 456.77–472.33 |
+
+100%代表一个核，包含Flutter、测试仪器、codec/output等整个进程，不是插件专属CPU。
+macOS新版CPU波动更明显：ADTS小块11.98–18.79%、整fixture5.82–13.81%；
+未改动的AAC packet控制组同样波动，故不宣称微基准提速转换成整体CPU同比收益。
+设备调频、运行顺序等因素未受控；只有两轮，不作为正式性能保证。
+
+### 分配数据口径修正
+
+最初macOS驱动把VM `accumulatedSize/instancesAccumulated`求和当作累计分配。
+检查发现它们与current字段逐项相同；上游当前
+[ClassTable::AllocationProfilePrintJSON](https://github.com/dart-lang/sdk/blob/main/runtime/vm/class_table.cc)
+也从同一堆遍历计数填入两组字段。当前SDK revision对应源码未取得，因此以本次实测限制结论。
+修正驱动只保留current堆快照，显式`allocationCountsAvailable: false`，不把活跃堆差或别名当累计分配。
+旧macOS原始JSON保留在build；提交的结果由`performance_report.normalized()`删除错误解释，
+保留时间/CPU/当前堆原始值，并写明规范化说明。Android两版使用修正后的驱动。
+后续仍需真正的分配采样/归因，而非重复读取这些计数。
+
+### 工具与验证
+
+- [运行说明](../tool/m6/README.md)、`performance_test.dart`、`performance_driver.dart`与`performance_report.py`。
+- 四份完整结果位于[测量目录](../tool/m6/results/2026-09-30/)，文件名`{macos,android}-performance-{before,after}.json`。
+- 静态分析通过。macOS Release构建通过，二进制检查Profile含CPU诊断通道、Release不含。
+  Android Profile两版实际构建/安装/运行通过；本轮未重跑Android Release或iOS构建/测试。
+- Android首次安装三次被手机拒绝；用户确认允许后重试通过，未修改手机安全设置。
+  每次测试用退出trap恢复Flutter enable-android=false；结束时已确认恢复。
+- 本地日志`build/validation/m6/`：`macos-performance.log`、`macos-performance-before.log`、
+  `android-performance.log`（首次安装失败）、`android-performance-retry.log`、
+  `android-performance-before.log`、`performance-analyze.log`、`macos-performance-release.log`。
+
+M6仍有实际分配/CPU热点归因、更多输入格式和iOS设备性能覆盖未完成；不引入未经热点证据支持的传输替换。
+真实耳机验收继续留到最后。本轮继续测量的改动与数据尚未提交。
+
+## M6 原生分配与播放 CPU 归因（2026-09-30）
+
+以 Instruments Allocations 对同一 Swift `-O -g` 有限工作量比较 M5 `85bdcdf` 和
+M6 `bb24727`：tone.aac 整块输入，10,000轮，双方均输出90,000包、checksum43,900,000。
+测试程序以本机临时开发调试 entitlement 签名，采集包含启动和退出；不修改系统安全设置。
+
+| 原生堆统计 | M5 | M6 | 减少 |
+| --- | ---: | ---: | ---: |
+| 累计分配次数 | 271,107 | 181,107 | 90,000 |
+| 累计分配字节 | 175,335,776 | 147,335,776 | 28,000,000 |
+| 结束时存活字节 | 111,664 | 111,664 | 0 |
+
+`_ContiguousArrayStorage<UInt8>`减少90,000次/33,760,000字节，与移除每包map临时数组一致；
+Malloc尺寸桶变化抵消5,760,000字节，因此净减少28,000,000字节，不能表述为零复制。
+这是分析器统计，区别于之前VM current堆快照；也不是端到端或iOS的分配下降比例。
+默认导出的Allocations List仅包含存活对象，不能据此声称拿到了已释放临时数组的调用栈。
+完整累计类别统计与差值归档于`tool/m6/results/2026-09-30/swift-native-allocations.json`。
+
+另外从公共API实际播放采集macOS Time Profiler：ADTS整fixture输入64批，24.576秒音频，
+Timeline关闭，采集器就绪后才放行测量。1,974个样本、1,974ms权重，其中5ms没有调用栈。
+分帧函数2ms（0.101%）；audio system inclusive约57.95%，Flutter inclusive约21.53%，
+plugin inclusive约9.17%，Dart Profiler线程约4.00%。这些类别包含子调用且彼此重叠，
+不能相加，plugin inclusive也不等于插件自身耗时。归档`macos-cpu-attribution.json`。
+这一负载下分帧占比很小，与前后端到端CPU范围重合相符；仍无证据给出整体CPU收益比例。
+此采样只有优化后版本，不是受控的CPU前后差值估计。
+
+同一24.576秒实际播放另外采集Allocations+Time Profiler：累计原生堆305,443次、
+33,286,096字节，结束时存活14,109,440字节；包含引擎、codec、输出和测量工具。
+保存类别统计`macos-playback-allocations.json`。没有前后配对，不能用于归因净收益；
+原生malloc/VM统计也不等于Dart逐对象分配次数。两次instrumented测试都精确完成、
+缓冲≤500ms且播放后buffering转换为0；CPU/延迟数据单独归档为`mac-*-large.json`，
+报告工具拒绝把instrumented数据混入普通性能对照。
+
+iOS：iPhone 12 / iOS 27.0.1 的签名Profile构建、安装与普通启动已成功；
+Flutter/Xcode自动启动回执异常后改用devicectl，性能模式再次启动时设备返回Locked。
+此处是初次尝试记录；后续已通过USB鉴权服务接通驱动，完整结果见下。
+
+新增驱动静态分析通过；iOS Release未签名构建通过，产物不含性能诊断通道字符串。
+第一次已接通的iOS测量完成7组后VM断连，随后设备返回Locked；该轮单独标记incomplete
+归档于ios-interrupted-run.json，不纳入前后对照。测试宿主现仅在测量期间临时保持亮屏，
+通过tearDown恢复原有idle timer状态；随后完整重跑通过。
+
+### iOS 真机完整性能对照
+
+iPhone 12 / iOS 27.0.1，签名Profile包，AVAudioSession由测试宿主准备。
+关闭Timeline后预热；每版8组（4种负载×2轮反向顺序），每组12.288秒，共16组全通过。
+顺序为完整优化版、完整M5基线；基线位于独立M5归档，核对源码hash与SPM解析路径。
+两版使用完全相同测试宿主与临时亮屏保护；不是随机交叉、多设备或功耗试验。
+全部精确完成、缓冲≤500ms、播放后buffering转换为0。CPU为进程占一个核的百分比。
+
+M5
+
+| Input / chunk | Calls per case | Process CPU % (one core) | Write p99 ms | First playing event ms | Buffering transitions |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| adts / 17 | 5440 | 31.25–31.54 | 56.88–59.30 | 57.27–66.58 | 0 |
+| adts / 8192 | 32 | 16.24–17.10 | 415.41–417.70 | 55.80–58.33 | 0 |
+| aacPackets / 1 | 288 | 17.97–17.97 | 129.54–131.41 | 39.44–50.19 | 0 |
+| aacPackets / 9 | 32 | 16.64–16.73 | 417.81–429.68 | 49.13–54.10 | 0 |
+
+M6
+
+| Input / chunk | Calls per case | Process CPU % (one core) | Write p99 ms | First playing event ms | Buffering transitions |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| adts / 17 | 5440 | 31.27–31.36 | 58.77–73.47 | 59.17–68.38 | 0 |
+| adts / 8192 | 32 | 16.27–16.59 | 417.56–418.03 | 49.06–55.97 | 0 |
+| aacPackets / 1 | 288 | 17.63–17.93 | 129.56–149.93 | 51.93–57.44 | 0 |
+| aacPackets / 9 | 32 | 16.34–16.37 | 416.71–417.73 | 51.19–56.83 | 0 |
+
+ADTS小块/整块CPU范围均重合，raw AAC控制组也有变化；本轮不能证明分帧优化带来整体CPU收益。
+写入p99包含背压，不能当成单次平台消息延迟，也不承诺尾延迟改善。
+最终三平台未instrumented前后对照合计48组全部通过；macOS另有2组归因采样通过。
+iOS完整Profile签名构建与最终Release未签名构建均通过；Release二进制不含新增诊断通道，
+Profile包含。Dart静态分析、报告校验及diff检查通过。本轮没有改变插件生产源码。
+真机测试结束后已终止测试进程、关闭USB转发，并重新安装优化版Profile包；没有保留M5基线安装。

@@ -1,0 +1,245 @@
+{
+  "status": "incomplete",
+  "reason": "VM service disconnected during eighth case; device later returned Locked",
+  "excludedFromComparison": true,
+  "completedCases": [
+    {
+      "kind": "adts",
+      "chunk": 17,
+      "round": 0,
+      "batches": 32,
+      "audioUs": 12288000,
+      "inputBytes": 92224,
+      "writeCalls": 5440,
+      "writeLatency": {
+        "count": 5440,
+        "p50Us": 331,
+        "p95Us": 635,
+        "p99Us": 72630,
+        "maxUs": 108154,
+        "totalUs": 10789719
+      },
+      "createOpenUs": 868,
+      "firstPlayingEventUs": 63427,
+      "eofDrainUs": 1634595,
+      "playbackWallUs": 12431894,
+      "wallIncludingDisposeUs": 12483849,
+      "processCpuUs": 3973332,
+      "processCpuPercentOfOneCore": 31.827780038031538,
+      "bufferingTransitionsAfterPlaying": 0,
+      "maxBufferedUs": 500000,
+      "rssBefore": 69353472,
+      "rssAfter": 71106560,
+      "resourcesBefore": {
+        "processCpuUs": 832319
+      },
+      "resourcesAfter": {
+        "processCpuUs": 4805651
+      }
+    },
+    {
+      "kind": "adts",
+      "chunk": 8192,
+      "round": 0,
+      "batches": 32,
+      "audioUs": 12288000,
+      "inputBytes": 92224,
+      "writeCalls": 32,
+      "writeLatency": {
+        "count": 32,
+        "p50Us": 384462,
+        "p95Us": 405534,
+        "p99Us": 415702,
+        "maxUs": 415702,
+        "totalUs": 10825049
+      },
+      "createOpenUs": 877,
+      "firstPlayingEventUs": 58204,
+      "eofDrainUs": 1600910,
+      "playbackWallUs": 12426926,
+      "wallIncludingDisposeUs": 12478817,
+      "processCpuUs": 2124447,
+      "processCpuPercentOfOneCore": 17.02442627374053,
+      "bufferingTransitionsAfterPlaying": 0,
+      "maxBufferedUs": 500000,
+      "rssBefore": 74760192,
+      "rssAfter": 76562432,
+      "resourcesBefore": {
+        "processCpuUs": 4869599
+      },
+      "resourcesAfter": {
+        "processCpuUs": 6994046
+      }
+    },
+    {
+      "kind": "aacPackets",
+      "chunk": 1,
+      "round": 0,
+      "batches": 32,
+      "audioUs": 12288000,
+      "inputBytes": 90208,
+      "writeCalls": 288,
+      "writeLatency": {
+        "count": 288,
+        "p50Us": 705,
+        "p95Us": 128679,
+        "p99Us": 131386,
+        "maxUs": 160412,
+        "totalUs": 10825956
+      },
+      "createOpenUs": 613,
+      "firstPlayingEventUs": 60633,
+      "eofDrainUs": 1600602,
+      "playbackWallUs": 12427690,
+      "wallIncludingDisposeUs": 12481281,
+      "processCpuUs": 2193595,
+      "processCpuPercentOfOneCore": 17.575079032352527,
+      "bufferingTransitionsAfterPlaying": 0,
+      "maxBufferedUs": 500000,
+      "rssBefore": 79298560,
+      "rssAfter": 78512128,
+      "resourcesBefore": {
+        "processCpuUs": 7050285
+      },
+      "resourcesAfter": {
+        "processCpuUs": 9243880
+      }
+    },
+    {
+      "kind": "aacPackets",
+      "chunk": 9,
+      "round": 0,
+      "batches": 32,
+      "audioUs": 12288000,
+      "inputBytes": 90208,
+      "writeCalls": 32,
+      "writeLatency": {
+        "count": 32,
+        "p50Us": 384664,
+        "p95Us": 405093,
+        "p99Us": 416629,
+        "maxUs": 416629,
+        "totalUs": 10810921
+      },
+      "createOpenUs": 848,
+      "firstPlayingEventUs": 42415,
+      "eofDrainUs": 1600029,
+      "playbackWallUs": 12411903,
+      "wallIncludingDisposeUs": 12462551,
+      "processCpuUs": 2103453,
+      "processCpuPercentOfOneCore": 16.878189706104312,
+      "bufferingTransitionsAfterPlaying": 0,
+      "maxBufferedUs": 500000,
+      "rssBefore": 79544320,
+      "rssAfter": 79560704,
+      "resourcesBefore": {
+        "processCpuUs": 9302091
+      },
+      "resourcesAfter": {
+        "processCpuUs": 11405544
+      }
+    },
+    {
+      "kind": "aacPackets",
+      "chunk": 9,
+      "round": 1,
+      "batches": 32,
+      "audioUs": 12288000,
+      "inputBytes": 90208,
+      "writeCalls": 32,
+      "writeLatency": {
+        "count": 32,
+        "p50Us": 384678,
+        "p95Us": 385181,
+        "p99Us": 416518,
+        "maxUs": 416518,
+        "totalUs": 10825815
+      },
+      "createOpenUs": 839,
+      "firstPlayingEventUs": 57511,
+      "eofDrainUs": 1599753,
+      "playbackWallUs": 12426504,
+      "wallIncludingDisposeUs": 12477789,
+      "processCpuUs": 2104301,
+      "processCpuPercentOfOneCore": 16.864373968817713,
+      "bufferingTransitionsAfterPlaying": 0,
+      "maxBufferedUs": 500000,
+      "rssBefore": 79708160,
+      "rssAfter": 79708160,
+      "resourcesBefore": {
+        "processCpuUs": 11463198
+      },
+      "resourcesAfter": {
+        "processCpuUs": 13567499
+      }
+    },
+    {
+      "kind": "aacPackets",
+      "chunk": 1,
+      "round": 1,
+      "batches": 32,
+      "audioUs": 12288000,
+      "inputBytes": 90208,
+      "writeCalls": 288,
+      "writeLatency": {
+        "count": 288,
+        "p50Us": 725,
+        "p95Us": 126998,
+        "p99Us": 129456,
+        "maxUs": 159585,
+        "totalUs": 10820996
+      },
+      "createOpenUs": 626,
+      "firstPlayingEventUs": 53878,
+      "eofDrainUs": 1599377,
+      "playbackWallUs": 12421601,
+      "wallIncludingDisposeUs": 12474080,
+      "processCpuUs": 2247298,
+      "processCpuPercentOfOneCore": 18.015741441453,
+      "bufferingTransitionsAfterPlaying": 0,
+      "maxBufferedUs": 500000,
+      "rssBefore": 79757312,
+      "rssAfter": 80642048,
+      "resourcesBefore": {
+        "processCpuUs": 13627911
+      },
+      "resourcesAfter": {
+        "processCpuUs": 15875209
+      }
+    },
+    {
+      "kind": "adts",
+      "chunk": 8192,
+      "round": 1,
+      "batches": 32,
+      "audioUs": 12288000,
+      "inputBytes": 92224,
+      "writeCalls": 32,
+      "writeLatency": {
+        "count": 32,
+        "p50Us": 384376,
+        "p95Us": 409553,
+        "p99Us": 416892,
+        "maxUs": 416892,
+        "totalUs": 10814408
+      },
+      "createOpenUs": 456,
+      "firstPlayingEventUs": 47397,
+      "eofDrainUs": 1601571,
+      "playbackWallUs": 12416543,
+      "wallIncludingDisposeUs": 12467515,
+      "processCpuUs": 2130632,
+      "processCpuPercentOfOneCore": 17.089468109723548,
+      "bufferingTransitionsAfterPlaying": 0,
+      "maxBufferedUs": 500000,
+      "rssBefore": 80740352,
+      "rssAfter": 80560128,
+      "resourcesBefore": {
+        "processCpuUs": 15928199
+      },
+      "resourcesAfter": {
+        "processCpuUs": 18058831
+      }
+    }
+  ]
+}

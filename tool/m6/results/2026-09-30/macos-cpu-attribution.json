@@ -1,0 +1,417 @@
+{
+  "source": "time-profile.xml",
+  "samples": 1974,
+  "sampledWeightMs": 1974.0,
+  "missingStackWeightMs": 5.0,
+  "groupsAreInclusiveAndOverlap": true,
+  "groups": [
+    {
+      "name": "audio_system_inclusive",
+      "weightMs": 1144.0,
+      "percent": 57.95339412360689
+    },
+    {
+      "name": "flutter_engine_inclusive",
+      "weightMs": 425.0,
+      "percent": 21.529888551165147
+    },
+    {
+      "name": "plugin_inclusive",
+      "weightMs": 181.0,
+      "percent": 9.16919959473151
+    },
+    {
+      "name": "dart_profiler_thread",
+      "weightMs": 79.0,
+      "percent": 4.002026342451875
+    },
+    {
+      "name": "framer",
+      "weightMs": 2.0,
+      "percent": 0.10131712259371835
+    }
+  ],
+  "threads": [
+    {
+      "name": "stream_audio_example",
+      "weightMs": 1110.0,
+      "percent": 56.23100303951368
+    },
+    {
+      "name": "Main Thread",
+      "weightMs": 486.0,
+      "percent": 24.620060790273556
+    },
+    {
+      "name": "com.apple.audio.IOThread.client",
+      "weightMs": 258.0,
+      "percent": 13.069908814589665
+    },
+    {
+      "name": "Dart Profiler ThreadInterrupter",
+      "weightMs": 79.0,
+      "percent": 4.002026342451875
+    },
+    {
+      "name": "CVDisplayLink",
+      "weightMs": 33.0,
+      "percent": 1.6717325227963524
+    },
+    {
+      "name": "com.apple.NSEventThread",
+      "weightMs": 5.0,
+      "percent": 0.25329280648429586
+    },
+    {
+      "name": "io.flutter.raster",
+      "weightMs": 2.0,
+      "percent": 0.10131712259371835
+    },
+    {
+      "name": "DartWorker",
+      "weightMs": 1.0,
+      "percent": 0.050658561296859174
+    }
+  ],
+  "topInclusiveFrames": [
+    {
+      "name": "start_wqthread",
+      "weightMs": 1105.0,
+      "percent": 55.977710233029384
+    },
+    {
+      "name": "_dispatch_client_callout",
+      "weightMs": 992.0,
+      "percent": 50.253292806484296
+    },
+    {
+      "name": "_pthread_wqthread",
+      "weightMs": 989.0,
+      "percent": 50.10131712259371
+    },
+    {
+      "name": "_dispatch_workloop_worker_thread",
+      "weightMs": 973.0,
+      "percent": 49.29078014184397
+    },
+    {
+      "name": "_dispatch_root_queue_drain_deferred_wlh",
+      "weightMs": 969.0,
+      "percent": 49.088145896656535
+    },
+    {
+      "name": "_dispatch_lane_invoke",
+      "weightMs": 963.0,
+      "percent": 48.78419452887538
+    },
+    {
+      "name": "_dispatch_lane_serial_drain",
+      "weightMs": 960.0,
+      "percent": 48.632218844984806
+    },
+    {
+      "name": "_dispatch_source_invoke",
+      "weightMs": 809.0,
+      "percent": 40.98277608915907
+    },
+    {
+      "name": "_dispatch_continuation_pop",
+      "weightMs": 807.0,
+      "percent": 40.88145896656535
+    },
+    {
+      "name": "_dispatch_source_latch_and_call",
+      "weightMs": 803.0,
+      "percent": 40.678824721377914
+    },
+    {
+      "name": "invocation function for block in caulk::concurrent::(anonymous namespace)::dispatch_impl::dispatch_impl(applesauce::dispatch::v1::queue)",
+      "weightMs": 770.0,
+      "percent": 39.00709219858156
+    },
+    {
+      "name": "caulk::concurrent::messenger_impl::wokeUp()",
+      "weightMs": 767.0,
+      "percent": 38.855116514690984
+    },
+    {
+      "name": "non-virtual thunk to AVAudioPlayerNodeImpl::BufferCommand::~BufferCommand()",
+      "weightMs": 766.0,
+      "percent": 38.80445795339412
+    },
+    {
+      "name": "AVAudioPlayerNodeImpl::Command::~Command()",
+      "weightMs": 745.0,
+      "percent": 37.74062816616008
+    },
+    {
+      "name": "AVAudioNodeImplBase::GetOutputPresentationLatency() const",
+      "weightMs": 705.0,
+      "percent": 35.714285714285715
+    },
+    {
+      "name": "_dispatch_lane_barrier_sync_invoke_and_complete",
+      "weightMs": 699.0,
+      "percent": 35.410334346504555
+    },
+    {
+      "name": "AVAudioIOUnit::GetDeviceLatency(bool) const",
+      "weightMs": 698.0,
+      "percent": 35.3596757852077
+    },
+    {
+      "name": "invocation function for block in AVAudioIOUnit::GetDeviceLatency(bool) const",
+      "weightMs": 693.0,
+      "percent": 35.1063829787234
+    },
+    {
+      "name": "-[AUHALOutputUnit deviceLatency:]",
+      "weightMs": 690.0,
+      "percent": 34.954407294832826
+    },
+    {
+      "name": "mach_msg2_internal",
+      "weightMs": 521.0,
+      "percent": 26.393110435663626
+    },
+    {
+      "name": "-[AUV2BridgeBus format]",
+      "weightMs": 519.0,
+      "percent": 26.29179331306991
+    },
+    {
+      "name": "mach_msg2_trap",
+      "weightMs": 519.0,
+      "percent": 26.29179331306991
+    },
+    {
+      "name": "mach_msg",
+      "weightMs": 505.0,
+      "percent": 25.58257345491388
+    },
+    {
+      "name": "mach_msg_overwrite",
+      "weightMs": 504.0,
+      "percent": 25.53191489361702
+    },
+    {
+      "name": "0x11e789d0c",
+      "weightMs": 502.0,
+      "percent": 25.430597771023304
+    },
+    {
+      "name": "AudioUnitGetProperty",
+      "weightMs": 496.0,
+      "percent": 25.126646403242148
+    },
+    {
+      "name": "0x11e850008",
+      "weightMs": 489.0,
+      "percent": 24.772036474164132
+    },
+    {
+      "name": "-[NSApplication run]",
+      "weightMs": 486.0,
+      "percent": 24.620060790273556
+    },
+    {
+      "name": "NSApplicationMain",
+      "weightMs": 486.0,
+      "percent": 24.620060790273556
+    },
+    {
+      "name": "main",
+      "weightMs": 486.0,
+      "percent": 24.620060790273556
+    },
+    {
+      "name": "specialized static NSApplicationDelegate.main()",
+      "weightMs": 486.0,
+      "percent": 24.620060790273556
+    },
+    {
+      "name": "start",
+      "weightMs": 486.0,
+      "percent": 24.620060790273556
+    },
+    {
+      "name": "static AppDelegate.$main()",
+      "weightMs": 486.0,
+      "percent": 24.620060790273556
+    },
+    {
+      "name": "-[NSApplication(NSEventRouting) _nextEventMatchingEventMask:untilDate:inMode:dequeue:]",
+      "weightMs": 471.0,
+      "percent": 23.860182370820667
+    },
+    {
+      "name": "-[NSApplication(NSEventRouting) nextEventMatchingMask:untilDate:inMode:dequeue:]",
+      "weightMs": 471.0,
+      "percent": 23.860182370820667
+    },
+    {
+      "name": "ReceiveNextEventCommon",
+      "weightMs": 468.0,
+      "percent": 23.70820668693009
+    },
+    {
+      "name": "_BlockUntilNextEventMatchingListInMode",
+      "weightMs": 468.0,
+      "percent": 23.70820668693009
+    },
+    {
+      "name": "_DPSBlockUntilNextEventMatchingListInMode",
+      "weightMs": 468.0,
+      "percent": 23.70820668693009
+    },
+    {
+      "name": "_DPSNextEvent",
+      "weightMs": 468.0,
+      "percent": 23.70820668693009
+    },
+    {
+      "name": "RunCurrentEventLoopInMode",
+      "weightMs": 463.0,
+      "percent": 23.454913880445798
+    }
+  ],
+  "topLeafFrames": [
+    {
+      "name": "mach_msg2_trap",
+      "weightMs": 519.0,
+      "percent": 26.29179331306991
+    },
+    {
+      "name": "start_wqthread",
+      "weightMs": 116.0,
+      "percent": 5.8763931104356635
+    },
+    {
+      "name": "_kernelrpc_mach_vm_deallocate_trap",
+      "weightMs": 80.0,
+      "percent": 4.052684903748734
+    },
+    {
+      "name": "kevent_id",
+      "weightMs": 52.0,
+      "percent": 2.634245187436677
+    },
+    {
+      "name": "__psynch_cvwait",
+      "weightMs": 42.0,
+      "percent": 2.127659574468085
+    },
+    {
+      "name": "StereoMultiCoefsSRC_Neon",
+      "weightMs": 38.0,
+      "percent": 1.9250253292806485
+    },
+    {
+      "name": "_xzm_xzone_malloc_tiny",
+      "weightMs": 31.0,
+      "percent": 1.5704154002026343
+    },
+    {
+      "name": "semaphore_wait_signal_trap",
+      "weightMs": 28.0,
+      "percent": 1.4184397163120568
+    },
+    {
+      "name": "kDartSnapshotText",
+      "weightMs": 21.0,
+      "percent": 1.0638297872340425
+    },
+    {
+      "name": "madvise",
+      "weightMs": 21.0,
+      "percent": 1.0638297872340425
+    },
+    {
+      "name": "<deduplicated_symbol>",
+      "weightMs": 19.0,
+      "percent": 0.9625126646403243
+    },
+    {
+      "name": "_platform_memmove",
+      "weightMs": 17.0,
+      "percent": 0.8611955420466059
+    },
+    {
+      "name": "objc_msgSend",
+      "weightMs": 15.0,
+      "percent": 0.7598784194528876
+    },
+    {
+      "name": "0x11e892b94",
+      "weightMs": 13.0,
+      "percent": 0.6585612968591692
+    },
+    {
+      "name": "0x11e8662c0",
+      "weightMs": 12.0,
+      "percent": 0.60790273556231
+    },
+    {
+      "name": "__kdebug_trace64",
+      "weightMs": 11.0,
+      "percent": 0.5572441742654508
+    },
+    {
+      "name": "_xzm_free_main",
+      "weightMs": 10.0,
+      "percent": 0.5065856129685917
+    },
+    {
+      "name": "mach_continuous_time",
+      "weightMs": 10.0,
+      "percent": 0.5065856129685917
+    },
+    {
+      "name": "__psynch_cvsignal",
+      "weightMs": 9.0,
+      "percent": 0.4559270516717325
+    },
+    {
+      "name": "HALC_ProxyIOContext::IOWorkLoop()",
+      "weightMs": 8.0,
+      "percent": 0.4052684903748734
+    },
+    {
+      "name": "getMethodNoSuper_nolock(objc_class*, objc_selector*)",
+      "weightMs": 8.0,
+      "percent": 0.4052684903748734
+    },
+    {
+      "name": "kevent_qos",
+      "weightMs": 8.0,
+      "percent": 0.4052684903748734
+    },
+    {
+      "name": "mach_msg_overwrite",
+      "weightMs": 8.0,
+      "percent": 0.4052684903748734
+    },
+    {
+      "name": "clock_gettime",
+      "weightMs": 7.0,
+      "percent": 0.3546099290780142
+    },
+    {
+      "name": "HALC_ShellObject::HasProperty(unsigned int, AudioObjectPropertyAddress const&, bool&) const",
+      "weightMs": 6.0,
+      "percent": 0.303951367781155
+    }
+  ],
+  "framerFrames": [
+    {
+      "name": "CompressedFramer.b(_:)",
+      "weightMs": 2.0,
+      "percent": 0.10131712259371835
+    },
+    {
+      "name": "CompressedFramer.next(eof:)",
+      "weightMs": 2.0,
+      "percent": 0.10131712259371835
+    }
+  ]
+}

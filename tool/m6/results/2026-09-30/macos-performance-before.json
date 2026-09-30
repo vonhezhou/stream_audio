@@ -1,0 +1,1022 @@
+{
+  "platform": "macos",
+  "osVersion": "Version 27.0.1 (Build 26A434)",
+  "dartVersion": "3.13.4 (stable) (Tue Sep 15 01:01:15 2026 -0700) on \"macos_arm64\"",
+  "mode": "profile",
+  "cases": [
+    {
+      "kind": "adts",
+      "chunk": 17,
+      "round": 0,
+      "batches": 32,
+      "audioUs": 12288000,
+      "inputBytes": 92224,
+      "writeCalls": 5440,
+      "writeLatency": {
+        "count": 5440,
+        "p50Us": 101,
+        "p95Us": 385,
+        "p99Us": 72308,
+        "maxUs": 87846,
+        "totalUs": 10705985
+      },
+      "createOpenUs": 194,
+      "firstPlayingEventUs": 21368,
+      "eofDrainUs": 1640598,
+      "playbackWallUs": 12350891,
+      "wallIncludingDisposeUs": 12413814,
+      "processCpuUs": 2291405,
+      "processCpuPercentOfOneCore": 18.45850920595395,
+      "bufferingTransitionsAfterPlaying": 0,
+      "maxBufferedUs": 500000,
+      "rssBefore": 158695424,
+      "rssAfter": 140640256,
+      "resourcesBefore": {
+        "processCpuUs": 496276
+      },
+      "resourcesAfter": {
+        "processCpuUs": 2787681
+      }
+    },
+    {
+      "kind": "adts",
+      "chunk": 8192,
+      "round": 0,
+      "batches": 32,
+      "audioUs": 12288000,
+      "inputBytes": 92224,
+      "writeCalls": 32,
+      "writeLatency": {
+        "count": 32,
+        "p50Us": 382667,
+        "p95Us": 388057,
+        "p99Us": 389545,
+        "maxUs": 389545,
+        "totalUs": 10744228
+      },
+      "createOpenUs": 209,
+      "firstPlayingEventUs": 21129,
+      "eofDrainUs": 1601099,
+      "playbackWallUs": 12345605,
+      "wallIncludingDisposeUs": 12402623,
+      "processCpuUs": 1646991,
+      "processCpuPercentOfOneCore": 13.279376467381136,
+      "bufferingTransitionsAfterPlaying": 0,
+      "maxBufferedUs": 500000,
+      "rssBefore": 143048704,
+      "rssAfter": 144965632,
+      "resourcesBefore": {
+        "processCpuUs": 2817005
+      },
+      "resourcesAfter": {
+        "processCpuUs": 4463996
+      }
+    },
+    {
+      "kind": "aacPackets",
+      "chunk": 1,
+      "round": 0,
+      "batches": 32,
+      "audioUs": 12288000,
+      "inputBytes": 90208,
+      "writeCalls": 288,
+      "writeLatency": {
+        "count": 288,
+        "p50Us": 440,
+        "p95Us": 127395,
+        "p99Us": 130297,
+        "maxUs": 131915,
+        "totalUs": 10750955
+      },
+      "createOpenUs": 208,
+      "firstPlayingEventUs": 20751,
+      "eofDrainUs": 1593882,
+      "playbackWallUs": 12345394,
+      "wallIncludingDisposeUs": 12401417,
+      "processCpuUs": 1845869,
+      "processCpuPercentOfOneCore": 14.884339426696158,
+      "bufferingTransitionsAfterPlaying": 0,
+      "maxBufferedUs": 500000,
+      "rssBefore": 146259968,
+      "rssAfter": 134922240,
+      "resourcesBefore": {
+        "processCpuUs": 4495003
+      },
+      "resourcesAfter": {
+        "processCpuUs": 6340872
+      }
+    },
+    {
+      "kind": "aacPackets",
+      "chunk": 9,
+      "round": 0,
+      "batches": 32,
+      "audioUs": 12288000,
+      "inputBytes": 90208,
+      "writeCalls": 32,
+      "writeLatency": {
+        "count": 32,
+        "p50Us": 382639,
+        "p95Us": 390972,
+        "p99Us": 392077,
+        "maxUs": 392077,
+        "totalUs": 10745526
+      },
+      "createOpenUs": 187,
+      "firstPlayingEventUs": 19277,
+      "eofDrainUs": 1597556,
+      "playbackWallUs": 12343347,
+      "wallIncludingDisposeUs": 12400861,
+      "processCpuUs": 1770920,
+      "processCpuPercentOfOneCore": 14.28062132137438,
+      "bufferingTransitionsAfterPlaying": 0,
+      "maxBufferedUs": 500000,
+      "rssBefore": 135053312,
+      "rssAfter": 132481024,
+      "resourcesBefore": {
+        "processCpuUs": 6367490
+      },
+      "resourcesAfter": {
+        "processCpuUs": 8138410
+      }
+    },
+    {
+      "kind": "aacPackets",
+      "chunk": 9,
+      "round": 1,
+      "batches": 32,
+      "audioUs": 12288000,
+      "inputBytes": 90208,
+      "writeCalls": 32,
+      "writeLatency": {
+        "count": 32,
+        "p50Us": 383648,
+        "p95Us": 386798,
+        "p99Us": 388231,
+        "maxUs": 388231,
+        "totalUs": 10745399
+      },
+      "createOpenUs": 179,
+      "firstPlayingEventUs": 19229,
+      "eofDrainUs": 1599774,
+      "playbackWallUs": 12345420,
+      "wallIncludingDisposeUs": 12400908,
+      "processCpuUs": 1740864,
+      "processCpuPercentOfOneCore": 14.03819784809306,
+      "bufferingTransitionsAfterPlaying": 0,
+      "maxBufferedUs": 500000,
+      "rssBefore": 133873664,
+      "rssAfter": 134643712,
+      "resourcesBefore": {
+        "processCpuUs": 8164610
+      },
+      "resourcesAfter": {
+        "processCpuUs": 9905474
+      }
+    },
+    {
+      "kind": "aacPackets",
+      "chunk": 1,
+      "round": 1,
+      "batches": 32,
+      "audioUs": 12288000,
+      "inputBytes": 90208,
+      "writeCalls": 288,
+      "writeLatency": {
+        "count": 288,
+        "p50Us": 501,
+        "p95Us": 128890,
+        "p99Us": 130498,
+        "maxUs": 131664,
+        "totalUs": 10750632
+      },
+      "createOpenUs": 254,
+      "firstPlayingEventUs": 19595,
+      "eofDrainUs": 1595879,
+      "playbackWallUs": 12347161,
+      "wallIncludingDisposeUs": 12413918,
+      "processCpuUs": 1882418,
+      "processCpuPercentOfOneCore": 15.163770213400799,
+      "bufferingTransitionsAfterPlaying": 0,
+      "maxBufferedUs": 500000,
+      "rssBefore": 135741440,
+      "rssAfter": 136921088,
+      "resourcesBefore": {
+        "processCpuUs": 9932001
+      },
+      "resourcesAfter": {
+        "processCpuUs": 11814419
+      }
+    },
+    {
+      "kind": "adts",
+      "chunk": 8192,
+      "round": 1,
+      "batches": 32,
+      "audioUs": 12288000,
+      "inputBytes": 92224,
+      "writeCalls": 32,
+      "writeLatency": {
+        "count": 32,
+        "p50Us": 383151,
+        "p95Us": 389062,
+        "p99Us": 389210,
+        "maxUs": 389210,
+        "totalUs": 10742673
+      },
+      "createOpenUs": 193,
+      "firstPlayingEventUs": 19912,
+      "eofDrainUs": 1602687,
+      "playbackWallUs": 12345624,
+      "wallIncludingDisposeUs": 12403077,
+      "processCpuUs": 1733140,
+      "processCpuPercentOfOneCore": 13.973468035391539,
+      "bufferingTransitionsAfterPlaying": 0,
+      "maxBufferedUs": 500000,
+      "rssBefore": 137003008,
+      "rssAfter": 134152192,
+      "resourcesBefore": {
+        "processCpuUs": 11841525
+      },
+      "resourcesAfter": {
+        "processCpuUs": 13574665
+      }
+    },
+    {
+      "kind": "adts",
+      "chunk": 17,
+      "round": 1,
+      "batches": 32,
+      "audioUs": 12288000,
+      "inputBytes": 92224,
+      "writeCalls": 5440,
+      "writeLatency": {
+        "count": 5440,
+        "p50Us": 102,
+        "p95Us": 391,
+        "p99Us": 71080,
+        "maxUs": 88454,
+        "totalUs": 10702771
+      },
+      "createOpenUs": 165,
+      "firstPlayingEventUs": 22415,
+      "eofDrainUs": 1641701,
+      "playbackWallUs": 12348841,
+      "wallIncludingDisposeUs": 12416335,
+      "processCpuUs": 2446462,
+      "processCpuPercentOfOneCore": 19.703575974713956,
+      "bufferingTransitionsAfterPlaying": 0,
+      "maxBufferedUs": 500000,
+      "rssBefore": 134414336,
+      "rssAfter": 132972544,
+      "resourcesBefore": {
+        "processCpuUs": 13600311
+      },
+      "resourcesAfter": {
+        "processCpuUs": 16046773
+      }
+    }
+  ],
+  "timelineControl": {
+    "before": {
+      "type": "TimelineFlags",
+      "recorderName": "Ring",
+      "availableStreams": [
+        "API",
+        "Compiler",
+        "CompilerVerbose",
+        "Dart",
+        "Debugger",
+        "Embedder",
+        "GC",
+        "Isolate",
+        "Microtask",
+        "VM"
+      ],
+      "recordedStreams": [
+        "Dart",
+        "Embedder",
+        "GC",
+        "Microtask"
+      ]
+    },
+    "after": {
+      "type": "TimelineFlags",
+      "recorderName": "Ring",
+      "availableStreams": [
+        "API",
+        "Compiler",
+        "CompilerVerbose",
+        "Dart",
+        "Debugger",
+        "Embedder",
+        "GC",
+        "Isolate",
+        "Microtask",
+        "VM"
+      ],
+      "recordedStreams": []
+    }
+  },
+  "isolateHeapSnapshots": [
+    {
+      "index": 0,
+      "allocationCountsAvailable": false,
+      "memoryUsage": {
+        "type": "MemoryUsage",
+        "externalUsage": 3024,
+        "heapCapacity": 6193152,
+        "heapUsage": 5114352
+      },
+      "topLiveClasses": [
+        {
+          "name": "InstructionsSection",
+          "bytesCurrent": 1638912,
+          "instancesCurrent": 1
+        },
+        {
+          "name": "_List",
+          "bytesCurrent": 1334592,
+          "instancesCurrent": 8170
+        },
+        {
+          "name": "Code",
+          "bytesCurrent": 1308480,
+          "instancesCurrent": 8178
+        },
+        {
+          "name": "_OneByteString",
+          "bytesCurrent": 816272,
+          "instancesCurrent": 13176
+        },
+        {
+          "name": "CodeSourceMap",
+          "bytesCurrent": 658080,
+          "instancesCurrent": 6344
+        },
+        {
+          "name": "Function",
+          "bytesCurrent": 647200,
+          "instancesCurrent": 8090
+        },
+        {
+          "name": "Class",
+          "bytesCurrent": 352896,
+          "instancesCurrent": 1838
+        },
+        {
+          "name": "Field",
+          "bytesCurrent": 278112,
+          "instancesCurrent": 2897
+        },
+        {
+          "name": "WeakArray",
+          "bytesCurrent": 262512,
+          "instancesCurrent": 3
+        },
+        {
+          "name": "_Type",
+          "bytesCurrent": 118512,
+          "instancesCurrent": 2469
+        },
+        {
+          "name": "_FunctionType",
+          "bytesCurrent": 92800,
+          "instancesCurrent": 1160
+        },
+        {
+          "name": "_ImmutableList",
+          "bytesCurrent": 87552,
+          "instancesCurrent": 334
+        },
+        {
+          "name": "ObjectPool",
+          "bytesCurrent": 72944,
+          "instancesCurrent": 2
+        },
+        {
+          "name": "ClosureData",
+          "bytesCurrent": 52224,
+          "instancesCurrent": 1088
+        },
+        {
+          "name": "TypeArguments",
+          "bytesCurrent": 46352,
+          "instancesCurrent": 851
+        }
+      ]
+    },
+    {
+      "index": 1,
+      "allocationCountsAvailable": false,
+      "memoryUsage": {
+        "type": "MemoryUsage",
+        "externalUsage": 3024,
+        "heapCapacity": 7766016,
+        "heapUsage": 6545952
+      },
+      "topLiveClasses": [
+        {
+          "name": "InstructionsSection",
+          "bytesCurrent": 1638912,
+          "instancesCurrent": 1
+        },
+        {
+          "name": "_List",
+          "bytesCurrent": 1501936,
+          "instancesCurrent": 10672
+        },
+        {
+          "name": "Code",
+          "bytesCurrent": 1308480,
+          "instancesCurrent": 8178
+        },
+        {
+          "name": "_OneByteString",
+          "bytesCurrent": 872752,
+          "instancesCurrent": 14796
+        },
+        {
+          "name": "CodeSourceMap",
+          "bytesCurrent": 658080,
+          "instancesCurrent": 6344
+        },
+        {
+          "name": "Function",
+          "bytesCurrent": 647200,
+          "instancesCurrent": 8090
+        },
+        {
+          "name": "Class",
+          "bytesCurrent": 352896,
+          "instancesCurrent": 1838
+        },
+        {
+          "name": "Context",
+          "bytesCurrent": 303584,
+          "instancesCurrent": 6841
+        },
+        {
+          "name": "Field",
+          "bytesCurrent": 278112,
+          "instancesCurrent": 2897
+        },
+        {
+          "name": "WeakArray",
+          "bytesCurrent": 262512,
+          "instancesCurrent": 3
+        },
+        {
+          "name": "_Closure",
+          "bytesCurrent": 247040,
+          "instancesCurrent": 5024
+        },
+        {
+          "name": "_Uint8List",
+          "bytesCurrent": 235600,
+          "instancesCurrent": 551
+        },
+        {
+          "name": "_Type",
+          "bytesCurrent": 118896,
+          "instancesCurrent": 2477
+        },
+        {
+          "name": "_FunctionType",
+          "bytesCurrent": 92800,
+          "instancesCurrent": 1160
+        },
+        {
+          "name": "_ImmutableList",
+          "bytesCurrent": 87808,
+          "instancesCurrent": 338
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "allocationCountsAvailable": false,
+      "memoryUsage": {
+        "type": "MemoryUsage",
+        "externalUsage": 3024,
+        "heapCapacity": 6717440,
+        "heapUsage": 5634448
+      },
+      "topLiveClasses": [
+        {
+          "name": "InstructionsSection",
+          "bytesCurrent": 1638912,
+          "instancesCurrent": 1
+        },
+        {
+          "name": "_List",
+          "bytesCurrent": 1333824,
+          "instancesCurrent": 8734
+        },
+        {
+          "name": "Code",
+          "bytesCurrent": 1308480,
+          "instancesCurrent": 8178
+        },
+        {
+          "name": "_OneByteString",
+          "bytesCurrent": 825152,
+          "instancesCurrent": 13409
+        },
+        {
+          "name": "CodeSourceMap",
+          "bytesCurrent": 658080,
+          "instancesCurrent": 6344
+        },
+        {
+          "name": "Function",
+          "bytesCurrent": 647200,
+          "instancesCurrent": 8090
+        },
+        {
+          "name": "Class",
+          "bytesCurrent": 352896,
+          "instancesCurrent": 1838
+        },
+        {
+          "name": "Field",
+          "bytesCurrent": 278112,
+          "instancesCurrent": 2897
+        },
+        {
+          "name": "WeakArray",
+          "bytesCurrent": 262512,
+          "instancesCurrent": 3
+        },
+        {
+          "name": "Context",
+          "bytesCurrent": 157696,
+          "instancesCurrent": 3394
+        },
+        {
+          "name": "_Closure",
+          "bytesCurrent": 141552,
+          "instancesCurrent": 2867
+        },
+        {
+          "name": "_TypeParameter",
+          "bytesCurrent": 120960,
+          "instancesCurrent": 1890
+        },
+        {
+          "name": "_Type",
+          "bytesCurrent": 119280,
+          "instancesCurrent": 2485
+        },
+        {
+          "name": "_FunctionType",
+          "bytesCurrent": 92800,
+          "instancesCurrent": 1160
+        },
+        {
+          "name": "_ImmutableList",
+          "bytesCurrent": 87552,
+          "instancesCurrent": 334
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "allocationCountsAvailable": false,
+      "memoryUsage": {
+        "type": "MemoryUsage",
+        "externalUsage": 3024,
+        "heapCapacity": 6717440,
+        "heapUsage": 5612384
+      },
+      "topLiveClasses": [
+        {
+          "name": "InstructionsSection",
+          "bytesCurrent": 1638912,
+          "instancesCurrent": 1
+        },
+        {
+          "name": "_List",
+          "bytesCurrent": 1341312,
+          "instancesCurrent": 8808
+        },
+        {
+          "name": "Code",
+          "bytesCurrent": 1308480,
+          "instancesCurrent": 8178
+        },
+        {
+          "name": "_OneByteString",
+          "bytesCurrent": 830352,
+          "instancesCurrent": 13556
+        },
+        {
+          "name": "CodeSourceMap",
+          "bytesCurrent": 658080,
+          "instancesCurrent": 6344
+        },
+        {
+          "name": "Function",
+          "bytesCurrent": 647200,
+          "instancesCurrent": 8090
+        },
+        {
+          "name": "Class",
+          "bytesCurrent": 352896,
+          "instancesCurrent": 1838
+        },
+        {
+          "name": "Field",
+          "bytesCurrent": 278112,
+          "instancesCurrent": 2897
+        },
+        {
+          "name": "WeakArray",
+          "bytesCurrent": 262512,
+          "instancesCurrent": 3
+        },
+        {
+          "name": "_TypeParameter",
+          "bytesCurrent": 163456,
+          "instancesCurrent": 2554
+        },
+        {
+          "name": "_Type",
+          "bytesCurrent": 119664,
+          "instancesCurrent": 2493
+        },
+        {
+          "name": "_Uint8List",
+          "bytesCurrent": 112848,
+          "instancesCurrent": 259
+        },
+        {
+          "name": "Context",
+          "bytesCurrent": 103168,
+          "instancesCurrent": 2336
+        },
+        {
+          "name": "_FunctionType",
+          "bytesCurrent": 92800,
+          "instancesCurrent": 1160
+        },
+        {
+          "name": "_Closure",
+          "bytesCurrent": 91600,
+          "instancesCurrent": 1861
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "allocationCountsAvailable": false,
+      "memoryUsage": {
+        "type": "MemoryUsage",
+        "externalUsage": 3024,
+        "heapCapacity": 6717440,
+        "heapUsage": 5582304
+      },
+      "topLiveClasses": [
+        {
+          "name": "InstructionsSection",
+          "bytesCurrent": 1638912,
+          "instancesCurrent": 1
+        },
+        {
+          "name": "_List",
+          "bytesCurrent": 1336320,
+          "instancesCurrent": 8715
+        },
+        {
+          "name": "Code",
+          "bytesCurrent": 1308480,
+          "instancesCurrent": 8178
+        },
+        {
+          "name": "_OneByteString",
+          "bytesCurrent": 828352,
+          "instancesCurrent": 13496
+        },
+        {
+          "name": "CodeSourceMap",
+          "bytesCurrent": 658080,
+          "instancesCurrent": 6344
+        },
+        {
+          "name": "Function",
+          "bytesCurrent": 647200,
+          "instancesCurrent": 8090
+        },
+        {
+          "name": "Class",
+          "bytesCurrent": 352896,
+          "instancesCurrent": 1838
+        },
+        {
+          "name": "Field",
+          "bytesCurrent": 278112,
+          "instancesCurrent": 2897
+        },
+        {
+          "name": "WeakArray",
+          "bytesCurrent": 262512,
+          "instancesCurrent": 3
+        },
+        {
+          "name": "_TypeParameter",
+          "bytesCurrent": 205952,
+          "instancesCurrent": 3218
+        },
+        {
+          "name": "_Type",
+          "bytesCurrent": 120048,
+          "instancesCurrent": 2501
+        },
+        {
+          "name": "_FunctionType",
+          "bytesCurrent": 92800,
+          "instancesCurrent": 1160
+        },
+        {
+          "name": "Context",
+          "bytesCurrent": 90224,
+          "instancesCurrent": 2050
+        },
+        {
+          "name": "_Uint8List",
+          "bytesCurrent": 87872,
+          "instancesCurrent": 212
+        },
+        {
+          "name": "_ImmutableList",
+          "bytesCurrent": 87552,
+          "instancesCurrent": 334
+        }
+      ]
+    },
+    {
+      "index": 5,
+      "allocationCountsAvailable": false,
+      "memoryUsage": {
+        "type": "MemoryUsage",
+        "externalUsage": 3024,
+        "heapCapacity": 7241728,
+        "heapUsage": 6374208
+      },
+      "topLiveClasses": [
+        {
+          "name": "InstructionsSection",
+          "bytesCurrent": 1638912,
+          "instancesCurrent": 1
+        },
+        {
+          "name": "_List",
+          "bytesCurrent": 1386048,
+          "instancesCurrent": 9468
+        },
+        {
+          "name": "Code",
+          "bytesCurrent": 1308480,
+          "instancesCurrent": 8178
+        },
+        {
+          "name": "_OneByteString",
+          "bytesCurrent": 836496,
+          "instancesCurrent": 13712
+        },
+        {
+          "name": "CodeSourceMap",
+          "bytesCurrent": 658080,
+          "instancesCurrent": 6344
+        },
+        {
+          "name": "Function",
+          "bytesCurrent": 647200,
+          "instancesCurrent": 8090
+        },
+        {
+          "name": "Class",
+          "bytesCurrent": 352896,
+          "instancesCurrent": 1838
+        },
+        {
+          "name": "Context",
+          "bytesCurrent": 315728,
+          "instancesCurrent": 6724
+        },
+        {
+          "name": "Field",
+          "bytesCurrent": 278112,
+          "instancesCurrent": 2897
+        },
+        {
+          "name": "_Closure",
+          "bytesCurrent": 271456,
+          "instancesCurrent": 5496
+        },
+        {
+          "name": "WeakArray",
+          "bytesCurrent": 262512,
+          "instancesCurrent": 3
+        },
+        {
+          "name": "_TypeParameter",
+          "bytesCurrent": 248448,
+          "instancesCurrent": 3882
+        },
+        {
+          "name": "_Type",
+          "bytesCurrent": 120432,
+          "instancesCurrent": 2509
+        },
+        {
+          "name": "_Uint8List",
+          "bytesCurrent": 97424,
+          "instancesCurrent": 834
+        },
+        {
+          "name": "_FunctionType",
+          "bytesCurrent": 92800,
+          "instancesCurrent": 1160
+        }
+      ]
+    },
+    {
+      "index": 6,
+      "allocationCountsAvailable": false,
+      "memoryUsage": {
+        "type": "MemoryUsage",
+        "externalUsage": 3024,
+        "heapCapacity": 7241728,
+        "heapUsage": 6133488
+      },
+      "topLiveClasses": [
+        {
+          "name": "InstructionsSection",
+          "bytesCurrent": 1638912,
+          "instancesCurrent": 1
+        },
+        {
+          "name": "_List",
+          "bytesCurrent": 1398992,
+          "instancesCurrent": 9617
+        },
+        {
+          "name": "Code",
+          "bytesCurrent": 1308480,
+          "instancesCurrent": 8178
+        },
+        {
+          "name": "_OneByteString",
+          "bytesCurrent": 847968,
+          "instancesCurrent": 14060
+        },
+        {
+          "name": "CodeSourceMap",
+          "bytesCurrent": 658080,
+          "instancesCurrent": 6344
+        },
+        {
+          "name": "Function",
+          "bytesCurrent": 647200,
+          "instancesCurrent": 8090
+        },
+        {
+          "name": "Class",
+          "bytesCurrent": 352896,
+          "instancesCurrent": 1838
+        },
+        {
+          "name": "_TypeParameter",
+          "bytesCurrent": 290944,
+          "instancesCurrent": 4546
+        },
+        {
+          "name": "Field",
+          "bytesCurrent": 278112,
+          "instancesCurrent": 2897
+        },
+        {
+          "name": "WeakArray",
+          "bytesCurrent": 262512,
+          "instancesCurrent": 3
+        },
+        {
+          "name": "Context",
+          "bytesCurrent": 180832,
+          "instancesCurrent": 4097
+        },
+        {
+          "name": "_Closure",
+          "bytesCurrent": 154256,
+          "instancesCurrent": 3135
+        },
+        {
+          "name": "_Uint8List",
+          "bytesCurrent": 142992,
+          "instancesCurrent": 312
+        },
+        {
+          "name": "_Type",
+          "bytesCurrent": 120816,
+          "instancesCurrent": 2517
+        },
+        {
+          "name": "_FunctionType",
+          "bytesCurrent": 92800,
+          "instancesCurrent": 1160
+        }
+      ]
+    },
+    {
+      "index": 7,
+      "allocationCountsAvailable": false,
+      "memoryUsage": {
+        "type": "MemoryUsage",
+        "externalUsage": 3024,
+        "heapCapacity": 7323648,
+        "heapUsage": 5971712
+      },
+      "topLiveClasses": [
+        {
+          "name": "InstructionsSection",
+          "bytesCurrent": 1638912,
+          "instancesCurrent": 1
+        },
+        {
+          "name": "_List",
+          "bytesCurrent": 1507760,
+          "instancesCurrent": 8613
+        },
+        {
+          "name": "Code",
+          "bytesCurrent": 1308480,
+          "instancesCurrent": 8178
+        },
+        {
+          "name": "_OneByteString",
+          "bytesCurrent": 822896,
+          "instancesCurrent": 13288
+        },
+        {
+          "name": "CodeSourceMap",
+          "bytesCurrent": 658080,
+          "instancesCurrent": 6344
+        },
+        {
+          "name": "Function",
+          "bytesCurrent": 647200,
+          "instancesCurrent": 8090
+        },
+        {
+          "name": "Class",
+          "bytesCurrent": 352896,
+          "instancesCurrent": 1838
+        },
+        {
+          "name": "_TypeParameter",
+          "bytesCurrent": 333440,
+          "instancesCurrent": 5210
+        },
+        {
+          "name": "Field",
+          "bytesCurrent": 278112,
+          "instancesCurrent": 2897
+        },
+        {
+          "name": "WeakArray",
+          "bytesCurrent": 262512,
+          "instancesCurrent": 3
+        },
+        {
+          "name": "Context",
+          "bytesCurrent": 141280,
+          "instancesCurrent": 3024
+        },
+        {
+          "name": "_Closure",
+          "bytesCurrent": 134416,
+          "instancesCurrent": 2725
+        },
+        {
+          "name": "_Type",
+          "bytesCurrent": 121872,
+          "instancesCurrent": 2539
+        },
+        {
+          "name": "_FunctionType",
+          "bytesCurrent": 92880,
+          "instancesCurrent": 1161
+        },
+        {
+          "name": "_ImmutableList",
+          "bytesCurrent": 87616,
+          "instancesCurrent": 336
+        }
+      ]
+    }
+  ],
+  "normalization": "Removed invalid cumulative-allocation interpretation; current heap snapshots and all case metrics preserved.",
+  "sourceRevision": "85bdcdf",
+  "harness": "M6 public API Profile, 2026-09-30; identical app workload and boundary observation calls"
+}

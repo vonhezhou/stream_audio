@@ -66,3 +66,37 @@ memory_driver已默认关闭Timeline，MEMORY_KEEP_TIMELINE=1可保留原设置�
 读取 0007-framer-performance.md、tool/m6/README.md 和 VALIDATION 最新章节。
 已有宿主微基准和环绕/所有权回归，不把分帧吞吐比例当成实际播放 CPU 收益。
 下一步补 Profile 端到端调用、分配、CPU、延迟和欠载测量后再决定进一步优化；M6 尚未完成。
+
+
+M6第一轮已提交 `bb24727`。本轮继续新增performance_test.dart、performance_driver.dart、
+示例Debug/Profile CPU诊断与performance_report.py，macOS前后Profile各8组已通过，
+Android前后各8组也已通过，共32组；以VALIDATION最终记录为准。
+VM的getAllocationProfile累积分配字段本次是当前堆别名，不要再将其求和当作累计分配次数。
+已修正驱动只报告current堆快照，原始Mac输出由normalized()去掉错误解释后归档，时间/CPU不改。
+CPU对照波动明显，未经分帧器的raw AAC控制组也变化，不宣称整体CPU同比收益；后续要做热点归因。
+
+Android首次安装被手机拒绝；用户确认允许后重试通过，M5基线安装/测试也通过。
+Android开关恢复false；macOS Release构建成功，二进制确认不含新诊断通道。
+后续测量代码/数据尚未提交；本轮只按用户要求提交了先前的分帧优化commit。
+
+M6后续补充：Instruments已验证Swift 90,000包减少90,000次/净28MB分配；macOS播放
+Time Profiler中CompressedFramer仅约0.1%采样权重。保存了有限工作量分配前后数据、
+优化后播放CPU归因与Allocations统计，均在tool/m6/results/2026-09-30。
+新增native_trace.dart可在本机Mac按case启动/停止xctrace；不要对远端设备VM PID使用本机attach。
+iOS随后已完成iPhone 12 / iOS 27.0.1前后各8组Profile测量，归档ios-performance-{before,after}.json。
+三平台合计48组完整对照。iOS CPU范围也重合，未证实整体CPU收益；不对比最好一轮。
+第一次接通的iOS测量7组后断连，单独归档ios-interrupted-run.json并排除。
+示例测试宿主测量期间临时禁用idle timer，在tearDown恢复；不改系统锁屏设置。
+Flutter捆绑iproxy在本机架构不兼容，使用tool/m6/usb_forward.py、本机loopback和已有设备配对。
+devicectl启动须显式--vm-service-host=0.0.0.0，保留鉴权；Bonjour读取本次authCode再接入Dart驱动。
+完整复现入口见tool/m6/README.md。最终静态分析与iOS Release构建/诊断通道排除检查通过。
+
+用户最新安排（2026-09-30）：先完成整体功能开发，再评估替换手写MP3解析／解码方案。
+此项是兼容性与可维护性优化，不是当前功能开发或M6测量的前置任务，暂不替换生产实现。
+PLAN已补独立待办：MiMo原始样本/时序确认、libmpg123 feed优先验证、平台解析器与minimp3对照、
+断供恢复/尾音/格式变化/有界内存/生命周期及错误契约验收；候选未定案。
+旧项目200ms断供记录与疑似MP3扩展不能直接认定为同一根因，不将用户回忆当作已验证格式结论。
+
+M6阶段收尾（用户于2026-09-30确认）：保留已有优化、工具和测量证据，本次一并提交。
+停止扩展性能测量，优先推进功能；其余覆盖延后，不阻塞功能开发。
+未来解析／解码方案可能替换当前分帧器，因此不继续投入手写分帧器的局部优化。
