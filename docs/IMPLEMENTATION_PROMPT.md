@@ -132,3 +132,10 @@ M7第二轮：已有提交5997253（能力接口）、82c9ede（计划/探针）
 移动原生依赖已具备本地构建路径；vendor源码只能通过tool/m7/vendor_opus.py从固定归档同步。
 用户已授权按合适粒度自动提交与继续M7，不需要每一步再确认是否推进。
 Android首次安装被系统拒绝；用户配合后安装及完整30项回归已通过，不重复等待旧安装问题。
+
+M7原始Opus packets功能已提交8420a02：Dart35项、Android JVM15项通过，
+macOS完整29项+最终Opus5项、iOS模拟器/Android真机各完整30项，三平台Release通过。
+Android用户已配合安装成功，不再等待旧安装确认。
+后续libogg1.3.6宿主40组push探针已通过（tool/m7/ogg_probe.c及check_ogg_probe.py），
+未引入生产依赖。下一步完成Ogg Opus语义/内存边界方案，优先核查opusfile复用，
+随后继续MP3/ADTS成熟库替换；M7仍未完成，不提前转M8。

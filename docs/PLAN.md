@@ -163,6 +163,7 @@ M7 目标是兼容性与可维护性，完成方案接入，不止于调研；�
 生产 MP3/ADTS 分帧器尚未替换，M7 未完成。首轮证据见 [0008](decisions/0008-format-capabilities.md)。
 第二轮已通过固定 libopus 接入三平台原始 Opus packets（[0009](decisions/0009-opus-packets.md)）；
 Ogg/WebM demux 尚未接入。三平台播放验证和剩余边界见 VALIDATION。
+第三轮libogg1.3.6宿主40组增量解析边界通过，仍需Ogg Opus裁剪语义与跨页缓存验证，尚未用于生产。
 
 背景：用户曾在MiMo TTS排查中遇到疑似MP3扩展格式，担心手写分帧遗漏变体。
 旧tts_flow仓库保留Dart MP3帧头解析、约200ms断供后不恢复的记录，以及采样率/声道变化诊断。

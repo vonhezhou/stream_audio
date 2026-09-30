@@ -687,3 +687,11 @@ M7仍进行中：未新增生产第三方依赖，未替换分帧器，未开放
 日志：build/validation/m7/opus-{all-macos,macos-final,all-ios,all-android-retry,dart,analyze-final}.log，
 以及opus-{android,ios,macos}-release.log。官方源码哈希见每平台vendor-manifest.json。
 M7仍未完成：Ogg/WebM解析、MP3/ADTS成熟解析／解码替换继续推进。
+
+## 2026-09-30 — M7 第三轮：libogg 增量解析边界
+
+固定官方libogg1.3.6源码，在host以ASan+UBSan构建探针。mono/stereo × 四种切块 ×
+完整/截断/CRC损坏/拼接流/额外尾字节，共40组通过。完整拆包hash与granule跨切块一致；
+错误策略及复跑步骤见tool/m7/README.md，结果见ogg-push-probe.json。
+此轮未改插件生产代码，未进行设备构建，不重复播放回归。
+尚未验证Opus容器裁剪和跨页巨型packet，不能视为Ogg播放验收或整体内存有界证明。

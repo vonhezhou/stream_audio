@@ -84,3 +84,36 @@ flutter test integration_test/opus_packets_test.dart -d macos
 
 生产libopus路径单/双声道15×960均输出14400帧；这与先前Apple系统converter探针是不同解码路径。
 每个平台的完整回归已在VALIDATION记录，不把旧探针结果改写成已修复。
+
+## libogg push 解析探针
+
+官方 [libogg 1.3.6](https://downloads.xiph.org/releases/ogg/libogg-1.3.6.tar.gz)，
+archive SHA-256：`83e6704730683d004d20e21b8f7f55dcb3383cdf84c0daedf30bde175f774638`。
+解包到build/validation/m7/sources/libogg-1.3.6。仅在忽略目录构建，不是新增生产依赖。
+
+```sh
+cmake -S build/validation/m7/sources/libogg-1.3.6 \
+  -B build/validation/m7/libogg-build -DBUILD_TESTING=OFF -DINSTALL_DOCS=OFF
+cc -Wall -Wextra -Werror -g -O1 -fsanitize=address,undefined -fno-omit-frame-pointer \
+  -Ibuild/validation/m7/sources/libogg-1.3.6/include \
+  -Ibuild/validation/m7/libogg-build/include tool/m7/ogg_probe.c \
+  build/validation/m7/sources/libogg-1.3.6/src/framing.c \
+  build/validation/m7/sources/libogg-1.3.6/src/bitwise.c \
+  -o build/validation/m7/ogg-probe
+python3 tool/m7/check_ogg_probe.py > build/validation/m7/ogg-push-probe.json
+```
+
+脚本用本机ffmpeg/libopus生成300ms mono/stereo Ogg，各测1/17/511/8192字节切块，
+覆盖完整、删尾1byte、CRC损坏、拼接第二逻辑流及尾部额外1byte，共40组。
+完整输入18packets（含两个header）、末granule14712，packet hash跨切块一致。
+探针显式把libogg同步丢失视为错误，并要求EOS与无残余；不是让库默认重同步后继续播放。
+这里拼接流被拒绝是探针策略，并非libogg不支持chaining。
+
+源码核查：libogg可跨page持续扩展body/lacing存储，不能仅限制单次feed便声称总内存有界。
+探针先排空packets，再在pagein前检查未消费body+新page及lacing数量；保留上限只是初步策略。
+实测峰值sync storage17373bytes、body16384bytes、lacing1024项；不是所有输入的内存上限。
+跨page巨型packet/header、缺页、序号环绕和多流策略仍需专项验证。
+
+下一步接入必须处理[Ogg Opus规范](https://www.rfc-editor.org/rfc/rfc7845.html)中的
+pre-skip、initial granule、end trim及gain；当前探针不解码、不解析OpusHead，不能据此开放Ogg输入。
+优先核查成熟opusfile能否承担这些语义及其回调的欠载/取消适配成本，避免再次手写容器帧边界。
