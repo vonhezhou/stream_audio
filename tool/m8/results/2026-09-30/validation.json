@@ -1,7 +1,7 @@
 {
   "date": "2026-09-30",
   "milestone": "M8",
-  "status": "in_progress_android_install_blocked",
+  "status": "complete_current_support_matrix",
   "native": {
     "sanitizers": [
       "ASan",
@@ -29,10 +29,16 @@
       "androidOnlySkipped": 1
     },
     "android": {
-      "passed": 0,
-      "planned": 43,
-      "installError": "INSTALL_FAILED_USER_RESTRICTED",
-      "secondaryEngineRoundsPlanned": 20
+      "passed": 43,
+      "durationSeconds": 124,
+      "device": "23117RK66C",
+      "androidVersion": 16,
+      "apiLevel": 36,
+      "sourceCommit": "802999a",
+      "secondaryEngineRounds": 20,
+      "activeOutputDetachRounds": 20,
+      "workersAfterDetach": 0,
+      "initialInstallAttempt": "INSTALL_FAILED_USER_RESTRICTED; resolved after user unlocked device"
     }
   },
   "releaseBuilds": {
@@ -42,13 +48,13 @@
   },
   "performance": {
     "macos": "macos-profile.json",
-    "android": "pending"
+    "android": "android-profile.json"
   },
   "limitations": [
-    "Android new payload path has not run on device",
     "iOS integration uses simulator",
     "Minimum OS and CocoaPods not tested",
     "Profile admission benchmark excludes rendering/backpressure",
-    "No claim of overall CPU or power gain"
+    "No claim of overall CPU or power gain",
+    "Admission latency and p95 ranges overlap across transport variants; no universal improvement"
   ]
 }

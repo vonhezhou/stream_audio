@@ -6,7 +6,7 @@
 **当前状态：M1–M5 已完成当前功能矩阵；M6 已阶段收尾（c1194f2）；M7 格式能力与成熟解析／解码接入已按当前矩阵验收。真实中断和路由等设备边界见验收记录。**
 
 M8 已接入三平台 FFI 音频载荷通道，控制、写入确认和状态通知保留 channel。
-Apple 播放回归已通过；Android 新路径设备验收仍待本次安装允许，尚未标记 M8 完成。
+Apple 各42项、Android真机43项回归及有限Profile对照已通过，M8按当前支持矩阵验收完成。
 复制、所有权及有限对照结果见 [0014](docs/decisions/0014-native-data-transport.md)。
 
 首期目标：iOS、macOS、Android；raw PCM、MP3、AAC/ADTS、裸 AAC-LC + ASC。

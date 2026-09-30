@@ -834,3 +834,30 @@ CocoaPods及MiMo原始样本问题保留，真实iOS中断和耳机切换按M9/M
 日志：build/validation/m8/{native-data,dart-tests-final,analyze-final,android-jvm-java17,
 all-macos,transport-macos,all-ios-retry,all-android,benchmark-macos,macos-release-final,
 ios-release,android-release}.log。失败尝试单独保留。M8进行中，尚未标记验收完成。
+
+## 2026-09-30 — M8 第二轮：Android 真机通过与收尾
+
+用户明确解锁后，Android16 / API36 / 23117RK66C（c7a3d160）安装成功，
+`all_test.dart`完整43项全部通过，测试计时2分4秒，验证生产代码802999a。
+本轮未修改播放器生产逻辑，不重复第一轮已经通过的Apple/Release矩阵。
+
+- 20轮真实次级engine创建、发布未投递1MiB载荷、销毁、旧票据drop和销毁后拒绝写入通过。
+- 同步复用bytes与packet列表、跨实例票据/重放、PCM/MP3/ADTS/裸AAC/Opus/Ogg、单字节/
+  随机切块、断供恢复、满队列取消、快速重开、60轮AAC排空和双实例持续播放均通过。
+  解码工具实际使用FFI，MP3/ADTS与旧channel基线frames/hash/position一致。
+- 另单独运行既有`soak_test.dart --plain-name 'real secondary engine detach cancels paused native writers'`：
+  PCM/ADTS各10轮全部通过（11秒），等待写入均cancelled，worker从峰值1/3回到0。
+  此项复用原有channel投递的活跃输出检查；与本轮FFI未投递载荷检查覆盖不同阶段，不混为同一个测试。
+- Android Profile同一二进制新旧交错四轮全部通过，共56组结果，与macOS有限对照范围相同。
+  64KiB编码消息65,590→59bytes，Dart准备p50旧5–7/新1–2μs；1MiB旧1070–1186/新43–44μs。
+  512B原生接收确认p50旧152–291/新130–160μs，p95旧458–505/新171–600μs；
+  8KiB p50旧310–414/新214–484μs，p95旧463–1103/新260–945μs。
+  区间重叠及尾部波动保留，不能推断所有大小都有收益，更不能外推整体CPU/功耗。
+- Android logcat截断长JSON行，因此从integrationDriver的完整`integration_response_data.json`
+  归档结果。report.py现在同时支持驱动JSON及未截断日志，检查固定56组；没有丢弃不利轮次。
+- 三次Android测试结束均由trap恢复CLI开关false；未修改手机安全设置。
+
+归档：tool/m8/results/2026-09-30/android-profile.json、validation.json。
+日志：build/validation/m8/all-android-retry.log、benchmark-android.log、android-active-detach.log。
+本轮解除第一轮安装阻止，M8按当前支持矩阵验收完成；M9/M10未开始。
+最低OS、CocoaPods、iOS真机完整格式矩阵与MiMo样本追踪保持既有边界。

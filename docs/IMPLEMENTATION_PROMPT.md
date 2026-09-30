@@ -216,3 +216,14 @@ macOS先跑完整39项再补transport3项；iOS完整42项，Android特有engine
 Android Studio当前JBR25不支持既有Mockito；JVM回归需已安装的JBR17路径，见tool/m8。
 Android CLI已恢复false。三平台Flutter构建尽量串行，避免共享生成产物冲突。
 最低OS、CocoaPods、iOS真机格式矩阵保持原边界；M9真实中断和M10耳机均未开始。
+
+## M8 第二轮接续（覆盖以上安装等待）
+
+用户解锁后Android新包安装成功，802999a完整43项通过（2分4秒），包含20轮真实次级engine
+未投递FFI载荷销毁。另补旧channel活跃输出detach20轮通过，全部写入取消、worker恢复0。
+Android Profile四轮交错对照也通过，完整56组数据归档android-profile.json；report.py改为
+同时支持驱动JSON，避免logcat截断。64KiB准备p50旧5–7/新1–2μs，1MiB旧1070–1186/新43–44μs，
+接收确认p50/p95波动和区间重叠如实保留，不宣称普遍尾延迟或整体CPU收益。
+本轮无生产逻辑变更，不重跑已通过的Apple和三平台Release。Android CLI已恢复false。
+M8按当前矩阵验收收尾，不再等待安装确认或扩大性能测试；下一阶段M9真实iOS中断，
+随后M10耳机/路由。用户本轮只要求重试Android，尚未开始M9。

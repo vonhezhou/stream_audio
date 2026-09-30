@@ -1,11 +1,15 @@
-"""Extract the bounded Profile benchmark from Flutter logs; retain every round."""
+"""Read driver JSON or Flutter logs for the Profile benchmark; retain every round."""
 import json
 from pathlib import Path
 import sys
 
 source, destination = map(Path, sys.argv[1:])
-line = next(line for line in source.read_text().splitlines() if 'M8_BENCHMARK ' in line)
-report = json.loads(line.split('M8_BENCHMARK ', 1)[1])
+if source.suffix == '.json':
+    report = json.loads(source.read_text())
+else:
+    line = next(line for line in source.read_text().splitlines() if 'M8_BENCHMARK ' in line)
+    report = json.loads(line.split('M8_BENCHMARK ', 1)[1])
+assert report['mode'] == 'profile' and len(report['results']) == 56
 report['limitations'] = [
     'Dart preparation excludes native decoding/admission and frees FFI buffers outside timing.',
     'Admission uses paused PCM below capacity, with no rendering or capacity wait.',

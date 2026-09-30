@@ -40,7 +40,14 @@ python3 tool/m8/report.py build/validation/m8/benchmark-macos.log \
   tool/m8/results/2026-09-30/macos-profile.json
 ```
 
-同样命令可选 Android 真机。iOS 模拟器不支持 Profile，不拿 Debug 数值替代 AOT 对照。
+同样命令可选 Android 真机。Android logcat 会截断单行 JSON，应使用驱动写出的完整数据：
+
+```sh
+python3 tool/m8/report.py example/build/integration_response_data.json \
+  tool/m8/results/2026-09-30/android-profile.json
+```
+
+该文件每次 drive 会覆盖，应在下一次运行前归档。iOS 模拟器不支持 Profile，不拿 Debug 数值替代 AOT 对照。
 Dart preparation: 17/512/8192/65536 bytes 各 500 次，1 MiB 各 100 次；
 只计同步复制/发布和编码。native admission: 每组 64 次 512/8192 bytes，
 暂停的 1 MiB PCM 输入队列不会填满，不包含渲染和背压；预热轮不计入报告。
