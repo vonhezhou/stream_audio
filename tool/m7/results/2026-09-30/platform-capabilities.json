@@ -1,0 +1,47 @@
+[
+  {
+    "platform": "macos",
+    "osVersion": "Version 27.0.1 (Build 26A434)",
+    "inputs": [
+      "pcm",
+      "mp3",
+      "adts",
+      "aacPackets"
+    ],
+    "systemDecoders": [
+      "mp3",
+      "aac",
+      "opus"
+    ]
+  },
+  {
+    "platform": "android",
+    "osVersion": "16 (API 36)",
+    "inputs": [
+      "pcm",
+      "mp3",
+      "adts",
+      "aacPackets"
+    ],
+    "systemDecoders": [
+      "mp3",
+      "aac",
+      "opus"
+    ]
+  },
+  {
+    "platform": "ios",
+    "osVersion": "Version 27.0 (Build 24A434)",
+    "inputs": [
+      "pcm",
+      "mp3",
+      "adts",
+      "aacPackets"
+    ],
+    "systemDecoders": [
+      "mp3",
+      "aac",
+      "opus"
+    ]
+  }
+]

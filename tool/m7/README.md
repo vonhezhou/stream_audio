@@ -1,0 +1,61 @@
+# M7 格式与成熟解析／解码核查
+
+本轮工具为选型探针，不替换生产解码器、不测试性能，不代表 M7 已完成。
+从仓库根目录执行；Apple 探针须能访问系统音频组件服务。沙箱中可能枚举不到
+已有 codec，不能据此得出该 OS 不支持解码的结论。
+
+```sh
+mkdir -p build/validation/m7
+swiftc -module-cache-path build/validation/m7/swift-cache \
+  packages/stream_audio_darwin/darwin/stream_audio_darwin/Sources/stream_audio_darwin/AudioCapabilities.swift \
+  tool/m7/AppleCodecProbe.swift -o build/validation/m7/apple-codecs
+build/validation/m7/apple-codecs > build/validation/m7/apple-codecs.json
+swiftc -parse-as-library -module-cache-path build/validation/m7/swift-cache \
+  tool/m7/AppleParserProbe.swift -o build/validation/m7/apple-parser
+build/validation/m7/apple-parser . > build/validation/m7/apple-parser.json
+```
+
+AppleCodecProbe 枚举 decoder 并尝试 48 kHz 单／双声道 converter 构造，不解码 Opus 数据。
+AppleParserProbe 对四个既有原创 fixture 做 1/17/511/8192 字节切块，对照完整输入与删去尾字节，
+按 SDK 约定在 EOF 传 null/0 flush；记录 packet 数、输出字节 hash 与 OSStatus。
+本机完整 MP3 单字节直接输入与其他切块结果不同；截断 MP3/ADTS 均可返回成功，少一个 packet。
+因此不能直接用此 parser 替换后就宣称保留现有切块与截断错误契约。
+
+libmpg123 探针使用本机已安装的 1.33.7；不自动下载／安装，不将 dylib 加入插件依赖。
+`MPG123_NO_RESYNC` 开启、gapless 关闭，read-ahead 保留，以免禁用 free-format 检测。
+只允许 s16 输出，设置 feed pool/minimum buffer 参数；这些参数不是总内存上限。
+
+```sh
+cc -Wall -Wextra -Werror -I/opt/homebrew/opt/mpg123/include \
+  tool/m7/mpg123_probe.c -L/opt/homebrew/opt/mpg123/lib -lmpg123 \
+  -o build/validation/m7/mpg123-probe
+build/validation/m7/mpg123-probe example/assets/audio/tone.mp3 17 0
+build/validation/m7/mpg123-probe example/assets/audio/tone.mp3 17 1
+```
+
+第二、三个参数为切块大小和删去的尾部字节数。对两份 MP3 分别运行 1/17/511/8192 切块。
+本轮完整输入的 PCM 数量/hash 在四种切块下一致，残缺尾部留在 feed buffer。
+`NEED_MORE` 不是 EOF 成功；尚未证明该剩余量足以识别所有元数据／截断情况。
+MP3 read-ahead 对超短流的影响、损坏流、真实 MiMo 样本、内存边界和移动平台打包仍需验证。
+
+集成查询：在 example 下运行 `flutter test integration_test/capabilities_test.dart -d <device>`。
+既有 all_test 已包含该用例。各平台构建与集成串行执行。
+结果归档见 results/2026-09-30，契约及阶段判断见 docs/decisions/0008-format-capabilities.md。
+
+
+补充 Opus packet 解码探针（本机既有 libopus 1.6.1，只用于生成原创测试信号）：
+
+```sh
+cc -Wall -Wextra -Werror -I/opt/homebrew/opt/opus/include tool/m7/opus_packets.c \
+  -L/opt/homebrew/opt/opus/lib -lopus -o build/validation/m7/opus-packets
+build/validation/m7/opus-packets 1 build/validation/m7/opus-mono.packets
+build/validation/m7/opus-packets 2 build/validation/m7/opus-stereo.packets
+swiftc -parse-as-library -module-cache-path build/validation/m7/swift-cache \
+  tool/m7/AppleOpusProbe.swift -o build/validation/m7/apple-opus
+build/validation/m7/apple-opus build/validation/m7/opus-mono.packets 1
+build/validation/m7/apple-opus build/validation/m7/opus-stereo.packets 2
+```
+
+该文件使用探针私有的双字节长度前缀保存包边界，不是新增生产音频格式或 Ogg demux。
+本机两种声道均成功解码并 EOF，但得到14280帧而非包时长对应的14400帧。
+primeMethod=.none、primeInfo前后均0，120帧差异未定位；不据此宣称尾音完整或 Opus 已接入。

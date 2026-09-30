@@ -1,0 +1,22 @@
+{
+  "channels" : 1,
+  "consumedPackets" : 15,
+  "decodedFrames" : 14280,
+  "ended" : true,
+  "error" : "",
+  "expectedPacketFrames" : 14400,
+  "os" : "Version 27.0.1 (Build 26A434)",
+  "packets" : 15,
+  "pcmPeak" : 3081,
+  "primeLeadingFrames" : 0,
+  "primeTrailingFrames" : 0,
+  "sampleRate" : 48000,
+  "scope" : "Synthetic raw Opus packets; no Ogg\/WebM, pre-skip trimming or playback validation",
+  "statuses" : [
+    0,
+    0,
+    0,
+    0,
+    2
+  ]
+}

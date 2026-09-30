@@ -630,3 +630,34 @@ ADTS小块/整块CPU范围均重合，raw AAC控制组也有变化；本轮不�
 iOS完整Profile签名构建与最终Release未签名构建均通过；Release二进制不含新增诊断通道，
 Profile包含。Dart静态分析、报告校验及diff检查通过。本轮没有改变插件生产源码。
 真机测试结束后已终止测试进程、关闭USB转发，并重新安装优化版Profile包；没有保留M5基线安装。
+
+
+## 2026-09-30 — M7 第一轮：能力查询与解析／解码探针
+
+生产变更仅新增能力查询；现有音频输入、分帧、解码和输出路径未替换。
+
+- Dart：`flutter test packages/stream_audio/test packages/stream_audio_platform_interface/test`，34项通过。
+  新增能力通道查询、codec/插件能力分离、不可变集合、畸形响应与原生错误测试。
+- `flutter analyze` 通过。Android JBR17 Gradle `:stream_audio_android:testDebugUnitTest`：
+  15项通过，1项原有性能 benchmark 按默认跳过。
+- 能力查询集成在 macOS 27.0.1、Android16真机23117RK66C、iOS27模拟器iPhone18 Pro Max各1项通过。
+  覆盖创建前、暂停流期间、dispose之后查询，未改变暂停流状态。
+  三平台均报告 inputs=pcm/mp3/adts/aacPackets，systemDecoders=mp3/aac/opus。
+- iOS Release `--no-codesign` 构建通过。macOS/Android/iOS测试宿主构建通过；
+  本轮没有重复三平台完整播放矩阵或 Android/macOS Release，无生产播放路径改动。
+- Android CLI开关临时开启后已恢复false，本轮启动的iOS模拟器测试后关闭。
+
+宿主探针：
+
+- Apple converter枚举／创建：MP3/AAC/Opus × mono/stereo，48kHz，共6组构造成功。
+- AudioFileStream：四fixture × 四切块 × 完整/截断，共32组。直接单字节MP3与其他切块包数不同；
+  完整与删尾字节都可返回noErr，后者少一包。不能直接替换并保持现有严格EOF契约。
+- libmpg1231.33.7：两MP3 × 四切块 × 完整/截断，共16组。完整PCM数量/hash跨切块一致；
+  完整与截断均返回NEED_MORE，截断残余191/383 bytes，EOF语义与内部内存边界仍待核查。
+- 本机libopus1.6.1生成15包×960样本，Apple原始Opus解码mono/stereo均产出非静音PCM并EOF；
+  但实际14280帧比包时长14400少120，priming信息均0，差异未定位，不作为Opus播放验收。
+
+日志：build/validation/m7 下 dart-tests.log、analyze.log、android-unit.log、
+{macos,android,ios}-capabilities.log、ios-build.log；该目录忽略提交。
+可保留结果：tool/m7/results/2026-09-30；复跑工具与局限：tool/m7/README.md；选型记录：0008。
+M7仍进行中：未新增生产第三方依赖，未替换分帧器，未开放Opus输入。

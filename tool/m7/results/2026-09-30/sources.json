@@ -1,0 +1,46 @@
+{
+  "mpg123Version": "1.33.7",
+  "files": [
+    {
+      "name": "mpg123.h",
+      "sha256": "d6c7d5094aef2f6587819b4445028c45f06af26b15a5fb643a55c4be09cf7c4a"
+    },
+    {
+      "name": "COPYING",
+      "sha256": "c22482728a634a8dfdb4ff72a96d4c1ed64cd8f3e79335c401751ac591609366"
+    },
+    {
+      "name": "tone.aac",
+      "sha256": "5083ea10cac98278ca79cdc0285948f8aa93d574c9e4722761a45883f661ed92"
+    },
+    {
+      "name": "tone.mp3",
+      "sha256": "d4ae463914ae2d0d315a388250226cb4007d9416613efab1e37b695a0dbbea32"
+    },
+    {
+      "name": "tone_stereo.aac",
+      "sha256": "7c07e35c5e870a00e406df8bac19226e54ba5cab7eb8e5e9c214743142be3bf9"
+    },
+    {
+      "name": "tone_stereo.mp3",
+      "sha256": "453ab5b5f5c12db2427ac798bdbf3f49c037a70e4c6fc2694683a6ae7aca8504"
+    },
+    {
+      "name": "opus/COPYING",
+      "sha256": "01e1167d54a096d123cf6dfbbeb19587278845c6481d2d66d545669846079551"
+    },
+    {
+      "name": "opus.h",
+      "sha256": "036f6a6e83a20e943505743e113e90d6278cbe8240f7d5bb90b3f86261e783e3"
+    },
+    {
+      "name": "opus-mono.packets",
+      "sha256": "3ac9ff50a2c9481b7a1e79079df963057b60ed32700b6a737e4de4e71a982080"
+    },
+    {
+      "name": "opus-stereo.packets",
+      "sha256": "b0ba7b5a5d0be592fb39c0e5adedec51579dd9f2930374c24054054776bf114f"
+    }
+  ],
+  "opusEncoderVersion": "1.6.1"
+}

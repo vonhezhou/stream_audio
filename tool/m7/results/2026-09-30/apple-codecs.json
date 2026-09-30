@@ -1,0 +1,55 @@
+{
+  "converterProbes" : [
+    {
+      "channels" : 1,
+      "codec" : "mp3",
+      "converterCreated" : true,
+      "sampleRate" : 48000
+    },
+    {
+      "channels" : 2,
+      "codec" : "mp3",
+      "converterCreated" : true,
+      "sampleRate" : 48000
+    },
+    {
+      "channels" : 1,
+      "codec" : "aac",
+      "converterCreated" : true,
+      "sampleRate" : 48000
+    },
+    {
+      "channels" : 2,
+      "codec" : "aac",
+      "converterCreated" : true,
+      "sampleRate" : 48000
+    },
+    {
+      "channels" : 1,
+      "codec" : "opus",
+      "converterCreated" : true,
+      "sampleRate" : 48000
+    },
+    {
+      "channels" : 2,
+      "codec" : "opus",
+      "converterCreated" : true,
+      "sampleRate" : 48000
+    }
+  ],
+  "inputs" : [
+    "pcm",
+    "mp3",
+    "adts",
+    "aacPackets"
+  ],
+  "osVersion" : "Version 27.0.1 (Build 26A434)",
+  "platform" : "macos",
+  "scope" : "Enumeration and converter construction only; no packets decoded or audio output opened.",
+  "systemDecoders" : [
+    "mp3",
+    "aac",
+    "opus"
+  ],
+  "version" : 1
+}
