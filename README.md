@@ -3,7 +3,7 @@
 通用 Flutter 流式音频播放器，采用 Federated Plugin 架构。
 接收持续到达的音频字节或编码 packets，通过原生解码器和播放器输出。
 
-**当前状态：M4 已提交（c4ceae7）；M5 可靠性验收进行中。裸 AAC-LC packets + ASC 已接入，三平台各22项集成测试及 release 构建通过；Android 有一次未复现的超时，详见验收记录。**
+**当前状态：M1–M5 已完成当前功能矩阵；M6 已阶段收尾（c1194f2）；M7 格式能力与成熟解析／解码接入进行中。真实中断和路由等设备边界见验收记录。**
 
 首期目标：iOS、macOS、Android；raw PCM、MP3、AAC/ADTS、裸 AAC-LC + ASC。
 后续接入 Windows/Linux。独立于 tts_flow、网络协议和具体 TTS Provider。
@@ -43,7 +43,7 @@ flutter run -d macos
 - [原生基础与互操作评估](docs/decisions/0001-native-foundations.md)
 - [公共 API、背压与生命周期契约](docs/decisions/0002-stream-contracts.md)
 
-M1–M4 已通过当前功能矩阵；M5 继续可靠性验收，压缩格式边界见 [0004](docs/decisions/0004-compressed-streams.md)。功能实现前不强制 FFI、零拷贝或共享内存。
+M1–M5 已通过当前功能矩阵；M7 继续扩展格式兼容，压缩格式边界见 [0004](docs/decisions/0004-compressed-streams.md)。功能实现前不强制 FFI、零拷贝或共享内存。
 背压、缓冲上限、取消和内存所有权属于首期正确性要求。
 
 ## 发布状态
@@ -101,8 +101,20 @@ await stream.done;
 | 裸 AAC | 双字节 AAC-LC ASC，索引频率8–96 kHz，mono/stereo，1024样本 | `writePackets(packets)`，每包完整且≤8192字节 |
 
 运行验证覆盖 PCM24k单声道/48k双声道，以及对应 MP3/AAC fixture。
-未覆盖的最低 OS、更多采样率、MPEG-2.5、CocoaPods 与 iOS 真机不视为已验收。
+未覆盖的最低 OS、更多采样率、MPEG-2.5 与 CocoaPods 不视为已验收；iOS 真机已完成 Profile 对照，完整功能矩阵与真实中断仍保留边界。
 系统 decoder 可能隐藏 payload 损坏；不支持 seek、混音、流内换格式或 gapless 裁剪。
+
+## 查询设备上的输入能力
+
+```dart
+final capabilities = await StreamAudioPlayer.capabilities();
+print(capabilities.inputs); // 插件已实现且设备报告相应 decoder 的输入路径
+print(capabilities.systemDecoders); // 相关系统 codec；不等于插件支持的输入
+```
+
+查询不创建播放器或激活音频会话。当前是输入路径级查询，不保证任意 profile/采样率可用。
+例如系统可能报告 Opus，但本插件尚未接入 Opus packets/Ogg/WebM。
+完整的平台、格式、限制来源与验证边界见 [格式支持矩阵](docs/FORMAT_SUPPORT.md)。
 
 ## 写入、线程和所有权
 

@@ -31,6 +31,12 @@ final class StreamAudioPlayer {
       },
     );
   }
+
+  /// Reports implemented input routes and OS decoder availability separately.
+  /// Does not allocate a player or activate the audio session.
+  static Future<AudioCapabilities> capabilities() =>
+      StreamAudioPlatform.instance.capabilities();
+
   static Future<StreamAudioPlayer> create() async =>
       StreamAudioPlayer._(await StreamAudioPlatform.instance.create());
 

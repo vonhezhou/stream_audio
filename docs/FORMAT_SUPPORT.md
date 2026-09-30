@@ -1,0 +1,56 @@
+# 格式支持与能力查询
+
+更新：2026-09-30，M7 第一轮。下表描述当前插件，不是操作系统所有音频能力的列表。
+Android 最低 API 24、iOS 15、macOS 12 是部署目标，不代表这些最低版本已经实机验收。
+
+## 当前插件输入
+
+三平台共用以下公开输入范围；具体设备还必须有对应 decoder。
+
+| 输入 | Android | iOS | macOS | 当前范围与限制来源 |
+| --- | --- | --- | --- | --- |
+| PCM bytes | 已接入 | 已接入 | 已接入 | s16le interleaved、8–192 kHz、1/2 声道；输入／输出契约限制 |
+| MP3 bytes | 已接入 | 已接入 | 已接入 | MPEG-1/2/2.5 Layer III、非 free-format；自写分帧器拒绝 free-format，不能归因为系统 decoder |
+| AAC ADTS bytes | 已接入 | 已接入 | 已接入 | AAC-LC、8–96 kHz 索引频率、1/2 声道、每帧一个 raw block；分帧器／输出限制 |
+| AAC packets + ASC | 已接入 | 已接入 | 已接入 | 双字节 AAC-LC ASC、索引频率 8–96 kHz、1/2 声道、1024 样本；配置解析／decoder 适配限制；每包≤8192 bytes |
+| Opus packets | 未接入 | 未接入 | 未接入 | M7 接入目标；系统有 codec 不等于插件已实现此输入 |
+| Ogg Opus bytes | 未接入 | 未接入 | 未接入 | 另需增量 Ogg demux、Opus 初始化与时序／尾部处理 |
+| WebM Opus bytes | 未接入 | 未接入 | 未接入 | 另需 WebM demux，不能当作 Ogg 或裸 packets 输入 |
+
+MP3/ADTS 的输入可任意切块；AAC packets 必须保留 access unit 边界。
+`Mp3Input` 不表示支持 MP4/WebM 中的音轨，`AdtsInput` 不表示支持 .m4a/MP4 或任意 AAC profile。
+当前仍拒绝流内参数变化，不做 gapless encoder delay/padding 裁剪。
+MP3 标签支持、损坏流、截断和 raw AAC 的详细契约见决策 0004、0005。
+
+## 系统能力与验证范围
+
+| 平台 | 系统证据 | 插件／设备验证边界 |
+| --- | --- | --- |
+| Android | 官方列出 MP3、AAC-LC/HE-AAC 等及 Android 5.0+ Opus 解码；运行时枚举普通非 encoder codec 的 MIME | 已有 Android 16 PCM/MP3/AAC 播放测试；不因系统支持而宣称插件支持 HE-AAC/Opus；最低 API 未测 |
+| iOS | 运行时通过 AudioFormat 的 DecodeFormatIDs 查询；不能从 macOS 结果推定所有 iOS 版本 | 历史 iOS 模拟器功能矩阵及 iPhone 12 Profile 已通过；本轮 iOS 27 模拟器查询含 MP3/AAC/Opus，不代替最低 OS 或真机 Opus 解码验证 |
+| macOS | 本机 27.0.1 枚举到 MP3/AAC/Opus，48 kHz 单/双声道 AVAudioConverter 创建成功 | 另有合成 Opus packets 解码出 PCM 的探针，但样本数有未解释差异，不是 Opus 播放验收；最低 macOS 未测 |
+
+来源：[Android 官方支持表](https://developer.android.com/media/platform/supported-formats)、
+[Apple Opus format ID](https://developer.apple.com/documentation/coreaudiotypes/kaudioformatopus)、
+[Apple Audio Format Services](https://developer.apple.com/documentation/audiotoolbox/audio-format-services)。
+Apple 本地 SDK `AudioFormat.h` 说明 DecodeFormatIDs 返回可用作 converter 输入的格式 ID。
+
+## 业务查询
+
+```dart
+final capabilities = await StreamAudioPlayer.capabilities();
+if (capabilities.inputs.contains('mp3')) {
+  // 可以选择插件已接入的 MP3 路径；音源还须满足上表的格式范围。
+}
+// 仅用于诊断系统能力，不能据此选择插件尚未实现的 Opus 输入。
+print(capabilities.systemDecoders);
+```
+
+- 查询不创建播放器、不打开音频输出，也不激活音频会话。
+- `inputs`：插件已实现、且设备枚举到对应 decoder 的输入标识；PCM 不依赖压缩 decoder。
+- `systemDecoders`：仅列出与本项目相关的 mp3/aac/opus，不是系统全部 codec 清单。
+- 枚举不能保证某个采样率/profile 的 converter 一定创建成功，也不能保证任意音频数据可解码。
+  `start`/播放期间的 `unsupportedFormat` 等错误仍需处理。
+- 本轮查询是输入路径级能力，精确 profile/参数查询尚未实现；限制以本页为准。
+- 查询失败明确报错，不能把失败当作“支持列表为空”；自定义旧 backend 默认返回 unsupportedOperation。
+- 输入标识集合不可修改；后续增加格式可扩展标识，不使旧客户端的解析失败。

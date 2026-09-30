@@ -30,6 +30,14 @@ public class StreamAudioDarwinPlugin: NSObject, FlutterPlugin {
 
   public func handle(_ call: FlutterMethodCall, result: @escaping FlutterResult) {
     let args = call.arguments as? [String: Any] ?? [:]
+    if call.method == "capabilities" {
+      guard (args["protocol"] as? NSNumber)?.intValue == 1, messenger != nil else {
+        result(FlutterError(code: "protocol", message: "Unsupported protocol or detached engine", details: nil)); return
+      }
+      do { result(try NativeAudioCapabilities.message()) }
+      catch { result(FlutterError(code: "nativeFailure", message: "Codec enumeration failed: \(error)", details: nil)) }
+      return
+    }
     if call.method == "create" {
       guard (args["protocol"] as? NSNumber)?.intValue == 1, let messenger = messenger else {
         result(FlutterError(code: "protocol", message: "Unsupported protocol or detached engine", details: nil))

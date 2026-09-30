@@ -30,6 +30,14 @@ class StreamAudioAndroidPlugin : FlutterPlugin, MethodChannel.MethodCallHandler 
 
     override fun onMethodCall(call: MethodCall, result: MethodChannel.Result) {
         val args = call.arguments as? Map<*, *> ?: emptyMap<Any, Any>()
+        if (call.method == "capabilities") {
+            if ((args["protocol"] as? Number)?.toInt() != 1 || messenger == null) {
+                result.error("protocol", "Unsupported protocol or detached engine", null); return
+            }
+            try { result.success(NativeAudioCapabilities.message()) }
+            catch (error: Exception) { result.error("nativeFailure", "Codec enumeration failed: ${error.message}", null) }
+            return
+        }
         if (call.method == "create") {
             val currentMessenger = messenger
             if ((args["protocol"] as? Number)?.toInt() != 1 || currentMessenger == null) {

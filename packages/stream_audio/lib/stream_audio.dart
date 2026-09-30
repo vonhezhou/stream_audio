@@ -3,6 +3,7 @@ library;
 
 export 'package:stream_audio_platform_interface/stream_audio_platform_interface.dart'
     show
+        AudioCapabilities,
         AudioInput,
         ByteAudioInput,
         PcmInput,

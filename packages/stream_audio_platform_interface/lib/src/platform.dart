@@ -2,11 +2,19 @@ import 'dart:typed_data';
 
 import 'method_channel_connection.dart';
 import 'models.dart';
+import 'capabilities.dart';
 
 /// Platform seam; applications use StreamAudioPlayer instead.
 abstract class StreamAudioPlatform {
   static StreamAudioPlatform instance = MethodChannelStreamAudioPlatform();
   Future<AudioConnection> create();
+
+  /// Backends must report their own capabilities instead of inheriting another
+  /// platform's codec list. Older/custom backends fail explicitly.
+  Future<AudioCapabilities> capabilities() async => throw const AudioException(
+    'unsupportedOperation',
+    'This backend does not expose capabilities',
+  );
 }
 
 /// Per-player connection. create must return only after event delivery is ready.

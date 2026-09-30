@@ -3,10 +3,17 @@ import 'dart:async';
 import 'package:flutter/services.dart';
 
 import 'models.dart';
+import 'capabilities.dart';
 import 'platform.dart';
 
 final class MethodChannelStreamAudioPlatform extends StreamAudioPlatform {
   static const _channel = MethodChannel('dev.streamaudio/control');
+  @override
+  Future<AudioCapabilities> capabilities() async =>
+      AudioCapabilities.fromMessage(
+        await _invoke('capabilities', {'protocol': 1}),
+      );
+
   @override
   Future<AudioConnection> create() async {
     final reply = await _invoke('create', {'protocol': 1});
