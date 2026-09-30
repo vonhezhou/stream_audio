@@ -780,3 +780,23 @@ M7仍进行中：Android成熟解析替换、Ogg额外校验层职责复核待�
 
 归档：tool/m7/results/2026-09-30/ogg-resource-core.json；日志：build/validation/m7/ogg-resource-{macos,ios,android-release,ios-release,macos-release}.log。
 最终Android JVM记录为media3-jvm-final.log。M7未标记完成，等待Android安装配合后继续验证。
+
+
+## 2026-09-30 — M7 第八轮：Android 新路径完整真机验收
+
+用户解锁后安装成功，23117RK66C / Android 16 API36运行
+`flutter test integration_test/all_test.dart -d c7a3d160`，39项全部通过（测试计时1分59秒）。
+验证源码提交30f235b，包含57bf63a Apple与ba821eb Android解析替换。
+
+- MP3/ADTS mono/stereo整块、单字节和随机切块的PCM frames/hash/位置各自一致；
+  mono分别8640/9216frames，stereo分别16128/16384frames。
+- 200ms、1s、2s断供后恢复与基准一致，未将暂时缺数据当作EOF。
+- Ogg7项通过，含mapping family1 mono/stereo与family0输出一致、库残尾恢复、
+  错误后重用、暂停、空流和取消；完整夹具14400frames。
+- PCM、裸AAC/Opus、能力查询、60轮AAC开流排空和双实例持续播放均通过。
+- Android CLI由trap恢复false；官方Flutter下载源仅本次进程覆盖。未更改手机安全设置。
+
+摘要归档：tool/m7/results/2026-09-30/android-final-integration.json；
+原始日志：build/validation/m7/m7-all-android-device.log，配置恢复日志m7-android-device-config.log。
+本轮解除第六/七轮安装阻止，M7按当前矩阵收尾。iOS仍为模拟器格式验证，最低OS、
+CocoaPods及MiMo原始样本问题保留，真实iOS中断和耳机切换按M9/M10推进。

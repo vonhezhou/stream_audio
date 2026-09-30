@@ -3,7 +3,7 @@
 通用 Flutter 流式音频播放器，采用 Federated Plugin 架构。
 接收持续到达的音频字节或编码 packets，通过原生解码器和播放器输出。
 
-**当前状态：M1–M5 已完成当前功能矩阵；M6 已阶段收尾（c1194f2）；M7 格式能力与成熟解析／解码接入进行中。真实中断和路由等设备边界见验收记录。**
+**当前状态：M1–M5 已完成当前功能矩阵；M6 已阶段收尾（c1194f2）；M7 格式能力与成熟解析／解码接入已按当前矩阵验收。真实中断和路由等设备边界见验收记录。**
 
 首期目标：iOS、macOS、Android；raw PCM、MP3、AAC/ADTS、裸 AAC-LC + ASC。
 后续接入 Windows/Linux。独立于 tts_flow、网络协议和具体 TTS Provider。
@@ -43,7 +43,7 @@ flutter run -d macos
 - [原生基础与互操作评估](docs/decisions/0001-native-foundations.md)
 - [公共 API、背压与生命周期契约](docs/decisions/0002-stream-contracts.md)
 
-M1–M5 已通过当前功能矩阵；M7 继续扩展格式兼容，压缩格式边界见 [0004](docs/decisions/0004-compressed-streams.md)。功能实现前不强制 FFI、零拷贝或共享内存。
+M1–M5 已通过当前功能矩阵；M7 已扩展格式兼容，压缩格式边界见 [0004](docs/decisions/0004-compressed-streams.md)。功能实现前不强制 FFI、零拷贝或共享内存。
 背压、缓冲上限、取消和内存所有权属于首期正确性要求。
 
 ## 发布状态
@@ -96,8 +96,8 @@ await stream.done;
 | 输入 | 当前支持 | 入口 |
 | --- | --- | --- |
 | PCM | s16le interleaved，8–192 kHz，mono/stereo | `write(bytes)`，可任意切块 |
-| MP3 | Android：Media3（真机验收待完成）；Apple：AudioFileStream；free-format不支持 | `write(bytes)`，增量解析 |
-| AAC-ADTS | AAC-LC mono/stereo；Apple 使用系统解析器，Android Media3新路径待真机验收 | `write(bytes)`，增量解析 |
+| MP3 | Android：Media3（Android 16 真机通过）；Apple：AudioFileStream；free-format不支持 | `write(bytes)`，增量解析 |
+| AAC-ADTS | AAC-LC mono/stereo；Apple 使用系统解析器，Android Media3 新路径已在 Android 16 真机验证 | `write(bytes)`，增量解析 |
 | 裸 AAC | 双字节 AAC-LC ASC，索引频率8–96 kHz，mono/stereo，1024样本 | `writePackets(packets)`，每包完整且≤8192字节 |
 | Ogg Opus | libogg + opusfile + libopus，48 kHz mono/stereo，单逻辑流，包含裁剪与gain | `OggOpusInput()` + `write` |
 | 裸 Opus | libopus 1.6.1，48 kHz mono/stereo 输出，完整2.5–120ms packets | `OpusPacketInput(channels: ...)` + `writePackets`，不含 Ogg/WebM |

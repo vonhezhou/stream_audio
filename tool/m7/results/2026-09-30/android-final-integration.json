@@ -1,0 +1,200 @@
+{
+  "date": "2026-09-30",
+  "sourceCommit": "30f235b",
+  "device": "23117RK66C",
+  "os": "Android 16 (API 36)",
+  "integrationTestsPassed": 39,
+  "testElapsed": "01:59",
+  "command": "flutter test integration_test/all_test.dart -d c7a3d160",
+  "capabilities": {
+    "platform": "android",
+    "osVersion": "16 (API 36)",
+    "inputs": [
+      "pcm",
+      "opusPackets",
+      "oggOpus",
+      "mp3",
+      "adts",
+      "aacPackets"
+    ],
+    "systemDecoders": [
+      "mp3",
+      "aac",
+      "opus"
+    ]
+  },
+  "compressedRecords": [
+    {
+      "name": "mp3",
+      "chunk": 0,
+      "frames": 8640,
+      "hash": 3525751261,
+      "positionUs": 360000
+    },
+    {
+      "name": "mp3",
+      "chunk": 1,
+      "frames": 8640,
+      "hash": 3525751261,
+      "positionUs": 360000
+    },
+    {
+      "name": "mp3",
+      "chunk": -1,
+      "frames": 8640,
+      "hash": 3525751261,
+      "positionUs": 360000
+    },
+    {
+      "name": "adts",
+      "chunk": 0,
+      "frames": 9216,
+      "hash": 3290405245,
+      "positionUs": 384000
+    },
+    {
+      "name": "adts",
+      "chunk": 1,
+      "frames": 9216,
+      "hash": 3290405245,
+      "positionUs": 384000
+    },
+    {
+      "name": "adts",
+      "chunk": -1,
+      "frames": 9216,
+      "hash": 3290405245,
+      "positionUs": 384000
+    },
+    {
+      "name": "mp3_stereo",
+      "chunk": 0,
+      "frames": 16128,
+      "hash": 4104743597,
+      "positionUs": 336000
+    },
+    {
+      "name": "mp3_stereo",
+      "chunk": 1,
+      "frames": 16128,
+      "hash": 4104743597,
+      "positionUs": 336000
+    },
+    {
+      "name": "mp3_stereo",
+      "chunk": -1,
+      "frames": 16128,
+      "hash": 4104743597,
+      "positionUs": 336000
+    },
+    {
+      "name": "adts_stereo",
+      "chunk": 0,
+      "frames": 16384,
+      "hash": 3758369825,
+      "positionUs": 341333
+    },
+    {
+      "name": "adts_stereo",
+      "chunk": 1,
+      "frames": 16384,
+      "hash": 3758369825,
+      "positionUs": 341333
+    },
+    {
+      "name": "adts_stereo",
+      "chunk": -1,
+      "frames": 16384,
+      "hash": 3758369825,
+      "positionUs": 341333
+    }
+  ],
+  "oggRecords": [
+    {
+      "name": "mono",
+      "chunk": 0,
+      "frames": 14400,
+      "hash": 1403094840
+    },
+    {
+      "name": "mono",
+      "chunk": 1,
+      "frames": 14400,
+      "hash": 1403094840
+    },
+    {
+      "name": "mono",
+      "chunk": -1,
+      "frames": 14400,
+      "hash": 1403094840
+    },
+    {
+      "name": "stereo",
+      "chunk": 0,
+      "frames": 14400,
+      "hash": 2911305825
+    },
+    {
+      "name": "stereo",
+      "chunk": 1,
+      "frames": 14400,
+      "hash": 2911305825
+    },
+    {
+      "name": "stereo",
+      "chunk": -1,
+      "frames": 14400,
+      "hash": 2911305825
+    },
+    {
+      "name": "mono_mapping1",
+      "chunk": 0,
+      "frames": 14400,
+      "hash": 1403094840
+    },
+    {
+      "name": "mono_mapping1",
+      "chunk": 1,
+      "frames": 14400,
+      "hash": 1403094840
+    },
+    {
+      "name": "mono_mapping1",
+      "chunk": -1,
+      "frames": 14400,
+      "hash": 1403094840
+    },
+    {
+      "name": "stereo_mapping1",
+      "chunk": 0,
+      "frames": 14400,
+      "hash": 2911305825
+    },
+    {
+      "name": "stereo_mapping1",
+      "chunk": 1,
+      "frames": 14400,
+      "hash": 2911305825
+    },
+    {
+      "name": "stereo_mapping1",
+      "chunk": -1,
+      "frames": 14400,
+      "hash": 2911305825
+    }
+  ],
+  "inputGapMs": [
+    200,
+    1000,
+    2000
+  ],
+  "sequentialAacStreams": 60,
+  "enableAndroidAfterRun": false,
+  "log": "build/validation/m7/m7-all-android-device.log",
+  "logSha256": "48db5c8093d429e214bfefa69d7c12beec9d9a3ba40cf628156d816738f0acf8",
+  "limitations": [
+    "Minimum OS not tested",
+    "This result does not extend iOS physical-device coverage",
+    "Original MiMo sample unavailable"
+  ]
+}

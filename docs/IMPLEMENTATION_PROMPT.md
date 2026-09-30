@@ -184,3 +184,11 @@ Host ASan/UBSan70组+2100轮取消、macOS/iOS各7项Ogg集成及三平台最终
 iOS模拟器已关闭。原完整Apple矩阵仍有效。Android最终待跑all_test.dart现共39项（新增mapping1两项），
 测试断供和EOF已按成熟库语义更新。先等用户解锁配合安装再重试，不把失败写成验收通过。
 M7整体尚未完成，不转M8；用户持续授权合理粒度提交和自动推进，不需要重复询问是否继续。
+
+
+最新接续（覆盖以上等待安装状态）：用户解锁手机后，新包已成功安装；Android16真机
+完整39项全部通过，验证代码30f235b（含57bf63a/ba821eb）。Media3与Ogg最新路径均已验证，
+摘要android-final-integration.json，详情VALIDATION第八轮。Android CLI已恢复false。
+M7按当前支持矩阵验收收尾，下一阶段M8通信通道；不要再等待安装确认，也不重跑已通过矩阵。
+最低OS/CocoaPods/iOS真机完整格式矩阵及MiMo样本追踪仍有明确边界，勿宣称全部实机覆盖。
+用户持续授权合理粒度commit和自动推进，不需要再询问是否继续。

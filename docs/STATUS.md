@@ -2,7 +2,7 @@
 
 日期：2026-09-30。M0–M2 完成；M1 提交 `a05b7d8`，M2 提交 `91dfad2`。
 M3 MP3 / AAC-ADTS 已完成当前验收，三平台各 18 项集成测试通过。
-M3 已提交 `1fa3701`；M4 已提交 `c4ceae7`；M5 已提交 `85bdcdf`；M6 已阶段收尾；M7 进行中，未配置远端。
+M3 已提交 `1fa3701`；M4 已提交 `c4ceae7`；M5 已提交 `85bdcdf`；M6 已阶段收尾；M7 已按当前支持矩阵验收，未配置远端。
 
 ## 已实现
 
@@ -115,8 +115,8 @@ M3 已提交 `1fa3701`；M4 已提交 `c4ceae7`；M5 已提交 `85bdcdf`；M6 �
 4. M10：耳机与输出路由切换兼容及恢复，真实耳机最后验收。
 
 M6 已收尾并提交 `c1194f2`；更多性能覆盖延后，不阻塞 M7。
-此前“整体功能完成后再评估 MP3 解析替代方案”的顺序已被 M7 取代；候选库仍未定案。
-保留偶发完成超时追踪、最低 OS 等设备覆盖边界；M7 已完成上述第一轮；M8–M10 尚未实现。
+此前“整体功能完成后再评估 MP3 解析替代方案”的顺序已被 M7 取代；最终选型见0011–0013。
+保留偶发完成超时追踪、最低 OS 等设备覆盖边界；M7 已完成当前支持矩阵验收（见末尾第八轮）；M8–M10 尚未实现。
 
 记录：[VALIDATION](VALIDATION.md)、[PLAN](PLAN.md)、
 [PCM 边界](decisions/0003-pcm-output.md)、[压缩流边界](decisions/0004-compressed-streams.md)、[裸 AAC 边界](decisions/0005-aac-packets.md)。
@@ -156,3 +156,13 @@ M6 已收尾并提交 `c1194f2`；更多性能覆盖延后，不阻塞 M7。
 - 删除重复OpusHead解析及family0限定；mono/stereo mapping family1在macOS/iOS模拟器通过，PCM与family0一致。
 - Host ASan+UBSan70组、2100轮取消通过；macOS/iOS各7项Ogg集成通过；三平台最终Release构建通过。
 - Android新路径真机安装仍待用户解锁配合；M7保持进行中，不提前进入M8。
+
+
+## M7 第八轮：Android 真机通过，当前矩阵收尾
+
+- 用户解锁后新包安装成功；Android 16 / 23117RK66C 完整39项回归全部通过。
+- 覆盖新的 Media3 MP3/ADTS 路径、200ms/1s/2s断供恢复、Ogg恢复及mapping1、
+  PCM、裸AAC/Opus、60轮AAC开流、多实例与取消。此前安装阻止已解除。
+- 与既有Apple验证、宿主资源检查和三平台Release记录共同完成M7当前矩阵验收。
+  历史各轮的待办状态由本节更新；最低OS/CocoaPods/iOS真机完整矩阵等边界仍保留。
+- Android CLI恢复false，未改变手机安全设置或全局下载源。下一阶段M8通信通道。

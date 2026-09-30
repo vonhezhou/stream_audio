@@ -1,6 +1,6 @@
 # 格式支持与能力查询
 
-更新：2026-09-30，M7 系统/Media3 解析接入轮（Android 新实现待真机验收）。下表描述当前插件，不是操作系统所有音频能力的列表。
+更新：2026-09-30，M7 收尾（Android 16 真机最新完整 39 项通过）。下表描述当前插件，不是操作系统所有音频能力的列表。
 Android 最低 API 24、iOS 15、macOS 12 是部署目标，不代表这些最低版本已经实机验收。
 
 ## 当前插件输入
@@ -10,11 +10,11 @@ Android 最低 API 24、iOS 15、macOS 12 是部署目标，不代表这些最�
 | 输入 | Android | iOS | macOS | 当前范围与限制来源 |
 | --- | --- | --- | --- | --- |
 | PCM bytes | 已接入 | 已接入 | 已接入 | s16le interleaved、8–192 kHz、1/2 声道；输入／输出契约限制 |
-| MP3 bytes | 已接入 | 已接入 | 已接入 | Android 改为 Media3 Layer III 解析（JVM/构建通过，真机待测），free-format 不支持；Apple 已改 AudioFileStream，验证 MPEG-1/2 mono/stereo，free-format 不列入支持；更多变体以系统能力及实测为准 |
-| AAC ADTS bytes | 已接入 | 已接入 | 已接入 | Android 改为 Media3 AdtsExtractor，当前承诺 AAC-LC mono/stereo（真机待测）；Apple 已改 AudioFileStream + 系统 ASBD/cookie，当前验证 AAC-LC，输出限 mono/stereo |
+| MP3 bytes | 已接入 | 已接入 | 已接入 | Android 改为 Media3 Layer III 解析（JVM/构建及 Android 16 真机通过），free-format 不支持；Apple 已改 AudioFileStream，验证 MPEG-1/2 mono/stereo，free-format 不列入支持；更多变体以系统能力及实测为准 |
+| AAC ADTS bytes | 已接入 | 已接入 | 已接入 | Android 改为 Media3 AdtsExtractor，当前承诺 AAC-LC mono/stereo（Android 16 真机通过）；Apple 已改 AudioFileStream + 系统 ASBD/cookie，当前验证 AAC-LC，输出限 mono/stereo |
 | AAC packets + ASC | 已接入 | 已接入 | 已接入 | 双字节 AAC-LC ASC、索引频率 8–96 kHz、1/2 声道、1024 样本；配置解析／decoder 适配限制；每包≤8192 bytes |
 | Opus packets | 已接入 libopus | 已接入 libopus | 已接入 libopus | 完整有序包、48 kHz 输出、1/2 声道；不含容器 pre-skip/尾部裁剪，验收见 VALIDATION |
-| Ogg Opus bytes | 已接入 | 已接入 | 已接入 | libogg/opusfile/libopus；单逻辑流、mono/stereo（mapping family 0/1已在Apple验证，Android最新改动待验收）、48kHz；裁剪与gain；验收见 VALIDATION |
+| Ogg Opus bytes | 已接入 | 已接入 | 已接入 | libogg/opusfile/libopus；单逻辑流、mono/stereo（mapping family 0/1已在macOS、iOS模拟器和Android真机验证）、48kHz；裁剪与gain；验收见 VALIDATION |
 | WebM Opus bytes | 未接入 | 未接入 | 未接入 | 另需 WebM demux，不能当作 Ogg 或裸 packets 输入 |
 
 MP3/ADTS 的输入可任意切块；AAC packets 必须保留 access unit 边界。
