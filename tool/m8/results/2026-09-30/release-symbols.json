@@ -1,0 +1,44 @@
+{
+  "lib/arm64-v8a/libstream_audio_opus.so": [
+    "Java_dev_streamaudio_stream_1audio_1android_NativeData_create",
+    "Java_dev_streamaudio_stream_1audio_1android_NativeData_destroy",
+    "Java_dev_streamaudio_stream_1audio_1android_NativeData_take",
+    "sa_data_allocate",
+    "sa_data_drop",
+    "sa_data_free",
+    "sa_data_owner_create",
+    "sa_data_owner_destroy",
+    "sa_data_publish"
+  ],
+  "lib/armeabi-v7a/libstream_audio_opus.so": [
+    "Java_dev_streamaudio_stream_1audio_1android_NativeData_create",
+    "Java_dev_streamaudio_stream_1audio_1android_NativeData_destroy",
+    "Java_dev_streamaudio_stream_1audio_1android_NativeData_take",
+    "sa_data_allocate",
+    "sa_data_drop",
+    "sa_data_free",
+    "sa_data_owner_create",
+    "sa_data_owner_destroy",
+    "sa_data_publish"
+  ],
+  "lib/x86_64/libstream_audio_opus.so": [
+    "Java_dev_streamaudio_stream_1audio_1android_NativeData_create",
+    "Java_dev_streamaudio_stream_1audio_1android_NativeData_destroy",
+    "Java_dev_streamaudio_stream_1audio_1android_NativeData_take",
+    "sa_data_allocate",
+    "sa_data_drop",
+    "sa_data_free",
+    "sa_data_owner_create",
+    "sa_data_owner_destroy",
+    "sa_data_publish"
+  ],
+  "ios": [
+    "_sa_data_allocate",
+    "_sa_data_drop",
+    "_sa_data_free",
+    "_sa_data_owner_create",
+    "_sa_data_owner_destroy",
+    "_sa_data_publish",
+    "_sa_data_take"
+  ]
+}

@@ -56,7 +56,7 @@ void main() {
       await connection.dispose();
       await connection.dispose();
       expect(calls, ['create', 'listen', 'cancel', 'dispose']);
-      expect(controlCalls.first.arguments, {'protocol': 1});
+      expect(controlCalls.first.arguments, {'protocol': 1, 'nativeData': true});
     },
   );
 
@@ -64,6 +64,7 @@ void main() {
     'codec preserves packet boundaries, IDs, generation and configuration',
     () async {
       final connection = await MethodChannelStreamAudioPlatform().create();
+      expect(connection.copiesInputSynchronously, false);
       await connection.open(
         3,
         AudioStreamConfig(

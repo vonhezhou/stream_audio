@@ -22,6 +22,9 @@ abstract class StreamAudioPlatform {
 /// must release partially allocated stream resources. Native stop/dispose must
 /// unblock pending writes and acknowledge only after old work is invalidated.
 abstract class AudioConnection {
+  /// Opt-in: write/writePackets copy all input before returning their Future.
+  /// Custom backends default to the public player's defensive Dart copy.
+  bool get copiesInputSynchronously => false;
   Stream<AudioPlatformEvent> get events;
   Future<void> open(int generation, AudioStreamConfig config);
   Future<void> write(int generation, Uint8List bytes);

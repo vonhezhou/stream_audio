@@ -45,8 +45,12 @@ class StreamAudioAndroidPlugin : FlutterPlugin, MethodChannel.MethodCallHandler 
                 return
             }
             val id = nextId++
-            players[id] = PlayerEvents(id, currentMessenger)
-            result.success(id)
+            val owner = if (args["nativeData"] == true) NativeData.create() else 0L
+            if (args["nativeData"] == true && owner == 0L) {
+                result.error("nativeFailure", "Native data owner allocation failed", null); return
+            }
+            players[id] = PlayerEvents(id, currentMessenger, owner)
+            result.success(if (owner > 0) mapOf("playerId" to id, "dataOwner" to owner) else id)
             return
         }
         val id = (args["playerId"] as? Number)?.toLong()
@@ -86,7 +90,18 @@ class StreamAudioAndroidPlugin : FlutterPlugin, MethodChannel.MethodCallHandler 
             if (generation != player.generation || player.output == null) {
                 result.error("inputClosed", "No matching stream", null); return
             }
-            if (call.method == "writePackets") {
+            if (call.method == "writeNative") {
+                val token = (args["token"] as? Number)?.toLong() ?: 0L
+                val raw = args["lengths"]
+                if (raw != null && (raw !is List<*> || raw.size !in 1..1024 || raw.any { it !is Int || it <= 0 || it > 1048576 })) {
+                    result.error("invalidInput", "Invalid packet lengths", null); return
+                }
+                val lengths = (raw as? List<*>)?.map { it as Int }?.toIntArray()
+                val payload = NativeData.take(player.dataOwner, token, lengths)
+                if (payload == null) { result.error("invalidInput", "Missing or invalid native payload", null); return }
+                if (lengths == null) player.output!!.call("write", payload[0], result)
+                else player.output!!.writePackets(payload.toList(), result)
+            } else if (call.method == "writePackets") {
                 val raw = args["packets"] as? List<*>
                 val packets = if (raw != null && raw.all { it is ByteArray }) raw.map { it as ByteArray } else null
                 player.output!!.writePackets(packets, result)
@@ -94,7 +109,7 @@ class StreamAudioAndroidPlugin : FlutterPlugin, MethodChannel.MethodCallHandler 
         }
     }
 
-    private class PlayerEvents(id: Long, messenger: BinaryMessenger) : EventChannel.StreamHandler {
+    private class PlayerEvents(id: Long, messenger: BinaryMessenger, val dataOwner: Long) : EventChannel.StreamHandler {
         var output: NativeOutput? = null
         var generation = 0L
         fun emit(data: Map<String, Any>) {
@@ -110,6 +125,7 @@ class StreamAudioAndroidPlugin : FlutterPlugin, MethodChannel.MethodCallHandler 
         }
         override fun onCancel(arguments: Any?) { sink = null }
         fun close(done: (() -> Unit)? = null) {
+            if (dataOwner > 0) NativeData.destroy(dataOwner)
             val old = output; output = null
             if (old == null) done?.invoke() else old.dispose(done)
             sink = null

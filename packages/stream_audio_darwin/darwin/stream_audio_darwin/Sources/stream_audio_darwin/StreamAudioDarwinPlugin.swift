@@ -4,6 +4,9 @@ import Flutter
 import FlutterMacOS
 #endif
 import Foundation
+#if canImport(StreamAudioOpus)
+import StreamAudioOpus
+#endif
 
 /// Owns per-engine handles and generation-scoped PCM output.
 public class StreamAudioDarwinPlugin: NSObject, FlutterPlugin {
@@ -45,8 +48,12 @@ public class StreamAudioDarwinPlugin: NSObject, FlutterPlugin {
       }
       let id = nextID
       nextID += 1
-      players[id] = PlayerEvents(id: id, messenger: messenger)
-      result(id)
+      let owner = (args["nativeData"] as? Bool) == true ? sa_data_owner_create() : 0
+      if (args["nativeData"] as? Bool) == true && owner == 0 {
+        result(FlutterError(code: "nativeFailure", message: "Native data owner allocation failed", details: nil)); return
+      }
+      players[id] = PlayerEvents(id: id, messenger: messenger, dataOwner: owner)
+      if owner > 0 { result(["playerId": id, "dataOwner": owner]) } else { result(id) }
       return
     }
     guard let id = (args["playerId"] as? NSNumber)?.int64Value else {
@@ -87,7 +94,38 @@ public class StreamAudioDarwinPlugin: NSObject, FlutterPlugin {
       guard generation == player.generation, let output = player.output else {
         result(FlutterError(code: "inputClosed", message: "No matching stream", details: nil)); return
       }
-      if call.method == "writePackets" {
+      if call.method == "writeNative" {
+        let token = (args["token"] as? NSNumber)?.int64Value ?? 0
+        var size: Int32 = 0
+        guard let bytes = sa_data_take(player.dataOwner, token, &size) else {
+          result(FlutterError(code: "invalidInput", message: "Missing native payload", details: nil)); return
+        }
+        defer { sa_data_free(bytes) }
+        if let raw = args["lengths"] {
+          guard let lengths = raw as? [Int], !lengths.isEmpty, lengths.count <= 1024 else {
+            result(FlutterError(code: "invalidInput", message: "Invalid packet lengths", details: nil)); return
+          }
+          var offset = 0
+          for length in lengths {
+            guard length > 0, length <= Int(size) - offset else {
+              result(FlutterError(code: "invalidInput", message: "Invalid packet length", details: nil)); return
+            }
+            offset += length
+          }
+          guard offset == Int(size) else {
+            result(FlutterError(code: "invalidInput", message: "Packet length mismatch", details: nil)); return
+          }
+          offset = 0
+          let packets = lengths.map { length -> Data in
+            let packet = Data(bytes: bytes.advanced(by: offset), count: length)
+            offset += length
+            return packet
+          }
+          output.writePackets(packets, result: result)
+        } else {
+          output.call("write", bytes: Data(bytes: bytes, count: Int(size)), result: result)
+        }
+      } else if call.method == "writePackets" {
         output.writePackets((args["packets"] as? [FlutterStandardTypedData])?.map { $0.data }, result: result)
       } else { output.call(call.method, bytes: (args["bytes"] as? FlutterStandardTypedData)?.data, result: result) }
     }
@@ -111,6 +149,7 @@ public class StreamAudioDarwinPlugin: NSObject, FlutterPlugin {
 }
 
 private final class PlayerEvents: NSObject, FlutterStreamHandler {
+  let dataOwner: Int64
   var output: NativeOutput?
   var generation: Int64 = 0
   func emit(_ data: [String: Any]) {
@@ -121,8 +160,9 @@ private final class PlayerEvents: NSObject, FlutterStreamHandler {
   private let channel: FlutterEventChannel
   private var sink: FlutterEventSink?
 
-  init(id: Int64, messenger: FlutterBinaryMessenger) {
+  init(id: Int64, messenger: FlutterBinaryMessenger, dataOwner: Int64) {
     self.id = id
+    self.dataOwner = dataOwner
     channel = FlutterEventChannel(name: "dev.streamaudio/events/\(id)", binaryMessenger: messenger)
     super.init()
     channel.setStreamHandler(self)
@@ -138,6 +178,7 @@ private final class PlayerEvents: NSObject, FlutterStreamHandler {
     return nil
   }
   func close(_ done: (() -> Void)? = nil) {
+    if dataOwner > 0 { sa_data_owner_destroy(dataOwner) }
     let old = output; output = nil
     if let old = old { old.close(done) } else { done?() }
     sink = nil

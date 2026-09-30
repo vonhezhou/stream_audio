@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
 import 'package:stream_audio/stream_audio.dart';
+import 'package:stream_audio_platform_interface/src/native_data.dart';
 
 const control = MethodChannel('dev.streamaudio/control');
 
@@ -17,9 +18,22 @@ Future<Map<dynamic, dynamic>> decode(
   int? opusChannels,
   List<Uint8List>? packets,
   Duration? inputGap,
+  bool channelData = const bool.fromEnvironment('STREAM_AUDIO_CHANNEL_DATA'),
 }) async {
   Map<dynamic, dynamic>? lastSnapshot;
-  final id = await control.invokeMethod<int>('create', {'protocol': 1});
+  final reply = await control.invokeMethod<Object>('create', {
+    'protocol': 1,
+    'nativeData': !channelData,
+  });
+  final id = reply is Map ? reply['playerId'] as int : reply as int;
+  final nativeData = reply is Map
+      ? NativeAudioData(reply['dataOwner'] as int)
+      : null;
+  expect(
+    nativeData != null,
+    !channelData,
+    reason: 'Requested data transport must be active',
+  );
   final ready = Completer<void>(),
       terminal = Completer<Map<dynamic, dynamic>>();
   final subscription = EventChannel('dev.streamaudio/events/$id')
@@ -34,12 +48,34 @@ Future<Map<dynamic, dynamic>> decode(
           terminal.complete(event);
         }
       });
-  Future<void> call(String method, [Map<String, Object> extra = const {}]) =>
-      control.invokeMethod<void>(method, {
+  Future<void> call(
+    String method, [
+    Map<String, Object> extra = const {},
+  ]) async {
+    int? token;
+    if (nativeData != null && (method == 'write' || method == 'writePackets')) {
+      final packets = method == 'writePackets';
+      final chunks = packets
+          ? extra['packets'] as List<Uint8List>
+          : [extra['bytes'] as Uint8List];
+      token = nativeData.publish(chunks);
+      method = 'writeNative';
+      extra = {
+        'token': token,
+        if (packets) 'lengths': chunks.map((c) => c.length).toList(),
+      };
+    }
+    try {
+      await control.invokeMethod<void>(method, {
         'playerId': id,
         'generation': 1,
         ...extra,
       });
+    } finally {
+      if (token != null) nativeData!.drop(token);
+    }
+  }
+
   try {
     await ready.future.timeout(const Duration(seconds: 5));
     await call('open', {
@@ -109,7 +145,12 @@ void main() {
         final data = (await rootBundle.load(
           'assets/audio/$stem.${kind == 'mp3' ? 'mp3' : 'aac'}',
         )).buffer.asUint8List();
-        Map<dynamic, dynamic>? baseline;
+        Map<dynamic, dynamic>? baseline = await decode(
+          kind,
+          data,
+          0,
+          channelData: true,
+        );
         for (final chunk in [0, 1, -1]) {
           final result = await decode(kind, data, chunk);
           expect(result['state'], 'completed', reason: '$result');

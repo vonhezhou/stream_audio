@@ -170,7 +170,9 @@ final class AudioStream {
     }
     _checkSize(bytes.length);
     if (bytes.isEmpty) return Future.value();
-    final owned = Uint8List.fromList(bytes);
+    final owned = _player._connection.copiesInputSynchronously
+        ? bytes
+        : Uint8List.fromList(bytes);
     _writing = true;
     return _write(() => _player._connection.write(_generation, owned));
   }
@@ -194,7 +196,9 @@ final class AudioStream {
       _checkSize(length);
     }
     if (packets.isEmpty) return Future.value();
-    final owned = packets.map(Uint8List.fromList).toList(growable: false);
+    final owned = _player._connection.copiesInputSynchronously
+        ? packets
+        : packets.map(Uint8List.fromList).toList(growable: false);
     _writing = true;
     return _write(() => _player._connection.writePackets(_generation, owned));
   }

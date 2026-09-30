@@ -5,8 +5,15 @@ import 'package:flutter/services.dart';
 import 'models.dart';
 import 'capabilities.dart';
 import 'platform.dart';
+import 'native_data.dart';
 
 final class MethodChannelStreamAudioPlatform extends StreamAudioPlatform {
+  MethodChannelStreamAudioPlatform({
+    this.useNativeData = !const bool.fromEnvironment(
+      'STREAM_AUDIO_CHANNEL_DATA',
+    ),
+  });
+  final bool useNativeData;
   static const _channel = MethodChannel('dev.streamaudio/control');
   @override
   Future<AudioCapabilities> capabilities() async =>
@@ -16,16 +23,31 @@ final class MethodChannelStreamAudioPlatform extends StreamAudioPlatform {
 
   @override
   Future<AudioConnection> create() async {
-    final reply = await _invoke('create', {'protocol': 1});
-    if (reply is! int || reply < 1) {
+    final reply = await _invoke('create', {
+      'protocol': 1,
+      'nativeData': useNativeData,
+    });
+    final id = reply is Map ? reply['playerId'] : reply;
+    final owner = reply is Map ? reply['dataOwner'] : null;
+    if (id is! int ||
+        id < 1 ||
+        (reply is Map && (owner is! int || owner < 1))) {
       throw const AudioException('protocol', 'Invalid native player ID');
     }
-    final connection = _ChannelConnection(reply);
+    _ChannelConnection? connection;
     try {
+      connection = _ChannelConnection(
+        id,
+        owner is int ? NativeAudioData(owner) : null,
+      );
       await connection.connect();
       return connection;
     } catch (_) {
-      await connection.dispose();
+      if (connection != null) {
+        await connection.dispose();
+      } else {
+        await _invoke('dispose', {'playerId': id});
+      }
       rethrow;
     }
   }
@@ -51,8 +73,11 @@ final class MethodChannelStreamAudioPlatform extends StreamAudioPlatform {
 }
 
 final class _ChannelConnection extends AudioConnection {
-  _ChannelConnection(this.id);
+  _ChannelConnection(this.id, this._data);
   final int id;
+  final NativeAudioData? _data;
+  @override
+  bool get copiesInputSynchronously => _data != null;
   final _events = StreamController<AudioPlatformEvent>.broadcast();
   final _ready = Completer<void>();
   StreamSubscription<dynamic>? _subscription;
@@ -158,11 +183,36 @@ final class _ChannelConnection extends AudioConnection {
   Future<void> open(int generation, AudioStreamConfig config) =>
       _call('open', generation, {'config': config.toMessage()});
   @override
-  Future<void> write(int generation, Uint8List bytes) =>
-      _call('write', generation, {'bytes': bytes});
+  Future<void> write(int generation, Uint8List bytes) => _data == null
+      ? _call('write', generation, {'bytes': bytes})
+      : _writeNative(generation, [bytes], packets: false);
   @override
   Future<void> writePackets(int generation, List<Uint8List> packets) =>
-      _call('writePackets', generation, {'packets': packets});
+      _data == null
+      ? _call('writePackets', generation, {'packets': packets})
+      : _writeNative(generation, packets, packets: true);
+
+  Future<void> _writeNative(
+    int generation,
+    List<Uint8List> chunks, {
+    required bool packets,
+  }) async {
+    final data = _data!;
+    final token = data.publish(chunks);
+    try {
+      await _call('writeNative', generation, {
+        'token': token,
+        if (packets)
+          'lengths': chunks
+              .map((chunk) => chunk.length)
+              .toList(growable: false),
+      });
+    } finally {
+      // Safe after take, stop, detach or a later write: tickets never repeat.
+      data.drop(token);
+    }
+  }
+
   @override
   Future<void> pause(int generation) => _call('pause', generation);
   @override

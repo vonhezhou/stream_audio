@@ -1,0 +1,54 @@
+{
+  "date": "2026-09-30",
+  "milestone": "M8",
+  "status": "in_progress_android_install_blocked",
+  "native": {
+    "sanitizers": [
+      "ASan",
+      "UBSan"
+    ],
+    "ownershipRounds": 1000,
+    "detachRaces": 1000
+  },
+  "dartTestsPassed": 36,
+  "androidJvm": {
+    "java": 17,
+    "passed": 14
+  },
+  "integration": {
+    "macos": {
+      "passed": 42,
+      "runs": [
+        39,
+        3
+      ],
+      "androidOnlySkipped": 1
+    },
+    "iosSimulator": {
+      "passed": 42,
+      "androidOnlySkipped": 1
+    },
+    "android": {
+      "passed": 0,
+      "planned": 43,
+      "installError": "INSTALL_FAILED_USER_RESTRICTED",
+      "secondaryEngineRoundsPlanned": 20
+    }
+  },
+  "releaseBuilds": {
+    "macos": "passed",
+    "iosUnsigned": "passed",
+    "android": "passed"
+  },
+  "performance": {
+    "macos": "macos-profile.json",
+    "android": "pending"
+  },
+  "limitations": [
+    "Android new payload path has not run on device",
+    "iOS integration uses simulator",
+    "Minimum OS and CocoaPods not tested",
+    "Profile admission benchmark excludes rendering/backpressure",
+    "No claim of overall CPU or power gain"
+  ]
+}

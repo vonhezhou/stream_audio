@@ -116,7 +116,7 @@ M3 已提交 `1fa3701`；M4 已提交 `c4ceae7`；M5 已提交 `85bdcdf`；M6 �
 
 M6 已收尾并提交 `c1194f2`；更多性能覆盖延后，不阻塞 M7。
 此前“整体功能完成后再评估 MP3 解析替代方案”的顺序已被 M7 取代；最终选型见0011–0013。
-保留偶发完成超时追踪、最低 OS 等设备覆盖边界；M7 已完成当前支持矩阵验收（见末尾第八轮）；M8–M10 尚未实现。
+保留偶发完成超时追踪、最低 OS 等设备覆盖边界；M7 已完成当前支持矩阵验收（见末尾第八轮）；M8 已接入 FFI 数据载荷、验收进行中，M9–M10 尚未实现。
 
 记录：[VALIDATION](VALIDATION.md)、[PLAN](PLAN.md)、
 [PCM 边界](decisions/0003-pcm-output.md)、[压缩流边界](decisions/0004-compressed-streams.md)、[裸 AAC 边界](decisions/0005-aac-packets.md)。
@@ -166,3 +166,13 @@ M6 已收尾并提交 `c1194f2`；更多性能覆盖延后，不阻塞 M7。
 - 与既有Apple验证、宿主资源检查和三平台Release记录共同完成M7当前矩阵验收。
   历史各轮的待办状态由本节更新；最低OS/CocoaPods/iOS真机完整矩阵等边界仍保留。
 - Android CLI恢复false，未改变手机安全设置或全局下载源。下一阶段M8通信通道。
+
+## M8 第一轮（当前）
+
+- 三平台FFI音频载荷已接入；控制/票据确认和EventChannel状态保留。同步输入复制契约不变。
+- 进程唯一owner/ticket、每播放器单槽1MiB硬限、原生接收后释放和engine清理；详见0014。
+- C ASan/UBSan1000轮功能/1000轮销毁竞争、Dart36项、JDK17 JVM14项、Apple各42项有效回归通过。
+- 三平台Release与导出符号检查通过。macOS Profile四轮对照证实大载荷编码/准备成本减少，
+  小块确认延迟收益有限；不宣称整体CPU提升。
+- Android新包安装被手机拒绝，等待用户解锁后执行43项及真实engine载荷清理20轮。
+  Android Profile对照待设备可安装；M8未完成。M9/M10尚未开始。

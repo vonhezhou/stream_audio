@@ -1,0 +1,6 @@
+module StreamAudioOpus {
+  header "stream_audio_opus.h"
+  header "stream_audio_ogg.h"
+  header "stream_audio_data.h"
+  export *
+}

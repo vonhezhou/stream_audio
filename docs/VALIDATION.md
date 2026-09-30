@@ -800,3 +800,37 @@ M7仍进行中：Android成熟解析替换、Ogg额外校验层职责复核待�
 原始日志：build/validation/m7/m7-all-android-device.log，配置恢复日志m7-android-device-config.log。
 本轮解除第六/七轮安装阻止，M7按当前矩阵收尾。iOS仍为模拟器格式验证，最低OS、
 CocoaPods及MiMo原始样本问题保留，真实iOS中断和耳机切换按M9/M10推进。
+
+## 2026-09-30 — M8 第一轮：FFI 载荷接入与 Apple 验收
+
+决策见0014，复跑入口tool/m8。音频载荷走FFI，控制/票据确认/事件保留channel；
+每次写入仍有一次小消息往返，不宣称零拷贝。
+
+- 生产C核心ASan/UBSan：1000轮限额、所有权、隔离、重放和1000轮发布/销毁竞争通过。
+  Android/Darwin C与头文件逐字节一致；未知owner、消费后drop和重复销毁安全。
+- Dart36项通过，含实际加载生产FFI核心的宿主复制/限额/关闭测试；静态分析通过。
+- Android JDK17 JVM14项全部通过。首次使用Android Studio JBR25时Mockito不支持该Java版本，
+  3项mock失败；切回原验证工具链后通过，未改测试断言绕过问题。
+- macOS27.0.1完整39项通过，随后新增transport专项3项通过（Android专项跳过），合计42项。
+- iOS27模拟器完整42项通过，跳过1项Android engine检查。首次缺少生成的App.framework，
+  串行重试构建与运行通过；安装阶段曾等待较久，最终正常完成，不记为播放故障。
+- 新专项证明公开write返回后立即清零源数据、writePackets返回后清零并清空列表均不改变结果；
+  协商的FFI确实启用，跨实例ticket、重复消费、销毁后发布正确拒绝。
+- 低层解码hash测试现默认走FFI；MP3/ADTS还与旧channel完整输入基线比较，frames/hash/position一致。
+  裸AAC/Opus/Ogg、单字节/随机切块、断供、背压、stop/restart/dispose、多实例和旧流隔离通过。
+- 三平台Release通过：macOS40.8MB、iOS15.4MB（--no-codesign）、AndroidAPK47.5MB，均为整应用尺寸。
+  Apple最终可执行文件保留7个sa_data符号；Android三ABI各保留6个公开FFI符号和3个NativeData JNI入口。
+  consumer-rules已增加NativeData名称保留。最低OS和CocoaPods仍未验证。
+- macOS Profile同一二进制四轮交错旧/新通道对照完成，全部原始分位数归档。
+  64KiB载荷消息65,590→59bytes、Dart准备p50 4–5→1μs；1MiB准备p50 199–228→14–15μs。
+  512B原生接收确认p50旧47–53/新53–55μs，8KiB旧118–120/新114–117μs。
+  小块没有普遍收益；只测准备和暂停未满队列确认，不外推播放CPU/功耗/实际出声延迟。
+- AndroidDebug新包构建成功，但安装返回INSTALL_FAILED_USER_RESTRICTED，未开始本轮设备播放。
+  已请用户解锁配合；完整43项及新增真实次级engine未投递载荷回收20轮尚待执行。
+  不能引用M7旧包39项通过代替本轮；Android Profile对照也尚未执行。
+- Android CLI已恢复false；下载源仅命令进程覆盖，未更改手机安全设置。
+
+归档：tool/m8/results/2026-09-30/macos-profile.json、validation.json、release-symbols.json。
+日志：build/validation/m8/{native-data,dart-tests-final,analyze-final,android-jvm-java17,
+all-macos,transport-macos,all-ios-retry,all-android,benchmark-macos,macos-release-final,
+ios-release,android-release}.log。失败尝试单独保留。M8进行中，尚未标记验收完成。

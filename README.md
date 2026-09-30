@@ -5,6 +5,10 @@
 
 **当前状态：M1–M5 已完成当前功能矩阵；M6 已阶段收尾（c1194f2）；M7 格式能力与成熟解析／解码接入已按当前矩阵验收。真实中断和路由等设备边界见验收记录。**
 
+M8 已接入三平台 FFI 音频载荷通道，控制、写入确认和状态通知保留 channel。
+Apple 播放回归已通过；Android 新路径设备验收仍待本次安装允许，尚未标记 M8 完成。
+复制、所有权及有限对照结果见 [0014](docs/decisions/0014-native-data-transport.md)。
+
 首期目标：iOS、macOS、Android；raw PCM、MP3、AAC/ADTS、裸 AAC-LC + ASC。
 后续接入 Windows/Linux。独立于 tts_flow、网络协议和具体 TTS Provider。
 
@@ -123,7 +127,7 @@ print(capabilities.systemDecoders); // 相关系统 codec；不等于插件支�
 
 - 每个 stream 同时只能有一个未完成写入；必须 await 后再写。默认单批≤64KiB、
   编码输入容量256KiB、每批≤64包、解码容量500ms。配置范围见 `AudioBufferLimits`。
-- Dart 在调用时复制输入。写入完成表示已接管，`endInput()` 表示不再接收输入，
+- 调用返回 Future 前同步复制输入（默认复制到原生内存），可立即复用入参。写入完成表示已接管，`endInput()` 表示不再接收输入，
   `done` 才表示最终播放结果。不要把这三个阶段混为一谈。
 - 解码与输出在 native 串行工作队列进行，PCM 不回传 Dart。队列满时施加背压，
   不继续积累 Dart 写入；stop/dispose 会解除等待，旧流句柄不能写入新一代。

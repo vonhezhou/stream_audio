@@ -192,3 +192,27 @@ M7整体尚未完成，不转M8；用户持续授权合理粒度提交和自动�
 M7按当前支持矩阵验收收尾，下一阶段M8通信通道；不要再等待安装确认，也不重跑已通过矩阵。
 最低OS/CocoaPods/iOS真机完整格式矩阵及MiMo样本追踪仍有明确边界，勿宣称全部实机覆盖。
 用户持续授权合理粒度commit和自动推进，不需要再询问是否继续。
+
+
+## M8 最新接续（2026-09-30）
+
+M8已接入FFI音频载荷，MethodChannel只传ticket/packet长度和写入确认；控制和状态保留channel。
+阅读0014、tool/m8/README及VALIDATION的M8第一轮。不要将每次写入的消息往返描述为已经消除。
+公共API仍在返回Future前复制，可立即复用；AudioConnection.copiesInputSynchronously默认false，
+新连接同步复制到malloc缓冲，旧后端保留Dart防御复制。Android/Darwin C核心须保持字节一致。
+进程唯一owner/ticket防止跨engine ID复用；每owner一个未消费槽位，take/drop/dispose/detach都有清理。
+Swift/JNI接收仍复制到Data/ByteArray，不能声称零拷贝。
+
+已验证C ASan/UBSan1000轮功能+1000轮销毁竞争、Dart36、JDK17 JVM14、Apple各42项有效回归和三平台Release。
+macOS Profile四轮完整对照归档tool/m8/results/2026-09-30；大载荷Dart编码准备降低，
+512B确认延迟无改善、8KiB有限改善，不扩大为整体CPU/功耗收益。
+macOS先跑完整39项再补transport3项；iOS完整42项，Android特有engine专项跳过。
+最新all_test共有43项。低层decode工具已默认FFI，含MP3/ADTS对旧channel基线hash核对。
+
+本轮Android新包安装被INSTALL_FAILED_USER_RESTRICTED拒绝，已异步请用户解锁，目前尚未收到确认。
+不要误用M7第八轮旧安装成功覆盖本轮失败。解锁后重跑all_test.dart（43项，包含20轮真实次级engine
+未投递1MiB载荷销毁），再跑transport_benchmark_test的Profile对照，按证据收尾M8。
+可另复用soak_test的活跃输出engine detach单项，无需重跑小时soak或M6全面测量。
+Android Studio当前JBR25不支持既有Mockito；JVM回归需已安装的JBR17路径，见tool/m8。
+Android CLI已恢复false。三平台Flutter构建尽量串行，避免共享生成产物冲突。
+最低OS、CocoaPods、iOS真机格式矩阵保持原边界；M9真实中断和M10耳机均未开始。

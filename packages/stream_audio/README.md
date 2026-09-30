@@ -1,7 +1,7 @@
 # stream_audio
 
 应用入口：`StreamAudioPlayer.create()`、`start()` 和按流隔离的 `AudioStream`。
-Dart 层实现输入复制、单写入背压入口、取消与互斥终态。
+Dart 层保证返回 Future 前完成输入复制（默认委托 FFI 连接同步复制到原生内存）、单写入背压入口、取消与互斥终态。
 
 已接入 s16le PCM、MP3 和 AAC-LC ADTS 流式输出。压缩格式验证边界见
 [0004](../../docs/decisions/0004-compressed-streams.md)；裸 AAC-LC packets + ASC 已接入，范围见 [0005](../../docs/decisions/0005-aac-packets.md)。

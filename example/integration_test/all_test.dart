@@ -6,8 +6,10 @@ import 'pcm_test.dart' as pcm;
 import 'compressed_test.dart' as compressed;
 import 'aac_packets_test.dart' as aac;
 import 'reliability_test.dart' as reliability;
+import 'transport_test.dart' as transport;
 
 void main() {
+  transport.main();
   capabilities.main();
   opus.main();
   ogg.main();

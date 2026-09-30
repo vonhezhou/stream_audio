@@ -25,7 +25,7 @@
 完整 MP3 frame 也可能依赖前序解码状态。不同请求不是同一编码流。
 M7 已接入裸 Opus/Ogg Opus；seek、变速、转码、混音暂不做。
 Apple MP3/ADTS 已使用系统增量解析器，残尾/重同步/未上报格式变化按其行为处理，见0011。
-Android 已接入 Media3 增量解析（0012），新路径真机验收待完成；此前严格分帧错误保证已被替代。
+Android 已接入 Media3 增量解析（0012）并通过 M7 真机验收；此前严格分帧错误保证已被替代。
 流内参数变化首期允许明确失败，不按旧配置静默继续。
 
 ## 生命周期
@@ -44,6 +44,10 @@ input-open/closed 与 playing/paused/buffering/draining 等状态应分开建模
 - 宿主的音频会话和焦点策略可配置，不擅自覆盖应用策略。
 
 ## 性能演进空间
+
+M8 已实现 FFI payload + MethodChannel 票据确认，默认音频不再编码进消息。
+Swift/JNI 复制接收缓冲后交既有有界队列，控制和状态保留 channel；每次写入仍有消息往返。
+协议、同步复制和 engine 清理见 [0014](decisions/0014-native-data-transport.md)，验收状态见 VALIDATION。
 
 第一期先正确实现功能，不锁定 FFI/JNI/channel；优先验证直接互操作的可行性。
 公共 API 不暴露传输类型、native 地址或 ring buffer。

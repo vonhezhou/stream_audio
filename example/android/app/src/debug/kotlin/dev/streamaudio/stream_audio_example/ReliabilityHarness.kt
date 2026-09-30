@@ -13,8 +13,23 @@ import dev.streamaudio.stream_audio_android.StreamAudioAndroidPlugin
 /** Debug/profile example only: exercise native lifecycle and report process resources. */
 object ReliabilityHarness {
     @JvmStatic fun install(host: FlutterEngine, context: Context) {
+        var dataEngine: FlutterEngine? = null
         (context as? Activity)?.window?.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
         MethodChannel(host.dartExecutor.binaryMessenger, "dev.streamaudio/example-reliability").setMethodCallHandler { call, result ->
+            if (call.method == "dataEngineCreate") {
+                if (dataEngine != null) { result.error("busy", "Data engine already exists", null); return@setMethodCallHandler }
+                val engine = FlutterEngine(context.applicationContext, null, false)
+                dataEngine = engine
+                val plugin = StreamAudioAndroidPlugin()
+                engine.plugins.add(plugin)
+                plugin.onMethodCall(MethodCall("create", mapOf("protocol" to 1, "nativeData" to true)), result)
+                return@setMethodCallHandler
+            }
+            if (call.method == "dataEngineDestroy") {
+                dataEngine?.destroy(); dataEngine = null
+                result.success(null)
+                return@setMethodCallHandler
+            }
             if (call.method == "resources") {
                 result.success(mapOf(
                     "processCpuUs" to android.os.Process.getElapsedCpuTime() * 1000L,
