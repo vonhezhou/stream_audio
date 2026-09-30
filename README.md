@@ -3,7 +3,7 @@
 通用 Flutter 流式音频播放器，采用 Federated Plugin 架构。
 接收持续到达的音频字节或编码 packets，通过原生解码器和播放器输出。
 
-**当前状态：M3 已提交（1fa3701）；M4 裸 AAC-LC packets + ASC 已接入，三平台各22项集成测试及 release 构建通过；Android 有一次未复现的超时，详见验收记录。**
+**当前状态：M4 已提交（c4ceae7）；M5 可靠性验收进行中。裸 AAC-LC packets + ASC 已接入，三平台各22项集成测试及 release 构建通过；Android 有一次未复现的超时，详见验收记录。**
 
 首期目标：iOS、macOS、Android；raw PCM、MP3、AAC/ADTS、裸 AAC-LC + ASC。
 后续接入 Windows/Linux。独立于 tts_flow、网络协议和具体 TTS Provider。
@@ -90,3 +90,50 @@ await stream.done;
 ```
 
 支持的 ASC、packet 大小和背压范围见 [0005](docs/decisions/0005-aac-packets.md)。
+
+## 支持范围
+
+| 输入 | 当前支持 | 入口 |
+| --- | --- | --- |
+| PCM | s16le interleaved，8–192 kHz，mono/stereo | `write(bytes)`，可任意切块 |
+| MP3 | MPEG-1/2/2.5 Layer III，非 free-format | `write(bytes)`，增量分帧 |
+| AAC-ADTS | AAC-LC，8–96 kHz，mono/stereo，每帧一个 raw block | `write(bytes)`，增量分帧 |
+| 裸 AAC | 双字节 AAC-LC ASC，索引频率8–96 kHz，mono/stereo，1024样本 | `writePackets(packets)`，每包完整且≤8192字节 |
+
+运行验证覆盖 PCM24k单声道/48k双声道，以及对应 MP3/AAC fixture。
+未覆盖的最低 OS、更多采样率、MPEG-2.5、CocoaPods 与 iOS 真机不视为已验收。
+系统 decoder 可能隐藏 payload 损坏；不支持 seek、混音、流内换格式或 gapless 裁剪。
+
+## 写入、线程和所有权
+
+- 每个 stream 同时只能有一个未完成写入；必须 await 后再写。默认单批≤64KiB、
+  编码输入容量256KiB、每批≤64包、解码容量500ms。配置范围见 `AudioBufferLimits`。
+- Dart 在调用时复制输入。写入完成表示已接管，`endInput()` 表示不再接收输入，
+  `done` 才表示最终播放结果。不要把这三个阶段混为一谈。
+- 解码与输出在 native 串行工作队列进行，PCM 不回传 Dart。队列满时施加背压，
+  不继续积累 Dart 写入；stop/dispose 会解除等待，旧流句柄不能写入新一代。
+- 编码队列预算另允许一个受 maxWriteBytes 限制的待接收批次和一个有上限的输出块；
+  系统 codec/音频缓冲和 Flutter 运行时不属于该预算。详细容量见决策0003–0005，
+  不能把 inputCapacityBytes 当作进程 RSS 上限。
+
+## 会话、路由和错误恢复
+
+会话策略当前固定为 external。宿主在开流前设置 iOS AVAudioSession；Android 宿主
+请求和管理 audio focus，失焦时主动 pause/stop，恢复时根据用户意图决定是否继续。
+插件不会自动抢焦点或配置后台播放。系统路由/引擎失效会明确结束当前流；恢复环境后
+调用 `player.start(...)` 创建新流。不会自动重放无法确认已经播放的缓冲内容。
+
+| 错误码 | 含义与处理 |
+| --- | --- |
+| invalidInput / inputTooLarge | 参数、入口或批次大小不符，检查输入与配置 |
+| busy | 有写入未结束，顺序 await |
+| unsupportedFormat | codec/profile/ASC/格式变化不支持 |
+| malformedInput / truncatedInput | 结构非法或 EOF 残缺，修正源数据后重新开流 |
+| inputClosed / cancelled / disposed | 流或实例已关闭，旧句柄不再可用 |
+| routeChanged / audioInterrupted / mediaServicesReset | 输出环境失效，恢复会话后重新开流 |
+| decoderStalled / outputStalled | EOF 后未暂停但10秒无进度，失败释放资源，保留日志诊断 |
+| nativeFailure / protocol | 原生输出或宿主协议异常，检查平台日志和版本 |
+
+原生写入错误可能同时终结流；处理异常后应检查 `done`，不要对失败的流继续重试。
+M5 系统事件处理与当前未验证项见 [0006](docs/decisions/0006-lifecycle-reliability.md) 和
+[验收记录](docs/VALIDATION.md)。

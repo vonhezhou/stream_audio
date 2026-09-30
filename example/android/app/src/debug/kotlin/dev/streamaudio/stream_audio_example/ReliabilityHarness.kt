@@ -1,0 +1,102 @@
+package dev.streamaudio.stream_audio_example
+
+import android.app.Activity
+import android.view.WindowManager
+import android.content.Context
+import android.os.Handler
+import android.os.Looper
+import io.flutter.embedding.engine.FlutterEngine
+import io.flutter.plugin.common.MethodCall
+import io.flutter.plugin.common.MethodChannel
+import dev.streamaudio.stream_audio_android.StreamAudioAndroidPlugin
+
+/** Debug/profile example only: exercise native lifecycle and report process resources. */
+object ReliabilityHarness {
+    @JvmStatic fun install(host: FlutterEngine, context: Context) {
+        (context as? Activity)?.window?.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+        MethodChannel(host.dartExecutor.binaryMessenger, "dev.streamaudio/example-reliability").setMethodCallHandler { call, result ->
+            if (call.method == "resources") {
+                result.success(mapOf(
+                    "nativeAllocatedBytes" to android.os.Debug.getNativeHeapAllocatedSize(),
+                    "workers" to Thread.getAllStackTraces().keys.count { it.isAlive && it.name.startsWith("stream-audio-") }
+                ))
+                return@setMethodCallHandler
+            }
+            if (call.method == "collectJava") {
+                System.gc()
+                System.runFinalization()
+                result.success(null)
+                return@setMethodCallHandler
+            }
+            if (call.method != "detach") { result.notImplemented(); return@setMethodCallHandler }
+            val args = call.arguments as Map<*, *>
+            val kind = args["kind"] as String
+            val bytes = args["bytes"] as ByteArray
+            val main = Handler(Looper.getMainLooper())
+            fun workers() = Thread.getAllStackTraces().keys.count { it.isAlive && it.name.startsWith("stream-audio-") }
+            val before = workers()
+            val engine = FlutterEngine(context.applicationContext, null, false)
+            val plugin = StreamAudioAndroidPlugin()
+            engine.plugins.add(plugin)
+            var finished = false
+            var destroyed = false
+            var pending = false
+            var cancelled = false
+            var writes = 0
+            fun fail(code: String, message: String?) {
+                if (finished) return
+                finished = true
+                if (!destroyed) { destroyed = true; engine.destroy() }
+                result.error(code, message, null)
+            }
+            fun completion(next: (Any?) -> Unit) = object : MethodChannel.Result {
+                override fun success(value: Any?) { if (!finished) next(value) }
+                override fun error(code: String, message: String?, details: Any?) { fail(code, message) }
+                override fun notImplemented() { fail("testFailure", "Missing operation") }
+            }
+            plugin.onMethodCall(MethodCall("create", mapOf("protocol" to 1)), completion { id ->
+                val base = mapOf("playerId" to id, "generation" to 1L)
+                val input = if (kind == "pcm") mapOf("kind" to kind, "sampleRate" to 24000, "channels" to 1, "sampleFormat" to "s16le", "layout" to "interleaved") else mapOf("kind" to kind)
+                val config = mapOf("input" to input, "startPaused" to true, "audioSessionPolicy" to "external", "buffers" to mapOf(
+                    "maxWriteBytes" to 8192, "inputCapacityBytes" to 8192, "maxPacketsPerWrite" to 64,
+                    "decodedCapacityUs" to 500000, "startupWatermarkUs" to 60000, "resumeWatermarkUs" to 120000))
+                plugin.onMethodCall(MethodCall("open", base + ("config" to config)), completion {
+                    fun feed() {
+                        if (destroyed || finished) return
+                        if (++writes > 1000) { fail("testFailure", "Paused input never applied backpressure"); return }
+                        pending = true
+                        plugin.onMethodCall(MethodCall("write", base + ("bytes" to bytes)), object : MethodChannel.Result {
+                            override fun success(value: Any?) { pending = false; main.post { feed() } }
+                            override fun error(code: String, message: String?, details: Any?) {
+                                pending = false
+                                if (destroyed && code == "cancelled") cancelled = true else fail(code, message)
+                            }
+                            override fun notImplemented() { fail("testFailure", "Missing write") }
+                        })
+                    }
+                    feed()
+                    main.postDelayed({
+                        if (!finished) {
+                            val peak = workers()
+                            if (!pending || peak <= before) { fail("testFailure", "No blocked native writer before detach") }
+                            else {
+                                destroyed = true; engine.destroy()
+                                var attempts = 0
+                                fun verify() {
+                                    if (finished) return
+                                    val after = workers()
+                                    if (cancelled && after <= before) {
+                                        finished = true
+                                        result.success(mapOf("before" to before, "peak" to peak, "after" to after, "cancelled" to cancelled, "writes" to writes))
+                                    } else if (++attempts >= 100) fail("testFailure", "Detach did not cancel writer/release workers: before=$before after=$after cancelled=$cancelled")
+                                    else main.postDelayed({ verify() }, 50)
+                                }
+                                verify()
+                            }
+                        }
+                    }, 500)
+                })
+            })
+        }
+    }
+}

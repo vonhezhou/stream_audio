@@ -265,3 +265,196 @@ m4-android-device-retry.log 跑出21通过/1超时，失败在 mono 的3包批�
 m4-android-diagnostic.log 的22项全部通过，帧数/hash均一致。该次超时未复现、
 原因未定位，不能宣称已修复；作为 M5 长时/反复开流测试的已知待追踪项。
 本轮没有为通过测试而增加15秒完成超时或修改 native 排空逻辑。
+
+## M5 可靠性验证（2026-09-29，基于 c4ceae7，进行中）
+
+代码新增输出中断/路由失效、EOF 后10秒无进度的失败机制，范围见
+[0006](decisions/0006-lifecycle-reliability.md)。继续使用 external 会话策略。
+
+| 检查 | 结果 | 日志（build/validation） |
+| --- | --- | --- |
+| macOS 完整集成与压力 | 24项通过 | m5-macos.log |
+| Android16 真机完整集成与压力 | 24项通过 | m5-android-full.log |
+| iOS27 模拟器完整集成与压力 | 24项通过 | m5-ios.log |
+| Swift 停滞计时独立检查 | 通过 | m5-swift-guard.log |
+| Kotlin/JVM | 12项通过，含活跃输出detach与停滞时钟 | m5-android-unit.log |
+| Dart与静态分析 | 30项通过 / 无问题 | m5-dart.log / m5-analyze.log |
+| 三平台 release | 全部通过；iOS未签名，Android模板debug key | m5-*-release.log |
+| 实际耳机路由切换 | 待用户硬件配合 | route_test.dart |
+| 实际 iOS 来电/媒体服务中断 | 未测，无 iOS 真机 | — |
+
+新增两项自动压力测试：连续60轮同源裸 AAC 三包写入，每轮比较 ADTS 基线帧数/hash/
+position；双实例中一个暂停填满后销毁，另一个连续写入80段ADTS，约30秒内容完整播放。
+所有终态/写入等待均设测试超时，暂停实例销毁不影响另一实例。
+Android 本轮60次连续开流未复现 M4 的偶发超时；仍不宣称根因已修复。
+EOF watchdog 只能将永久挂起转为明确失败，不能当作修复或正常 completed。
+
+Android Debug 进程采样16次、跨度约83秒：线程61–67；TOTAL PSS 291521–306312 KiB，
+末次295818 KiB；TOTAL RSS 459844–483456 KiB，末次473536 KiB。未见按开流次数持续
+累积线程的趋势。这是包含 Flutter VM/图形/系统 codec 的整进程短时观测，不是插件
+堆用量，也不是小时级泄漏或稳态性能结论。日志 m5-android-resources.jsonl。
+采样脚本只读取示例进程 meminfo/线程数，不采集手机 logcat 或其他应用内容。
+
+手动耳机测试单独运行，不混入默认自动测试：连接耳机后在 example 执行
+`flutter test integration_test/route_test.dart -d <device-id> --reporter expanded`，
+看到 ROUTE TEST 提示后断开耳机，断言 routeChanged、写入解除和下一流可完成。
+Android 安装仍需用户允许，不能绕过手机安全策略。
+
+待完成：真实中断/耳机路由，最低OS与iOS真机、长时资源稳定性；M5未标记完成。
+
+### M5 补充自动验收（同日，继续执行）
+
+用户当前无耳机，真实断开路由测试暂不执行，不能用通知注入代替该结果。
+
+- `tool/m5/DarwinLifecycleCheck.swift` 直接编译实际 PcmOutput，与 FlutterMacOS/
+  AVFoundation 链接；10轮实际 AVAudioEngine 实例上的配置通知注入全部通过。
+  验证其他 engine 的通知被忽略、本 engine 仅一个失败终态、满队列写入取消、
+  close 后不再发事件，弱引用确认输出对象释放。日志 m5-darwin-lifecycle.log。
+  这是 native 通知/清理验证，不是物理路由切换或 iOS 来电测试。
+- Android `ReliabilityHarness` 只位于示例 app 的 debug source set，release 不包含。
+  为每轮创建真实次级 FlutterEngine，挂载实际插件，暂停填满PCM/ADTS输出，随后
+  destroy engine；检查等待写入取消、所有 stream-audio 线程回到基线。
+  共10轮×2格式=20次销毁，全部通过；PCM峰值1线程、ADTS峰值2线程，销毁后均0。
+  日志 m5-android-soak.log。未启动次级Dart isolate，不把这项表述为Dart isolate销毁验证。
+- 同一APK随后继续60轮AAC和双实例回归，再执行800批AAC（约5分钟）持续播放。
+  四项测试全部通过，总运行6分21秒；五分钟连续流正常drain，未触发超时或500ms缓冲上限断言。
+  进程资源样本在 m5-android-soak-resources.jsonl。
+
+补充测试入口：`flutter test integration_test/soak_test.dart -d <device-id>`。
+它包含平台特有的真实engine销毁检查（Android）和持续播放，未加入日常all_test，
+以避免每次普通回归都等待五分钟。
+
+本轮资源采样70次、跨度368秒：线程60–69；TOTAL PSS 238485–300287 KiB，
+末次242329 KiB；TOTAL RSS 417000–478488 KiB，末次421036 KiB。后段有明显回落。
+Native Heap 表内 Heap Alloc 从中段42488 KiB到后段41868 KiB；对应原生堆PSS
+29470→29220 KiB（m5-android-soak-heap-mid.txt / heap-late.txt）。本轮未见原生堆
+持续累积，但这仍是Debug模式分钟级观测，不是小时级泄漏证明。
+
+补充静态分析和格式检查通过；Android release重新构建通过，APK类表检查未包含
+ReliabilityHarness（debug源码集专用）。日志 m5-followup-analyze.log、
+m5-followup-format.log、m5-followup-android-release.log、m5-release-dex-packages.txt。
+本轮未改动插件生产实现，仅补测试宿主、测试和记录；既有三平台24项/单元/release结果保留。
+
+### iOS 中断/媒体服务通知验证
+
+`notifications_test.dart` 在 iOS 27 模拟器执行8项测试全部通过
+（m5-ios-notifications-retry.log）：中断开始、路由变化、媒体服务丢失与重置四类通知，
+分别同时运行PCM/ADTS与MP3/裸AAC两个实例。验证中断结束不会误终止或自动恢复暂停流；
+失效通知导致正确错误码、等待写入解除、每流一个终态；重复通知不重复终止；随后可重新开流。
+
+通知经示例AppDelegate的Debug专用通道注入NSNotificationCenter，调用实际插件监听器。
+这不是来电/媒体服务真的重启测试，不能推导所有真实iOS设备场景。
+首轮测试入口未编译（Runner Debug没有Swift DEBUG条件）与重复MP3 ID3头的问题已修正，
+不是通过放宽插件错误断言来绕过。首轮日志 m5-ios-notifications.log 保留。
+用户明确本轮跳过真实耳机测试；不再把耳机配合设为继续自动验证的前置条件。
+
+通知测试后静态分析通过，iOS未签名release构建通过，二进制未包含调试通知通道字符串。
+日志m5-notifications-analyze.log、m5-notifications-ios-release.log。
+
+### Android 一小时连续播放（用户允许安装后重试）
+
+首轮APK安装被系统拒绝（m5-android-hour.log），没有启动播放；用户确认准备好后
+重试安装成功。`soak_test.dart --plain-name 'AAC continuous'
+--dart-define=SOAK_BATCHES=9600` 在 Android 16 真机通过，进程退出码0，
+日志 m5-android-hour-retry.log：`61:27 +1: All tests passed!`。
+
+9,600批×9个AAC access unit×1024样本/24,000Hz，共61分26.4秒。
+每次写入5秒超时和500ms缓冲上限断言均通过；EOF后15秒内完成，最终公开position
+精确为3,686,400,000µs。跨过32位有符号微秒边界后继续正常推进。
+这次仅运行持续播放用例，不能把它记作重新跑过全部集成测试。
+
+资源采样121次，跨度3,637.25秒，同一PID29051；线程57–61，末次58。
+TOTAL PSS从293827增至352254 KiB（+58427 KiB，约57.1 MiB）；
+TOTAL RSS从470956增至531320 KiB；Native Heap表中Heap Alloc从39336增至
+77872 KiB（约38.4→76.0 MiB）。前/中/后各10个样本的平均Heap Alloc为
+40497.6 / 57059.4 / 72445.5 KiB；末段出现明显阶跃，未回落到初始水平。
+
+因此仅将长时播放/有界缓冲/完成结果标记通过，**长时内存稳定性仍未通过验收**。
+这是Debug模式整进程数据，包含Flutter VM、测试宿主与系统codec；不能直接归因于插件，
+也不能宣称无泄漏。后续应通过profile/release对照与分配归因定位增长来源。
+数据：m5-android-hour-resources.jsonl；半程/末段完整分布：
+m5-android-hour-heap-mid.txt、m5-android-hour-heap-late.txt。
+
+已停止本次资源采样进程，确认Flutter enable-android恢复false。Debug宿主仅在
+前台测试窗口设置保持亮屏，不修改手机全局设置。真实耳机按用户要求跳过。
+
+### Android Profile 内存定位准备
+
+用户明确将真实耳机支持/验收推到最后，先处理内存增长；不再把耳机配合设为当前前置条件。
+新增 `integration_test/memory_test.dart` 和 `test_driver/memory_driver.dart`：
+使用 `flutter drive --profile`（本地Flutter test命令强制Debug），两轮各2400批AAC，
+首轮EOF排空且精确位置断言，次轮主动stop；dispose后音频worker回到基线，
+记录播放前/播放中/结束/dispose后空闲/Java GC后的原生Heap Alloc。
+Java GC仅是单独观察，不代表Dart或所有native分配已回收。
+
+Profile构建复用示例debug目录中的ReliabilityHarness；新增resources/collectJava方法，
+均为测试宿主功能，未修改插件生产逻辑。常规Release仍排除此目录。
+静态分析通过（m5-memory-analyze.log），Profile与Release构建通过；APK定义类表确认
+Profile有ReliabilityHarness、Release没有（m5-memory-profile-classes.txt、
+m5-memory-release-classes.txt；Release构建日志m5-memory-release-build.log）。
+
+本轮Profile安装被手机拒绝：INSTALL_FAILED_USER_RESTRICTED。Flutter三次内置尝试均失败，
+测试未启动，没有Profile播放/回收/内存结论。日志m5-memory-profile.log。
+已询问用户允许安装后重试，命令如下（在example目录，临时开启Android，结束恢复false）：
+`flutter drive --profile -d c7a3d160 --driver=test_driver/memory_driver.dart --target=integration_test/memory_test.dart`。
+约34分钟；驱动记录到build/validation/m5-memory-driver-response.json。
+
+### Profile 重试通过与内存增长归因（同日）
+
+用户准备允许安装后重试成功，Android 16真机PID31616运行约33分46秒。
+两轮各2400批AAC：第一轮EOF完成且最终position精确921600000µs，第二轮主动stop；
+所有写入5秒超时、500ms缓冲上限、dispose后worker回到基线的断言通过。
+原驱动与更新后的驱动均退出0。日志m5-memory-profile-retry.log、
+m5-memory-controlled-driver.log；结构化结果m5-memory-driver-response.json、
+m5-memory-profile-controlled-response.json。
+
+| 阶段 | Native allocated bytes | 音频worker |
+| --- | ---: | ---: |
+| 播放前空闲一分钟 | 31892352 | 0 |
+| 第一轮EOF完成 | 48079440 | 2 |
+| 第一轮dispose | 41727072 | 0 |
+| 第一轮空闲及Java GC后 | 41835456 | 0 |
+| 第二轮stop完成 | 42070752 | 0 |
+| 第二轮dispose | 42029584 | 0 |
+| 第二轮空闲及Java GC后 | 42028608 | 0 |
+
+资源采样99次、跨度1990.75秒；线程47–57，末次53；PSS163323–207539 KiB、
+末次199666；RSS331100–392464 KiB、末次378136。含分配采样和诊断配置切换，
+不能把整轮首尾差当作单一模式下的插件增量。
+
+**分配归因证据：**
+
+- 第一轮后段至第二轮开始，使用Perfetto heapprofd仅采样该PID，330秒、4096字节
+  采样间隔、每30秒dump。期间观察到的6MiB阶跃调用栈为
+  `dart::SimpleHashMap::Resize` →
+  `TimelineEventRecorderWithPerfettoSupport::AddAsyncTrackMetadataBasedOnEvent`。
+  新一轮codec启动另有6MiB来自`ABuffer`/`LinearOutputBuffers`；其缓冲在dispose时回收。
+- 使用本地Gradle缓存的未剥离libflutter.so符号化；Build ID
+  `ee891bc9842ae223a56bddd164867b87b21d0be5` 与手机trace完全一致。
+  文件m5-profile-heap.pftrace、m5-profile-heap-top.txt、m5-profile-flutter-all-symbols.txt、
+  m5-profile-flutter-build-id.txt。heapprofd从运行中开始，只追踪窗口内新分配/释放；
+  其net bytes不等于整个进程的live heap，不用它替代全量Heap Alloc。
+- 与本地Dart SDK revision `b530c21f7de367b94fb04787bfed9d8e989d75e8` 对应的
+  [Timeline源码](https://github.com/dart-lang/sdk/blob/b530c21f7de367b94fb04787bfed9d8e989d75e8/runtime/vm/timeline.cc#L1639)
+  显示异步事件ID进入元数据表；普通ClearLocked只重置事件块，元数据表随recorder销毁清理。
+  [Perfetto采样说明](https://perfetto.dev/docs/data-sources/native-heap-profiler)用于解释采样边界。
+
+**运行中对照：**13:13:37 UTC关闭VM Timeline，原配置为Ring recorder，流为
+Dart/Embedder/GC/Microtask，关闭后为空。音频继续播放约11分41秒直至stop。
+第二轮600–1300批的约4分29秒窗口，原生分配49156416–49162224 bytes，仅增加5808 bytes。
+13:18:33 UTC清空历史Timeline后下降约0.7MiB；随后1800–2300批的约3分12秒窗口为
+48519504–48523344 bytes，首尾差-176 bytes。中间新驱动连接有一次约74KiB变化，
+不将它误作持续增长。控制日志m5-profile-timeline-control.jsonl。
+
+结论：本轮已定位主要增长来自VM Timeline元数据，且关闭后未继续出现原来的增长趋势；
+没有证据需要通过修改插件缓冲或所有权逻辑修复此次现象。该结论不是所有设备/模式的
+无泄漏保证，也不是从干净启动就关闭Timeline的一小时release内存基线。
+
+为避免后续测试被诊断记录污染，memory_driver默认关闭Timeline并清空记录，
+可用MEMORY_KEEP_TIMELINE=1保留原设置作对照。更新后的驱动已接入本次运行中进程，
+执行控制分支并收取完整通过结果；未另行重跑一轮从启动即关闭Timeline的长测。
+新增flutter_driver为显式开发依赖，静态分析与格式检查通过；未改插件生产代码。
+复现入口见tool/m5/README.md。
+
+所有测试与采样进程已结束，手机临时trace已拉取并清理，enable-android恢复false。
+真实耳机支持/验证依用户要求放到最后。2026-09-30按用户要求将M5实现与验收记录纳入本次提交。

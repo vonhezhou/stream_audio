@@ -40,8 +40,26 @@ final class PcmOutput: NativeOutput {
   private var totalBytes: Int64 = 0
   private var lastState = ""
   private var lastEvent = Date.distantPast
+  private var observers: [NSObjectProtocol] = []
+  private let progress = OutputGuard()
+  private func observe(_ name: Notification.Name, object: AnyObject? = nil, code: String) {
+    observers.append(NotificationCenter.default.addObserver(forName: name, object: object, queue: nil) { [weak self] notification in
+      #if os(iOS)
+      if name == AVAudioSession.interruptionNotification,
+        (notification.userInfo?[AVAudioSessionInterruptionTypeKey] as? NSNumber)?.uintValue != AVAudioSession.InterruptionType.began.rawValue { return }
+      #endif
+      // Audio engine notifications arrive on an internal queue. Never tear down
+      // synchronously in the notification handler.
+      self?.queue.async { [weak self] in
+        guard let self = self, !self.closed else { return }
+        self.emit("failed", code: code, message: "Audio output changed; open a new stream")
+        self.shutdown()
+      }
+    })
+  }
 
   static func validate(_ config: [String: Any]) -> String? {
+    if let policy = config["audioSessionPolicy"] as? String, policy != "external" { return "unsupportedFormat" }
     guard let i = config["input"] as? [String: Any] else { return "invalidInput" }
     guard i["kind"] as? String == "pcm" else { return "unsupportedFormat" }
     guard let b = config["buffers"] as? [String: Any] else { return "invalidInput" }
@@ -82,6 +100,13 @@ final class PcmOutput: NativeOutput {
       self.engine = engine; self.node = node; self.format = format
       engine.attach(node); engine.connect(node, to: engine.mainMixerNode, format: format)
       try engine.start()
+      self.observe(.AVAudioEngineConfigurationChange, object: engine, code: "routeChanged")
+      #if os(iOS)
+      self.observe(AVAudioSession.interruptionNotification, code: "audioInterrupted")
+      self.observe(AVAudioSession.routeChangeNotification, code: "routeChanged")
+      self.observe(AVAudioSession.mediaServicesWereLostNotification, code: "mediaServicesReset")
+      self.observe(AVAudioSession.mediaServicesWereResetNotification, code: "mediaServicesReset")
+      #endif
       self.reply(result)
       let timer = DispatchSource.makeTimerSource(queue: self.queue)
       timer.schedule(deadline: .now(), repeating: .milliseconds(10))
@@ -171,6 +196,10 @@ final class PcmOutput: NativeOutput {
       node.play(); running = true; started = true
     }
     if ended && size == 0 && scheduled == 0 { emit("completed"); shutdown(); return }
+    let now = Int64(ProcessInfo.processInfo.systemUptime * 1000)
+    if progress.stalled(now: now, position: played, eof: ended, paused: paused) {
+      emit("failed", code: "outputStalled", message: "No playback progress for 10 seconds after EOF"); shutdown(); return
+    }
     emit(paused ? "paused" : ended ? "draining" : running ? "playing" : "buffering")
   }
   private func emit(_ state: String, code: String? = nil, message: String? = nil) {
@@ -190,6 +219,7 @@ final class PcmOutput: NativeOutput {
   private func shutdown() {
     guard !closed else { return }
     closed = true; timer?.cancel(); timer = nil
+    observers.forEach { NotificationCenter.default.removeObserver($0) }; observers.removeAll()
     if let (_, result) = pending { reply(result, FlutterError(code: "cancelled", message: "Stream stopped", details: nil)) }
     pending = nil; node?.stop(); engine?.stop(); node = nil; engine = nil
     ring.removeAll(); size = 0; scheduled = 0

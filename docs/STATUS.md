@@ -2,7 +2,7 @@
 
 日期：2026-09-29。M0–M2 完成；M1 提交 `a05b7d8`，M2 提交 `91dfad2`。
 M3 MP3 / AAC-ADTS 已完成当前验收，三平台各 18 项集成测试通过。
-M3 已提交 `1fa3701`；M4 已接入，工作区变更尚未提交；未配置远端。
+M3 已提交 `1fa3701`；M4 已提交 `c4ceae7`；M5 开发中，未配置远端。
 
 ## 已实现
 
@@ -42,21 +42,48 @@ M3 已提交 `1fa3701`；M4 已接入，工作区变更尚未提交；未配置�
   前一轮出现一次 mono 完成超时，尚未复现/定位，保留为 M5 待追踪项；详见 VALIDATION。
 - 三平台 release 构建通过（iOS 未签名，Android 模板 debug key）；静态分析通过。
 
+## M5 本轮进度
+
+- Apple engine/iOS会话通知和 Android AudioRouting 已接入输出失败与清理；保持外部会话策略。
+- EOF连续10秒无进度报 decoderStalled/outputStalled；暂停和网络欠载不计时。
+- 三平台各24项完整集成通过，包含每平台60轮AAC开流与约30秒双实例持续播放。
+- Android M4 偶发完成超时本轮未复现，原因仍未定位，不能宣称已修复。
+- Android短时资源采样16次：线程61–67，内存峰值后回落；不是小时级无泄漏证明。
+- 30项Dart、12项JVM、Swift计时检查与静态分析通过；活跃输出detach已补单元测试。
+- 三平台release构建通过；Android开关恢复false，iOS模拟器恢复关闭。
+- 补充Android真实次级engine销毁20次，线程均回到0且写入取消；Darwin配置通知注入10轮通过。
+- Android五分钟连续AAC通过，额外整套soak共4项通过；70次资源采样显示后段内存回落，
+  原生Heap Alloc中/后段42488→41868KiB；不将此视为小时级无泄漏证明。
+- 新增debug测试宿主的Android release已重建，类表确认没有ReliabilityHarness定义。
+- iOS模拟器新增8项通知注入通过：四类通知、四种输入、双实例取消和重启。
+- 用户明确本轮跳过真实耳机；真实来电/媒体服务重启仍不是模拟通知可替代的验证。
+- Android一小时重试通过：9600批AAC、61分26.4秒，精确位置3686400000µs，缓冲≤500ms，EOF正常。
+- 小时采样121次，线程57–61；PSS约286.9→344.0 MiB，原生Heap Alloc约38.4→76.0 MiB。
+  后续Profile归因见下；不能由Debug整进程数据直接归因于插件或宣称无泄漏。
+- 小时测试/采样已结束，enable-android恢复false；详见VALIDATION。
+- Profile重试约34分钟两轮通过；EOF/stop后dispose均使音频worker回到0并回收约6MiB codec缓冲。
+- heapprofd与匹配Build ID符号将阶跃定位到Dart VM Timeline异步轨道元数据；运行中关闭Timeline后
+  连续播放约11分41秒，后段原生分配稳定。普通清空事件不会清掉整张元数据表。
+- 内存驱动默认关闭Timeline，保留显式对照开关；更新驱动已接入当前测试并正常收取通过结果。
+  静态分析/格式通过，未改插件生产代码；真实耳机支持/验收按用户要求放到最后。
+
 ## 边界
 
 - Flutter 3.47.5 / Dart 3.13.4；Xcode 27.0 / Swift 6.4；Android API 24 / compile 36。
 - Apple 验证 SPM；CocoaPods、iOS 真机、最低 OS 设备未测。
 - 不裁剪 encoder delay/padding；跨平台解码 hash 不同，不承诺位精确互换。
 - 无完整 bitstream 完整性/CRC 检查；系统 codec 可能隐藏压缩 payload 损坏。
-- audioSessionPolicy 为 external；路由/焦点在 M5。没有声学回环、蓝牙延迟或长时 RSS 验收。
+- audioSessionPolicy 为 external；宿主管理焦点。M5已接入输出失效处理，真实路由仍待验收。
+  没有声学回环或蓝牙延迟验证；已有Android小时级RSS采样与Profile分配归因；尚无从干净启动关闭Timeline的一小时release基线。
 - Android API 24–30 短 EOF 补零路径与 MPEG-2.5 fixture 尚无设备验证。
 - 构建/集成测试串行；Android CLI 测试后恢复 false，下载源只在命令中临时覆盖。
   未修改手机安全设置；本轮启动的 iOS 模拟器测试后恢复关闭。
 
 ## 下一步
 
-1. M4 功能与当前测试矩阵已完成，变更尚未提交。
-2. M5 优先追踪 Android 偶发完成超时，再做路由/焦点和长时资源压力。
+1. M4 已提交 `c4ceae7`；M5 可靠性实现、测试及内存归因记录纳入本次提交；真实耳机等覆盖边界仍保留。
+2. 主要内存增长已定位为VM Timeline记录；后续内存基线使用默认关闭记录的驱动，继续追踪偶发完成超时。
+3. 真实耳机本轮跳过；真实iOS中断、最低OS等硬件覆盖边界继续留档。
 
 记录：[VALIDATION](VALIDATION.md)、[PLAN](PLAN.md)、
 [PCM 边界](decisions/0003-pcm-output.md)、[压缩流边界](decisions/0004-compressed-streams.md)、[裸 AAC 边界](decisions/0005-aac-packets.md)。

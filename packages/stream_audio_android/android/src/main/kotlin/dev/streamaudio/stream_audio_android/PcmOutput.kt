@@ -2,6 +2,7 @@ package dev.streamaudio.stream_audio_android
 
 import android.media.AudioAttributes
 import android.media.AudioFormat
+import android.media.AudioRouting
 import android.media.AudioTrack
 import android.os.Handler
 import android.os.HandlerThread
@@ -32,6 +33,15 @@ internal class PcmOutput(private val generation: Long, config: Map<*, *>,
     private var pendingOffset = 0
     private var pending: Pair<ByteArray, MethodChannel.Result>? = null
     private var track: AudioTrack? = null
+    private var routeId: Int? = null
+    private val routing = AudioRouting.OnRoutingChangedListener { source ->
+        if (!closed) {
+            val current = source.routedDevice?.id
+            if (routeId != null && current != routeId) fail("routeChanged", "Audio output route changed; open a new stream")
+            else if (current != null) routeId = current
+        }
+    }
+    private val progress = OutputGuard()
     private var paused = config["startPaused"] == true
     private var ended = false
     private var closed = false
@@ -60,6 +70,8 @@ internal class PcmOutput(private val generation: Long, config: Map<*, *>,
             check(track!!.state == AudioTrack.STATE_INITIALIZED)
             // API 31+: permit short EOF tails without filling a device's startup threshold.
             if (android.os.Build.VERSION.SDK_INT >= 31) track!!.setStartThresholdInFrames(1)
+            routeId = track!!.routedDevice?.id
+            track!!.addOnRoutingChangedListener(routing, worker)
             reply(result)
             tick.run()
         } catch (e: Exception) { error(result, "nativeFailure", e.toString()); shutdown() }
@@ -160,6 +172,10 @@ internal class PcmOutput(private val generation: Long, config: Map<*, *>,
         if (ended && size == 0 && outstanding == 0L) {
             emit("completed"); shutdown(); return
         }
+        val now = android.os.SystemClock.uptimeMillis()
+        if (progress.stalled(now, played, ended, paused)) {
+            fail("outputStalled", "No playback progress for 10 seconds after EOF"); return
+        }
         emit(if (paused) "paused" else if (ended) "draining" else if (running) "playing" else "buffering")
     }
     private fun emit(state: String, code: String? = null, message: String? = null) {
@@ -180,7 +196,7 @@ internal class PcmOutput(private val generation: Long, config: Map<*, *>,
         closed = true
         worker.removeCallbacks(tick)
         pending?.let { error(it.second, "cancelled", "Stream stopped") }; pending = null
-        track?.let { try { it.pause(); it.flush() } catch (_: IllegalStateException) { /* Already invalidated by the audio service. */ } finally { it.release() } }; track = null
+        track?.let { it.removeOnRoutingChangedListener(routing); try { it.pause(); it.flush() } catch (_: IllegalStateException) { /* Already invalidated by the audio service. */ } finally { it.release() } }; track = null
         size = 0; ring = ByteArray(0)
         // Keep worker available for the eventual stop/dispose acknowledgement.
     }
@@ -189,6 +205,7 @@ internal class PcmOutput(private val generation: Long, config: Map<*, *>,
     companion object {
         internal fun framesForMicros(micros: Long, rate: Int): Int = (micros * rate / 1_000_000L).toInt()
         fun validate(config: Map<*, *>): String? {
+            if (config["audioSessionPolicy"] != null && config["audioSessionPolicy"] != "external") return "unsupportedFormat"
             val i = config["input"] as? Map<*, *> ?: return "invalidInput"
             if (i["kind"] != "pcm") return "unsupportedFormat"
             val b = config["buffers"] as? Map<*, *> ?: return "invalidInput"

@@ -9,6 +9,25 @@ import org.junit.Assert.assertEquals
 import org.mockito.Mockito.*
 
 class StreamAudioAndroidPluginTest {
+    @Test fun detachReleasesActiveOutputsForEveryHandle() {
+        val messenger = mock(BinaryMessenger::class.java)
+        val binding = mock(FlutterPlugin.FlutterPluginBinding::class.java)
+        `when`(binding.binaryMessenger).thenReturn(messenger)
+        val plugin = StreamAudioAndroidPlugin()
+        plugin.onAttachedToEngine(binding)
+        repeat(2) { plugin.onMethodCall(MethodCall("create", mapOf("protocol" to 1)), mock(MethodChannel.Result::class.java)) }
+        val field = StreamAudioAndroidPlugin::class.java.getDeclaredField("players").apply { isAccessible = true }
+        val players = field.get(plugin) as Map<*, *>
+        val outputs = players.values.map { player ->
+            val output = mock(NativeOutput::class.java)
+            player!!.javaClass.getDeclaredField("output").apply { isAccessible = true }.set(player, output)
+            output
+        }
+        plugin.onDetachedFromEngine(binding)
+        outputs.forEach { verify(it).dispose(null) }
+        assertEquals(0, players.size)
+    }
+
     @Test
     fun microsecondCapacityDoesNotInflateThePausedQueue() {
         // Regression: the 100 ms queue must hold 2,400 frames, not 12,000.

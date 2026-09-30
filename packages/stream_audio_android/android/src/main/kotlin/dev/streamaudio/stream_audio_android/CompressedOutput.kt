@@ -39,6 +39,7 @@ internal class CompressedOutput(private val generation: Long, private val config
     private var pcmOpening = false
     private var transferring = false
     private var pcm: PcmOutput? = null // main thread
+    private val progress = OutputGuard()
     private var eofForwarded = false
     private var decodedFrames = 0L
     private var hash = 2166136261L
@@ -115,7 +116,13 @@ internal class CompressedOutput(private val generation: Long, private val config
         if (offset == p.first.size) { pending = null; offset = 0; reply(p.second) }
     }
     private val tick = object : Runnable {
-        override fun run() { if (closed) return; safelyPump(); if (!closed) worker.postDelayed(this, 5) }
+        override fun run() {
+            if (closed) return
+            safelyPump()
+            if (!closed && progress.stalled(android.os.SystemClock.uptimeMillis(), timestamp + decodedFrames, ended && !eofForwarded, paused || transferring))
+                fail("decoderStalled", "No decoder progress for 10 seconds after EOF")
+            if (!closed) worker.postDelayed(this, 5)
+        }
     }
     private fun safelyPump() {
         try { pump() } catch (e: StreamFailure) { fail(e.code, e.message ?: e.code) }
@@ -273,7 +280,7 @@ internal class CompressedOutput(private val generation: Long, private val config
                 catch (e: StreamFailure) { return e.code }
             val count = ((config["buffers"] as? Map<*, *>)?.get("maxPacketsPerWrite") as? Number)?.toInt() ?: return "invalidInput"
             if (count !in 1..1024) return "invalidInput"
-            val replacement = mapOf("buffers" to config["buffers"], "input" to
+            val replacement = mapOf("audioSessionPolicy" to config["audioSessionPolicy"], "buffers" to config["buffers"], "input" to
                 mapOf("kind" to "pcm", "sampleRate" to (raw?.rate ?: 24000), "channels" to (raw?.channels ?: 2), "sampleFormat" to "s16le", "layout" to "interleaved"))
             val error = PcmOutput.validate(replacement)
             if (error != null) return error

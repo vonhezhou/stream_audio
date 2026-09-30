@@ -36,6 +36,10 @@ android {
             signingConfig = signingConfigs.getByName("debug")
         }
     }
+
+    // Keep the example's diagnostic harness available to AOT profile tests.
+    // Release builds still exclude this source directory.
+    sourceSets.getByName("profile").java.srcDir("src/debug/kotlin")
 }
 
 kotlin {

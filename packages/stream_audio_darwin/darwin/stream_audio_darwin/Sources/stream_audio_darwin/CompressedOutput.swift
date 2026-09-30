@@ -40,6 +40,7 @@ final class CompressedOutput: NativeOutput {
   private var terminalSent = false // main thread
   private var diagnostics: [String: Any] = [:] // main thread
   private var decoderEnded = false
+  private let progress = OutputGuard()
   private var eofForwarded = false
   private var pcmClosing = false // main thread
   private var closeWaiters: [() -> Void] = []
@@ -136,7 +137,13 @@ final class CompressedOutput: NativeOutput {
   }
   private func safelyPump() {
     if closed { return }
-    do { try pump() }
+    do {
+      try pump()
+      if !closed && progress.stalled(now: Int64(ProcessInfo.processInfo.systemUptime * 1000), position: decodedFrames,
+        eof: ended && !eofForwarded, paused: paused || transferring) {
+        fail("decoderStalled", "No decoder progress for 10 seconds after EOF")
+      }
+    }
     catch let e as StreamFailure { fail(e.code, e.message) }
     catch { fail("malformedInput", "Decoder failure: \(error)") }
   }
