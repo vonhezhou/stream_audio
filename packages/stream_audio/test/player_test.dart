@@ -477,6 +477,27 @@ void main() {
     expect(stream.snapshot.state, AudioState.playing);
   });
 
+  test(
+    'Opus uses owned packet batches and rejects the byte entry point',
+    () async {
+      final stream = await player.start(
+        AudioStreamConfig(input: OpusPacketInput(channels: 2)),
+      );
+      final bytes = Uint8List.fromList([1, 2, 3]);
+      connection.writeGate = Completer<void>();
+      final writing = stream.writePackets([bytes]);
+      bytes[0] = 99;
+      expect(connection.packets!.single, [1, 2, 3]);
+      connection.writeGate!.complete();
+      await writing;
+      expect(() => stream.write(Uint8List(1)), throwsA(isA<AudioException>()));
+      expect(stream.config.input.toMessage(), {
+        'kind': 'opusPackets',
+        'channels': 2,
+      });
+    },
+  );
+
   test('configuration rejects impossible bounds before native allocation', () {
     expect(() => PcmInput(sampleRate: 0, channels: 1), throwsArgumentError);
     expect(() => PcmInput(sampleRate: 24000, channels: 3), throwsArgumentError);
@@ -493,6 +514,8 @@ void main() {
       () => AacPacketInput(audioSpecificConfig: Uint8List(1)),
       throwsArgumentError,
     );
+    expect(() => OpusPacketInput(channels: 0), throwsArgumentError);
+    expect(() => OpusPacketInput(channels: 3), throwsArgumentError);
     expect(connection.opened, isEmpty);
   });
 }

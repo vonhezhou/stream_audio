@@ -88,7 +88,10 @@ M3 已提交 `1fa3701`；M4 已提交 `c4ceae7`；M5 已提交 `85bdcdf`；M6 �
 - 三平台能力查询集成、34项Dart测试、15项JVM回归及iOS Release构建通过；详细环境见VALIDATION。
 - Apple AudioFileStream / libmpg123 1.33.7 宿主探针归档，前者直接单字节 MP3 与截断 EOF 行为
   不满足当前契约；后者完整 MP3 切块结果一致，后续核查 EOF、内存边界及移动平台打包。
-- 生产分帧器替换及 Opus 播放尚未完成，不将探针视为生产接入。见决策 0008 和 VALIDATION。
+- 首轮探针之后，已通过固定 libopus 1.6.1 接入三平台原始 Opus packets，见决策 0009。
+  完整14400帧、批次内容一致、2.5ms/120ms包时长及欠载/暂停/错误重启验证通过。
+- iOS模拟器/Android真机各30项完整回归通过；macOS29项完整回归及新增时长后的5项Opus测试通过。
+- MP3/ADTS生产分帧器替换及Ogg/WebM demux仍未完成，M7继续进行。
 
 ## 边界
 

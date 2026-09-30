@@ -22,7 +22,9 @@ void main() {
         before.inputs.contains('adts'),
         before.systemDecoders.contains('aac'),
       );
-      expect(before.inputs, isNot(contains('opus')));
+      expect(before.inputs, contains('opusPackets'));
+      expect(before.softwareDecoders, contains('opus'));
+      expect(before.inputs, isNot(contains('oggOpus')));
       final player = await StreamAudioPlayer.create();
       try {
         final stream = await player.start(

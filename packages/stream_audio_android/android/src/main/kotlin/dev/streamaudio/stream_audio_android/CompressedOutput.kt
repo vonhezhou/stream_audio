@@ -18,7 +18,13 @@ internal class CompressedOutput(private val generation: Long, private val config
     private val limits = config["buffers"] as Map<*, *>
     private val maxWrite = (limits["maxWriteBytes"] as Number).toInt()
     private val capacity = (limits["inputCapacityBytes"] as Number).toInt()
-    private val rawFormat = if (kind == "aacPackets") AacConfig.parse((config["input"] as Map<*, *>)["asc"] as? ByteArray) else null
+    private val rawFormat = when (kind) {
+        "aacPackets" -> AacConfig.parse((config["input"] as Map<*, *>)["asc"] as? ByteArray)
+        "opusPackets" -> EncodedFormat(48000, ((config["input"] as Map<*, *>)["channels"] as Number).toInt(), 0)
+        else -> null
+    }
+    private var opusHandle = 0L
+    private val packetLimit = if (kind == "opusPackets") 65536 else 8192
     private val packets = AacPacketQueue()
     private val parser = CompressedFramer(kind, if (rawFormat == null) capacity else 1)
     private var pendingPackets: Pair<List<ByteArray>, MethodChannel.Result>? = null
@@ -55,7 +61,7 @@ internal class CompressedOutput(private val generation: Long, private val config
     }
     override fun call(method: String, bytes: ByteArray?, incoming: MethodChannel.Result) {
         if (method == "write") {
-            if (rawFormat != null) { incoming.error("invalidInput", "Use writePackets for raw AAC", null); return }
+            if (rawFormat != null) { incoming.error("invalidInput", "Use writePackets for packet input", null); return }
             if (bytes == null || bytes.size > maxWrite) { incoming.error(if (bytes == null) "invalidInput" else "inputTooLarge", "Invalid encoded write", null); return }
             if (writeBusy) { incoming.error("busy", "Write pending", null); return }; writeBusy = true
         }
@@ -86,10 +92,10 @@ internal class CompressedOutput(private val generation: Long, private val config
         }
     }
     override fun writePackets(packets: List<ByteArray>?, incoming: MethodChannel.Result) {
-        if (rawFormat == null || packets == null || packets.any { it.isEmpty() || (it.size > 1 && it[0].toInt() and 255 == 255 && it[1].toInt() and 240 == 240) }) {
-            incoming.error("invalidInput", "Expected nonempty raw AAC packets without ADTS headers", null); return
+        if (rawFormat == null || packets == null || packets.any { it.isEmpty() || (kind == "aacPackets" && it.size > 1 && it[0].toInt() and 255 == 255 && it[1].toInt() and 240 == 240) }) {
+            incoming.error("invalidInput", "Expected complete nonempty codec packets", null); return
         }
-        if (packets.size > (limits["maxPacketsPerWrite"] as Number).toInt() || packets.any { it.size > 8192 } || packets.sumOf { it.size.toLong() } > maxWrite) {
+        if (packets.size > (limits["maxPacketsPerWrite"] as Number).toInt() || packets.any { it.size > packetLimit } || packets.sumOf { it.size.toLong() } > maxWrite) {
             incoming.error("inputTooLarge", "Packet batch exceeds limits", null); return
         }
         if (writeBusy) { incoming.error("busy", "Write pending", null); return }
@@ -142,6 +148,19 @@ internal class CompressedOutput(private val generation: Long, private val config
         }
         if (!pcmOpening) { setup(f); return }
         if (!pcmReady) return
+        if (kind == "opusPackets") {
+            val p = packet
+            if (p != null) {
+                val data = NativeOpus.decode(opusHandle, p.bytes)
+                    ?: throw StreamFailure("malformedInput", "Invalid Opus packet")
+                packet = null
+                transfer(data, f)
+            } else if (ended && pendingPackets == null && packets.bytes == 0 && !eofForwarded) {
+                eofForwarded = true
+                main.post { pcm?.call("endInput", null, completion {}) }
+            }
+            return
+        }
         val decoder = codec ?: return
         // Returned input slots release their compressed-payload budget. Retain
         // free slot IDs instead of queueing empty data or accumulating packets.
@@ -167,15 +186,7 @@ internal class CompressedOutput(private val generation: Long, private val config
             eosReceived = info.flags and MediaCodec.BUFFER_FLAG_END_OF_STREAM != 0
             decoder.releaseOutputBuffer(out, false)
             if (data.isNotEmpty()) {
-                decodedFrames += data.size / (f.channels * 2)
-                for (b in data) hash = ((hash xor (b.toLong() and 255)) * 16777619L) and 0xffffffffL
-                for (i in data.indices step 2) {
-                    val sample = ((data[i].toInt() and 255) or (data[i + 1].toInt() shl 8)).toShort().toInt()
-                    peak = maxOf(peak, kotlin.math.abs(sample))
-                }
-                val stats = mapOf<String, Any>("decodedFrames" to decodedFrames, "pcmHash" to hash, "pcmPeak" to peak)
-                transferring = true
-                main.post { diagnostics = stats; pcm?.call("write", data, completion { transferring = false; safelyPump() }) }
+                transfer(data, f)
                 return
             }
         }
@@ -196,15 +207,31 @@ internal class CompressedOutput(private val generation: Long, private val config
             }
         }
     }
+    private fun transfer(data: ByteArray, f: EncodedFormat) {
+        decodedFrames += data.size / (f.channels * 2)
+        for (b in data) hash = ((hash xor (b.toLong() and 255)) * 16777619L) and 0xffffffffL
+        for (i in data.indices step 2) {
+            val sample = ((data[i].toInt() and 255) or (data[i + 1].toInt() shl 8)).toShort().toInt()
+            peak = maxOf(peak, kotlin.math.abs(sample))
+        }
+        val stats = mapOf<String, Any>("decodedFrames" to decodedFrames, "pcmHash" to hash, "pcmPeak" to peak)
+        transferring = true
+        main.post { diagnostics = stats; pcm?.call("write", data, completion { transferring = false; safelyPump() }) }
+    }
     private fun setup(f: EncodedFormat) {
         pcmOpening = true
-        val mime = if (kind == "mp3") "audio/mpeg" else "audio/mp4a-latm"
-        val media = MediaFormat.createAudioFormat(mime, f.rate, f.channels)
-        if (kind != "mp3") {
-            val asc = (2 shl 11) or (f.aacIndex shl 7) or (f.channels shl 3)
-            media.setByteBuffer("csd-0", ByteBuffer.wrap(byteArrayOf((asc shr 8).toByte(), asc.toByte())))
+        if (kind == "opusPackets") {
+            opusHandle = NativeOpus.create(f.channels)
+            if (opusHandle == 0L) throw StreamFailure("nativeFailure", "Cannot create Opus decoder")
+        } else {
+            val mime = if (kind == "mp3") "audio/mpeg" else "audio/mp4a-latm"
+            val media = MediaFormat.createAudioFormat(mime, f.rate, f.channels)
+            if (kind != "mp3") {
+                val asc = (2 shl 11) or (f.aacIndex shl 7) or (f.channels shl 3)
+                media.setByteBuffer("csd-0", ByteBuffer.wrap(byteArrayOf((asc shr 8).toByte(), asc.toByte())))
+            }
+            codec = MediaCodec.createDecoderByType(mime).also { it.configure(media, null, null, 0); it.start() }
         }
-        codec = MediaCodec.createDecoderByType(mime).also { it.configure(media, null, null, 0); it.start() }
         val pcmLimits = limits.entries.associate { it.key as String to it.value }.toMutableMap()
         pcmLimits["maxWriteBytes"] = 65536; pcmLimits["inputCapacityBytes"] = 65536
         val pcmConfig = mapOf("input" to mapOf("kind" to "pcm", "sampleRate" to f.rate, "channels" to f.channels, "sampleFormat" to "s16le", "layout" to "interleaved"),
@@ -246,6 +273,7 @@ internal class CompressedOutput(private val generation: Long, private val config
         if (closed) return
         closed = true; worker.removeCallbacks(tick); freeInputs.clear(); inputBytes.clear()
         pending?.let { reject(it.second, "cancelled", "Stream stopped") }; pending = null; pendingPackets?.let { reject(it.second, "cancelled", "Stream stopped") }; pendingPackets = null; packets.clear(); packet = null; parser.clear()
+        if (opusHandle != 0L) { NativeOpus.destroy(opusHandle); opusHandle = 0L }
         codec?.let { try { it.stop() } catch (_: IllegalStateException) { /* Codec may already be invalidated. */ } finally { it.release() } }; codec = null
         main.post { closePCM(null) }
     }
@@ -266,6 +294,7 @@ internal class CompressedOutput(private val generation: Long, private val config
         if (!wasClosed) {
             closed = true; worker.removeCallbacks(tick); freeInputs.clear(); inputBytes.clear()
             pending?.let { reject(it.second, "cancelled", "Stream stopped") }; pending = null; pendingPackets?.let { reject(it.second, "cancelled", "Stream stopped") }; pendingPackets = null; packets.clear(); packet = null; parser.clear()
+            if (opusHandle != 0L) { NativeOpus.destroy(opusHandle); opusHandle = 0L }
             codec?.let { try { it.stop() } catch (_: IllegalStateException) { /* Codec may already be invalidated. */ } finally { it.release() } }; codec = null
         }
         main.post { closePCM(done) }
@@ -275,8 +304,16 @@ internal class CompressedOutput(private val generation: Long, private val config
     companion object {
         fun validate(config: Map<*, *>): String? {
             val kind = (config["input"] as? Map<*, *>)?.get("kind")
-            if (kind != "mp3" && kind != "adts" && kind != "aacPackets") return "unsupportedFormat"
-            val raw = try { if (kind == "aacPackets") AacConfig.parse((config["input"] as Map<*, *>)["asc"] as? ByteArray) else null }
+            if (kind != "mp3" && kind != "adts" && kind != "aacPackets" && kind != "opusPackets") return "unsupportedFormat"
+            val raw = try { when (kind) {
+                "aacPackets" -> AacConfig.parse((config["input"] as Map<*, *>)["asc"] as? ByteArray)
+                "opusPackets" -> {
+                    val channels = ((config["input"] as Map<*, *>)["channels"] as? Number)?.toInt()
+                    if (channels != 1 && channels != 2) return "invalidInput"
+                    EncodedFormat(48000, channels, 0)
+                }
+                else -> null
+            } }
                 catch (e: StreamFailure) { return e.code }
             val count = ((config["buffers"] as? Map<*, *>)?.get("maxPacketsPerWrite") as? Number)?.toInt() ?: return "invalidInput"
             if (count !in 1..1024) return "invalidInput"
@@ -284,7 +321,7 @@ internal class CompressedOutput(private val generation: Long, private val config
                 mapOf("kind" to "pcm", "sampleRate" to (raw?.rate ?: 24000), "channels" to (raw?.channels ?: 2), "sampleFormat" to "s16le", "layout" to "interleaved"))
             val error = PcmOutput.validate(replacement)
             if (error != null) return error
-            if (((config["buffers"] as Map<*, *>)["inputCapacityBytes"] as Number).toInt() < 8192) return "invalidInput"
+            if (((config["buffers"] as Map<*, *>)["inputCapacityBytes"] as Number).toInt() < (if (kind == "opusPackets") 65536 else 8192)) return "invalidInput"
             return null
         }
     }

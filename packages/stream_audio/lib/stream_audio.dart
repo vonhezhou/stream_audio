@@ -6,6 +6,8 @@ export 'package:stream_audio_platform_interface/stream_audio_platform_interface.
         AudioCapabilities,
         AudioInput,
         ByteAudioInput,
+        PacketAudioInput,
+        OpusPacketInput,
         PcmInput,
         Mp3Input,
         AdtsInput,

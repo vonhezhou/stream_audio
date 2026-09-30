@@ -1,3 +1,4 @@
+import 'opus_packets_test.dart' as opus;
 import 'capabilities_test.dart' as capabilities;
 import 'lifecycle_test.dart' as lifecycle;
 import 'pcm_test.dart' as pcm;
@@ -7,6 +8,7 @@ import 'reliability_test.dart' as reliability;
 
 void main() {
   capabilities.main();
+  opus.main();
   lifecycle.main();
   pcm.main();
   compressed.main();

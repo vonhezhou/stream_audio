@@ -1,0 +1,137 @@
+{
+  "macos": {
+    "log": "opus-macos-final.log",
+    "opus": [
+      {
+        "channels": 1,
+        "batch": 1,
+        "frames": 14400,
+        "pcmHash": 1855199216
+      },
+      {
+        "channels": 1,
+        "batch": 4,
+        "frames": 14400,
+        "pcmHash": 1855199216
+      },
+      {
+        "channels": 1,
+        "batch": 64,
+        "frames": 14400,
+        "pcmHash": 1855199216
+      },
+      {
+        "channels": 2,
+        "batch": 1,
+        "frames": 14400,
+        "pcmHash": 2631594573
+      },
+      {
+        "channels": 2,
+        "batch": 4,
+        "frames": 14400,
+        "pcmHash": 2631594573
+      },
+      {
+        "channels": 2,
+        "batch": 64,
+        "frames": 14400,
+        "pcmHash": 2631594573
+      }
+    ]
+  },
+  "ios": {
+    "log": "opus-all-ios.log",
+    "opus": [
+      {
+        "channels": 1,
+        "batch": 1,
+        "frames": 14400,
+        "pcmHash": 1855199216
+      },
+      {
+        "channels": 1,
+        "batch": 4,
+        "frames": 14400,
+        "pcmHash": 1855199216
+      },
+      {
+        "channels": 1,
+        "batch": 64,
+        "frames": 14400,
+        "pcmHash": 1855199216
+      },
+      {
+        "channels": 2,
+        "batch": 1,
+        "frames": 14400,
+        "pcmHash": 2631594573
+      },
+      {
+        "channels": 2,
+        "batch": 4,
+        "frames": 14400,
+        "pcmHash": 2631594573
+      },
+      {
+        "channels": 2,
+        "batch": 64,
+        "frames": 14400,
+        "pcmHash": 2631594573
+      }
+    ]
+  },
+  "android": {
+    "log": "opus-all-android-retry.log",
+    "opus": [
+      {
+        "channels": 1,
+        "batch": 1,
+        "frames": 14400,
+        "pcmHash": 1855199216
+      },
+      {
+        "channels": 1,
+        "batch": 4,
+        "frames": 14400,
+        "pcmHash": 1855199216
+      },
+      {
+        "channels": 1,
+        "batch": 64,
+        "frames": 14400,
+        "pcmHash": 1855199216
+      },
+      {
+        "channels": 2,
+        "batch": 1,
+        "frames": 14400,
+        "pcmHash": 2631594573
+      },
+      {
+        "channels": 2,
+        "batch": 4,
+        "frames": 14400,
+        "pcmHash": 2631594573
+      },
+      {
+        "channels": 2,
+        "batch": 64,
+        "frames": 14400,
+        "pcmHash": 2631594573
+      }
+    ]
+  },
+  "fixtures": {
+    "opus_long.packets": "45467721103303ffd0953176c61a748ce8019fb28930a0dc0bbac43cdac68806",
+    "opus_short.packets": "3fe0fc85270b55685d541fff752217cb076505a3c4d3af23aabfbb2f5e9ea9f9",
+    "opus_stereo.packets": "b0ba7b5a5d0be592fb39c0e5adedec51579dd9f2930374c24054054776bf114f",
+    "opus_mono.packets": "3ac9ff50a2c9481b7a1e79079df963057b60ed32700b6a737e4de4e71a982080"
+  },
+  "androidReleaseNativeBytes": {
+    "lib/arm64-v8a/libstream_audio_opus.so": 405512,
+    "lib/armeabi-v7a/libstream_audio_opus.so": 299364,
+    "lib/x86_64/libstream_audio_opus.so": 464888
+  },
+  "scope": "Raw packets only; no Ogg/WebM, pre-skip or end trimming. PCM hash equality observed for these fixtures, not a general cross-platform bit-exact guarantee."
+}

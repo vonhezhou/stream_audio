@@ -14,6 +14,7 @@ Future<Map<dynamic, dynamic>> decode(
   Uint8List data,
   int chunk, {
   Uint8List? asc,
+  int? opusChannels,
   List<Uint8List>? packets,
 }) async {
   Map<dynamic, dynamic>? lastSnapshot;
@@ -42,7 +43,9 @@ Future<Map<dynamic, dynamic>> decode(
     await ready.future.timeout(const Duration(seconds: 5));
     await call('open', {
       'config': AudioStreamConfig(
-        input: asc != null
+        input: opusChannels != null
+            ? OpusPacketInput(channels: opusChannels)
+            : asc != null
             ? AacPacketInput(audioSpecificConfig: asc)
             : kind == 'mp3'
             ? const Mp3Input()

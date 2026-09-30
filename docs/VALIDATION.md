@@ -661,3 +661,29 @@ Profile包含。Dart静态分析、报告校验及diff检查通过。本轮没�
 {macos,android,ios}-capabilities.log、ios-build.log；该目录忽略提交。
 可保留结果：tool/m7/results/2026-09-30；复跑工具与局限：tool/m7/README.md；选型记录：0008。
 M7仍进行中：未新增生产第三方依赖，未替换分帧器，未开放Opus输入。
+
+
+## 2026-09-30 — M7 第二轮：原始 Opus packets 生产接入
+
+采用固定官方libopus1.6.1源码与两平台包内桥接，见决策0009。未改MP3/ADTS分帧路径。
+
+- Dart35项测试与最终静态分析通过。新增Opus输入/packet所有权、参数边界和软件decoder能力模型。
+- Android JVM单元测试15项通过，1项原有性能benchmark按默认跳过（opus-jvm.log）。
+- macOS27.0.1：完整29项回归通过；随后增加2.5ms/120ms时长用例，最终5项Opus测试通过。
+- iOS27模拟器iPhone18 Pro Max：完整30项回归通过，含Opus5项与原PCM/AAC/MP3/可靠性测试。
+- Android16真机23117RK66C：首次安装被系统拒绝，用户确认配合后安装成功，完整30项回归通过。
+- 三平台mono/stereo均为14400frames、300000µs，1/4/64批次输出hash一致；本组fixture观察到
+  跨平台hash也一致，但不将其升级为所有输入的跨平台位精确承诺。
+- 极短2.5ms、最长120ms包分别输出1800/86400frames；空EOF、欠载后续播、暂停EOF、坏包失败及重启通过。
+- Host ASan+UBSan使用生产portable源码和C wrapper，四份fixture各30轮create/decode/bad packet/destroy通过。
+  不等于覆盖所有损坏输入或整个播放器无泄漏证明。
+- 三平台Release构建通过（iOS为--no-codesign）；AndroidAPK含libstream_audio_opus.so：
+  arm64-v8a 405512 bytes、armeabi-v7a 299364 bytes、x86_64 464888 bytes（库未压缩尺寸）。
+  iOS Runner15.3MB、macOS应用40.6MB为整体构建产物，不据此计算纯库增量。
+- CocoaPods配置已更新，仍未实测。最低OS与真实iOS Opus播放保留设备边界，不能用模拟器结果替代。
+- Android CLI开关已恢复false；本轮启动的iOS模拟器已关闭。安装失败日志保留，不再等待旧安装确认。
+
+归档：tool/m7/results/2026-09-30/opus-packets-integration.json，含fixturehash、原生计数与库尺寸。
+日志：build/validation/m7/opus-{all-macos,macos-final,all-ios,all-android-retry,dart,analyze-final}.log，
+以及opus-{android,ios,macos}-release.log。官方源码哈希见每平台vendor-manifest.json。
+M7仍未完成：Ogg/WebM解析、MP3/ADTS成熟解析／解码替换继续推进。

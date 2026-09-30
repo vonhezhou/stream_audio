@@ -55,11 +55,32 @@ final class AdtsInput extends ByteAudioInput {
   Map<String, Object> toMessage() => {'kind': 'adts'};
 }
 
+/// Encoded input whose complete packet boundaries are supplied by the caller.
+sealed class PacketAudioInput extends AudioInput {
+  const PacketAudioInput();
+}
+
+/// Raw Opus packets decoded at 48 kHz. No Ogg/WebM headers, loss concealment,
+/// pre-skip or end trimming. The caller supplies every complete packet in order.
+final class OpusPacketInput extends PacketAudioInput {
+  OpusPacketInput({required this.channels}) {
+    if (channels < 1 || channels > 2) {
+      throw ArgumentError('Opus requires 1 or 2 output channels');
+    }
+  }
+  final int channels;
+  @override
+  Map<String, Object> toMessage() => {
+    'kind': 'opusPackets',
+    'channels': channels,
+  };
+}
+
 /// Raw AAC-LC access units. ASC is copied; codec validation is native.
 /// Native implementations currently accept canonical two-byte ASC, indexed
 /// 8–96 kHz, mono/stereo, and 1024-sample frames without extensions.
 /// Each packet must be one complete access unit of at most 8192 bytes.
-final class AacPacketInput extends AudioInput {
+final class AacPacketInput extends PacketAudioInput {
   AacPacketInput({required Uint8List audioSpecificConfig}) {
     if (audioSpecificConfig.length < 2 || audioSpecificConfig.length > 64) {
       throw ArgumentError('ASC must contain 2..64 bytes');

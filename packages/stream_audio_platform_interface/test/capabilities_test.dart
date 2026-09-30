@@ -13,6 +13,7 @@ void main() {
     'osVersion': '16 (API 36)',
     'inputs': ['pcm', 'mp3', 'adts', 'aacPackets'],
     'systemDecoders': ['mp3', 'aac', 'opus'],
+    'softwareDecoders': ['opus'],
   };
   tearDown(() => messenger.setMockMethodCallHandler(channel, null));
 
@@ -30,6 +31,8 @@ void main() {
       expect(caps.systemDecoders, contains('opus'));
       expect(caps.inputs, isNot(contains('opus')));
       expect(caps.inputs, contains('aacPackets'));
+      expect(caps.softwareDecoders, contains('opus'));
+      expect(() => caps.softwareDecoders.clear(), throwsUnsupportedError);
       expect(() => caps.inputs.add('opus'), throwsUnsupportedError);
       expect(() => caps.systemDecoders.clear(), throwsUnsupportedError);
     },

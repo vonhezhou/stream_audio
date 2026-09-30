@@ -14,10 +14,10 @@ internal object NativeAudioCapabilities {
     internal fun describe(types: Set<String>, osVersion: String): Map<String, Any> {
         val decoders = listOf("audio/mpeg" to "mp3", "audio/mp4a-latm" to "aac", "audio/opus" to "opus")
             .filter { (mime, _) -> types.any { it.equals(mime, ignoreCase = true) } }.map { it.second }
-        val inputs = mutableListOf("pcm")
+        val inputs = mutableListOf("pcm", "opusPackets")
         if ("mp3" in decoders) inputs.add("mp3")
         if ("aac" in decoders) inputs.addAll(listOf("adts", "aacPackets"))
         return mapOf("version" to 1, "platform" to "android", "osVersion" to osVersion,
-            "inputs" to inputs, "systemDecoders" to decoders)
+            "inputs" to inputs, "systemDecoders" to decoders, "softwareDecoders" to listOf("opus"))
     }
 }

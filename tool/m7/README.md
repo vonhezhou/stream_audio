@@ -59,3 +59,28 @@ build/validation/m7/apple-opus build/validation/m7/opus-stereo.packets 2
 该文件使用探针私有的双字节长度前缀保存包边界，不是新增生产音频格式或 Ogg demux。
 本机两种声道均成功解码并 EOF，但得到14280帧而非包时长对应的14400帧。
 primeMethod=.none、primeInfo前后均0，120帧差异未定位；不据此宣称尾音完整或 Opus 已接入。
+
+
+## 生产原始 Opus packets 接入
+
+固定官方1.6.1归档的校验与同步脚本：
+
+```sh
+python3 tool/m7/vendor_opus.py build/validation/m7/sources/opus-1.6.1
+```
+
+需同目录保留opus-1.6.1.tar.gz，脚本先核对固定archive SHA-256，再逐文件比对解包内容。
+两平台包独立包含相同portable源码；wrapper/JNI的规范源位于tool/m7/native，禁止单独改平台复制件。
+
+原创fixture使用既有生成器（默认960samples）；2.5ms输入用第三参数120，120ms输入用5760：
+后者由upstream repacketizer将两个60ms包合成，不手写Opus framing。
+
+```sh
+build/validation/m7/opus-packets 1 example/assets/audio/opus_short.packets 120
+build/validation/m7/opus-packets 2 example/assets/audio/opus_long.packets 5760
+cd example
+flutter test integration_test/opus_packets_test.dart -d macos
+```
+
+生产libopus路径单/双声道15×960均输出14400帧；这与先前Apple系统converter探针是不同解码路径。
+每个平台的完整回归已在VALIDATION记录，不把旧探针结果改写成已修复。

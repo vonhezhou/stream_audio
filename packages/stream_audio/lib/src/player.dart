@@ -165,7 +165,7 @@ final class AudioStream {
     if (config.input is! ByteAudioInput) {
       throw const AudioException(
         'invalidInput',
-        'Use writePackets for raw AAC',
+        'Use writePackets for packet input',
       );
     }
     _checkSize(bytes.length);
@@ -175,11 +175,11 @@ final class AudioStream {
     return _write(() => _player._connection.write(_generation, owned));
   }
 
-  /// Every element is one complete AAC access unit. Packet boundaries survive
+  /// Every element is one complete encoded packet. Packet boundaries survive
   /// transport. An empty list is a no-op; empty packets are invalid.
   Future<void> writePackets(List<Uint8List> packets) {
     _checkWrite();
-    if (config.input is! AacPacketInput) {
+    if (config.input is! PacketAudioInput) {
       throw const AudioException('invalidInput', 'Use write for byte streams');
     }
     if (packets.length > config.buffers.maxPacketsPerWrite) {

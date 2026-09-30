@@ -13,7 +13,7 @@ Android 最低 API 24、iOS 15、macOS 12 是部署目标，不代表这些最�
 | MP3 bytes | 已接入 | 已接入 | 已接入 | MPEG-1/2/2.5 Layer III、非 free-format；自写分帧器拒绝 free-format，不能归因为系统 decoder |
 | AAC ADTS bytes | 已接入 | 已接入 | 已接入 | AAC-LC、8–96 kHz 索引频率、1/2 声道、每帧一个 raw block；分帧器／输出限制 |
 | AAC packets + ASC | 已接入 | 已接入 | 已接入 | 双字节 AAC-LC ASC、索引频率 8–96 kHz、1/2 声道、1024 样本；配置解析／decoder 适配限制；每包≤8192 bytes |
-| Opus packets | 未接入 | 未接入 | 未接入 | M7 接入目标；系统有 codec 不等于插件已实现此输入 |
+| Opus packets | 已接入 libopus | 已接入 libopus | 已接入 libopus | 完整有序包、48 kHz 输出、1/2 声道；不含容器 pre-skip/尾部裁剪，验收见 VALIDATION |
 | Ogg Opus bytes | 未接入 | 未接入 | 未接入 | 另需增量 Ogg demux、Opus 初始化与时序／尾部处理 |
 | WebM Opus bytes | 未接入 | 未接入 | 未接入 | 另需 WebM demux，不能当作 Ogg 或裸 packets 输入 |
 
@@ -42,15 +42,29 @@ final capabilities = await StreamAudioPlayer.capabilities();
 if (capabilities.inputs.contains('mp3')) {
   // 可以选择插件已接入的 MP3 路径；音源还须满足上表的格式范围。
 }
-// 仅用于诊断系统能力，不能据此选择插件尚未实现的 Opus 输入。
+// OS 与软件解码器分开报告；Opus packets 已接入不代表支持 Ogg/WebM。
 print(capabilities.systemDecoders);
+print(capabilities.softwareDecoders);
 ```
 
 - 查询不创建播放器、不打开音频输出，也不激活音频会话。
-- `inputs`：插件已实现、且设备枚举到对应 decoder 的输入标识；PCM 不依赖压缩 decoder。
+- `inputs`：插件已实现、且有系统或 bundled decoder 的输入标识；PCM 不依赖压缩 decoder。
+- `softwareDecoders`：插件随包提供的解码器，当前为 opus；无需依赖 OS Opus 支持。
 - `systemDecoders`：仅列出与本项目相关的 mp3/aac/opus，不是系统全部 codec 清单。
 - 枚举不能保证某个采样率/profile 的 converter 一定创建成功，也不能保证任意音频数据可解码。
   `start`/播放期间的 `unsupportedFormat` 等错误仍需处理。
 - 本轮查询是输入路径级能力，精确 profile/参数查询尚未实现；限制以本页为准。
 - 查询失败明确报错，不能把失败当作“支持列表为空”；自定义旧 backend 默认返回 unsupportedOperation。
 - 输入标识集合不可修改；后续增加格式可扩展标识，不使旧客户端的解析失败。
+
+
+原始Opus packets使用方式：
+
+```dart
+final stream = await player.start(AudioStreamConfig(input: OpusPacketInput(channels: 1)));
+await stream.writePackets(packets); // 完整编码包，不能传Ogg/WebM网络chunk
+await stream.endInput();
+final result = await stream.done;
+```
+
+限制与依赖来源见 [0009](decisions/0009-opus-packets.md)。

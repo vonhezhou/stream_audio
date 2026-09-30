@@ -160,7 +160,9 @@ M7 目标是兼容性与可维护性，完成方案接入，不止于调研；�
 
 第一轮进展：能力接口与支持矩阵已落地；Apple AudioFileStream 与 libmpg123 宿主探针已完成。
 发现 Apple 直接小切块／截断边界不满足现有契约，继续优先核查 libmpg123 feed。
-生产分帧器尚未替换，Opus 播放尚未接入，M7 未完成。证据和后续任务见 [0008](decisions/0008-format-capabilities.md)。
+生产 MP3/ADTS 分帧器尚未替换，M7 未完成。首轮证据见 [0008](decisions/0008-format-capabilities.md)。
+第二轮已通过固定 libopus 接入三平台原始 Opus packets（[0009](decisions/0009-opus-packets.md)）；
+Ogg/WebM demux 尚未接入。三平台播放验证和剩余边界见 VALIDATION。
 
 背景：用户曾在MiMo TTS排查中遇到疑似MP3扩展格式，担心手写分帧遗漏变体。
 旧tts_flow仓库保留Dart MP3帧头解析、约200ms断供后不恢复的记录，以及采样率/声道变化诊断。

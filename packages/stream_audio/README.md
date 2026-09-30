@@ -8,3 +8,6 @@ Dart 层实现输入复制、单写入背压入口、取消与互斥终态。
 
 详见[公共契约](../../docs/decisions/0002-stream-contracts.md)、
 [开发计划](../../docs/PLAN.md)和[实际验证记录](../../docs/VALIDATION.md)。
+
+原始 Opus packets 已通过固定 libopus 接入：`OpusPacketInput(channels: 1/2)` + `writePackets`，输出48kHz。
+不接收Ogg/WebM，不做pre-skip/尾部裁剪；见[0009](../../docs/decisions/0009-opus-packets.md)。

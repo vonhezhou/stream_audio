@@ -1,5 +1,8 @@
 import Foundation
 import AVFoundation
+#if canImport(StreamAudioOpus)
+import StreamAudioOpus
+#endif
 #if os(iOS)
 import Flutter
 #else
@@ -26,6 +29,8 @@ final class CompressedOutput: NativeOutput {
   private var ended = false
   private var paused: Bool
   private var timer: DispatchSourceTimer?
+  private var opusDecoder: UnsafeMutableRawPointer?
+  private var opusSamples = [Int16]()
   private var converter: AVAudioConverter?
   private var inputFormat: AVAudioFormat?
   private var outputFormat: AVAudioFormat?
@@ -52,20 +57,25 @@ final class CompressedOutput: NativeOutput {
     maxWrite = (limits["maxWriteBytes"] as! NSNumber).intValue
     capacity = (limits["inputCapacityBytes"] as! NSNumber).intValue
     maxPackets = (limits["maxPacketsPerWrite"] as! NSNumber).intValue
-    rawFormat = kind == "aacPackets" ? try! AacConfig.parse(((config["input"] as! [String: Any])["asc"] as? FlutterStandardTypedData)?.data) : nil
-    parser = CompressedFramer(kind: kind, capacity: kind == "aacPackets" ? 1 : capacity)
+    rawFormat = kind == "aacPackets" ? try! AacConfig.parse(((config["input"] as! [String: Any])["asc"] as? FlutterStandardTypedData)?.data) : kind == "opusPackets" ? EncodedFormat(rate: 48000, channels: ((config["input"] as! [String: Any])["channels"] as! NSNumber).intValue, samples: 0) : nil
+    parser = CompressedFramer(kind: kind, capacity: rawFormat != nil ? 1 : capacity)
     paused = config["startPaused"] as? Bool ?? false
   }
   static func validate(_ config: [String: Any]) -> String? {
-    guard let kind = (config["input"] as? [String: Any])?["kind"] as? String, ["mp3", "adts", "aacPackets"].contains(kind) else { return "unsupportedFormat" }
+    guard let kind = (config["input"] as? [String: Any])?["kind"] as? String, ["mp3", "adts", "aacPackets", "opusPackets"].contains(kind) else { return "unsupportedFormat" }
     var raw: EncodedFormat?
     do { if kind == "aacPackets" { raw = try AacConfig.parse(((config["input"] as? [String: Any])?["asc"] as? FlutterStandardTypedData)?.data) } }
     catch let e as StreamFailure { return e.code } catch { return "invalidInput" }
+    if kind == "opusPackets" {
+      guard let channels = (config["input"] as? [String: Any])?["channels"] as? NSNumber,
+        (1...2).contains(channels.intValue) else { return "invalidInput" }
+      raw = EncodedFormat(rate: 48000, channels: channels.intValue, samples: 0)
+    }
     guard let count = (config["buffers"] as? [String: Any])?["maxPacketsPerWrite"] as? NSNumber, (1...1024).contains(count.intValue) else { return "invalidInput" }
     var copy = config
     copy["input"] = ["kind": "pcm", "sampleRate": raw?.rate ?? 24000, "channels": raw?.channels ?? 2, "sampleFormat": "s16le", "layout": "interleaved"]
     if let error = PcmOutput.validate(copy) { return error }
-    guard let limits = config["buffers"] as? [String: Any], (limits["inputCapacityBytes"] as? NSNumber)?.intValue ?? 0 >= 8192 else { return "invalidInput" }
+    guard let limits = config["buffers"] as? [String: Any], (limits["inputCapacityBytes"] as? NSNumber)?.intValue ?? 0 >= (kind == "opusPackets" ? 65536 : 8192) else { return "invalidInput" }
     return nil
   }
   func open(_ result: @escaping FlutterResult) {
@@ -80,7 +90,7 @@ final class CompressedOutput: NativeOutput {
   }
   func call(_ method: String, bytes: Data?, result incoming: @escaping FlutterResult) {
     if method == "write" {
-      guard rawFormat == nil else { incoming(FlutterError(code: "invalidInput", message: "Use writePackets for raw AAC", details: nil)); return }
+      guard rawFormat == nil else { incoming(FlutterError(code: "invalidInput", message: "Use writePackets for packet input", details: nil)); return }
       guard let bytes = bytes, bytes.count <= maxWrite else { incoming(FlutterError(code: bytes == nil ? "invalidInput" : "inputTooLarge", message: "Invalid encoded write", details: nil)); return }
       guard !writeBusy else { incoming(FlutterError(code: "busy", message: "Write pending", details: nil)); return }
       writeBusy = true
@@ -109,10 +119,10 @@ final class CompressedOutput: NativeOutput {
   }
   func writePackets(_ packets: [Data]?, result incoming: @escaping FlutterResult) {
     guard rawFormat != nil, let packets = packets,
-      !packets.contains(where: { $0.isEmpty || ($0.count > 1 && $0[0] == 255 && $0[1] & 240 == 240) }) else {
-      incoming(FlutterError(code: "invalidInput", message: "Expected nonempty raw AAC packets without ADTS headers", details: nil)); return
+      !packets.contains(where: { $0.isEmpty || (kind == "aacPackets" && $0.count > 1 && $0[0] == 255 && $0[1] & 240 == 240) }) else {
+      incoming(FlutterError(code: "invalidInput", message: "Expected complete nonempty codec packets", details: nil)); return
     }
-    guard packets.count <= maxPackets, !packets.contains(where: { $0.count > 8192 }), packets.reduce(0, { $0 + $1.count }) <= maxWrite else {
+    guard packets.count <= maxPackets, !packets.contains(where: { $0.count > (kind == "opusPackets" ? 65536 : 8192) }), packets.reduce(0, { $0 + $1.count }) <= maxWrite else {
       incoming(FlutterError(code: "inputTooLarge", message: "Packet batch exceeds limits", details: nil)); return
     }
     guard !writeBusy else { incoming(FlutterError(code: "busy", message: "Write pending", details: nil)); return }
@@ -167,7 +177,25 @@ final class CompressedOutput: NativeOutput {
       return
     }
     if !pcmOpening { try setup(f); return }
-    guard pcmReady, let converter = converter, let inputFormat = inputFormat, let outputFormat = outputFormat else { return }
+    guard pcmReady else { return }
+    if kind == "opusPackets" {
+      if let packet = packet {
+        let frames = packet.bytes.withUnsafeBytes { bytes in
+          opusSamples.withUnsafeMutableBufferPointer { samples in
+            sa_opus_decode(opusDecoder, bytes.bindMemory(to: UInt8.self).baseAddress, Int32(packet.bytes.count), samples.baseAddress)
+          }
+        }
+        guard frames > 0 else { throw StreamFailure(code: "malformedInput", message: "Invalid Opus packet") }
+        self.packet = nil
+        let data = opusSamples.withUnsafeBytes { Data($0.prefix(Int(frames) * f.channels * 2)) }
+        transfer(data, frames: Int(frames))
+      } else if ended && pendingPackets == nil && packets.bytes == 0 && !eofForwarded {
+        eofForwarded = true
+        DispatchQueue.main.async { [self] in pcm?.call("endInput", bytes: nil, result: completion {}) }
+      }
+      return
+    }
+    guard let converter = converter, let inputFormat = inputFormat, let outputFormat = outputFormat else { return }
     // A temporarily empty network queue is not decoder EOF.
     if packet == nil && !ended { return }
     let compressed: AVAudioCompressedBuffer?
@@ -192,30 +220,39 @@ final class CompressedOutput: NativeOutput {
     if output.frameLength > 0 {
       guard let samples = output.int16ChannelData else { throw StreamFailure(code: "nativeFailure", message: "Missing PCM samples") }
       let data = Data(bytes: samples[0], count: Int(output.frameLength) * f.channels * 2)
-      decodedFrames += Int64(output.frameLength)
-      for byte in data { hash = (hash ^ UInt32(byte)) &* 16777619 }
-      for i in stride(from: 0, to: data.count, by: 2) {
-        let sample = Int16(bitPattern: UInt16(data[i]) | UInt16(data[i + 1]) << 8)
-        peak = max(peak, abs(Int(sample)))
-      }
-      let stats: [String: Any] = ["decodedFrames": decodedFrames, "pcmHash": Int64(hash), "pcmPeak": peak]
-      transferring = true
-      DispatchQueue.main.async { [self] in diagnostics = stats; pcm?.call("write", bytes: data, result: completion { self.transferring = false; self.safelyPump() }) }
+      transfer(data, frames: Int(output.frameLength))
     }
+  }
+  private func transfer(_ data: Data, frames: Int) {
+    decodedFrames += Int64(frames)
+    for byte in data { hash = (hash ^ UInt32(byte)) &* 16777619 }
+    for i in stride(from: 0, to: data.count, by: 2) {
+      let sample = Int16(bitPattern: UInt16(data[i]) | UInt16(data[i + 1]) << 8)
+      peak = max(peak, abs(Int(sample)))
+    }
+    let stats: [String: Any] = ["decodedFrames": decodedFrames, "pcmHash": Int64(hash), "pcmPeak": peak]
+    transferring = true
+    DispatchQueue.main.async { [self] in diagnostics = stats; pcm?.call("write", bytes: data, result: completion { self.transferring = false; self.safelyPump() }) }
   }
   private func setup(_ f: EncodedFormat) throws {
     pcmOpening = true
-    var description = AudioStreamBasicDescription(mSampleRate: Double(f.rate), mFormatID: kind == "mp3" ? kAudioFormatMPEGLayer3 : kAudioFormatMPEG4AAC,
-      mFormatFlags: kind == "mp3" ? 0 : 2, mBytesPerPacket: 0, mFramesPerPacket: UInt32(f.samples), mBytesPerFrame: 0,
-      mChannelsPerFrame: UInt32(f.channels), mBitsPerChannel: 0, mReserved: 0)
-    guard let input = AVAudioFormat(streamDescription: &description),
-      let output = AVAudioFormat(commonFormat: .pcmFormatInt16, sampleRate: Double(f.rate), channels: AVAudioChannelCount(f.channels), interleaved: true),
-      let converter = AVAudioConverter(from: input, to: output) else { throw StreamFailure(code: "unsupportedFormat", message: "Decoder unavailable") }
-    inputFormat = input; outputFormat = output; self.converter = converter
-    converter.primeMethod = .none
-    if kind != "mp3" {
-      let asc = (2 << 11) | (f.aacIndex << 7) | (f.channels << 3)
-      converter.magicCookie = Data([UInt8(asc >> 8), UInt8(asc & 255)])
+    if kind == "opusPackets" {
+      opusDecoder = sa_opus_create(Int32(f.channels))
+      guard opusDecoder != nil else { throw StreamFailure(code: "nativeFailure", message: "Cannot create Opus decoder") }
+      opusSamples = [Int16](repeating: 0, count: 5760 * f.channels)
+    } else {
+      var description = AudioStreamBasicDescription(mSampleRate: Double(f.rate), mFormatID: kind == "mp3" ? kAudioFormatMPEGLayer3 : kAudioFormatMPEG4AAC,
+        mFormatFlags: kind == "mp3" ? 0 : 2, mBytesPerPacket: 0, mFramesPerPacket: UInt32(f.samples), mBytesPerFrame: 0,
+        mChannelsPerFrame: UInt32(f.channels), mBitsPerChannel: 0, mReserved: 0)
+      guard let input = AVAudioFormat(streamDescription: &description),
+        let output = AVAudioFormat(commonFormat: .pcmFormatInt16, sampleRate: Double(f.rate), channels: AVAudioChannelCount(f.channels), interleaved: true),
+        let converter = AVAudioConverter(from: input, to: output) else { throw StreamFailure(code: "unsupportedFormat", message: "Decoder unavailable") }
+      inputFormat = input; outputFormat = output; self.converter = converter
+      converter.primeMethod = .none
+      if kind != "mp3" {
+        let asc = (2 << 11) | (f.aacIndex << 7) | (f.channels << 3)
+        converter.magicCookie = Data([UInt8(asc >> 8), UInt8(asc & 255)])
+      }
     }
     var limits = config["buffers"] as! [String: Any]
     limits["maxWriteBytes"] = 65536; limits["inputCapacityBytes"] = 65536
@@ -255,6 +292,7 @@ final class CompressedOutput: NativeOutput {
   private func fail(_ code: String, _ message: String) { if closed { return }; snapshot("failed", code: code, message: message); shutdown() }
   private func shutdown() {
     guard !closed else { return }; closed = true
+    sa_opus_destroy(opusDecoder); opusDecoder = nil; opusSamples.removeAll()
     timer?.cancel(); timer = nil; converter = nil; packet = nil; parser.clear()
     if let (_, result) = pending { reply(result, code: "cancelled", message: "Stream stopped") }; pending = nil
     if let (_, result) = pendingPackets { reply(result, code: "cancelled", message: "Stream stopped") }; pendingPackets = nil; packets.clear()

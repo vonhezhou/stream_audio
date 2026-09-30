@@ -9,15 +9,17 @@ final class AudioCapabilities {
     required this.osVersion,
     required Iterable<String> inputs,
     required Iterable<String> systemDecoders,
+    Iterable<String> softwareDecoders = const [],
   }) : inputs = Set.unmodifiable(inputs),
-       systemDecoders = Set.unmodifiable(systemDecoders);
+       systemDecoders = Set.unmodifiable(systemDecoders),
+       softwareDecoders = Set.unmodifiable(softwareDecoders);
 
   /// android, ios or macos.
   final String platform;
   final String osVersion;
 
-  /// Plugin input routes with a corresponding decoder reported by this device.
-  /// Current identifiers: pcm, mp3, adts, aacPackets. An absent route must not be
+  /// Plugin input routes with an available system or bundled decoder.
+  /// Current identifiers: pcm, mp3, adts, aacPackets, opusPackets. An absent route must not be
   /// inferred from [systemDecoders]; for example opus does not imply Ogg support.
   final Set<String> inputs;
 
@@ -25,6 +27,9 @@ final class AudioCapabilities {
   /// mp3, aac, opus. This is not an exhaustive list of all system audio codecs.
   /// Enumeration does not prove a particular decoder configuration will open.
   final Set<String> systemDecoders;
+
+  /// Decoders bundled with the plugin, independent of OS codec availability.
+  final Set<String> softwareDecoders;
 
   factory AudioCapabilities.fromMessage(Object? message) {
     if (message is! Map ||
@@ -49,6 +54,9 @@ final class AudioCapabilities {
       osVersion: message['osVersion'] as String,
       inputs: strings('inputs'),
       systemDecoders: strings('systemDecoders'),
+      softwareDecoders: message.containsKey('softwareDecoders')
+          ? strings('softwareDecoders')
+          : const [],
     );
   }
 }

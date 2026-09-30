@@ -123,3 +123,12 @@ M7 第一轮接续：阅读 FORMAT_SUPPORT、0008-format-capabilities 和 tool/m
 Apple AudioFileStream 探针对单字节 MP3 与残缺尾帧暴露契约差异，暂未用于替换生产解析器。
 本机 libmpg123 1.33.7 完整 MP3 四种切块 PCM 一致，仍需核查 EOF、标签、内存边界及移动平台打包。
 不要重跑 M6 性能测量；下一步继续成熟解析／解码实际接入和 Opus。M7 尚未完成。
+
+
+M7第二轮：已有提交5997253（能力接口）、82c9ede（计划/探针）、d944a2f（固定libopus源码/桥接）。
+原始OpusPacketInput已接入libopus1.6.1，三平台复用原有原生PCM输出；阅读0009。
+裸包保留编码延迟/padding，不做Ogg pre-skip；Ogg/WebM尚未支持，MP3/ADTS旧分帧器尚未替换。
+系统Opus120帧差异未定位，本次通过libopus输出全部14400帧，并非通过补零修复系统路径。
+移动原生依赖已具备本地构建路径；vendor源码只能通过tool/m7/vendor_opus.py从固定归档同步。
+用户已授权按合适粒度自动提交与继续M7，不需要每一步再确认是否推进。
+Android首次安装被系统拒绝；用户配合后安装及完整30项回归已通过，不重复等待旧安装问题。
