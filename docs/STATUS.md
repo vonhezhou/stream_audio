@@ -137,3 +137,13 @@ M6 已收尾并提交 `c1194f2`；更多性能覆盖延后，不阻塞 M7。
 - 宿主ASan448组切块/环绕/残尾/垃圾/格式变化观察通过，另有空流和无有效包测试。
 - Apple不再保证所有截断/格式变化都报错；系统可能丢弃后续数据，详见0011和FORMAT_SUPPORT。
 - Android仍使用原手写分帧器；Ogg额外校验层尚未调整。M7未完成，下一步继续Android成熟解析接入。
+
+
+## M7 Android Media3 接入（真机待验收）
+
+- MP3/ADTS手写Kotlin分帧已替换为Media31.9.3，仍通过MediaCodec和原有PCM输出播放。
+- 私有可取消解析线程、单包输出和通用预读上限；ID3分配前256KiB上限为固定来源最小补丁。
+- JVM14项、Android Release47.5MB、workspace analyze通过；资源/版本限制见0012。
+- 新包真机安装再次被INSTALL_FAILED_USER_RESTRICTED拒绝，已请求解锁配合。
+  当前不能把原实现的历史Android播放结果当作新路径已验收。
+- M7继续：Android真机矩阵及Ogg额外校验层复核未完成。

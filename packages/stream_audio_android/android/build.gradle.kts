@@ -77,6 +77,11 @@ kotlin {
 }
 
 dependencies {
+    implementation("androidx.media3:media3-extractor:1.9.3") {
+        version { strictly("1.9.3") } // The bounded source patch is reviewed against this release.
+    }
+    compileOnly("org.checkerframework:checker-qual:3.49.5")
+    compileOnly("com.google.errorprone:error_prone_annotations:2.36.0")
     testImplementation("junit:junit:4.13.2")
     testImplementation("org.mockito:mockito-core:5.0.0")
 }

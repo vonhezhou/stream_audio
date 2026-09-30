@@ -166,3 +166,11 @@ host ASan448组、Apple两平台Release和workspace analyze通过。iOS模拟器
 Android生产解析未改，仍需成熟库接入；Ogg重复校验层待复核；M7未完成，不转M8。
 minimp3/dr_mp3仅源码筛选（高级读接口seek/预读/EOF适配成本），未vendoring；许可优先宽松。
 不要恢复严格手写错误检查作为选型前提，不重复M6性能测量。
+
+
+Apple系统解析替换已提交57bf63a。之后Android已接入Media3StreamParser，删除Kotlin生产CompressedFramer。
+Media3固定1.9.3严格版本、Apache-2.0；BoundedMp3Extractor/BoundedId3Peeker由vendor_media3.py从固定sources.jar生成，
+只改类名和ID3分配前256KiB资源预算，不手写格式规则。EncodedPacket新增native时间戳，ASC来自Media3。
+JVM14项、AndroidRelease47.5MB和静态分析通过。新的真机debug包构建通过，但安装再次被手机拒绝；
+已用异步问题请用户解锁，当前等待回复。不要误用此前历史允许安装的成功记录覆盖本轮失败。
+Android开关由trap恢复false，官方源仅进程env。下一步真机37项矩阵、Ogg额外校验层职责复核。

@@ -1,6 +1,6 @@
 # 格式支持与能力查询
 
-更新：2026-09-30，M7 Apple 系统解析接入轮。下表描述当前插件，不是操作系统所有音频能力的列表。
+更新：2026-09-30，M7 系统/Media3 解析接入轮（Android 新实现待真机验收）。下表描述当前插件，不是操作系统所有音频能力的列表。
 Android 最低 API 24、iOS 15、macOS 12 是部署目标，不代表这些最低版本已经实机验收。
 
 ## 当前插件输入
@@ -10,8 +10,8 @@ Android 最低 API 24、iOS 15、macOS 12 是部署目标，不代表这些最�
 | 输入 | Android | iOS | macOS | 当前范围与限制来源 |
 | --- | --- | --- | --- | --- |
 | PCM bytes | 已接入 | 已接入 | 已接入 | s16le interleaved、8–192 kHz、1/2 声道；输入／输出契约限制 |
-| MP3 bytes | 已接入 | 已接入 | 已接入 | Android 仍为 MPEG-1/2/2.5 Layer III、非 free-format 手写分帧；Apple 已改 AudioFileStream，验证 MPEG-1/2 mono/stereo，free-format 不列入支持；更多变体以系统能力及实测为准 |
-| AAC ADTS bytes | 已接入 | 已接入 | 已接入 | Android 仍为 AAC-LC、8–96 kHz 索引频率、1/2 声道、单 raw block；Apple 已改 AudioFileStream + 系统 ASBD/cookie，当前验证 AAC-LC，输出限 mono/stereo |
+| MP3 bytes | 已接入 | 已接入 | 已接入 | Android 改为 Media3 Layer III 解析（JVM/构建通过，真机待测），free-format 不支持；Apple 已改 AudioFileStream，验证 MPEG-1/2 mono/stereo，free-format 不列入支持；更多变体以系统能力及实测为准 |
+| AAC ADTS bytes | 已接入 | 已接入 | 已接入 | Android 改为 Media3 AdtsExtractor，当前承诺 AAC-LC mono/stereo（真机待测）；Apple 已改 AudioFileStream + 系统 ASBD/cookie，当前验证 AAC-LC，输出限 mono/stereo |
 | AAC packets + ASC | 已接入 | 已接入 | 已接入 | 双字节 AAC-LC ASC、索引频率 8–96 kHz、1/2 声道、1024 样本；配置解析／decoder 适配限制；每包≤8192 bytes |
 | Opus packets | 已接入 libopus | 已接入 libopus | 已接入 libopus | 完整有序包、48 kHz 输出、1/2 声道；不含容器 pre-skip/尾部裁剪，验收见 VALIDATION |
 | Ogg Opus bytes | 已接入 | 已接入 | 已接入 | libogg/opusfile/libopus；单逻辑流、mapping family 0、mono/stereo、48kHz；裁剪与gain；验收见 VALIDATION |
@@ -19,10 +19,10 @@ Android 最低 API 24、iOS 15、macOS 12 是部署目标，不代表这些最�
 
 MP3/ADTS 的输入可任意切块；AAC packets 必须保留 access unit 边界。
 `Mp3Input` 不表示支持 MP4/WebM 中的音轨，`AdtsInput` 不表示支持 .m4a/MP4 或任意 AAC profile。
-MP3/AAC 不支持切换流内参数，不做 gapless encoder delay/padding 裁剪。Android 当前严格拒绝格式变化/残缺尾帧；
-Apple 依系统解析器行为，可能丢弃残尾、垃圾或不兼容后续数据，不保证所有变化都报错。
+MP3/AAC 不支持切换流内参数，不做 gapless encoder delay/padding 裁剪。两端依成熟解析器行为，可能丢弃残尾、垃圾或不兼容后续数据，不保证所有变化都报错。
 非空且完全没有有效包会失败；completed 不证明源文件完整。Apple 资源和错误边界见 [0011](decisions/0011-apple-stream-parser.md)，
-Android 原路径及 raw AAC 见决策 0004、0005。
+Android 新路径见 [0012](decisions/0012-android-media3-parser.md)，raw AAC 见0005。
+Android MP3 的 ID3 总预算为256KiB（资源限制）；Media3严格固定1.9.3，宿主其他版本须对齐。
 
 ## 系统能力与验证范围
 

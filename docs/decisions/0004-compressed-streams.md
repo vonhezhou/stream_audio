@@ -5,7 +5,8 @@
 FFmpeg 仅用于开发时生成原创测试音，不打包进插件。
 
 > M7 更新：Apple 手写分帧已由系统 AudioFileStream 替换；本文严格同步、残尾和格式变化错误保证
-> 对 Apple 不再适用，见 [0011](0011-apple-stream-parser.md)。Android 暂保留本文路径。
+> 对 Apple 不再适用，见 [0011](0011-apple-stream-parser.md)。Android 已接入Media3，
+> 资源/错误保证见 [0012](0012-android-media3-parser.md)，真机验收状态见VALIDATION。
 
 ## 支持边界
 

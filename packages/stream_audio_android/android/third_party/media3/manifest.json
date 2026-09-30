@@ -1,0 +1,16 @@
+{
+  "version": "1.9.3",
+  "archiveSha256": "59a1459d453b3dfce937f9bb857d5544758a9a9138633005c6c4436fcdcb581d",
+  "source": "https://dl.google.com/dl/android/maven2/androidx/media3/media3-extractor/1.9.3/media3-extractor-1.9.3-sources.jar",
+  "licenseSha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+  "files": {
+    "androidx/media3/extractor/mp3/Mp3Extractor.java": {
+      "upstreamSha256": "6888c4a989f2629b22a8f5170d38fef8d8941074bf3492d2940d095a6c63cb41",
+      "patchedSha256": "b37c4bedccb019ddbbf83df13507652691519c96ce148a246a7edbff191723ed"
+    },
+    "androidx/media3/extractor/Id3Peeker.java": {
+      "upstreamSha256": "4cbdfa9594aead25ba206bd6a154dc69a1ccaf14a8265e816c3098ef46fbb174",
+      "patchedSha256": "93b1b73f79cb63c659041371d655ffcc184af9d1dc39ce9a1dabd39903b699a6"
+    }
+  }
+}

@@ -1,5 +1,4 @@
 import 'dart:async';
-import 'dart:io';
 import 'dart:math';
 
 import 'package:flutter/services.dart';
@@ -160,9 +159,8 @@ void main() {
             final result = await stream.done.timeout(
               const Duration(seconds: 10),
             );
-            if ((Platform.isIOS || Platform.isMacOS) &&
-                bytes.length == data.length - 1) {
-              // AudioFileStream tolerates a partial tail; this is not a claim
+            if (bytes.length == data.length - 1) {
+              // The mature parsers tolerate a partial tail; this is not a claim
               // that every encoded frame has been validated or recovered.
               expect(result.outcome, AudioOutcome.completed);
             } else {

@@ -160,3 +160,17 @@ build/validation/m7/apple-stream-parser-check .
 另检验空流、无有效包输入、所有权、重复清理。截断/尾垃圾/异格式拼接按系统行为记录，
 不再断言所有损坏都失败。归档 apple-stream-parser.json；设备播放另见 VALIDATION。
 历史 M3/M6 Swift 手写分帧测试应在对应旧提交运行；不对新实现继续做旧分帧微基准。
+
+
+## Android Media3 解析（0012）
+
+Maven依赖固定media3-extractor1.9.3；两个资源补丁类通过以下命令从官方sources.jar/许可证再生：
+
+```sh
+python3 tool/m7/vendor_media3.py build/validation/m7/sources
+```
+
+具体URL和SHA-256见Android third_party/media3/manifest.json。补丁只重命名和限制ID3分配，
+完整格式解析继续来自Media3。该版本为严格约束，升级须复核package-private helper。
+生产适配器测试为Android Media3StreamParserTest，Gradle入口与原Android单元测试相同。
+真实安装/播放状态见VALIDATION；不能将JVM解析成功当作MediaCodec/AudioTrack设备验收。

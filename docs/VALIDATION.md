@@ -745,3 +745,18 @@ M7仍进行中：MP3/ADTS手写分帧待替换，WebM未开放。
 日志：build/validation/m7/apple-parser-{macos,all-macos,gaps-macos,all-ios,ios-release,macos-release,analyze-workspace}.log。
 宿主原始数据apple-stream-parser-check.json；命令见tool/m7/README.md。
 M7仍进行中：Android成熟解析替换、Ogg额外校验层职责复核待推进。
+
+
+## 2026-09-30 — M7 第六轮：Android Media3 接入（真机待验收）
+
+- 固定Media3-extractor1.9.3及两个重命名源文件；ID3累计256KiB分配前保护；Apache-2.0归属和hash归档。
+- Android JVM14项通过，包含4项新生产解析适配测试：任意切块/127字节ring环绕/源所有权、
+  空/坏/截断输入、20KB标签/声明268MB标签分配前拒绝、30轮取消输入和输出等待。
+- Android Release构建通过，APK47.5MB为整体三ABI应用尺寸；workspace analyze通过。
+- 初次Gradle调用使用配置镜像未找到Flutter引擎制品；重试只在进程中指定官方源后通过。
+- 真机全量第一次因共享测试条件残留Platform引用导致编译失败，已修复。
+  第二次debug构建通过，但手机安装返回INSTALL_FAILED_USER_RESTRICTED，未开始播放测试。
+- Android CLI开关已由trap恢复false；未修改全局下载源或手机安全设置。已向用户请求解锁配合。
+
+日志：build/validation/m7/media3-{jvm,jvm-retry,all-android,all-android-retry,android-release,analyze}.log。
+当前不能把新路径写成Android设备验收完成，后续重试结果另行追加。

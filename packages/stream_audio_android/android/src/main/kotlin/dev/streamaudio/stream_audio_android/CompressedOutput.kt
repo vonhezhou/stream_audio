@@ -31,7 +31,7 @@ internal class CompressedOutput(private val generation: Long, private val config
     private var opusHandle = 0L
     private val packetLimit = if (kind == "opusPackets") 65536 else 8192
     private val packets = AacPacketQueue()
-    private val parser = CompressedFramer(kind, if (rawFormat == null && kind != "oggOpus") capacity else 1)
+    private val parser = Media3StreamParser(kind, if (rawFormat == null && kind != "oggOpus") capacity else 1)
     private var pendingPackets: Pair<List<ByteArray>, MethodChannel.Result>? = null
     private var pending: Pair<ByteArray, MethodChannel.Result>? = null
     private var offset = 0
@@ -161,7 +161,7 @@ internal class CompressedOutput(private val generation: Long, private val config
             return
         }
         if (f == null) {
-            if (ended && parser.size == 0 && pending == null) { snapshot("completed"); shutdown() }
+            if (ended && parser.finished && pending == null) { snapshot("completed"); shutdown() }
             return
         }
         if (!pcmOpening) { setup(f); return }
@@ -212,15 +212,15 @@ internal class CompressedOutput(private val generation: Long, private val config
             if (!eofForwarded) { eofForwarded = true; main.post { pcm?.call("endInput", null, completion {}) } }
             return
         }
-        if (packet != null || (ended && pending == null && pendingPackets == null && packets.bytes == 0 && parser.size == 0 && !eosSent)) {
+        if (packet != null || (ended && pending == null && pendingPackets == null && packets.bytes == 0 && (rawFormat != null || parser.finished) && !eosSent)) {
             val input = freeInputs.pollFirst() ?: -1
             if (input >= 0) {
                 val p = packet
                 if (p != null) {
                     val buffer = decoder.getInputBuffer(input)!!; buffer.clear()
                     if (p.bytes.size > buffer.remaining()) throw StreamFailure("unsupportedFormat", "Codec input buffer too small")
-                    buffer.put(p.bytes); inputBytes[input] = p.bytes.size; decoder.queueInputBuffer(input, 0, p.bytes.size, timestamp, 0)
-                    timestamp += p.format.samples * 1000000L / p.format.rate; packet = null
+                    buffer.put(p.bytes); inputBytes[input] = p.bytes.size; decoder.queueInputBuffer(input, 0, p.bytes.size, p.timeUs ?: timestamp, 0)
+                    timestamp = p.timeUs?.plus(1) ?: (timestamp + p.format.samples * 1000000L / p.format.rate); packet = null
                 } else { decoder.queueInputBuffer(input, 0, 0, timestamp, MediaCodec.BUFFER_FLAG_END_OF_STREAM); eosSent = true }
             }
         }
@@ -271,7 +271,9 @@ internal class CompressedOutput(private val generation: Long, private val config
         } else if (kind != "oggOpus") {
             val mime = if (kind == "mp3") "audio/mpeg" else "audio/mp4a-latm"
             val media = MediaFormat.createAudioFormat(mime, f.rate, f.channels)
-            if (kind != "mp3") {
+            if (kind == "adts") {
+                parser.initializationData.forEachIndexed { index, bytes -> media.setByteBuffer("csd-$index", ByteBuffer.wrap(bytes)) }
+            } else if (kind == "aacPackets") {
                 val asc = (2 shl 11) or (f.aacIndex shl 7) or (f.channels shl 3)
                 media.setByteBuffer("csd-0", ByteBuffer.wrap(byteArrayOf((asc shr 8).toByte(), asc.toByte())))
             }
