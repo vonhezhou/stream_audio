@@ -458,3 +458,43 @@ Dart/Embedder/GC/Microtask，关闭后为空。音频继续播放约11分41秒�
 
 所有测试与采样进程已结束，手机临时trace已拉取并清理，enable-android恢复false。
 真实耳机支持/验证依用户要求放到最后。2026-09-30按用户要求将M5实现与验收记录纳入本次提交。
+
+
+## M6 第一轮：分帧器复制基线与优化（2026-09-30）
+
+基线 M5 `85bdcdf`；同一 arm64 macOS 27.0.1 宿主。
+Swift 6.4 `-O`；JVM 微基准 JBR 25.0.3，Gradle 9.3.1 / Kotlin 2.4.0。
+前后均每组1000轮、7次测量；Swift预热20轮，JVM预热200轮。
+4个fixture×4种切块，包数和checksum一致；不包含磁盘读取、平台消息、codec或音频输出。
+
+| 切块大小 | Swift 分帧吞吐倍率范围 | 宿主 JVM 分帧吞吐倍率范围 |
+| --- | --- | --- |
+| 1 byte | 1.03–1.09× | 1.09–1.14× |
+| 17 bytes | 2.83–3.01× | 1.72–2.05× |
+| 511 bytes | 11.41–18.21× | 5.33–7.71× |
+| 8192 bytes | 14.12–24.94× | 6.90–9.60× |
+
+范围覆盖mono/stereo × MP3/ADTS。批次较短、JIT/系统调度会影响数值；不是稳定性能保证，
+更不是实际播放器CPU或功耗的同比改善。7次批次测量的最大值不是单次写入p99。
+单字节最初下降约6–8%，补直接赋值路径后，上表为最终重测。
+Swift对照与最终JVM对照在其它构建/测试结束后运行；完整数值已保存在
+[本次结果](../tool/m6/results/2026-09-30/)，运行入口见[tool/m6](../tool/m6/README.md)。
+
+本轮验证：
+
+- 30项Dart契约测试和静态分析通过。
+- Java 17下13项JVM回归通过；性能测试默认跳过，另在Java 25显式执行通过。
+  第一次完整回归使用Java 25时，3项既有Mockito测试因不支持class版本失败；
+  换本机Java 17后全部通过，未修改Mockito或生产依赖。
+- Swift既有真实MP3/ADTS分帧检查通过，7种切块完全一致、截断/ID3检查通过。
+- 新增两平台各74组小容量反复环绕/CRC测试，保留packet至覆盖与clear后逐字节比对；
+  输入复用与limit边界通过，Swift另覆盖Data切片。Swift AddressSanitizer运行通过。
+- macOS最终24项完整集成通过，含MP3/ADTS切块后原生PCM帧数/hash一致、
+  AAC packet回归、60轮开流及双实例持续输入/取消。
+- 本轮未重新运行Android真机/iOS集成或三平台release构建；M5历史通过记录不能替代本轮结果。
+  未改Flutter Android开关、设备或模拟器状态。
+
+本地完整日志：`build/validation/m6/` 中 `dart-tests.log`、`analyze.log`、
+`jvm-tests.log`、`jvm-before.log`、`jvm-after.log`、`swift-asan.log`、`macos-integration.log`。
+本轮M6完成的是原生分帧微基准与局部优化；端到端调用/分配/CPU/首播和写入尾延迟、
+欠载、Android ART与iOS设备性能对照仍待完成，不能标记整个M6完成。

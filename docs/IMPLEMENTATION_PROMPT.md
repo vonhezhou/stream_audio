@@ -13,7 +13,7 @@ M4 已提交 c4ceae7，阅读 0005-aac-packets.md；一次 Android 完成超时�
 M5已接入外部会话策略下的路由/中断失败处理与EOF停滞检测，阅读0006。
 三平台24项集成通过，含各60轮AAC开流和双实例持续播放。M5可靠性变更纳入本次提交，完整硬件验收仍保留边界。
 
-继续 M5 最终矩阵；内存增长已定位VM Timeline，保留M1–M5已增加的回归，真实耳机本轮跳过。
+M5 已提交 `85bdcdf`，继续 M6 性能优化；内存增长已定位VM Timeline，保留M1–M5已增加的回归，真实耳机本轮跳过。
 用户明确当前没有耳机，先做其他验证；实际路由仍未测，不重复要求立即配合。
 补充Android次级engine销毁20次、Darwin实际输出通知注入10轮、Android五分钟soak通过。
 70次分钟级资源采样后段内存回落；后续小时级播放已通过，后续Profile已定位Timeline诊断元数据增长，详见VALIDATION。
@@ -60,3 +60,9 @@ memory_driver已默认关闭Timeline，MEMORY_KEEP_TIMELINE=1可保留原设置�
 当前全部测试/采样进程已结束，Android开关false，手机临时trace已清理。
 资料和复现入口tool/m5/README.md、VALIDATION最新章节。不要再重复等待此前安装确认。
 内存定位阶段未改插件生产逻辑；本次提交包含此前M5生命周期实现与全部验收记录，真实耳机仍放到最后。
+
+
+2026-09-30 接续：M6 第一轮为 Swift/Kotlin CompressedFramer 的批量 ring 复制。
+读取 0007-framer-performance.md、tool/m6/README.md 和 VALIDATION 最新章节。
+已有宿主微基准和环绕/所有权回归，不把分帧吞吐比例当成实际播放 CPU 收益。
+下一步补 Profile 端到端调用、分配、CPU、延迟和欠载测量后再决定进一步优化；M6 尚未完成。

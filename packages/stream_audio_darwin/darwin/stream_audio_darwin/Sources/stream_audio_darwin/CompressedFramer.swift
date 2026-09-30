@@ -18,7 +18,26 @@ final class CompressedFramer {
   init(kind: String, capacity: Int) { self.kind = kind; self.capacity = capacity; ring = [UInt8](repeating: 0, count: capacity) }
   func append(_ bytes: Data, offset: Int, limit: Int = Int.max) -> Int {
     let count = min(bytes.count - offset, capacity - size, max(0, limit))
-    for i in 0..<count { ring[(head + size + i) % capacity] = bytes[offset + i] }
+    guard count > 0 else { return 0 }
+    let tail = (head + size) % capacity
+    if count == 1 {
+      ring[tail] = bytes[bytes.startIndex + offset]
+      size += 1
+      return 1
+    }
+    let first = min(count, capacity - tail)
+    // At most two contiguous copies, including wraparound. The ring still owns
+    // its input; no pointer escapes either scoped buffer access.
+    bytes.withUnsafeBytes { source in
+      ring.withUnsafeMutableBytes { target in
+        target.baseAddress!.advanced(by: tail).copyMemory(
+          from: source.baseAddress!.advanced(by: offset), byteCount: first)
+        if first < count {
+          target.baseAddress!.copyMemory(
+            from: source.baseAddress!.advanced(by: offset + first), byteCount: count - first)
+        }
+      }
+    }
     size += count; return count
   }
   func clear() { ring.removeAll(); size = 0; skip = 0 }
@@ -88,7 +107,22 @@ final class CompressedFramer {
       if try !need(length, eof: eof) { return nil }
       if let format = format, format != f { throw unsupported("Stream format changed") }
       format = f; leading = false
-      let packet = Data((header..<length).map { UInt8(b($0)) }); drop(length)
+      let start = (head + header) % capacity
+      let count = length - header
+      let first = min(count, capacity - start)
+      // Copy directly into owned Data without a temporary mapped byte array.
+      var packet = Data(count: count)
+      packet.withUnsafeMutableBytes { target in
+        ring.withUnsafeBytes { source in
+          target.baseAddress!.copyMemory(
+            from: source.baseAddress!.advanced(by: start), byteCount: first)
+          if first < count {
+            target.baseAddress!.advanced(by: first).copyMemory(
+              from: source.baseAddress!, byteCount: count - first)
+          }
+        }
+      }
+      drop(length)
       return EncodedPacket(bytes: packet, format: f)
     }
   }

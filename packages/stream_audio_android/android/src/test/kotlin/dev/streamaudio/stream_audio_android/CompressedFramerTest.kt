@@ -48,6 +48,49 @@ class CompressedFramerTest {
         val audio = fixture("mp3")
         assertEquals(packets(audio, "mp3", 8192), packets(tag + audio, "mp3", 17))
     }
+    @Test fun ringWrapAndOwnedPacketsSurviveOverwriteAndClear() {
+        for (capacity in 31..67) for (crc in listOf(false, true)) {
+            val source = java.io.ByteArrayOutputStream()
+            source.write(byteArrayOf(99, 98, 97))
+            val expected = (0 until 200).map { i ->
+                val payload = ByteArray(1 + i % 21) { (it * 17 + i).toByte() }
+                val length = payload.size + if (crc) 9 else 7
+                source.write(byteArrayOf(255.toByte(), (if (crc) 240 else 241).toByte(), 88, 64,
+                    (length shr 3).toByte(), ((length and 7) shl 5 or 31).toByte(), 252.toByte()))
+                if (crc) source.write(byteArrayOf(0, 0))
+                source.write(payload)
+                payload.toList()
+            }
+            val input = source.toByteArray()
+            val parser = CompressedFramer("adts", capacity)
+            val actual = mutableListOf<List<Byte>>()
+            val retained = mutableListOf<ByteArray>()
+            var offset = 3
+            var step = 0
+            while (offset < input.size) {
+                assertEquals(0, parser.append(input, offset, 0))
+                assertEquals(0, parser.append(input, offset, -1))
+                val n = parser.append(input, offset, 1 + step++ % 47)
+                assertTrue(n > 0)
+                offset += n
+                assertTrue(parser.size <= capacity)
+                while (true) { val packet = parser.next(false) ?: break; retained.add(packet.bytes) }
+            }
+            assertNull(parser.next(true))
+            assertEquals(0, parser.size)
+            parser.clear()
+            retained.forEach { actual.add(it.toList()) }
+            assertEquals(expected, actual)
+        }
+        val parser = CompressedFramer("adts", 31)
+        val input = byteArrayOf(99, 255.toByte(), 241.toByte(), 88, 64, 1, 31, 252.toByte(), 42)
+        assertEquals(8, parser.append(input, 1))
+        input[8] = 0
+        val packet = parser.next(true)!!
+        parser.clear()
+        assertArrayEquals(byteArrayOf(42), packet.bytes)
+    }
+
     @Test fun midstreamFormatChangesAreRejected() {
         val mp3 = packets(fixture("mp3"), "mp3", 8192).first().toByteArray()
         val changedMp3 = mp3.copyOf(); changedMp3[3] = (changedMp3[3].toInt() and 63).toByte()

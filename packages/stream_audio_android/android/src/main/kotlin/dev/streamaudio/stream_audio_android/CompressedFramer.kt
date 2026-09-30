@@ -15,7 +15,17 @@ internal class CompressedFramer(private val kind: String, val capacity: Int) {
     var format: EncodedFormat? = null; private set
     fun append(bytes: ByteArray, offset: Int, limit: Int = Int.MAX_VALUE): Int {
         val count = minOf(bytes.size - offset, capacity - size, limit.coerceAtLeast(0))
-        repeat(count) { ring[(head + size + it) % capacity] = bytes[offset + it] }
+        if (count == 0) return 0
+        val tail = (head + size) % capacity
+        if (count == 1) {
+            ring[tail] = bytes[offset]
+            size++
+            return 1
+        }
+        val first = minOf(count, capacity - tail)
+        // Retain owned storage while copying each contiguous side of the ring.
+        bytes.copyInto(ring, tail, offset, offset + first)
+        if (first < count) bytes.copyInto(ring, 0, offset + first, offset + count)
         size += count; return count
     }
     fun clear() { ring = ByteArray(0); size = 0; skip = 0 }
@@ -83,7 +93,11 @@ internal class CompressedFramer(private val kind: String, val capacity: Int) {
             if (!need(length, eof)) return null
             if (format != null && format != f) unsupported("Stream format changed")
             format = f; leading = false
-            val packet = ByteArray(length - header) { b(header + it).toByte() }
+            val packet = ByteArray(length - header)
+            val start = (head + header) % capacity
+            val first = minOf(packet.size, capacity - start)
+            ring.copyInto(packet, 0, start, start + first)
+            if (first < packet.size) ring.copyInto(packet, first, 0, packet.size - first)
             drop(length)
             return EncodedPacket(packet, f)
         }
