@@ -11,7 +11,13 @@ Shared iOS/macOS registration scaffold for stream_audio.
                        DESC
   # Local development only. Set homepage, author and license before publication.
   s.source           = { :path => '.' }
-  s.source_files = 'stream_audio_darwin/Sources/stream_audio_darwin/**/*'
+  s.source_files = 'stream_audio_darwin/Sources/stream_audio_darwin/**/*', 'stream_audio_darwin/Sources/StreamAudioOpus/**/*.{c,h}'
+  s.public_header_files = 'stream_audio_darwin/Sources/StreamAudioOpus/include/stream_audio_opus.h'
+  opus_root = '$(PODS_TARGET_SRCROOT)/stream_audio_darwin/Sources/StreamAudioOpus'
+  s.pod_target_xcconfig = {
+    'HEADER_SEARCH_PATHS' => "#{opus_root}/include #{opus_root}/vendor #{opus_root}/vendor/include #{opus_root}/vendor/celt #{opus_root}/vendor/silk #{opus_root}/vendor/silk/float #{opus_root}/vendor/dnn",
+    'GCC_PREPROCESSOR_DEFINITIONS' => '$(inherited) OPUS_BUILD VAR_ARRAYS DISABLE_DEBUG_FLOAT ENABLE_HARDENING'
+  }
 
   # Set the deployment targets for both iOS and macOS.
   s.ios.deployment_target = '15.0'

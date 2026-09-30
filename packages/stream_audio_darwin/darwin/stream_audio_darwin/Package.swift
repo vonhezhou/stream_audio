@@ -16,9 +16,19 @@ let package = Package(
         .package(name: "FlutterFramework", path: "../FlutterFramework")
     ],
     targets: [
+        .target(name: "StreamAudioOpus",
+            exclude: ["vendor-manifest.json", "sources.cmake", "vendor/COPYING", "vendor/AUTHORS"],
+            publicHeadersPath: "include",
+            cSettings: [
+                .headerSearchPath("vendor/include"), .headerSearchPath("vendor"),
+                .headerSearchPath("vendor/celt"), .headerSearchPath("vendor/silk"),
+                .headerSearchPath("vendor/silk/float"), .headerSearchPath("vendor/dnn"),
+                .define("OPUS_BUILD"), .define("VAR_ARRAYS"), .define("DISABLE_DEBUG_FLOAT"), .define("ENABLE_HARDENING")
+            ]),
         .target(
             name: "stream_audio_darwin",
             dependencies: [
+                "StreamAudioOpus",
                 .product(name: "FlutterFramework", package: "FlutterFramework")
             ],
             resources: [
