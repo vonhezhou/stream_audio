@@ -126,5 +126,5 @@ M6 已收尾并提交 `c1194f2`；更多性能覆盖延后，不阻塞 M7。
 - libogg1.3.6 + opusfile0.12复用既有libopus，新增OggOpusInput字节入口与oggOpus能力标识。
 - 任意切块、pre-skip/尾部裁剪/gain、可取消reader、有界输入和输出；严格CRC/序号/EOS校验。
 - mono/stereo、单逻辑流；metadata≤256KiB、audio packet≤65536bytes，边界来源见决策0010。
-- macOS新增5项和完整35项通过；其余平台与最终构建以VALIDATION的本轮记录为准。
+- macOS、iOS27模拟器、Android16真机完整各35项通过，包含Ogg5项；三平台Release构建通过。
 - MP3/ADTS手写分帧尚未替换，WebM未接入；M7仍进行中。

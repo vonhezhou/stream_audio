@@ -84,7 +84,47 @@
       ]
     },
     "android": {
-      "integration": "pending: INSTALL_FAILED_USER_RESTRICTED; awaiting physical install acceptance",
+      "integrationTestsPassed": 35,
+      "device": "23117RK66C",
+      "os": "Android 16",
+      "oggRecords": [
+        {
+          "name": "mono",
+          "chunk": 0,
+          "frames": 14400,
+          "hash": 1403094840
+        },
+        {
+          "name": "mono",
+          "chunk": 1,
+          "frames": 14400,
+          "hash": 1403094840
+        },
+        {
+          "name": "mono",
+          "chunk": -1,
+          "frames": 14400,
+          "hash": 1403094840
+        },
+        {
+          "name": "stereo",
+          "chunk": 0,
+          "frames": 14400,
+          "hash": 2911305825
+        },
+        {
+          "name": "stereo",
+          "chunk": 1,
+          "frames": 14400,
+          "hash": 2911305825
+        },
+        {
+          "name": "stereo",
+          "chunk": -1,
+          "frames": 14400,
+          "hash": 2911305825
+        }
+      ],
       "debugBuild": "passed",
       "releaseBuild": "passed"
     }
@@ -101,7 +141,6 @@
   },
   "hostCore": "ogg-stream-core.json",
   "limitations": [
-    "Android Ogg playback not yet verified",
     "iOS simulator is not a physical-device test",
     "minimum OS and CocoaPods not tested"
   ]
