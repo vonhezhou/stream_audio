@@ -12,7 +12,8 @@ flutter run -d <ios-or-android-device-id>
 ../tool/m3/generate_fixtures.sh，解码/标签边界见 ../docs/decisions/0004-compressed-streams.md。主包通过 default_package 关联原生插件。
 应用标识 dev.streamaudio 是开发占位，不代表已注册域名或发布身份。
 
-已加入真实 MiMo PCM 的连续/抖动回放样本，macOS 两项原生回归通过。
+已加入真实 MiMo PCM 的连续/抖动及 49.92 秒长样本，macOS 和 Android 模拟器各五项回归通过，
+覆盖背压、多次断粮、截断帧和短尾音。
 来源、验证边界与独立复跑命令见 [样本说明](assets/fixtures/mimo/README.md)。
 
 
