@@ -12,6 +12,9 @@ flutter run -d <ios-or-android-device-id>
 ../tool/m3/generate_fixtures.sh，解码/标签边界见 ../docs/decisions/0004-compressed-streams.md。主包通过 default_package 关联原生插件。
 应用标识 dev.streamaudio 是开发占位，不代表已注册域名或发布身份。
 
+已加入真实 MiMo PCM 的连续/抖动回放样本，macOS 两项原生回归通过。
+来源、验证边界与独立复跑命令见 [样本说明](assets/fixtures/mimo/README.md)。
+
 
 集成测试：`flutter test integration_test/all_test.dart -d <device-id>`。
 各平台 Flutter 构建/集成测试需串行执行，因为它们更新共享的插件注册文件。

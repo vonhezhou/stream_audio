@@ -13,6 +13,8 @@ flutter:
   uses-material-design: true
   assets:
     - assets/audio/
+    - assets/fixtures/mimo/continuous/
+    - assets/fixtures/mimo/jitter/
 
 dev_dependencies:
   stream_audio_platform_interface: ^0.0.1

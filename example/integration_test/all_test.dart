@@ -7,6 +7,7 @@ import 'compressed_test.dart' as compressed;
 import 'aac_packets_test.dart' as aac;
 import 'reliability_test.dart' as reliability;
 import 'transport_test.dart' as transport;
+import 'mimo_fixture_test.dart' as mimo;
 
 void main() {
   transport.main();
@@ -15,6 +16,7 @@ void main() {
   ogg.main();
   lifecycle.main();
   pcm.main();
+  mimo.main();
   compressed.main();
   aac.main();
   reliability.main();
