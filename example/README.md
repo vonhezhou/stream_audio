@@ -16,6 +16,10 @@ flutter run -d <ios-or-android-device-id>
 覆盖背压、多次断粮、截断帧和短尾音。
 来源、验证边界与独立复跑命令见 [样本说明](assets/fixtures/mimo/README.md)。
 
+Google/Gemini TTS 也已加入真实 PCM 短样本、派生抖动及 48.40 秒长样本，
+macOS 和 iOS 26.5 模拟器各三项通过；来源和启播阈值等测试边界见
+[Gemini 样本说明](assets/fixtures/gemini/README.md)。
+
 
 集成测试：`flutter test integration_test/all_test.dart -d <device-id>`。
 各平台 Flutter 构建/集成测试需串行执行，因为它们更新共享的插件注册文件。

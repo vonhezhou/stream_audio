@@ -16,6 +16,9 @@ flutter:
     - assets/fixtures/mimo/continuous/
     - assets/fixtures/mimo/jitter/
     - assets/fixtures/mimo/long_continuous/
+    - assets/fixtures/gemini/continuous/
+    - assets/fixtures/gemini/jitter/
+    - assets/fixtures/gemini/long_continuous/
 
 dev_dependencies:
   stream_audio_platform_interface: ^0.0.1

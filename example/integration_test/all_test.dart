@@ -8,6 +8,7 @@ import 'aac_packets_test.dart' as aac;
 import 'reliability_test.dart' as reliability;
 import 'transport_test.dart' as transport;
 import 'mimo_fixture_test.dart' as mimo;
+import 'gemini_fixture_test.dart' as gemini;
 
 void main() {
   transport.main();
@@ -17,6 +18,7 @@ void main() {
   lifecycle.main();
   pcm.main();
   mimo.main();
+  gemini.main();
   compressed.main();
   aac.main();
   reliability.main();
