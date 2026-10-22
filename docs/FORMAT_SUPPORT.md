@@ -85,3 +85,20 @@ final result = await stream.done;
 缺少EOS也可能完成且保留padding；completed不证明源完整。
 初始化、裁剪与有界缓冲方案见 [0010](decisions/0010-ogg-opus.md)，
 最新职责及错误边界见 [0013](decisions/0013-ogg-parser-responsibility.md)。
+
+
+## 单流切块与多个独立 Ogg 文件
+
+`OggOpusInput()` 的多次 `write` 始终属于同一个连续逻辑流，写入边界不是新文件边界。
+单个文件可任意切块；两份独立 Ogg 文件即使采样率、声道相同，也不属于这个契约。
+不要把播放列表中两个文件的字节依次传入同一个 `OggOpusInput`：它会以
+`malformedInput` 失败，而不是自动切换文件或静默忽略后半段。
+
+独立文件应逐个 `player.start(...)`，写完后 `endInput()`，等待 `done` 再启动下一条流。
+这也能保留各文件自己的初始化、pre-skip 和尾部裁剪；不承诺跨文件无缝连接。
+
+2026-10-22 新增回归复用了 `tts_flow/derived_opus/jitter` 的两份实际独立文件，
+复制为本仓库自包含资产，来源与 SHA-256 记录在
+`example/assets/audio/opus_independent_segments.json`。用例覆盖整串送入、分文件送入
+（间隔 2500 ms）、第二个 Ogg 文件头跨 write 拆开三种情况；失败后仍能在同一播放器
+分别开流完整播放 1 秒和 1.72 秒。它与单文件重切块、已起播后欠载恢复测试是不同的输入契约。

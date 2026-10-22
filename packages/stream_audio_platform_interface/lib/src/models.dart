@@ -60,6 +60,7 @@ final class AdtsInput extends ByteAudioInput {
 /// playback completion is not an integrity check.
 /// Arbitrary byte chunks; native decoding applies pre-skip, gain and end trim.
 /// Chaining, multiplexing and metadata packets above 256 KiB are unsupported.
+/// 多份独立 Ogg 文件须分别开流；同采样率、声道也不能合并成一个输入流。
 final class OggOpusInput extends ByteAudioInput {
   const OggOpusInput();
   @override

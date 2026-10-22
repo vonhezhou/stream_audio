@@ -1,0 +1,12 @@
+{
+  "type": "transcoded",
+  "source": "../fixtures/mimo/long_continuous/manifest.json",
+  "sourcePcmSha256": "b1278be60fa59c94f726788541a691f4d16431d4ff64347451800b710e5dc6ea",
+  "selectedPcmSha256": "1fc91eda9bdaf97b32f4940714957836f41db497a18f68c4c0c7768daa3c5bb9",
+  "selection": "first 8 seconds, no padding or repetition",
+  "encoder": "FFmpeg 7.1 libopus, 48 kbps, 48 kHz mono, 200 ms Ogg pages",
+  "expectedFrames": 384000,
+  "expectedPositionUs": 8000000,
+  "capturedSourceOn": "2026-10-21",
+  "generator": "tool/m7/generate_ogg_speech_fixture.py"
+}

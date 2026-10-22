@@ -861,3 +861,48 @@ ios-release,android-release}.log。失败尝试单独保留。M8进行中，尚�
 日志：build/validation/m8/all-android-retry.log、benchmark-android.log、android-active-detach.log。
 本轮解除第一轮安装阻止，M8按当前支持矩阵验收完成；M9/M10未开始。
 最低OS、CocoaPods、iOS真机完整格式矩阵与MiMo样本追踪保持既有边界。
+
+## 2026-10-22 — Ogg Opus 已起播后的 2.5 秒停供
+
+此前 Ogg 生命周期用例先送短样本的一半，在尚未起播的 buffering 状态暂停，
+不能证明已开始播放后发生欠载还能续播。本次新增独立回归，保留原用例。
+
+- `opus_speech_8s.ogg` 从已有 MiMo 长 PCM 固定测试语音取前 8 秒，经 FFmpeg 7.1
+  libopus 编为 48 kHz mono / 48 kbps，200 ms Ogg 页；49127 bytes。它是本地转码样本，
+  不是 MiMo 原生 Opus。来源及 SHA-256 在相邻 JSON，未引入新服务或用户音频。
+- 每次写 389 bytes，使用 8192-byte 输入预算、100 ms 解码预算；先确认 playing 且
+  position > 0，再在文件中途停供 2500 ms。必须观察到 buffering、缓冲归零，且未终结。
+- 恢复写入后，必须在 `endInput` 前再次观察到 playing，防止完整缓存后回放也被误算为恢复。
+- 与不插入延迟的同文件基线比较，均 completed，384000 decoded frames、8000000 µs，
+  PCM hash 一致。macOS 单项原生验证通过；这不等于声学回环无爆音，Android/iOS 本次未跑。
+
+普通测试只读取入库素材。可从仓库根目录重新生成：
+
+```sh
+python3 tool/m7/generate_ogg_speech_fixture.py --ffmpeg /path/to/ffmpeg --overwrite
+cd example
+flutter test integration_test/ogg_opus_test.dart -d macos \
+  --plain-name 'Ogg speech resumes after 2.5s starvation following playback'
+```
+
+后续相关回归使用同一 macOS 宿主运行 14 项：全部 Ogg 用例，以及 MP3/AAC 的整段、
+单字节、随机分块和 200 ms / 1 s / 2 s 断供恢复，全部通过；两份修改的 Dart 测试静态分析无问题。
+命令：`flutter test integration_test/all_test.dart -d macos --no-pub --name 'Ogg|decoder output is invariant|resumes after 200ms'`。
+
+
+## 2026-10-22 — 两个独立 Ogg 文件的输入契约
+
+新增自包含资产 `opus_independent_first.ogg`（6154 bytes）和
+`opus_independent_second.ogg`（10503 bytes），逐字节复制自 tts_flow 的
+`derived_opus/jitter`；元数据保留来源、SHA-256、预期帧数及单独播放时长。
+两段都是 48 kHz mono，因此这里的拒绝不依赖采样率或声道变化。
+
+新增原生回归验证三种错误送入方式：拼成一个 write、分两次 write（间隔 2500 ms），
+以及把第二个文件的 OggS 首部拆到两个 write。中间暂停不能令尚未 endInput 的流提前终结；
+接收第二个逻辑流后必须以 failed / malformedInput 结束，不能静默忽略它。
+每次失败后复用同一播放器分别开两条新流，确认各自 completed、排空至 1000000 和
+1720000 µs，buffered 为零。原单文件任意切块与起播后欠载测试保留。
+
+macOS：`flutter test integration_test/ogg_opus_test.dart -d macos --no-pub`，9/9 通过。
+新增测试和公共 API 注释静态分析无问题，fixture SHA-256 与原始资产均核对一致。
+Android/iOS 本次未跑，播放器生产行为未改变。

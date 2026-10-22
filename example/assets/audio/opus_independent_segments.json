@@ -1,0 +1,31 @@
+{
+  "type": "transcoded",
+  "sourceRepository": "tts_flow",
+  "sourceFixture": "apps/tts_flow_flutter_example/assets/fixtures/derived_opus/jitter/manifest.json",
+  "provenance": {
+    "type": "transcoded",
+    "source": "../../mimo/continuous/manifest.json",
+    "sourcePcmSha256": "9c28b994d4de15ecec1e77c271e5fe3da16e0f49076ac7e374e55b484d4b973b",
+    "generator": "tool/generate_encoded_playback_fixtures.py",
+    "encoder": "libopus",
+    "container": "ogg",
+    "timing": "simulated playlist supply; independently encoded segments"
+  },
+  "inputContract": "Two independently encoded Ogg Opus files; open a separate stream for each, never concatenate into one OggOpusInput",
+  "sampleRateHz": 48000,
+  "channels": 1,
+  "files": [
+    {
+      "file": "opus_independent_first.ogg",
+      "sha256": "8c3852ebf0a0628e1afbf5aee74d7b553ce07e1d4aa41ee84070231158da115f",
+      "expectedFrames": 48000,
+      "expectedPositionUs": 1000000
+    },
+    {
+      "file": "opus_independent_second.ogg",
+      "sha256": "5d61cf3bce6d4cb0a86ee85793e72d5bf76e6ce00218f17ca1d2835928ac89a2",
+      "expectedFrames": 82560,
+      "expectedPositionUs": 1720000
+    }
+  ]
+}

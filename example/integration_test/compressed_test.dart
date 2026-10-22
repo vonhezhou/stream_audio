@@ -18,9 +18,16 @@ Future<Map<dynamic, dynamic>> decode(
   int? opusChannels,
   List<Uint8List>? packets,
   Duration? inputGap,
+  bool verifyPlaybackStarvation = false,
+  AudioBufferLimits? buffers,
   bool channelData = const bool.fromEnvironment('STREAM_AUDIO_CHANNEL_DATA'),
 }) async {
   Map<dynamic, dynamic>? lastSnapshot;
+  final playingWithProgress = Completer<void>();
+  final playbackStarved = Completer<void>();
+  final playbackRecovered = Completer<void>();
+  var withholdingInput = false;
+  var supplyResumed = false;
   final reply = await control.invokeMethod<Object>('create', {
     'protocol': 1,
     'nativeData': !channelData,
@@ -41,6 +48,19 @@ Future<Map<dynamic, dynamic>> decode(
       .listen((dynamic value) {
         final event = value as Map<dynamic, dynamic>;
         lastSnapshot = event;
+        if (event['state'] == 'playing' &&
+            (event['positionUs'] as int? ?? 0) > 0) {
+          if (!playingWithProgress.isCompleted) playingWithProgress.complete();
+          if (supplyResumed && !playbackRecovered.isCompleted) {
+            playbackRecovered.complete();
+          }
+        }
+        if (withholdingInput &&
+            event['state'] == 'buffering' &&
+            (event['positionUs'] as int? ?? 0) > 0 &&
+            !playbackStarved.isCompleted) {
+          playbackStarved.complete();
+        }
         if (event['type'] == 'ready') {
           if (!ready.isCompleted) ready.complete();
         } else if (['completed', 'failed'].contains(event['state']) &&
@@ -80,6 +100,7 @@ Future<Map<dynamic, dynamic>> decode(
     await ready.future.timeout(const Duration(seconds: 5));
     await call('open', {
       'config': AudioStreamConfig(
+        buffers: buffers,
         input: opusChannels != null
             ? OpusPacketInput(channels: opusChannels)
             : asc != null
@@ -113,13 +134,33 @@ Future<Map<dynamic, dynamic>> decode(
       offset = end;
       if (inputGap != null && !gapInserted && offset >= data.length ~/ 2) {
         gapInserted = true;
+        if (verifyPlaybackStarvation) {
+          // 先确认真实内容进度，再停供；不能把起播前 buffering 当作欠载。
+          await playingWithProgress.future.timeout(const Duration(seconds: 5));
+          withholdingInput = true;
+        }
         await Future<void>.delayed(inputGap);
+        if (verifyPlaybackStarvation) {
+          expect(
+            playbackStarved.isCompleted,
+            true,
+            reason: 'Expected post-start starvation: $lastSnapshot',
+          );
+          expect(lastSnapshot?['state'], 'buffering');
+          expect(lastSnapshot?['bufferedUs'], 0);
+          withholdingInput = false;
+          supplyResumed = true;
+        }
         expect(
           terminal.isCompleted,
           false,
           reason: 'Input starvation is not EOF',
         );
       }
+    }
+    if (verifyPlaybackStarvation) {
+      // 续播必须发生在显式 EOF 之前，防止收齐后播放也被误算为恢复。
+      await playbackRecovered.future.timeout(const Duration(seconds: 5));
     }
     await call('endInput');
     return await terminal.future.timeout(

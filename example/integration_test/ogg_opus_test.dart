@@ -77,6 +77,107 @@ void main() {
       }
     },
   );
+  testWidgets(
+    'Independent Ogg files require separate streams and failure remains reusable',
+    (_) async {
+      // 复用 tts_flow 的两份独立编码文件；不能把播放列表样本当作单个 Ogg 流。
+      final first = await fixture('independent_first');
+      final second = await fixture('independent_second');
+      final combined = Uint8List.fromList([...first, ...second]);
+      final player = await StreamAudioPlayer.create();
+      try {
+        for (final (chunks, gapAfterFirst) in [
+          ([combined], Duration.zero),
+          ([first, second], const Duration(milliseconds: 2500)),
+          // 第二个文件的 OggS 首部跨越写入边界，拒绝行为不能依赖 write 边界。
+          (
+            [
+              Uint8List.sublistView(combined, 0, first.length + 2),
+              Uint8List.sublistView(combined, first.length + 2),
+            ],
+            Duration.zero,
+          ),
+        ]) {
+          final stream = await player.start(
+            AudioStreamConfig(input: const OggOpusInput()),
+          );
+          try {
+            for (var i = 0; i < chunks.length; i++) {
+              await stream.write(chunks[i]).timeout(const Duration(seconds: 5));
+              if (i == 0 && gapAfterFirst > Duration.zero) {
+                await Future<void>.delayed(gapAfterFirst);
+                expect(stream.snapshot.inputClosed, false);
+                expect(
+                  stream.snapshot.state,
+                  isNot(
+                    anyOf(
+                      AudioState.completed,
+                      AudioState.failed,
+                      AudioState.stopped,
+                    ),
+                  ),
+                );
+              }
+            }
+            await stream.endInput();
+          } on AudioException catch (_) {
+            // 写入确认与终态可能竞速；最终必须是明确失败，不能静默丢掉第二个文件。
+          }
+          final result = await stream.done.timeout(const Duration(seconds: 5));
+          expect(result.outcome, AudioOutcome.failed);
+          expect(result.error?.code, 'malformedInput');
+          expect(stream.snapshot.state, AudioState.failed);
+
+          // 每次失败后，在同一个播放器上按正确契约分别打开两条流。
+          for (final entry in [(first, 1000000), (second, 1720000)]) {
+            final next = await player.start(
+              AudioStreamConfig(input: const OggOpusInput()),
+            );
+            await next.write(entry.$1).timeout(const Duration(seconds: 5));
+            await next.endInput();
+            expect(
+              (await next.done.timeout(const Duration(seconds: 5))).outcome,
+              AudioOutcome.completed,
+            );
+            expect(next.snapshot.position.inMicroseconds, entry.$2);
+            expect(next.snapshot.buffered, Duration.zero);
+          }
+        }
+      } finally {
+        await player.dispose();
+      }
+    },
+  );
+
+  testWidgets('Ogg speech resumes after 2.5s starvation following playback', (
+    _,
+  ) async {
+    final data = await fixture('speech_8s');
+    final buffers = AudioBufferLimits(
+      maxWriteBytes: 4096,
+      inputCapacityBytes: 8192,
+      decodedCapacity: const Duration(milliseconds: 100),
+      startupWatermark: const Duration(milliseconds: 40),
+      resumeWatermark: const Duration(milliseconds: 80),
+    );
+    final baseline = await decode('oggOpus', data, 389, buffers: buffers);
+    final delayed = await decode(
+      'oggOpus',
+      data,
+      389,
+      buffers: buffers,
+      inputGap: const Duration(milliseconds: 2500),
+      verifyPlaybackStarvation: true,
+    );
+    for (final result in [baseline, delayed]) {
+      expect(result['state'], 'completed', reason: '$result');
+      expect(result['decodedFrames'], 384000);
+      expect(result['positionUs'], 8000000);
+      expect(result['pcmPeak'], greaterThan(100));
+    }
+    expect(delayed['pcmHash'], baseline['pcmHash']);
+  });
+
   testWidgets('Ogg starvation, paused EOF and empty input preserve lifecycle', (
     _,
   ) async {
