@@ -142,6 +142,14 @@ print(capabilities.systemDecoders); // 相关系统 codec；不等于插件支�
 插件不会自动抢焦点或配置后台播放。系统路由/引擎失效会明确结束当前流；恢复环境后
 调用 `player.start(...)` 创建新流。不会自动重放无法确认已经播放的缓冲内容。
 
+iOS 中断开始会使当前流以 `failed/audioInterrupted` 结束，并解除等待写入。
+宿主须独立监听 AVAudioSession 的中断结束通知；已终止的流不会再发送结束中断事件，
+也不能用 `resume()` 复活。宿主根据用户意图决定恢复，`setActive(true)` 成功后重新开流；
+`shouldResume` 是系统提示，不会触发插件自动重播。
+
+仓库保留 iOS／Android 独立辅助 App 和真机自动化脚本，覆盖四种播放状态下的音频竞争。
+构建、运行和真实来电的覆盖边界见 [中断验证](tool/m9/README.md)。
+
 | 错误码 | 含义与处理 |
 | --- | --- |
 | invalidInput / inputTooLarge | 参数、入口或批次大小不符，检查输入与配置 |

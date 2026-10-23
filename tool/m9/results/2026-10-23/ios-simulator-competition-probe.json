@@ -1,0 +1,89 @@
+{
+  "date": "2026-10-23",
+  "platform": "ios",
+  "mode": "simulator-competition",
+  "device": "iPhone 17 / iOS 26.5 simulator",
+  "passed": false,
+  "observedSystemInterruption": false,
+  "note": "辅助 App 取得和释放会话成功，但当前模拟器未交付 AVAudioSession 中断通知；不能计入竞争或真机通过。",
+  "source": "build/validation/m9/2026-10-23-simulator-playing/playing/result.json",
+  "result": {
+    "phase": "playing",
+    "platform": "ios",
+    "focus": null,
+    "reality": "simulated",
+    "passed": false,
+    "errors": [
+      "Flutter 退出码为 1",
+      "被测 App 未报告 passed=true",
+      "每轮应恰好记录一次真实系统中断开始及结束",
+      "旧流未以 audioInterrupted 结束",
+      "中断发生前播放器不处于本轮要求的状态",
+      "旧流未单次失败终止",
+      "新流未完成预期的 300ms 恢复播放"
+    ],
+    "flutterExitCode": 1,
+    "elapsedSeconds": 84.915,
+    "evidence": {
+      "READY": [
+        {
+          "platform": "ios",
+          "phase": "playing",
+          "mode": "simulator-competition",
+          "uptimeMs": 425138255
+        }
+      ],
+      "HELPER_STARTED": [
+        {
+          "applicationState": 1,
+          "delayMs": 0,
+          "holdMs": 3000,
+          "uptimeMs": 425138563
+        }
+      ],
+      "HELPER_ACQUIRING": [
+        {
+          "applicationState": 0,
+          "uptimeMs": 425138919
+        }
+      ],
+      "HELPER_ACQUIRED": [
+        {
+          "applicationState": 0,
+          "holdMs": 3000,
+          "uptimeMs": 425138976
+        }
+      ],
+      "HELPER_RELEASED": [
+        {
+          "applicationState": 2,
+          "uptimeMs": 425142135
+        }
+      ],
+      "RESULT": [
+        {
+          "phase": "playing",
+          "mode": "simulator-competition",
+          "platform": "ios",
+          "device": {
+            "os": "26.5",
+            "model": "iPhone"
+          },
+          "readyState": "playing",
+          "readyUptimeMs": 425138255,
+          "writeError": "cancelled",
+          "nativeEvents": [],
+          "states": [
+            "buffering",
+            "playing",
+            "stopped"
+          ],
+          "terminalCount": 1,
+          "passed": false,
+          "failure": "TimeoutException after 0:01:00.000000: Future not completed"
+        }
+      ]
+    },
+    "logs": "playing"
+  }
+}

@@ -1,0 +1,404 @@
+{
+  "date": "2026-10-22",
+  "platform": "android",
+  "mode": "system-focus",
+  "device": {
+    "model": "CPH1803",
+    "os": "8.1.0",
+    "sdk": 27
+  },
+  "passed": 8,
+  "total": 8,
+  "finalEvidenceValidation": "passed",
+  "sources": [
+    "build/validation/m9/android-playing-window-final/playing-transient/result.json",
+    "build/validation/m9/android-final/playing-permanent/result.json",
+    "build/validation/m9/android-final/paused-transient/result.json",
+    "build/validation/m9/android-final/paused-permanent/result.json",
+    "build/validation/m9/android-buffering-final/buffering-transient/result.json",
+    "build/validation/m9/android-buffering-final/buffering-permanent/result.json",
+    "build/validation/m9/android-draining-final/draining-transient/result.json",
+    "build/validation/m9/android-draining-final/draining-permanent/result.json"
+  ],
+  "cases": [
+    {
+      "platform": "android",
+      "phase": "playing",
+      "focus": "transient",
+      "mode": "system-focus",
+      "passed": true,
+      "device": {
+        "focusRequestResult": 1,
+        "elapsedRealtimeMs": 39660840,
+        "model": "CPH1803",
+        "sdk": 27,
+        "os": "8.1.0"
+      },
+      "readyState": "playing",
+      "loss": {
+        "focusChange": -2,
+        "elapsedRealtimeMs": 39662145,
+        "source": "system"
+      },
+      "focusLossWindowVerified": true,
+      "gain": {
+        "focusChange": 1,
+        "elapsedRealtimeMs": 39664164,
+        "source": "system"
+      },
+      "resumedPositionUs": 960000,
+      "writeError": "cancelled",
+      "oldOutcome": "stopped",
+      "recoveryPositionUs": 300000,
+      "nativeEvents": [
+        {
+          "focusChange": -2,
+          "elapsedRealtimeMs": 39662145,
+          "source": "system"
+        },
+        {
+          "focusChange": 1,
+          "elapsedRealtimeMs": 39664164,
+          "source": "system"
+        }
+      ],
+      "states": [
+        "buffering",
+        "playing",
+        "paused",
+        "buffering",
+        "playing",
+        "stopped"
+      ],
+      "terminalCount": 1
+    },
+    {
+      "platform": "android",
+      "phase": "playing",
+      "focus": "permanent",
+      "mode": "system-focus",
+      "passed": true,
+      "device": {
+        "focusRequestResult": 1,
+        "elapsedRealtimeMs": 39160444,
+        "model": "CPH1803",
+        "sdk": 27,
+        "os": "8.1.0"
+      },
+      "readyState": "playing",
+      "loss": {
+        "focusChange": -1,
+        "elapsedRealtimeMs": 39161617,
+        "source": "system"
+      },
+      "writeError": "cancelled",
+      "oldOutcome": "stopped",
+      "explicitRecovery": {
+        "focusRequestResult": 1,
+        "elapsedRealtimeMs": 39163806
+      },
+      "recoveryPositionUs": 300000,
+      "nativeEvents": [
+        {
+          "focusChange": -1,
+          "elapsedRealtimeMs": 39161617,
+          "source": "system"
+        },
+        {
+          "focusChange": 1,
+          "elapsedRealtimeMs": 39163631,
+          "source": "system"
+        }
+      ],
+      "states": [
+        "buffering",
+        "playing",
+        "stopped"
+      ],
+      "terminalCount": 1
+    },
+    {
+      "platform": "android",
+      "phase": "paused",
+      "focus": "transient",
+      "mode": "system-focus",
+      "passed": true,
+      "device": {
+        "focusRequestResult": 1,
+        "elapsedRealtimeMs": 39205440,
+        "model": "CPH1803",
+        "sdk": 27,
+        "os": "8.1.0"
+      },
+      "readyState": "paused",
+      "loss": {
+        "focusChange": -2,
+        "elapsedRealtimeMs": 39206862,
+        "source": "system"
+      },
+      "focusLossWindowVerified": true,
+      "gain": {
+        "focusChange": 1,
+        "elapsedRealtimeMs": 39208873,
+        "source": "system"
+      },
+      "userPausePreserved": true,
+      "writeError": "cancelled",
+      "oldOutcome": "stopped",
+      "recoveryPositionUs": 300000,
+      "nativeEvents": [
+        {
+          "focusChange": -2,
+          "elapsedRealtimeMs": 39206862,
+          "source": "system"
+        },
+        {
+          "focusChange": 1,
+          "elapsedRealtimeMs": 39208873,
+          "source": "system"
+        }
+      ],
+      "states": [
+        "paused",
+        "stopped"
+      ],
+      "terminalCount": 1
+    },
+    {
+      "platform": "android",
+      "phase": "paused",
+      "focus": "permanent",
+      "mode": "system-focus",
+      "passed": true,
+      "device": {
+        "focusRequestResult": 1,
+        "elapsedRealtimeMs": 39261878,
+        "model": "CPH1803",
+        "sdk": 27,
+        "os": "8.1.0"
+      },
+      "readyState": "paused",
+      "loss": {
+        "focusChange": -1,
+        "elapsedRealtimeMs": 39263384,
+        "source": "system"
+      },
+      "writeError": "cancelled",
+      "oldOutcome": "stopped",
+      "explicitRecovery": {
+        "focusRequestResult": 1,
+        "elapsedRealtimeMs": 39265561
+      },
+      "recoveryPositionUs": 300000,
+      "nativeEvents": [
+        {
+          "focusChange": -1,
+          "elapsedRealtimeMs": 39263384,
+          "source": "system"
+        },
+        {
+          "focusChange": 1,
+          "elapsedRealtimeMs": 39265396,
+          "source": "system"
+        }
+      ],
+      "states": [
+        "paused",
+        "stopped"
+      ],
+      "terminalCount": 1
+    },
+    {
+      "platform": "android",
+      "phase": "buffering",
+      "focus": "transient",
+      "mode": "system-focus",
+      "passed": true,
+      "device": {
+        "focusRequestResult": 1,
+        "elapsedRealtimeMs": 39415578,
+        "model": "CPH1803",
+        "sdk": 27,
+        "os": "8.1.0"
+      },
+      "readyState": "buffering",
+      "loss": {
+        "focusChange": -2,
+        "elapsedRealtimeMs": 39417967,
+        "source": "system"
+      },
+      "focusLossWindowVerified": true,
+      "gain": {
+        "focusChange": 1,
+        "elapsedRealtimeMs": 39419982,
+        "source": "system"
+      },
+      "resumedPositionUs": 1040000,
+      "oldOutcome": "stopped",
+      "recoveryPositionUs": 300000,
+      "nativeEvents": [
+        {
+          "focusChange": -2,
+          "elapsedRealtimeMs": 39417967,
+          "source": "system"
+        },
+        {
+          "focusChange": 1,
+          "elapsedRealtimeMs": 39419982,
+          "source": "system"
+        }
+      ],
+      "states": [
+        "buffering",
+        "playing",
+        "buffering",
+        "paused",
+        "buffering",
+        "playing",
+        "stopped"
+      ],
+      "terminalCount": 1
+    },
+    {
+      "platform": "android",
+      "phase": "buffering",
+      "focus": "permanent",
+      "mode": "system-focus",
+      "passed": true,
+      "device": {
+        "focusRequestResult": 1,
+        "elapsedRealtimeMs": 39467231,
+        "model": "CPH1803",
+        "sdk": 27,
+        "os": "8.1.0"
+      },
+      "readyState": "buffering",
+      "loss": {
+        "focusChange": -1,
+        "elapsedRealtimeMs": 39469586,
+        "source": "system"
+      },
+      "oldOutcome": "stopped",
+      "explicitRecovery": {
+        "focusRequestResult": 1,
+        "elapsedRealtimeMs": 39471739
+      },
+      "recoveryPositionUs": 300000,
+      "nativeEvents": [
+        {
+          "focusChange": -1,
+          "elapsedRealtimeMs": 39469586,
+          "source": "system"
+        },
+        {
+          "focusChange": 1,
+          "elapsedRealtimeMs": 39471599,
+          "source": "system"
+        }
+      ],
+      "states": [
+        "buffering",
+        "playing",
+        "buffering",
+        "stopped"
+      ],
+      "terminalCount": 1
+    },
+    {
+      "platform": "android",
+      "phase": "draining",
+      "focus": "transient",
+      "mode": "system-focus",
+      "passed": true,
+      "device": {
+        "focusRequestResult": 1,
+        "elapsedRealtimeMs": 39549850,
+        "model": "CPH1803",
+        "sdk": 27,
+        "os": "8.1.0"
+      },
+      "readyState": "draining",
+      "loss": {
+        "focusChange": -2,
+        "elapsedRealtimeMs": 39551154,
+        "source": "system"
+      },
+      "focusLossWindowVerified": true,
+      "gain": {
+        "focusChange": 1,
+        "elapsedRealtimeMs": 39553164,
+        "source": "system"
+      },
+      "resumedPositionUs": 720000,
+      "oldOutcome": "stopped",
+      "recoveryPositionUs": 300000,
+      "nativeEvents": [
+        {
+          "focusChange": -2,
+          "elapsedRealtimeMs": 39551154,
+          "source": "system"
+        },
+        {
+          "focusChange": 1,
+          "elapsedRealtimeMs": 39553164,
+          "source": "system"
+        }
+      ],
+      "states": [
+        "paused",
+        "buffering",
+        "draining",
+        "paused",
+        "buffering",
+        "draining",
+        "stopped"
+      ],
+      "terminalCount": 1
+    },
+    {
+      "platform": "android",
+      "phase": "draining",
+      "focus": "permanent",
+      "mode": "system-focus",
+      "passed": true,
+      "device": {
+        "focusRequestResult": 1,
+        "elapsedRealtimeMs": 39600259,
+        "model": "CPH1803",
+        "sdk": 27,
+        "os": "8.1.0"
+      },
+      "readyState": "draining",
+      "loss": {
+        "focusChange": -1,
+        "elapsedRealtimeMs": 39601652,
+        "source": "system"
+      },
+      "oldOutcome": "stopped",
+      "explicitRecovery": {
+        "focusRequestResult": 1,
+        "elapsedRealtimeMs": 39603811
+      },
+      "recoveryPositionUs": 300000,
+      "nativeEvents": [
+        {
+          "focusChange": -1,
+          "elapsedRealtimeMs": 39601652,
+          "source": "system"
+        },
+        {
+          "focusChange": 1,
+          "elapsedRealtimeMs": 39603659,
+          "source": "system"
+        }
+      ],
+      "states": [
+        "paused",
+        "buffering",
+        "draining",
+        "stopped"
+      ],
+      "terminalCount": 1
+    }
+  ]
+}

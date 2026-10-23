@@ -11,6 +11,9 @@ class MainActivity : FlutterActivity() {
             Class.forName("dev.streamaudio.stream_audio_example.ReliabilityHarness")
                 .getMethod("install", FlutterEngine::class.java, android.content.Context::class.java)
                 .invoke(null, flutterEngine, this)
+            Class.forName("dev.streamaudio.stream_audio_example.InterruptionHarness")
+                .getMethod("install", FlutterEngine::class.java, android.content.Context::class.java)
+                .invoke(null, flutterEngine, this)
         }
     }
 }

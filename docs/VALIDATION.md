@@ -862,6 +862,30 @@ ios-release,android-release}.log。失败尝试单独保留。M8进行中，尚�
 本轮解除第一轮安装阻止，M8按当前支持矩阵验收完成；M9/M10未开始。
 最低OS、CocoaPods、iOS真机完整格式矩阵与MiMo样本追踪保持既有边界。
 
+## M9 第一轮：四状态回归与真实中断工具（2026-09-30）
+
+本轮未更改生产播放器；补齐 DEBUG 示例宿主的独立中断通知记录与显式会话激活、
+`ios_interruption_test.dart` 和操作说明。记录器上限128条，包含type/options/wasSuspended、
+单调时钟及注入标记，测试结束移除observer并恢复idle timer。已终止的AudioStream不承担
+会话结束通知；宿主在自己的会话订阅中决定恢复，激活成功后start新流。
+
+| 检查 | 结果 | 证据 |
+| --- | --- | --- |
+| iPhone17 / iOS27.0模拟器四状态×两种结束选项 | 8/8通过 | `tool/m9/results/2026-09-30/simulator-injected.json`；`build/validation/m9-injected.log` |
+| 原有四格式双实例通知回归 | 8/8通过 | `build/validation/m9-notifications.log` |
+| workspace静态分析 | 无问题 | `flutter analyze` |
+| iPhone真机DEBUG签名构建 | 通过；仅构建，未运行真实事件 | `build/validation/m9-device-build.log` |
+
+新增回归包括：暂停时确认写入停止前进；实际播放200ms后断供进入buffering；提交EOF后
+进入draining；持续播放中断。全部断言failed/audioInterrupted、缓冲归零、终态仅一次；
+重复began及ended(options=0/1)均不复活旧流，宿主激活后同一player新流精确播放300ms。
+原有回归另覆盖PCM/MP3/ADTS/裸AAC的双实例取消、路由和媒体服务通知，未作为真实事件验收。
+
+真实来电/Siri尚未触发，故没有真实开始/结束、挂起或恢复验收结果。
+真实模式会等待结束后用户点击恢复按钮；排空场景需在20秒音频结束前触发。
+未收到ended的系统情形也不能记为通过；Apple不保证每次开始都有结束通知。
+操作与归档步骤见 `tool/m9/README.md`。M9保持进行中，M10尚未开始。
+
 ## 2026-10-22 — Ogg Opus 已起播后的 2.5 秒停供
 
 此前 Ogg 生命周期用例先送短样本的一半，在尚未起播的 buffering 状态暂停，
@@ -906,3 +930,72 @@ flutter test integration_test/ogg_opus_test.dart -d macos \
 macOS：`flutter test integration_test/ogg_opus_test.dart -d macos --no-pub`，9/9 通过。
 新增测试和公共 API 注释静态分析无问题，fixture SHA-256 与原始资产均核对一致。
 Android/iOS 本次未跑，播放器生产行为未改变。
+
+## 2026-10-22 — M9 真机音频竞争自动化
+
+新增两端独立辅助 App 与 `tool/m9/run.py`，按 `M9_READY` 启动真实系统竞争，
+按驱动退出码、原始系统事件和完整结果判断通过。默认 iOS 四状态、Android 四状态 ×
+临时／永久失焦；独立保存日志、失败结果和 `summary.json`。生产插件未改动，保持 external 策略。
+
+| 检查 | 结果 | 证据 |
+| --- | --- | --- |
+| Android CPH1803 / 8.1 / API 27 真机焦点竞争 | 8/8通过 | `tool/m9/results/2026-10-22/android-system-focus.json` |
+| iPhone 17 / iOS 26.5 模拟器通知注入 | 8/8通过 | `tool/m9/results/2026-10-22/ios-simulator-injected.json`；`build/validation/m9-final-ios-injected.log` |
+| Android 独立辅助 APK 构建 | 通过，已安装并用于真机测试 | `tool/m9/android/app/build/outputs/apk/debug/app-debug.apk` |
+| iOS 辅助 App 模拟器／真机 arm64 无签名构建 | 通过；编译不等于真机运行 | `build/validation/m9-ios-helper-build.log`、`build/validation/m9-ios-helper-arm64-build.log` |
+| 结果判定、超时归档与真实进程清理 | 14/14通过 | `python3 -W error::ResourceWarning -m unittest discover -s tool/m9 -p 'test_run.py'` |
+| workspace 静态分析、Dart格式及差异检查 | 通过 | `build/validation/m9-final-analyze.log`；`dart format`；`git diff --check` |
+| iPhone 12 / iOS 27.0.1 真机系统竞争 | 未运行，开发签名不可用 | `build/validation/m9-automated-ios-build.log`：No Accounts / No profiles |
+
+Android 观察到系统 `LOSS_TRANSIENT → GAIN`，在失焦窗口内验证暂停、位置冻结与写入背压；
+原本暂停的流在焦点恢复后保持暂停，EOF 排空恢复后仍 inputClosed 且位置继续前进。
+永久 `LOSS` 由宿主停止旧流，回到前台后显式重新申请焦点。两种模式都验证缓冲清零、
+等待写入解除、终态一次和同一 player 新流精确播放300ms。不能要求永久失焦后自动获得焦点。
+
+第一轮欠载准备只送200ms，Android 8.1 的 AudioTrack 系统缓冲约500ms，音频未真正起播，
+测试在触发辅助 App 前失败。已改为预供1秒并等待位置前进后进入 buffering，恢复时也补足1秒；
+没有增加等待超时或更改生产阈值。补强失焦窗口断言后，按影响面复跑相关组合；
+最终八项均用当前脚本的完整规则重新核查。分组日志路径保存在归档 `sources` 中。
+失败的欠载准备尝试保留在 `build/validation/m9/android-final/buffering-transient/`，不计入最终通过矩阵。
+
+自定义 Flutter 镜像缺少当前引擎 Maven 依赖，首次构建失败；后续仅在测试进程中使用
+`FLUTTER_STORAGE_BASE_URL=https://storage.googleapis.com`，未修改全局镜像设置。
+
+iOS 当前已有 Runner 描述文件于2026-10-07过期，且辅助 App 无匹配描述文件；需要恢复
+Xcode开发账号并为两个 bundle 配置签名，不能把旧 Profile 构建或模拟器结果视为真机通过。
+iOS 自动竞争还将检查辅助 App 取得／释放时序、唯一系统 began／ended、无注入及非挂起事件，
+并验证旧流 audioInterrupted 后由同一 player 新建流恢复。
+真实来电的接听／拒接、Siri、通话路由与进程挂起仍单独保留，不能用音频竞争结果替代。
+M9未完成，M10未开始。运行说明见 [tool/m9](../tool/m9/README.md)。
+
+## 2026-10-23 — iOS 模拟器回归与竞争能力探测
+
+开发签名与钥匙串授权恢复后，辅助 App 签名构建、`codesign --verify --deep --strict` 及
+真机安装成功。Runner 真机构建也成功，但手机当时要求解锁，未启动测试，240秒驱动超时；
+没有产生任何真机中断事件。随后按用户要求改用模拟器，不继续请求手机操作。
+
+| 检查 | 结果 | 证据 |
+| --- | --- | --- |
+| iPhone 17 / iOS 26.5 模拟器通知注入 | 新包8/8通过 | `tool/m9/results/2026-10-23/ios-simulator-injected.json`；`build/validation/m9-2026-10-23-ios-injected-fresh.log` |
+| 模拟器辅助 App 跨应用会话竞争 | 未通过：会话取得／释放成功，但无系统中断通知 | `tool/m9/results/2026-10-23/ios-simulator-competition-probe.json` |
+| iOS 辅助 App 真机签名构建 | 通过 | `build/validation/m9-ios-helper-signed-build.log` |
+| 结果与模式判定、旧包拒绝、真实进程超时清理 | 17/17通过 | `python3 -W error::ResourceWarning -m unittest discover -s tool/m9 -p 'test_run.py'` |
+| workspace静态分析、Dart格式和差异检查 | 通过 | `build/validation/m9-2026-10-23-analyze-final.log`；`dart format`；`git diff --check` |
+
+注入回归现在还断言失败前的最后一个非终态等于本轮目标状态，并记录
+`preInterruptionState`，不能以启动辅助 App 前的 readyState 替代实际中断前状态。
+物理竞争与模拟器竞争分别使用 `system-competition`／`simulator-competition`，注入仍为 `injected`。
+本次模拟器辅助 App 使用非混音会话并播放音频，系统没有交付 began／ended，播放器旧流继续运行，
+60秒等待后明确失败；未放宽事件断言，也不把该结果计为系统竞争或真机通过。
+
+首次从真机切换至模拟器时，Flutter 3.47.7 在更新生成配置前缓存了真机遗留的
+`CONFIGURATION_BUILD_DIR=…/iphoneos`。实际生成了新 Debug-iphonesimulator 包，却按旧路径查找复制源，
+打印缺失产物后仍返回成功，随后装载缓存旧包。那次运行不计入新增断言的验收。
+已用实际 kernel 内容、两处产物时间及 Flutter 源码核对，和 SDKROOT／设备误识别无关。
+模拟器 runner 每轮先在独立进程执行同 target／defines 的 config-only 准备，再构建和驱动；
+遇到缺失产物日志即失败，并在启动辅助 App 前检查 READY 模式。新包复跑8项，全部记录了正确的
+`preInterruptionState`。没有修改 Flutter SDK，也没有清空整个工作区。
+
+`--team` 仅通过本轮 xcconfig 传给 Flutter 子进程；签名检查在真机辅助 App 安装前执行，
+不提交个人团队配置。辅助 App 必须在构建成功、签名校验通过后安装，未签名产物在准备阶段失败。
+当前可用的 iOS 模拟器自动回归是通知注入；真机竞争与真实来电仍未验收，M9未完成，M10未开始。

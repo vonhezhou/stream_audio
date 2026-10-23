@@ -1,0 +1,361 @@
+{
+  "date": "2026-10-23",
+  "platform": "ios",
+  "mode": "injected",
+  "device": "iPhone 17 simulator",
+  "os": "26.5",
+  "passed": 8,
+  "log": "build/validation/m9-2026-10-23-ios-injected-fresh.log",
+  "cases": [
+    {
+      "phase": "playing",
+      "mode": "injected",
+      "platform": "ios",
+      "device": {
+        "model": "iPhone",
+        "os": "26.5"
+      },
+      "readyState": "playing",
+      "readyUptimeMs": 425007522,
+      "preInterruptionState": "playing",
+      "writeError": "audioInterrupted",
+      "outcome": "failed",
+      "error": "audioInterrupted",
+      "nativeEvents": [
+        {
+          "uptimeMs": 425007524,
+          "type": 1,
+          "applicationState": 0,
+          "injected": true
+        },
+        {
+          "applicationState": 0,
+          "injected": true,
+          "type": 1,
+          "uptimeMs": 425007527
+        },
+        {
+          "type": 0,
+          "uptimeMs": 425007528,
+          "applicationState": 0,
+          "injected": true,
+          "options": 0
+        }
+      ],
+      "recoveryPositionUs": 300000,
+      "passed": true,
+      "states": [
+        "buffering",
+        "playing",
+        "failed"
+      ],
+      "terminalCount": 1
+    },
+    {
+      "phase": "playing",
+      "mode": "injected",
+      "platform": "ios",
+      "device": {
+        "os": "26.5",
+        "model": "iPhone"
+      },
+      "readyState": "playing",
+      "readyUptimeMs": 425008236,
+      "preInterruptionState": "playing",
+      "writeError": "audioInterrupted",
+      "outcome": "failed",
+      "error": "audioInterrupted",
+      "nativeEvents": [
+        {
+          "uptimeMs": 425008236,
+          "type": 1,
+          "applicationState": 0,
+          "injected": true
+        },
+        {
+          "uptimeMs": 425008236,
+          "type": 1,
+          "applicationState": 0,
+          "injected": true
+        },
+        {
+          "type": 0,
+          "injected": true,
+          "options": 1,
+          "uptimeMs": 425008237,
+          "applicationState": 0
+        }
+      ],
+      "recoveryPositionUs": 300000,
+      "passed": true,
+      "states": [
+        "buffering",
+        "playing",
+        "failed"
+      ],
+      "terminalCount": 1
+    },
+    {
+      "phase": "paused",
+      "mode": "injected",
+      "platform": "ios",
+      "device": {
+        "os": "26.5",
+        "model": "iPhone"
+      },
+      "readyState": "paused",
+      "readyUptimeMs": 425009102,
+      "preInterruptionState": "paused",
+      "writeError": "audioInterrupted",
+      "outcome": "failed",
+      "error": "audioInterrupted",
+      "nativeEvents": [
+        {
+          "type": 1,
+          "uptimeMs": 425009102,
+          "applicationState": 0,
+          "injected": true
+        },
+        {
+          "uptimeMs": 425009103,
+          "type": 1,
+          "applicationState": 0,
+          "injected": true
+        },
+        {
+          "uptimeMs": 425009103,
+          "applicationState": 0,
+          "type": 0,
+          "injected": true,
+          "options": 0
+        }
+      ],
+      "recoveryPositionUs": 300000,
+      "passed": true,
+      "states": [
+        "paused",
+        "failed"
+      ],
+      "terminalCount": 1
+    },
+    {
+      "phase": "paused",
+      "mode": "injected",
+      "platform": "ios",
+      "device": {
+        "os": "26.5",
+        "model": "iPhone"
+      },
+      "readyState": "paused",
+      "readyUptimeMs": 425009985,
+      "preInterruptionState": "paused",
+      "writeError": "audioInterrupted",
+      "outcome": "failed",
+      "error": "audioInterrupted",
+      "nativeEvents": [
+        {
+          "injected": true,
+          "applicationState": 0,
+          "uptimeMs": 425009986,
+          "type": 1
+        },
+        {
+          "type": 1,
+          "uptimeMs": 425009986,
+          "applicationState": 0,
+          "injected": true
+        },
+        {
+          "applicationState": 0,
+          "injected": true,
+          "options": 1,
+          "uptimeMs": 425009986,
+          "type": 0
+        }
+      ],
+      "recoveryPositionUs": 300000,
+      "passed": true,
+      "states": [
+        "paused",
+        "failed"
+      ],
+      "terminalCount": 1
+    },
+    {
+      "phase": "buffering",
+      "mode": "injected",
+      "platform": "ios",
+      "device": {
+        "os": "26.5",
+        "model": "iPhone"
+      },
+      "readyState": "buffering",
+      "readyUptimeMs": 425010902,
+      "preInterruptionState": "buffering",
+      "outcome": "failed",
+      "error": "audioInterrupted",
+      "nativeEvents": [
+        {
+          "uptimeMs": 425010902,
+          "type": 1,
+          "applicationState": 0,
+          "injected": true
+        },
+        {
+          "type": 1,
+          "injected": true,
+          "uptimeMs": 425010903,
+          "applicationState": 0
+        },
+        {
+          "applicationState": 0,
+          "injected": true,
+          "options": 0,
+          "uptimeMs": 425010903,
+          "type": 0
+        }
+      ],
+      "recoveryPositionUs": 300000,
+      "passed": true,
+      "states": [
+        "buffering",
+        "playing",
+        "buffering",
+        "failed"
+      ],
+      "terminalCount": 1
+    },
+    {
+      "phase": "buffering",
+      "mode": "injected",
+      "platform": "ios",
+      "device": {
+        "os": "26.5",
+        "model": "iPhone"
+      },
+      "readyState": "buffering",
+      "readyUptimeMs": 425011835,
+      "preInterruptionState": "buffering",
+      "outcome": "failed",
+      "error": "audioInterrupted",
+      "nativeEvents": [
+        {
+          "applicationState": 0,
+          "type": 1,
+          "injected": true,
+          "uptimeMs": 425011836
+        },
+        {
+          "applicationState": 0,
+          "uptimeMs": 425011836,
+          "type": 1,
+          "injected": true
+        },
+        {
+          "type": 0,
+          "uptimeMs": 425011836,
+          "applicationState": 0,
+          "injected": true,
+          "options": 1
+        }
+      ],
+      "recoveryPositionUs": 300000,
+      "passed": true,
+      "states": [
+        "buffering",
+        "playing",
+        "buffering",
+        "failed"
+      ],
+      "terminalCount": 1
+    },
+    {
+      "phase": "draining",
+      "mode": "injected",
+      "platform": "ios",
+      "device": {
+        "os": "26.5",
+        "model": "iPhone"
+      },
+      "readyState": "draining",
+      "readyUptimeMs": 425012518,
+      "preInterruptionState": "draining",
+      "outcome": "failed",
+      "error": "audioInterrupted",
+      "nativeEvents": [
+        {
+          "type": 1,
+          "injected": true,
+          "uptimeMs": 425012519,
+          "applicationState": 0
+        },
+        {
+          "injected": true,
+          "type": 1,
+          "applicationState": 0,
+          "uptimeMs": 425012519
+        },
+        {
+          "type": 0,
+          "uptimeMs": 425012519,
+          "applicationState": 0,
+          "injected": true,
+          "options": 0
+        }
+      ],
+      "recoveryPositionUs": 300000,
+      "passed": true,
+      "states": [
+        "paused",
+        "buffering",
+        "draining",
+        "failed"
+      ],
+      "terminalCount": 1
+    },
+    {
+      "phase": "draining",
+      "mode": "injected",
+      "platform": "ios",
+      "device": {
+        "os": "26.5",
+        "model": "iPhone"
+      },
+      "readyState": "draining",
+      "readyUptimeMs": 425013218,
+      "preInterruptionState": "draining",
+      "outcome": "failed",
+      "error": "audioInterrupted",
+      "nativeEvents": [
+        {
+          "type": 1,
+          "injected": true,
+          "uptimeMs": 425013219,
+          "applicationState": 0
+        },
+        {
+          "injected": true,
+          "applicationState": 0,
+          "uptimeMs": 425013219,
+          "type": 1
+        },
+        {
+          "applicationState": 0,
+          "injected": true,
+          "options": 1,
+          "uptimeMs": 425013219,
+          "type": 0
+        }
+      ],
+      "recoveryPositionUs": 300000,
+      "passed": true,
+      "states": [
+        "paused",
+        "buffering",
+        "draining",
+        "failed"
+      ],
+      "terminalCount": 1
+    }
+  ]
+}

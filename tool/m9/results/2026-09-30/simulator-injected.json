@@ -1,0 +1,310 @@
+{
+  "mode": "injected",
+  "device": "iPhone 17 simulator",
+  "os": "27.0",
+  "passed": 8,
+  "cases": [
+    {
+      "phase": "playing",
+      "mode": "injected",
+      "device": {
+        "os": "27.0",
+        "model": "iPhone"
+      },
+      "readyState": "playing",
+      "writeError": "audioInterrupted",
+      "outcome": "failed",
+      "error": "audioInterrupted",
+      "nativeEvents": [
+        {
+          "uptimeMs": 29176859,
+          "type": 1,
+          "injected": true
+        },
+        {
+          "uptimeMs": 29176865,
+          "type": 1,
+          "injected": true
+        },
+        {
+          "injected": true,
+          "type": 0,
+          "uptimeMs": 29176865,
+          "options": 0
+        }
+      ],
+      "recoveryPositionUs": 300000,
+      "passed": true,
+      "states": [
+        "buffering",
+        "playing",
+        "failed"
+      ],
+      "terminalCount": 1
+    },
+    {
+      "phase": "playing",
+      "mode": "injected",
+      "device": {
+        "model": "iPhone",
+        "os": "27.0"
+      },
+      "readyState": "playing",
+      "writeError": "audioInterrupted",
+      "outcome": "failed",
+      "error": "audioInterrupted",
+      "nativeEvents": [
+        {
+          "injected": true,
+          "uptimeMs": 29177586,
+          "type": 1
+        },
+        {
+          "type": 1,
+          "uptimeMs": 29177587,
+          "injected": true
+        },
+        {
+          "uptimeMs": 29177587,
+          "options": 1,
+          "type": 0,
+          "injected": true
+        }
+      ],
+      "recoveryPositionUs": 300000,
+      "passed": true,
+      "states": [
+        "buffering",
+        "playing",
+        "failed"
+      ],
+      "terminalCount": 1
+    },
+    {
+      "phase": "paused",
+      "mode": "injected",
+      "device": {
+        "model": "iPhone",
+        "os": "27.0"
+      },
+      "readyState": "paused",
+      "writeError": "audioInterrupted",
+      "outcome": "failed",
+      "error": "audioInterrupted",
+      "nativeEvents": [
+        {
+          "uptimeMs": 29178519,
+          "injected": true,
+          "type": 1
+        },
+        {
+          "uptimeMs": 29178520,
+          "type": 1,
+          "injected": true
+        },
+        {
+          "type": 0,
+          "options": 0,
+          "uptimeMs": 29178521,
+          "injected": true
+        }
+      ],
+      "recoveryPositionUs": 300000,
+      "passed": true,
+      "states": [
+        "paused",
+        "failed"
+      ],
+      "terminalCount": 1
+    },
+    {
+      "phase": "paused",
+      "mode": "injected",
+      "device": {
+        "model": "iPhone",
+        "os": "27.0"
+      },
+      "readyState": "paused",
+      "writeError": "audioInterrupted",
+      "outcome": "failed",
+      "error": "audioInterrupted",
+      "nativeEvents": [
+        {
+          "injected": true,
+          "uptimeMs": 29179386,
+          "type": 1
+        },
+        {
+          "uptimeMs": 29179387,
+          "type": 1,
+          "injected": true
+        },
+        {
+          "uptimeMs": 29179387,
+          "type": 0,
+          "injected": true,
+          "options": 1
+        }
+      ],
+      "recoveryPositionUs": 300000,
+      "passed": true,
+      "states": [
+        "paused",
+        "failed"
+      ],
+      "terminalCount": 1
+    },
+    {
+      "phase": "buffering",
+      "mode": "injected",
+      "device": {
+        "model": "iPhone",
+        "os": "27.0"
+      },
+      "readyState": "buffering",
+      "outcome": "failed",
+      "error": "audioInterrupted",
+      "nativeEvents": [
+        {
+          "uptimeMs": 29180321,
+          "type": 1,
+          "injected": true
+        },
+        {
+          "uptimeMs": 29180322,
+          "type": 1,
+          "injected": true
+        },
+        {
+          "type": 0,
+          "options": 0,
+          "uptimeMs": 29180322,
+          "injected": true
+        }
+      ],
+      "recoveryPositionUs": 300000,
+      "passed": true,
+      "states": [
+        "buffering",
+        "playing",
+        "buffering",
+        "failed"
+      ],
+      "terminalCount": 1
+    },
+    {
+      "phase": "buffering",
+      "mode": "injected",
+      "device": {
+        "model": "iPhone",
+        "os": "27.0"
+      },
+      "readyState": "buffering",
+      "outcome": "failed",
+      "error": "audioInterrupted",
+      "nativeEvents": [
+        {
+          "type": 1,
+          "uptimeMs": 29181236,
+          "injected": true
+        },
+        {
+          "uptimeMs": 29181237,
+          "injected": true,
+          "type": 1
+        },
+        {
+          "options": 1,
+          "type": 0,
+          "uptimeMs": 29181237,
+          "injected": true
+        }
+      ],
+      "recoveryPositionUs": 300000,
+      "passed": true,
+      "states": [
+        "buffering",
+        "playing",
+        "buffering",
+        "failed"
+      ],
+      "terminalCount": 1
+    },
+    {
+      "phase": "draining",
+      "mode": "injected",
+      "device": {
+        "os": "27.0",
+        "model": "iPhone"
+      },
+      "readyState": "draining",
+      "outcome": "failed",
+      "error": "audioInterrupted",
+      "nativeEvents": [
+        {
+          "uptimeMs": 29181936,
+          "type": 1,
+          "injected": true
+        },
+        {
+          "uptimeMs": 29181937,
+          "type": 1,
+          "injected": true
+        },
+        {
+          "type": 0,
+          "options": 0,
+          "uptimeMs": 29181937,
+          "injected": true
+        }
+      ],
+      "recoveryPositionUs": 300000,
+      "passed": true,
+      "states": [
+        "paused",
+        "buffering",
+        "draining",
+        "failed"
+      ],
+      "terminalCount": 1
+    },
+    {
+      "phase": "draining",
+      "mode": "injected",
+      "device": {
+        "model": "iPhone",
+        "os": "27.0"
+      },
+      "readyState": "draining",
+      "outcome": "failed",
+      "error": "audioInterrupted",
+      "nativeEvents": [
+        {
+          "type": 1,
+          "uptimeMs": 29182636,
+          "injected": true
+        },
+        {
+          "uptimeMs": 29182636,
+          "type": 1,
+          "injected": true
+        },
+        {
+          "options": 1,
+          "injected": true,
+          "type": 0,
+          "uptimeMs": 29182636
+        }
+      ],
+      "recoveryPositionUs": 300000,
+      "passed": true,
+      "states": [
+        "paused",
+        "buffering",
+        "draining",
+        "failed"
+      ],
+      "terminalCount": 1
+    }
+  ]
+}
