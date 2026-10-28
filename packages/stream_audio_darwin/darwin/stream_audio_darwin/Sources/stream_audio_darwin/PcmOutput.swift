@@ -41,6 +41,22 @@ final class PcmOutput: NativeOutput {
   private var lastState = ""
   private var lastEvent = Date.distantPast
   private var observers: [NSObjectProtocol] = []
+  #if os(macOS)
+  private var routeObserver: DefaultOutputObserver?
+  private func observeDefaultOutput() throws {
+    let observer = DefaultOutputObserver(queue: queue)
+    try observer.start { [weak self] error in
+      guard let self = self, !self.closed else { return }
+      if let error = error {
+        self.emit("failed", code: "nativeFailure", message: "Unable to read default audio output: \(error)")
+      } else {
+        self.emit("failed", code: "routeChanged", message: "Default audio output changed; open a new stream")
+      }
+      self.shutdown()
+    }
+    routeObserver = observer
+  }
+  #endif
   private let progress = OutputGuard()
   private func observe(_ name: Notification.Name, object: AnyObject? = nil, code: String) {
     observers.append(NotificationCenter.default.addObserver(forName: name, object: object, queue: nil) { [weak self] notification in
@@ -99,6 +115,9 @@ final class PcmOutput: NativeOutput {
       }
       self.engine = engine; self.node = node; self.format = format
       engine.attach(node); engine.connect(node, to: engine.mainMixerNode, format: format)
+      #if os(macOS)
+      try self.observeDefaultOutput()
+      #endif
       try engine.start()
       self.observe(.AVAudioEngineConfigurationChange, object: engine, code: "routeChanged")
       #if os(iOS)
@@ -220,6 +239,9 @@ final class PcmOutput: NativeOutput {
     guard !closed else { return }
     closed = true; timer?.cancel(); timer = nil
     observers.forEach { NotificationCenter.default.removeObserver($0) }; observers.removeAll()
+    #if os(macOS)
+    routeObserver?.stop(); routeObserver = nil
+    #endif
     if let (_, result) = pending { reply(result, FlutterError(code: "cancelled", message: "Stream stopped", details: nil)) }
     pending = nil; node?.stop(); engine?.stop(); node = nil; engine = nil
     ring.removeAll(); size = 0; scheduled = 0

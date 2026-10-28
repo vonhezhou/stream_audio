@@ -1,0 +1,645 @@
+{
+  "date": "2026-10-28",
+  "coverage": "macOS physical default output switching, four states in both directions",
+  "platform": "macos",
+  "os": "27.0.1 (26A434)",
+  "flutter": "3.47.8",
+  "input": "PCM s16le mono 24000 Hz",
+  "outputs": [
+    "Mac mini扬声器",
+    "Mi Monitor"
+  ],
+  "outputSampleRateHz": 48000,
+  "passed": 8,
+  "total": 8,
+  "notCovered": [
+    "wired headphone attach/detach",
+    "Bluetooth connect/disconnect",
+    "iOS/Android routing",
+    "output sample-rate/channel changes",
+    "call routing",
+    "acoustic quality"
+  ],
+  "cases": [
+    {
+      "source": "build/validation/m10/macos-playing-fixed.json",
+      "log": "build/validation/m10/macos-playing-fixed.log",
+      "report": {
+        "platform": "macos",
+        "mode": "physical-output-switch",
+        "phase": "playing",
+        "transition": "Mac mini speaker <-> Xiaomi display speaker",
+        "passed": true,
+        "device": {
+          "os": "Version 27.0.1 (Build 26A434)",
+          "output": {
+            "name": "Mi Monitor",
+            "nameStatus": 0,
+            "rateStatus": 0,
+            "deviceId": 77,
+            "sampleRate": 48000.0,
+            "status": 0
+          }
+        },
+        "readyState": "playing",
+        "readyUptimeMs": 215683992,
+        "preFailureState": "playing",
+        "writeError": "routeChanged",
+        "outcome": "failed",
+        "error": "routeChanged",
+        "nativeEvents": [
+          {
+            "current": {
+              "nameStatus": 0,
+              "name": "Mac mini扬声器",
+              "status": 0,
+              "deviceId": 71,
+              "sampleRate": 48000.0,
+              "rateStatus": 0
+            },
+            "uptimeMs": 215729973,
+            "injected": false,
+            "previous": {
+              "name": "Mi Monitor",
+              "nameStatus": 0,
+              "rateStatus": 0,
+              "deviceId": 77,
+              "sampleRate": 48000.0,
+              "status": 0
+            }
+          }
+        ],
+        "recoveryPositionUs": 300000,
+        "states": [
+          "buffering",
+          "playing",
+          "failed"
+        ],
+        "terminalCount": 1
+      }
+    },
+    {
+      "source": "build/validation/m10/macos-paused.json",
+      "log": "build/validation/m10/macos-paused.log",
+      "report": {
+        "platform": "macos",
+        "mode": "physical-output-switch",
+        "phase": "paused",
+        "transition": "Mac mini speaker <-> Xiaomi display speaker",
+        "passed": true,
+        "device": {
+          "output": {
+            "nameStatus": 0,
+            "rateStatus": 0,
+            "name": "Mac mini扬声器",
+            "deviceId": 71,
+            "sampleRate": 48000.0,
+            "status": 0
+          },
+          "os": "Version 27.0.1 (Build 26A434)"
+        },
+        "readyState": "paused",
+        "readyUptimeMs": 215844544,
+        "preFailureState": "paused",
+        "writeError": "routeChanged",
+        "outcome": "failed",
+        "error": "routeChanged",
+        "nativeEvents": [
+          {
+            "uptimeMs": 215850553,
+            "injected": false,
+            "previous": {
+              "nameStatus": 0,
+              "rateStatus": 0,
+              "name": "Mac mini扬声器",
+              "deviceId": 71,
+              "sampleRate": 48000.0,
+              "status": 0
+            },
+            "current": {
+              "nameStatus": 0,
+              "sampleRate": 48000.0,
+              "name": "Mi Monitor",
+              "status": 0,
+              "deviceId": 77,
+              "rateStatus": 0
+            }
+          }
+        ],
+        "recoveryPositionUs": 300000,
+        "states": [
+          "paused",
+          "failed"
+        ],
+        "terminalCount": 1
+      }
+    },
+    {
+      "source": "build/validation/m10/macos-buffering.json",
+      "log": "build/validation/m10/macos-buffering.log",
+      "report": {
+        "platform": "macos",
+        "mode": "physical-output-switch",
+        "phase": "buffering",
+        "transition": "Mac mini speaker <-> Xiaomi display speaker",
+        "passed": true,
+        "device": {
+          "os": "Version 27.0.1 (Build 26A434)",
+          "output": {
+            "deviceId": 77,
+            "name": "Mi Monitor",
+            "rateStatus": 0,
+            "status": 0,
+            "sampleRate": 48000.0,
+            "nameStatus": 0
+          }
+        },
+        "readyState": "buffering",
+        "readyUptimeMs": 215901304,
+        "preFailureState": "buffering",
+        "outcome": "failed",
+        "error": "routeChanged",
+        "nativeEvents": [
+          {
+            "current": {
+              "sampleRate": 48000.0,
+              "deviceId": 71,
+              "name": "Mac mini扬声器",
+              "rateStatus": 0,
+              "nameStatus": 0,
+              "status": 0
+            },
+            "uptimeMs": 215909487,
+            "injected": false,
+            "previous": {
+              "deviceId": 77,
+              "name": "Mi Monitor",
+              "rateStatus": 0,
+              "status": 0,
+              "sampleRate": 48000.0,
+              "nameStatus": 0
+            }
+          }
+        ],
+        "recoveryPositionUs": 300000,
+        "states": [
+          "buffering",
+          "playing",
+          "buffering",
+          "failed"
+        ],
+        "terminalCount": 1
+      }
+    },
+    {
+      "source": "build/validation/m10/macos-draining.json",
+      "log": "build/validation/m10/macos-draining.log",
+      "report": {
+        "platform": "macos",
+        "mode": "physical-output-switch",
+        "phase": "draining",
+        "transition": "Mac mini speaker <-> Xiaomi display speaker",
+        "passed": true,
+        "device": {
+          "output": {
+            "nameStatus": 0,
+            "sampleRate": 48000.0,
+            "deviceId": 71,
+            "name": "Mac mini扬声器",
+            "status": 0,
+            "rateStatus": 0
+          },
+          "os": "Version 27.0.1 (Build 26A434)"
+        },
+        "readyState": "draining",
+        "readyUptimeMs": 215953064,
+        "preFailureState": "draining",
+        "outcome": "failed",
+        "error": "routeChanged",
+        "nativeEvents": [
+          {
+            "uptimeMs": 215958024,
+            "previous": {
+              "nameStatus": 0,
+              "sampleRate": 48000.0,
+              "deviceId": 71,
+              "name": "Mac mini扬声器",
+              "status": 0,
+              "rateStatus": 0
+            },
+            "current": {
+              "deviceId": 77,
+              "name": "Mi Monitor",
+              "sampleRate": 48000.0,
+              "status": 0,
+              "rateStatus": 0,
+              "nameStatus": 0
+            },
+            "injected": false
+          }
+        ],
+        "recoveryPositionUs": 300000,
+        "states": [
+          "paused",
+          "buffering",
+          "draining",
+          "failed"
+        ],
+        "terminalCount": 1
+      }
+    },
+    {
+      "source": "build/validation/m10/macos-paused-reverse.json",
+      "log": "build/validation/m10/macos-paused-reverse.log",
+      "report": {
+        "platform": "macos",
+        "mode": "physical-output-switch",
+        "phase": "paused",
+        "transition": "Mac mini speaker <-> Xiaomi display speaker",
+        "passed": true,
+        "device": {
+          "os": "Version 27.0.1 (Build 26A434)",
+          "output": {
+            "sampleRate": 48000.0,
+            "name": "Mi Monitor",
+            "rateStatus": 0,
+            "deviceId": 77,
+            "nameStatus": 0,
+            "status": 0
+          }
+        },
+        "readyState": "paused",
+        "readyUptimeMs": 215990635,
+        "preFailureState": "paused",
+        "writeError": "routeChanged",
+        "outcome": "failed",
+        "error": "routeChanged",
+        "nativeEvents": [
+          {
+            "current": {
+              "sampleRate": 48000.0,
+              "rateStatus": 0,
+              "nameStatus": 0,
+              "status": 0,
+              "deviceId": 71,
+              "name": "Mac mini扬声器"
+            },
+            "uptimeMs": 215996882,
+            "previous": {
+              "sampleRate": 48000.0,
+              "name": "Mi Monitor",
+              "rateStatus": 0,
+              "deviceId": 77,
+              "nameStatus": 0,
+              "status": 0
+            },
+            "injected": false
+          }
+        ],
+        "recoveryPositionUs": 300000,
+        "states": [
+          "paused",
+          "failed"
+        ],
+        "terminalCount": 1
+      }
+    },
+    {
+      "source": "build/validation/m10/macos-buffering-reverse.json",
+      "log": "build/validation/m10/macos-buffering-reverse.log",
+      "report": {
+        "platform": "macos",
+        "mode": "physical-output-switch",
+        "phase": "buffering",
+        "transition": "Mac mini speaker <-> Xiaomi display speaker",
+        "passed": true,
+        "device": {
+          "os": "Version 27.0.1 (Build 26A434)",
+          "output": {
+            "status": 0,
+            "nameStatus": 0,
+            "rateStatus": 0,
+            "name": "Mac mini扬声器",
+            "sampleRate": 48000.0,
+            "deviceId": 71
+          }
+        },
+        "readyState": "buffering",
+        "readyUptimeMs": 216050667,
+        "preFailureState": "buffering",
+        "outcome": "failed",
+        "error": "routeChanged",
+        "nativeEvents": [
+          {
+            "previous": {
+              "status": 0,
+              "nameStatus": 0,
+              "rateStatus": 0,
+              "name": "Mac mini扬声器",
+              "sampleRate": 48000.0,
+              "deviceId": 71
+            },
+            "current": {
+              "rateStatus": 0,
+              "sampleRate": 48000.0,
+              "deviceId": 77,
+              "name": "Mi Monitor",
+              "nameStatus": 0,
+              "status": 0
+            },
+            "injected": false,
+            "uptimeMs": 216058644
+          }
+        ],
+        "recoveryPositionUs": 300000,
+        "states": [
+          "buffering",
+          "playing",
+          "buffering",
+          "failed"
+        ],
+        "terminalCount": 1
+      }
+    },
+    {
+      "source": "build/validation/m10/macos-draining-reverse.json",
+      "log": "build/validation/m10/macos-draining-reverse.log",
+      "report": {
+        "platform": "macos",
+        "mode": "physical-output-switch",
+        "phase": "draining",
+        "transition": "Mac mini speaker <-> Xiaomi display speaker",
+        "passed": true,
+        "device": {
+          "os": "Version 27.0.1 (Build 26A434)",
+          "output": {
+            "deviceId": 77,
+            "name": "Mi Monitor",
+            "sampleRate": 48000.0,
+            "rateStatus": 0,
+            "status": 0,
+            "nameStatus": 0
+          }
+        },
+        "readyState": "draining",
+        "readyUptimeMs": 216102557,
+        "preFailureState": "draining",
+        "outcome": "failed",
+        "error": "routeChanged",
+        "nativeEvents": [
+          {
+            "previous": {
+              "deviceId": 77,
+              "name": "Mi Monitor",
+              "sampleRate": 48000.0,
+              "rateStatus": 0,
+              "status": 0,
+              "nameStatus": 0
+            },
+            "current": {
+              "nameStatus": 0,
+              "rateStatus": 0,
+              "name": "Mac mini扬声器",
+              "sampleRate": 48000.0,
+              "deviceId": 71,
+              "status": 0
+            },
+            "uptimeMs": 216110286,
+            "injected": false
+          }
+        ],
+        "recoveryPositionUs": 300000,
+        "states": [
+          "paused",
+          "buffering",
+          "draining",
+          "failed"
+        ],
+        "terminalCount": 1
+      }
+    },
+    {
+      "source": "build/validation/m10/macos-playing-reverse.json",
+      "log": "build/validation/m10/macos-playing-reverse.log",
+      "report": {
+        "platform": "macos",
+        "mode": "physical-output-switch",
+        "phase": "playing",
+        "transition": "Mac mini speaker <-> Xiaomi display speaker",
+        "passed": true,
+        "device": {
+          "os": "Version 27.0.1 (Build 26A434)",
+          "output": {
+            "sampleRate": 48000.0,
+            "status": 0,
+            "rateStatus": 0,
+            "deviceId": 71,
+            "nameStatus": 0,
+            "name": "Mac mini扬声器"
+          }
+        },
+        "readyState": "playing",
+        "readyUptimeMs": 216150609,
+        "preFailureState": "playing",
+        "writeError": "routeChanged",
+        "outcome": "failed",
+        "error": "routeChanged",
+        "nativeEvents": [
+          {
+            "previous": {
+              "sampleRate": 48000.0,
+              "status": 0,
+              "rateStatus": 0,
+              "deviceId": 71,
+              "nameStatus": 0,
+              "name": "Mac mini扬声器"
+            },
+            "current": {
+              "sampleRate": 48000.0,
+              "rateStatus": 0,
+              "nameStatus": 0,
+              "status": 0,
+              "name": "Mi Monitor",
+              "deviceId": 77
+            },
+            "uptimeMs": 216157119,
+            "injected": false
+          }
+        ],
+        "recoveryPositionUs": 300000,
+        "states": [
+          "buffering",
+          "playing",
+          "failed"
+        ],
+        "terminalCount": 1
+      }
+    }
+  ],
+  "failedAttempts": [
+    {
+      "source": "build/validation/m10/macos-playing-mini-to-display.json",
+      "log": "build/validation/m10/macos-playing-mini-to-display-cached-sdk.log",
+      "reason": "CoreAudio default output changed but engine configuration notification did not terminate the stream; timed out before fix",
+      "report": {
+        "platform": "macos",
+        "mode": "physical-output-switch",
+        "phase": "playing",
+        "transition": "Mac mini speaker to Xiaomi display speaker",
+        "passed": false,
+        "device": {
+          "os": "Version 27.0.1 (Build 26A434)",
+          "output": {
+            "rateStatus": 0,
+            "sampleRate": 48000.0,
+            "deviceId": 71,
+            "status": 0
+          }
+        },
+        "readyState": "playing",
+        "readyUptimeMs": 215473240,
+        "writeError": "cancelled",
+        "nativeEvents": [
+          {
+            "injected": false,
+            "current": {
+              "deviceId": 77,
+              "status": 0,
+              "sampleRate": 48000.0,
+              "rateStatus": 0
+            },
+            "uptimeMs": 215495699,
+            "previous": {
+              "rateStatus": 0,
+              "sampleRate": 48000.0,
+              "deviceId": 71,
+              "status": 0
+            }
+          },
+          {
+            "current": {
+              "status": 0,
+              "sampleRate": 48000.0,
+              "deviceId": 132,
+              "rateStatus": 0
+            },
+            "injected": false,
+            "previous": {
+              "deviceId": 77,
+              "status": 0,
+              "sampleRate": 48000.0,
+              "rateStatus": 0
+            },
+            "uptimeMs": 215515244
+          },
+          {
+            "injected": false,
+            "uptimeMs": 215525474,
+            "previous": {
+              "status": 0,
+              "sampleRate": 48000.0,
+              "deviceId": 132,
+              "rateStatus": 0
+            },
+            "current": {
+              "sampleRate": 48000.0,
+              "deviceId": 77,
+              "rateStatus": 0,
+              "status": 0
+            }
+          },
+          {
+            "uptimeMs": 215525496,
+            "current": {
+              "rateStatus": 0,
+              "sampleRate": 48000.0,
+              "status": 0,
+              "deviceId": 71
+            },
+            "injected": false,
+            "previous": {
+              "sampleRate": 48000.0,
+              "deviceId": 77,
+              "rateStatus": 0,
+              "status": 0
+            }
+          },
+          {
+            "current": {
+              "rateStatus": 0,
+              "deviceId": 77,
+              "sampleRate": 48000.0,
+              "status": 0
+            },
+            "injected": false,
+            "uptimeMs": 215528643,
+            "previous": {
+              "rateStatus": 0,
+              "sampleRate": 48000.0,
+              "status": 0,
+              "deviceId": 71
+            }
+          },
+          {
+            "uptimeMs": 215537107,
+            "current": {
+              "deviceId": 71,
+              "rateStatus": 0,
+              "sampleRate": 48000.0,
+              "status": 0
+            },
+            "previous": {
+              "rateStatus": 0,
+              "deviceId": 77,
+              "sampleRate": 48000.0,
+              "status": 0
+            },
+            "injected": false
+          },
+          {
+            "current": {
+              "sampleRate": 48000.0,
+              "deviceId": 77,
+              "status": 0,
+              "rateStatus": 0
+            },
+            "previous": {
+              "deviceId": 71,
+              "rateStatus": 0,
+              "sampleRate": 48000.0,
+              "status": 0
+            },
+            "injected": false,
+            "uptimeMs": 215555146
+          }
+        ],
+        "states": [
+          "buffering",
+          "playing",
+          "stopped"
+        ],
+        "terminalCount": 1,
+        "failure": "TimeoutException after 0:01:30.000000: Future not completed"
+      }
+    }
+  ],
+  "checks": {
+    "nativeLifecycle": {
+      "passed": true,
+      "iterations": 10,
+      "buildLog": "build/validation/m10/native-build.log",
+      "resultLog": "build/validation/m10/darwin-lifecycle.log"
+    },
+    "workspaceAnalyze": {
+      "passed": true,
+      "log": "build/validation/m10/analyze.log"
+    },
+    "macosRelease": {
+      "passed": true,
+      "log": "build/validation/m10/macos-release.log"
+    },
+    "diffWhitespace": {
+      "passed": true
+    }
+  }
+}

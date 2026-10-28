@@ -1,0 +1,74 @@
+# M10 输出路由验证
+
+## 日常回归与接入验证
+
+路由测试分为两部分：事件到达后的处理持续自动回归；系统回调接入在首次实现、监听代码或
+生命周期管理修改、相关平台依赖升级时专项验证。真实耳机插拔、蓝牙断连不作为每个 PR 的固定门槛。
+不安装虚拟音频驱动，也不要求 GitHub 托管 runner 有多个输出。
+
+仓库根目录执行：
+
+```sh
+# 任意 Flutter 测试环境：Dart 四状态的路由失败、等待写入解除、终态去重与代际隔离。
+flutter test packages/stream_audio/test/route_contract_test.dart
+
+# macOS + Xcode 命令行工具：CoreAudio 监听契约，无需 Flutter 或可用音频设备。
+python3 tool/m10/check_default_output.py
+```
+
+原生检查直接编译生产 `DefaultOutputObserver`，仅替换 CoreAudio API 边界。
+要求注册系统对象的 `kAudioHardwarePropertyDefaultOutputDevice`，在没有引擎配置通知、
+没有采样率变化信号时，仅改变设备 ID 就必须触发一次失效；同 ID 通知不失效。
+另检查初始化／注册／读取失败、撤销监听、晚到回调和对象释放。
+这能防止将默认输出监听退化为只依赖引擎通知；不验证操作系统实际发出回调。
+Dart 四状态测试验证跨平台公共层，不能据此宣称三平台原生缓冲清理均已验证。
+路由契约独立于通用 `player_test.dart`；两者只共享 `test/support/player_test_support.dart` 的平台替身与辅助函数。
+现有 iOS `notifications_test.dart` 保留原生通知注入检查；各平台原生四状态注入覆盖仍需补齐。
+仓库当前没有 GitHub Actions 工作流，上述为可接入 PR 检查的命令，未声称已配置 CI。
+
+## 真实回调接入专项
+
+当前入口覆盖 macOS 的 playing / paused / buffering / draining，
+用于真实默认输出设备切换，例如 Mac mini 内置扬声器 ↔ 显示器音频输出。
+显示器切换不能替代有线耳机或蓝牙连接／断开，移动平台仍待单独验收。
+
+在 `example` 目录运行，每轮指定状态和真实切换方向：
+
+```sh
+M10_RESULT_FILE=macos-playing-mini-to-display flutter drive -d macos \
+  --driver=test_driver/route_driver.dart \
+  --target=integration_test/macos_route_test.dart \
+  --dart-define=M10_PHASE=playing \
+  --dart-define='M10_TRANSITION=Mac mini speaker to Xiaomi display speaker'
+```
+
+`M10_PHASE` 支持 playing、paused、buffering、draining，每次运行一项。
+在启动前选择切换起点，看到 `M10_READY` 或应用提示后再切换默认输出。
+排空场景有界预供60秒PCM，必须在旧流自然完成前切换；其他状态最多等待90秒。
+每轮可交换方向，但完整兼容性矩阵应分别记录两个方向、四种状态。
+`M10_TRANSITION` 只记录操作者描述，不作为实际切换的证据。
+
+DEBUG 宿主独立监听 CoreAudio 默认输出设备，保留前后 deviceId、采样率、读取状态和单调时钟；
+只接受 READY 之后非注入且设备ID确实改变的事件。观察者覆盖旧流终止与新流恢复，收尾撤销。
+测试要求失败前状态符合本轮目标、旧流单次 failed/routeChanged、缓冲归零、暂停等待写入解除，
+随后同一 player 新建输出并精确播放300ms，旧流位置不再前进、终态不重复。
+不自动重放旧缓冲，生产会话策略保持 external。
+
+原始日志保留 `M10_READY`、`M10_RESULT`；driver 在通过和失败时均写入
+`build/validation/m10/<M10_RESULT_FILE>.json`。每次使用独立文件名，保留失败轮次。
+启动或构建阶段失败时可能没有JSON，需保留命令日志。
+硬件验证后将结果归档至 `tool/m10/results/<date>/` 并更新 VALIDATION。
+没有真实设备事件、仅构建通过或注入通知均不计作物理路由验收。
+
+原有 `integration_test/route_test.dart` 单状态耳机断开入口保留，作为可选硬件专项。
+未验证的设备兼容性单独记录，不阻止不依赖该硬件的处理逻辑回归。
+
+
+## 2026-10-28 结果
+
+macOS27.0.1、Mac mini扬声器 ↔ Mi Monitor，两端均48kHz，四状态双向8/8通过。
+首轮暴露仅监听引擎配置通知无法检测此次默认设备变化，已补生产CoreAudio监听。
+[原始报告](results/2026-10-28/macos-output-switch.json)包含修复前超时失败及修复后全部通过轮次。
+通过范围不包括耳机、蓝牙、移动平台、采样率／声道变化和声学质量。
+若当前SDK镜像缺少引擎产物，仅为本轮设置 `FLUTTER_STORAGE_BASE_URL=https://storage.googleapis.com`；
+本轮最终复用已缓存完整的同版本Flutter3.47.8，未修改全局SDK配置。

@@ -1059,3 +1059,84 @@ Xcode 27.1。辅助 App 与 Runner 使用本轮开发签名，生产播放器无
 
 真实来电、接听/拒接、通话路由及完整格式矩阵仍未验收，不由音频竞争或Siri结果替代。
 M9未完成，M10未开始。
+
+
+## 2026-10-28 — M9 按已验证范围收尾，M10 启动
+
+用户确认：M9 以 Android 焦点8/8、iOS 真机系统竞争4/4、Siri恢复4/4为收尾范围。
+真实来电接听／拒接及进程挂起保留为未验证兼容性场景，不作为 M9 完成门槛；通话路由随 M10 跟踪。
+这是验收范围调整，没有新增真实来电通过记录；本节覆盖此前“M9未完成”的当前状态。
+
+M10 首先准备 macOS 四状态真实默认输出切换与恢复工具，用户可配合 Mac mini 内置扬声器和小米显示器扬声器切换。
+CoreAudio 原始事件与测试终态分别记录，设备ID必须实际改变，通知注入不能代替硬件结果。
+首次 Flutter 构建因已配置镜像缺少当前 macOS 引擎产物返回404，日志
+`build/validation/m10/macos-playing-mini-to-display.log`；随后仅进程内覆盖官方源，未改全局设置。
+硬件结果待下方追加；有线耳机、蓝牙、移动平台路由仍未验收。
+
+
+M10 首轮 playing：真实默认设备多次变化，但旧流未收到 routeChanged，90秒超时失败。
+原始报告 `build/validation/m10/macos-playing-mini-to-display.json` 与命令日志保留，不计通过。
+根因：仅依赖 AVAudioEngineConfigurationChange 无法覆盖本机同48kHz默认输出设备切换。
+已在 macOS PcmOutput 增加 CoreAudio 默认输出监听，回调在现有串行队列处理，shutdown撤销；
+iOS仍使用既有会话／引擎通知，external职责不变。
+默认 stable SDK 缺少缓存，官方源下载等待后改用已有完整缓存的同版本 `/Users/von/fvm/versions/3.47.8`，未切换全局SDK。
+修复后 playing 通过：Mi Monitor(77) → Mac mini扬声器(71)，均48kHz，非注入；
+旧流单次failed/routeChanged、等待写入解除、同一player新流精确完成300000µs。
+报告 `build/validation/m10/macos-playing-fixed.json`；workspace静态分析通过。
+
+
+### M10 macOS 双向完整矩阵
+
+| 状态 | Mac mini → Mi Monitor | Mi Monitor → Mac mini |
+| --- | --- | --- |
+| playing | 通过 | 通过 |
+| paused | 通过，满队列写入解除 | 通过，满队列写入解除 |
+| buffering | 通过，确认起播后欠载 | 通过，确认起播后欠载 |
+| draining | 通过，EOF后切换 | 通过，EOF后切换 |
+
+8项均在目标状态下观察到非注入CoreAudio默认输出变化，旧流单次failed/routeChanged、缓冲归零，
+同一player新流精确完成300000µs，旧流位置及终态不再改变。
+归档 [macos-output-switch.json](../tool/m10/results/2026-10-28/macos-output-switch.json)
+包含八项完整原始报告与首轮失败，日志在 `build/validation/m10/`。
+macOS27.0.1(26A434)，Flutter3.47.8；默认输出 deviceId71/77，均48000Hz。
+输入为24kHz mono PCM，不能据此宣称输出采样率变化、声道变化、压缩格式全矩阵或声学质量验收。
+
+`tool/m5/DarwinLifecycleCheck.swift` 直接编译修复后的实际PcmOutput，10/10轮通过：
+其他engine通知不影响本流、当前engine仅一次失败、满队列写入取消、close后无事件、弱引用确认对象释放。
+构建及结果分别为 `build/validation/m10/native-build.log`、`darwin-lifecycle.log`。
+新增Dart测试与driver已通过workspace静态分析；`git diff --check`通过。
+M10整体仍进行中；有线耳机、蓝牙、iOS／Android及通话路由尚未验收。
+
+macOS Release构建通过，日志 `build/validation/m10/macos-release.log`；新生产CoreAudio监听在Release配置下正常链接。
+构建保留既有Swift捕获警告和旧路径stale-file警告，未发生编译／链接错误。
+除macOS外没有重跑Android／iOS构建，本次生产改动位于 `#if os(macOS)` 分支。
+
+## 2026-10-28 — M10 自动回归与回调接入验证分离
+
+按用户确认的边界：事件后的处理持续自动回归；系统实际回调在首次接入、监听代码／生命周期
+修改或相关平台依赖升级时专项验证，不要求每个 PR 执行硬件矩阵。
+
+- `python3 tool/m10/check_default_output.py` 通过。直接编译生产 `DefaultOutputObserver`，
+  仅在 CoreAudio API 边界使用替身：检查默认输出属性订阅、无引擎通知时识别设备 ID 变化、
+  同 ID 不失效、重复及晚到回调去重、撤销和对象释放、初次读取／注册／回调读取失败。
+  此检查不加载音频引擎，不需要物理输出或虚拟驱动，不能代替系统实际送达回调的接入证据。
+- `flutter test --no-pub packages/stream_audio/test/player_test.dart` 28/28通过，新增四状态
+  routeChanged 用例，覆盖公共层终态去重、缓冲归零、暂停等待写入解除、新流完成与旧代际事件隔离。
+  使用平台替身，不代表三平台原生缓冲清理和真实出声均已验证。
+- `dart analyze packages/stream_audio/test/player_test.dart` 无问题；macOS Debug构建通过。
+- 重新编译现有 `tool/m5/DarwinLifecycleCheck.swift`，包含新观察器源码；在允许访问本机音频服务
+  的环境下10/10通过，验证实际PcmOutput的引擎通知隔离、单次失败、等待写入取消和输出释放。
+  首次沙箱内运行因 `AVAudioPlayerNode` 无法创建系统组件而异常退出，不计通过；
+  此项依赖可用系统音频环境，不纳入上述无设备的观察器单元检查。
+- `git diff --check` 通过；构建保留既有Swift捕获和本机新SDK弃用警告，未重跑iOS／Android构建。
+
+没有新增物理切换结果；先前macOS 8/8继续作为接入验证证据。
+仓库未新增GitHub Actions工作流，各平台原生四状态注入覆盖仍需补齐。
+
+### M10 测试文件拆分
+
+路由公共契约移至 `packages/stream_audio/test/route_contract_test.dart`（4项），
+`player_test.dart` 保留通用播放器测试（24项）。平台替身和辅助函数移至
+`test/support/player_test_support.dart` 共享；生产代码及测试断言未改变。
+两文件联合运行28/28通过；CoreAudio观察器检查和真实设备专项继续使用各自独立入口。
+当前运行命令见 `tool/m10/README.md`，上文 `player_test.dart` 28项为拆分前记录。
