@@ -1140,3 +1140,37 @@ macOS Release构建通过，日志 `build/validation/m10/macos-release.log`；�
 `test/support/player_test_support.dart` 共享；生产代码及测试断言未改变。
 两文件联合运行28/28通过；CoreAudio观察器检查和真实设备专项继续使用各自独立入口。
 当前运行命令见 `tool/m10/README.md`，上文 `player_test.dart` 28项为拆分前记录。
+
+
+## 2026-10-28 — M9 处理契约／系统接入分层重构
+
+新增ios/android的contract与system独立测试入口，共用support中的实际播放器场景；旧入口保留兼容。
+run.py只编排系统接入层，默认phase=playing；Android保留临时／永久两个系统分支，iOS一个代表场景。
+`--phase all`为可选扩展诊断，M9不要求穷举中断来源或为每个来源重跑四状态矩阵。
+READY和RESULT必须明确layer=system-integration，注入层或未标记的证据被拒绝，且不会启动真实辅助App。
+
+| 检查 | 结果 | 证据 |
+| --- | --- | --- |
+| iOS26.5模拟器：四状态×ended options=0/1 | 8/8通过 | `build/validation/m9/refactor/ios-contract.log` |
+| Android16 API36模拟器：四状态×临时／永久失焦 | 8/8通过 | `build/validation/m9/refactor/android-contract-fixed.log` |
+| Python判定、层级隔离、默认范围与进程清理 | 21/21通过 | `build/validation/m9/refactor/python-tests.log` |
+| 本轮集成测试目录静态分析、差异检查 | 通过 | `build/validation/m9/refactor/analyze-integration-final.log`；git diff --check |
+| 最终全仓静态分析 | 通过 | `build/validation/m9/refactor/analyze-workspace-final.log` |
+
+原始报告归档 [test-layers.json](../tool/m9/results/2026-10-28/test-layers.json)。
+iOS通过原生NotificationCenter注入，经过实际插件监听和native→Dart通知；覆盖重复began及单次终态，恢复流精确完成300ms。
+Android DEBUG宿主与实际系统回调共用原生事件记录，注入capture不申请真实系统焦点，模拟重新申请结果明确标注source=injected；
+宿主的pause/stop/resume策略和实际AudioTrack输出没有被Mock替代。两端均显式标记handling-contract，不计作系统通知接入结果。
+
+首次Android新注入轮暴露旧场景边界问题：无辅助App却等待foreground，以及固定150ms后的位置仍有延迟上报变化。
+修正为仅系统接入层等待辅助App退场；暂停后要求连续至少三个位置一致的暂停快照且稳定200ms，再观察失焦窗口。
+稳定等待有原10秒上限，位置持续前进会失败；仍检查观察期间无GAIN、播放位置和接受写入数不变，不放宽事件超时。
+首次失败报告及中止日志保留于归档和 `android-contract-mirror.log`。
+
+最初SDK下载等待后，iOS复用已缓存同版本stable SDK，Android仅为本轮使用可用镜像storage.flutter-io.cn，未修改全局配置。
+临时启动的Android模拟器已关闭，原本已启动的iOS模拟器保持不变。
+本轮没有重跑真实Siri／辅助App矩阵，也没有把历史报告改写为新入口通过；既有Android8/8、iOS系统竞争4/4、Siri4/4作为已验证接入证据继续保留。
+本轮仅修改测试、DEBUG宿主及文档，未增加生产插件的焦点或会话策略。
+
+初次全仓分析曾报告本轮范围外player_test_support.dart的unnecessary_import，日志保留；
+工作区后续更新后的最终全仓分析无问题，本任务未修改该文件。

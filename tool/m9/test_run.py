@@ -10,15 +10,15 @@ import time
 import unittest
 from unittest.mock import patch
 
-from run import parse_marker, run_case, validate_evidence
+from run import parse_args, parse_marker, run_case, validate_evidence
 
 
 class EvidenceTest(unittest.TestCase):
     def setUp(self):
         self.evidence = {
-            "READY": [{"platform": "ios", "phase": "playing", "mode": "system-competition"}],
+            "READY": [{"layer": "system-integration", "platform": "ios", "phase": "playing", "mode": "system-competition"}],
             "RESULT": [{
-                "platform": "ios", "phase": "playing", "passed": True,
+                "layer": "system-integration", "platform": "ios", "phase": "playing", "passed": True,
                 "mode": "system-competition", "error": "audioInterrupted",
                 "outcome": "failed", "terminalCount": 1, "recoveryPositionUs": 300000,
                 "states": ["buffering", "playing", "failed"],
@@ -37,6 +37,19 @@ class EvidenceTest(unittest.TestCase):
         return validate_evidence("ios", "playing", None,
                                  self.evidence if evidence is None else evidence,
                                  exit_code, failure)
+
+    def test_system_integration_defaults_to_one_representative_state(self):
+        args = ["--platform", "ios", "--device", "unused", "--helper-app", "/unused.app"]
+        self.assertEqual(parse_args(args).phase, "playing")
+        self.assertEqual(parse_args(args + ["--phase", "all"]).phase, "all")
+
+    def test_handling_contract_or_unlabelled_evidence_cannot_count_as_system_integration(self):
+        for marker in ("READY", "RESULT"):
+            for layer in (None, "handling-contract"):
+                with self.subTest(marker=marker, layer=layer):
+                    evidence = copy.deepcopy(self.evidence)
+                    evidence[marker][0]["layer"] = layer
+                    self.assertTrue(self.errors(evidence))
 
     def test_real_ios_evidence_passes(self):
         self.assertEqual(self.errors(), [])
@@ -126,12 +139,12 @@ class EvidenceTest(unittest.TestCase):
     def test_android_requires_real_loss_then_gain(self):
         loss = {"focusChange": -2, "source": "system", "elapsedRealtimeMs": 100}
         gain = {"focusChange": 1, "source": "system", "elapsedRealtimeMs": 200}
-        report = {"platform": "android", "phase": "playing", "focus": "transient",
+        report = {"layer": "system-integration", "platform": "android", "phase": "playing", "focus": "transient",
                   "mode": "system-focus", "passed": True, "loss": loss, "gain": gain,
                   "focusLossWindowVerified": True,
                   "nativeEvents": [loss, gain], "device": {"focusRequestResult": 1},
                   "oldOutcome": "stopped", "terminalCount": 1, "recoveryPositionUs": 300000}
-        evidence = {"READY": [{"platform": "android", "phase": "playing", "focus": "transient"}],
+        evidence = {"READY": [{"layer": "system-integration", "platform": "android", "phase": "playing", "focus": "transient"}],
                     "RESULT": [report]}
         self.assertEqual(validate_evidence("android", "playing", "transient", evidence, 0), [])
         gain["elapsedRealtimeMs"] = 99
@@ -143,11 +156,11 @@ class EvidenceTest(unittest.TestCase):
     def test_android_pause_after_focus_recovery_cannot_pass(self):
         loss = {"focusChange": -2, "source": "system", "elapsedRealtimeMs": 100}
         gain = {"focusChange": 1, "source": "system", "elapsedRealtimeMs": 200}
-        report = {"platform": "android", "phase": "playing", "focus": "transient",
+        report = {"layer": "system-integration", "platform": "android", "phase": "playing", "focus": "transient",
                   "mode": "system-focus", "passed": True, "loss": loss, "gain": gain,
                   "nativeEvents": [loss, gain], "device": {"focusRequestResult": 1},
                   "oldOutcome": "stopped", "terminalCount": 1, "recoveryPositionUs": 300000}
-        evidence = {"READY": [{"platform": "android", "phase": "playing", "focus": "transient"}],
+        evidence = {"READY": [{"layer": "system-integration", "platform": "android", "phase": "playing", "focus": "transient"}],
                     "RESULT": [report]}
         for verified in (None, False):
             with self.subTest(verified=verified):
@@ -158,15 +171,30 @@ class EvidenceTest(unittest.TestCase):
 
     def test_android_permanent_loss_requires_explicit_recovery(self):
         loss = {"focusChange": -1, "source": "system", "elapsedRealtimeMs": 100}
-        report = {"platform": "android", "phase": "paused", "focus": "permanent",
+        report = {"layer": "system-integration", "platform": "android", "phase": "paused", "focus": "permanent",
                   "mode": "system-focus", "passed": True, "loss": loss,
                   "nativeEvents": [loss], "device": {"focusRequestResult": 1},
                   "oldOutcome": "stopped", "terminalCount": 1, "recoveryPositionUs": 300000}
-        evidence = {"READY": [{"platform": "android", "phase": "paused", "focus": "permanent"}],
+        evidence = {"READY": [{"layer": "system-integration", "platform": "android", "phase": "paused", "focus": "permanent"}],
                     "RESULT": [report]}
         self.assertTrue(validate_evidence("android", "paused", "permanent", evidence, 0))
         report["explicitRecovery"] = {"focusRequestResult": 1}
         self.assertEqual(validate_evidence("android", "paused", "permanent", evidence, 0), [])
+
+    @unittest.skipUnless(os.name == "posix", "工具使用 POSIX 进程组")
+    def test_contract_ready_does_not_launch_system_helper(self):
+        with tempfile.TemporaryDirectory(prefix="m9-layer-") as directory:
+            output = Path(directory)
+            flutter = output / "fake-flutter"
+            ready = json.dumps({"platform": "ios", "phase": "playing",
+                                "mode": "system-competition", "layer": "handling-contract"})
+            flutter.write_text("#!/bin/sh\nprintf '%s\\n' 'M9_READY " + ready + "'\nexec /bin/sleep 60\n")
+            flutter.chmod(0o755)
+            args = Namespace(platform="ios", device="unused-device", flutter=str(flutter), timeout=2)
+            result = run_case(args, "playing", None, output)
+            self.assertFalse(result["passed"])
+            self.assertTrue(any("不是系统通知接入层" in error for error in result["errors"]))
+            self.assertFalse((output / "playing" / "helper.log").exists())
 
     @unittest.skipUnless(os.name == "posix", "工具使用 POSIX 进程组")
     def test_missing_build_product_rejects_stale_application(self):

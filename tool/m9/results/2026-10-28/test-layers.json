@@ -1,0 +1,1051 @@
+{
+  "date": "2026-10-28",
+  "scope": "M9 handling-contract / system-integration test separation",
+  "flutter": "3.47.8",
+  "handlingContract": {
+    "ios": {
+      "passed": 8,
+      "total": 8,
+      "device": "iPhone 17 / iOS 26.5 simulator",
+      "source": "build/validation/m9/refactor/ios-contract.log",
+      "cases": [
+        {
+          "layer": "handling-contract",
+          "endOptions": 0,
+          "phase": "playing",
+          "mode": "injected",
+          "platform": "ios",
+          "automaticRecovery": false,
+          "device": {
+            "os": "26.5",
+            "model": "iPhone"
+          },
+          "readyState": "playing",
+          "readyUptimeMs": 218315388,
+          "preInterruptionState": "playing",
+          "writeError": "audioInterrupted",
+          "outcome": "failed",
+          "error": "audioInterrupted",
+          "nativeEvents": [
+            {
+              "applicationState": 0,
+              "injected": true,
+              "uptimeMs": 218315390,
+              "type": 1
+            },
+            {
+              "applicationState": 0,
+              "uptimeMs": 218315394,
+              "type": 1,
+              "injected": true
+            },
+            {
+              "injected": true,
+              "options": 0,
+              "applicationState": 0,
+              "type": 0,
+              "uptimeMs": 218315394
+            }
+          ],
+          "recoveryPositionUs": 300000,
+          "passed": true,
+          "states": [
+            "buffering",
+            "playing",
+            "failed"
+          ],
+          "terminalCount": 1
+        },
+        {
+          "layer": "handling-contract",
+          "endOptions": 1,
+          "phase": "playing",
+          "mode": "injected",
+          "platform": "ios",
+          "automaticRecovery": false,
+          "device": {
+            "model": "iPhone",
+            "os": "26.5"
+          },
+          "readyState": "playing",
+          "readyUptimeMs": 218316119,
+          "preInterruptionState": "playing",
+          "writeError": "audioInterrupted",
+          "outcome": "failed",
+          "error": "audioInterrupted",
+          "nativeEvents": [
+            {
+              "uptimeMs": 218316119,
+              "injected": true,
+              "type": 1,
+              "applicationState": 0
+            },
+            {
+              "applicationState": 0,
+              "uptimeMs": 218316119,
+              "type": 1,
+              "injected": true
+            },
+            {
+              "applicationState": 0,
+              "injected": true,
+              "uptimeMs": 218316119,
+              "type": 0,
+              "options": 1
+            }
+          ],
+          "recoveryPositionUs": 300000,
+          "passed": true,
+          "states": [
+            "buffering",
+            "playing",
+            "failed"
+          ],
+          "terminalCount": 1
+        },
+        {
+          "layer": "handling-contract",
+          "endOptions": 0,
+          "phase": "paused",
+          "mode": "injected",
+          "platform": "ios",
+          "automaticRecovery": false,
+          "device": {
+            "model": "iPhone",
+            "os": "26.5"
+          },
+          "readyState": "paused",
+          "readyUptimeMs": 218317002,
+          "preInterruptionState": "paused",
+          "writeError": "audioInterrupted",
+          "outcome": "failed",
+          "error": "audioInterrupted",
+          "nativeEvents": [
+            {
+              "injected": true,
+              "uptimeMs": 218317002,
+              "type": 1,
+              "applicationState": 0
+            },
+            {
+              "uptimeMs": 218317003,
+              "applicationState": 0,
+              "type": 1,
+              "injected": true
+            },
+            {
+              "type": 0,
+              "options": 0,
+              "applicationState": 0,
+              "injected": true,
+              "uptimeMs": 218317003
+            }
+          ],
+          "recoveryPositionUs": 300000,
+          "passed": true,
+          "states": [
+            "paused",
+            "failed"
+          ],
+          "terminalCount": 1
+        },
+        {
+          "layer": "handling-contract",
+          "endOptions": 1,
+          "phase": "paused",
+          "mode": "injected",
+          "platform": "ios",
+          "automaticRecovery": false,
+          "device": {
+            "model": "iPhone",
+            "os": "26.5"
+          },
+          "readyState": "paused",
+          "readyUptimeMs": 218317885,
+          "preInterruptionState": "paused",
+          "writeError": "audioInterrupted",
+          "outcome": "failed",
+          "error": "audioInterrupted",
+          "nativeEvents": [
+            {
+              "type": 1,
+              "uptimeMs": 218317886,
+              "injected": true,
+              "applicationState": 0
+            },
+            {
+              "injected": true,
+              "uptimeMs": 218317886,
+              "type": 1,
+              "applicationState": 0
+            },
+            {
+              "injected": true,
+              "type": 0,
+              "options": 1,
+              "applicationState": 0,
+              "uptimeMs": 218317886
+            }
+          ],
+          "recoveryPositionUs": 300000,
+          "passed": true,
+          "states": [
+            "paused",
+            "failed"
+          ],
+          "terminalCount": 1
+        },
+        {
+          "layer": "handling-contract",
+          "endOptions": 0,
+          "phase": "buffering",
+          "mode": "injected",
+          "platform": "ios",
+          "automaticRecovery": false,
+          "device": {
+            "model": "iPhone",
+            "os": "26.5"
+          },
+          "readyState": "buffering",
+          "readyUptimeMs": 218318802,
+          "preInterruptionState": "buffering",
+          "outcome": "failed",
+          "error": "audioInterrupted",
+          "nativeEvents": [
+            {
+              "type": 1,
+              "applicationState": 0,
+              "injected": true,
+              "uptimeMs": 218318802
+            },
+            {
+              "uptimeMs": 218318802,
+              "applicationState": 0,
+              "type": 1,
+              "injected": true
+            },
+            {
+              "type": 0,
+              "uptimeMs": 218318803,
+              "applicationState": 0,
+              "options": 0,
+              "injected": true
+            }
+          ],
+          "recoveryPositionUs": 300000,
+          "passed": true,
+          "states": [
+            "buffering",
+            "playing",
+            "buffering",
+            "failed"
+          ],
+          "terminalCount": 1
+        },
+        {
+          "layer": "handling-contract",
+          "endOptions": 1,
+          "phase": "buffering",
+          "mode": "injected",
+          "platform": "ios",
+          "automaticRecovery": false,
+          "device": {
+            "model": "iPhone",
+            "os": "26.5"
+          },
+          "readyState": "buffering",
+          "readyUptimeMs": 218319736,
+          "preInterruptionState": "buffering",
+          "outcome": "failed",
+          "error": "audioInterrupted",
+          "nativeEvents": [
+            {
+              "injected": true,
+              "type": 1,
+              "applicationState": 0,
+              "uptimeMs": 218319736
+            },
+            {
+              "type": 1,
+              "applicationState": 0,
+              "injected": true,
+              "uptimeMs": 218319737
+            },
+            {
+              "options": 1,
+              "injected": true,
+              "applicationState": 0,
+              "type": 0,
+              "uptimeMs": 218319737
+            }
+          ],
+          "recoveryPositionUs": 300000,
+          "passed": true,
+          "states": [
+            "buffering",
+            "playing",
+            "buffering",
+            "failed"
+          ],
+          "terminalCount": 1
+        },
+        {
+          "layer": "handling-contract",
+          "endOptions": 0,
+          "phase": "draining",
+          "mode": "injected",
+          "platform": "ios",
+          "automaticRecovery": false,
+          "device": {
+            "model": "iPhone",
+            "os": "26.5"
+          },
+          "drainDurationSeconds": 2,
+          "readyState": "draining",
+          "readyUptimeMs": 218320435,
+          "preInterruptionState": "draining",
+          "outcome": "failed",
+          "error": "audioInterrupted",
+          "nativeEvents": [
+            {
+              "type": 1,
+              "uptimeMs": 218320435,
+              "applicationState": 0,
+              "injected": true
+            },
+            {
+              "injected": true,
+              "type": 1,
+              "uptimeMs": 218320436,
+              "applicationState": 0
+            },
+            {
+              "uptimeMs": 218320436,
+              "applicationState": 0,
+              "options": 0,
+              "type": 0,
+              "injected": true
+            }
+          ],
+          "recoveryPositionUs": 300000,
+          "passed": true,
+          "states": [
+            "paused",
+            "buffering",
+            "draining",
+            "failed"
+          ],
+          "terminalCount": 1
+        },
+        {
+          "layer": "handling-contract",
+          "endOptions": 1,
+          "phase": "draining",
+          "mode": "injected",
+          "platform": "ios",
+          "automaticRecovery": false,
+          "device": {
+            "model": "iPhone",
+            "os": "26.5"
+          },
+          "drainDurationSeconds": 2,
+          "readyState": "draining",
+          "readyUptimeMs": 218321135,
+          "preInterruptionState": "draining",
+          "outcome": "failed",
+          "error": "audioInterrupted",
+          "nativeEvents": [
+            {
+              "injected": true,
+              "applicationState": 0,
+              "type": 1,
+              "uptimeMs": 218321135
+            },
+            {
+              "type": 1,
+              "uptimeMs": 218321136,
+              "applicationState": 0,
+              "injected": true
+            },
+            {
+              "applicationState": 0,
+              "type": 0,
+              "uptimeMs": 218321136,
+              "injected": true,
+              "options": 1
+            }
+          ],
+          "recoveryPositionUs": 300000,
+          "passed": true,
+          "states": [
+            "paused",
+            "buffering",
+            "draining",
+            "failed"
+          ],
+          "terminalCount": 1
+        }
+      ]
+    },
+    "android": {
+      "passed": 8,
+      "total": 8,
+      "device": "sdk_gphone64_arm64 / Android 16 API36 emulator",
+      "source": "build/validation/m9/refactor/android-contract-fixed.log",
+      "cases": [
+        {
+          "platform": "android",
+          "phase": "playing",
+          "focus": "transient",
+          "layer": "handling-contract",
+          "mode": "injected-focus",
+          "passed": true,
+          "device": {
+            "focusRequestResult": null,
+            "injectionOnly": true,
+            "elapsedRealtimeMs": 930495,
+            "model": "sdk_gphone64_arm64",
+            "sdk": 36,
+            "os": "16"
+          },
+          "readyState": "playing",
+          "loss": {
+            "focusChange": -2,
+            "elapsedRealtimeMs": 930637,
+            "source": "injected"
+          },
+          "pauseSettledPositionUs": 90666,
+          "focusLossWindowVerified": true,
+          "gain": {
+            "focusChange": 1,
+            "elapsedRealtimeMs": 931164,
+            "source": "injected"
+          },
+          "resumedPositionUs": 204000,
+          "writeError": "cancelled",
+          "oldOutcome": "stopped",
+          "recoveryPositionUs": 300000,
+          "nativeEvents": [
+            {
+              "focusChange": -2,
+              "elapsedRealtimeMs": 930637,
+              "source": "injected"
+            },
+            {
+              "focusChange": 1,
+              "elapsedRealtimeMs": 931164,
+              "source": "injected"
+            }
+          ],
+          "states": [
+            "buffering",
+            "playing",
+            "paused",
+            "buffering",
+            "playing",
+            "stopped"
+          ],
+          "terminalCount": 1
+        },
+        {
+          "platform": "android",
+          "phase": "playing",
+          "focus": "permanent",
+          "layer": "handling-contract",
+          "mode": "injected-focus",
+          "passed": true,
+          "device": {
+            "focusRequestResult": null,
+            "injectionOnly": true,
+            "elapsedRealtimeMs": 931873,
+            "model": "sdk_gphone64_arm64",
+            "sdk": 36,
+            "os": "16"
+          },
+          "readyState": "playing",
+          "loss": {
+            "focusChange": -1,
+            "elapsedRealtimeMs": 931914,
+            "source": "injected"
+          },
+          "writeError": "cancelled",
+          "oldOutcome": "stopped",
+          "explicitRecovery": {
+            "focusRequestResult": 1,
+            "source": "injected",
+            "elapsedRealtimeMs": 932069
+          },
+          "recoveryPositionUs": 300000,
+          "nativeEvents": [
+            {
+              "focusChange": -1,
+              "elapsedRealtimeMs": 931914,
+              "source": "injected"
+            }
+          ],
+          "states": [
+            "buffering",
+            "playing",
+            "stopped"
+          ],
+          "terminalCount": 1
+        },
+        {
+          "platform": "android",
+          "phase": "paused",
+          "focus": "transient",
+          "layer": "handling-contract",
+          "mode": "injected-focus",
+          "passed": true,
+          "device": {
+            "focusRequestResult": null,
+            "injectionOnly": true,
+            "elapsedRealtimeMs": 932465,
+            "model": "sdk_gphone64_arm64",
+            "sdk": 36,
+            "os": "16"
+          },
+          "readyState": "paused",
+          "loss": {
+            "focusChange": -2,
+            "elapsedRealtimeMs": 932705,
+            "source": "injected"
+          },
+          "pauseSettledPositionUs": 0,
+          "focusLossWindowVerified": true,
+          "gain": {
+            "focusChange": 1,
+            "elapsedRealtimeMs": 933124,
+            "source": "injected"
+          },
+          "userPausePreserved": true,
+          "writeError": "cancelled",
+          "oldOutcome": "stopped",
+          "recoveryPositionUs": 300000,
+          "nativeEvents": [
+            {
+              "focusChange": -2,
+              "elapsedRealtimeMs": 932705,
+              "source": "injected"
+            },
+            {
+              "focusChange": 1,
+              "elapsedRealtimeMs": 933124,
+              "source": "injected"
+            }
+          ],
+          "states": [
+            "paused",
+            "stopped"
+          ],
+          "terminalCount": 1
+        },
+        {
+          "platform": "android",
+          "phase": "paused",
+          "focus": "permanent",
+          "layer": "handling-contract",
+          "mode": "injected-focus",
+          "passed": true,
+          "device": {
+            "focusRequestResult": null,
+            "injectionOnly": true,
+            "elapsedRealtimeMs": 933859,
+            "model": "sdk_gphone64_arm64",
+            "sdk": 36,
+            "os": "16"
+          },
+          "readyState": "paused",
+          "loss": {
+            "focusChange": -1,
+            "elapsedRealtimeMs": 934106,
+            "source": "injected"
+          },
+          "writeError": "cancelled",
+          "oldOutcome": "stopped",
+          "explicitRecovery": {
+            "focusRequestResult": 1,
+            "source": "injected",
+            "elapsedRealtimeMs": 934260
+          },
+          "recoveryPositionUs": 300000,
+          "nativeEvents": [
+            {
+              "focusChange": -1,
+              "elapsedRealtimeMs": 934106,
+              "source": "injected"
+            }
+          ],
+          "states": [
+            "paused",
+            "stopped"
+          ],
+          "terminalCount": 1
+        },
+        {
+          "platform": "android",
+          "phase": "buffering",
+          "focus": "transient",
+          "layer": "handling-contract",
+          "mode": "injected-focus",
+          "passed": true,
+          "device": {
+            "focusRequestResult": null,
+            "injectionOnly": true,
+            "elapsedRealtimeMs": 934658,
+            "model": "sdk_gphone64_arm64",
+            "sdk": 36,
+            "os": "16"
+          },
+          "readyState": "buffering",
+          "loss": {
+            "focusChange": -2,
+            "elapsedRealtimeMs": 935714,
+            "source": "injected"
+          },
+          "pauseSettledPositionUs": 1000000,
+          "focusLossWindowVerified": true,
+          "gain": {
+            "focusChange": 1,
+            "elapsedRealtimeMs": 936132,
+            "source": "injected"
+          },
+          "resumedPositionUs": 1113375,
+          "oldOutcome": "stopped",
+          "recoveryPositionUs": 300000,
+          "nativeEvents": [
+            {
+              "focusChange": -2,
+              "elapsedRealtimeMs": 935714,
+              "source": "injected"
+            },
+            {
+              "focusChange": 1,
+              "elapsedRealtimeMs": 936132,
+              "source": "injected"
+            }
+          ],
+          "states": [
+            "buffering",
+            "playing",
+            "buffering",
+            "paused",
+            "buffering",
+            "playing",
+            "stopped"
+          ],
+          "terminalCount": 1
+        },
+        {
+          "platform": "android",
+          "phase": "buffering",
+          "focus": "permanent",
+          "layer": "handling-contract",
+          "mode": "injected-focus",
+          "passed": true,
+          "device": {
+            "focusRequestResult": null,
+            "injectionOnly": true,
+            "elapsedRealtimeMs": 936804,
+            "model": "sdk_gphone64_arm64",
+            "sdk": 36,
+            "os": "16"
+          },
+          "readyState": "buffering",
+          "loss": {
+            "focusChange": -1,
+            "elapsedRealtimeMs": 937873,
+            "source": "injected"
+          },
+          "oldOutcome": "stopped",
+          "explicitRecovery": {
+            "focusRequestResult": 1,
+            "source": "injected",
+            "elapsedRealtimeMs": 938026
+          },
+          "recoveryPositionUs": 300000,
+          "nativeEvents": [
+            {
+              "focusChange": -1,
+              "elapsedRealtimeMs": 937873,
+              "source": "injected"
+            }
+          ],
+          "states": [
+            "buffering",
+            "playing",
+            "buffering",
+            "stopped"
+          ],
+          "terminalCount": 1
+        },
+        {
+          "platform": "android",
+          "phase": "draining",
+          "focus": "transient",
+          "layer": "handling-contract",
+          "mode": "injected-focus",
+          "passed": true,
+          "device": {
+            "focusRequestResult": null,
+            "injectionOnly": true,
+            "elapsedRealtimeMs": 938420,
+            "model": "sdk_gphone64_arm64",
+            "sdk": 36,
+            "os": "16"
+          },
+          "readyState": "draining",
+          "loss": {
+            "focusChange": -2,
+            "elapsedRealtimeMs": 938481,
+            "source": "injected"
+          },
+          "pauseSettledPositionUs": 45333,
+          "focusLossWindowVerified": true,
+          "gain": {
+            "focusChange": 1,
+            "elapsedRealtimeMs": 938924,
+            "source": "injected"
+          },
+          "resumedPositionUs": 158666,
+          "oldOutcome": "stopped",
+          "recoveryPositionUs": 300000,
+          "nativeEvents": [
+            {
+              "focusChange": -2,
+              "elapsedRealtimeMs": 938481,
+              "source": "injected"
+            },
+            {
+              "focusChange": 1,
+              "elapsedRealtimeMs": 938924,
+              "source": "injected"
+            }
+          ],
+          "states": [
+            "paused",
+            "buffering",
+            "draining",
+            "paused",
+            "buffering",
+            "draining",
+            "stopped"
+          ],
+          "terminalCount": 1
+        },
+        {
+          "platform": "android",
+          "phase": "draining",
+          "focus": "permanent",
+          "layer": "handling-contract",
+          "mode": "injected-focus",
+          "passed": true,
+          "device": {
+            "focusRequestResult": null,
+            "injectionOnly": true,
+            "elapsedRealtimeMs": 939590,
+            "model": "sdk_gphone64_arm64",
+            "sdk": 36,
+            "os": "16"
+          },
+          "readyState": "draining",
+          "loss": {
+            "focusChange": -1,
+            "elapsedRealtimeMs": 939640,
+            "source": "injected"
+          },
+          "oldOutcome": "stopped",
+          "explicitRecovery": {
+            "focusRequestResult": 1,
+            "source": "injected",
+            "elapsedRealtimeMs": 939794
+          },
+          "recoveryPositionUs": 300000,
+          "nativeEvents": [
+            {
+              "focusChange": -1,
+              "elapsedRealtimeMs": 939640,
+              "source": "injected"
+            }
+          ],
+          "states": [
+            "paused",
+            "buffering",
+            "draining",
+            "stopped"
+          ],
+          "terminalCount": 1
+        }
+      ]
+    }
+  },
+  "systemIntegration": {
+    "rerun": false,
+    "defaultPhase": "playing",
+    "iosRepresentativeCases": 1,
+    "androidRepresentativeCases": 2,
+    "existingEvidence": [
+      "tool/m9/results/2026-10-22/android-system-focus.json",
+      "tool/m9/results/2026-10-28/ios-system-competition.json",
+      "tool/m9/results/2026-10-28/ios-siri-auto-recovery.json"
+    ],
+    "note": "Historical real-device evidence is retained unchanged; it is not a run of the new system entry points."
+  },
+  "failedAttempts": [
+    {
+      "source": "build/validation/m9/refactor/android-contract-mirror.log",
+      "interrupted": true,
+      "reason": "Injection scenarios inherited an irrelevant foreground-return wait; a fixed pause delay also observed asynchronous AudioTrack head updates. Replaced with layer-specific foreground checks and stable paused snapshots, preserving a bounded loss-window assertion.",
+      "reports": [
+        {
+          "platform": "android",
+          "phase": "playing",
+          "focus": "transient",
+          "layer": "handling-contract",
+          "mode": "injected-focus",
+          "passed": false,
+          "device": {
+            "focusRequestResult": null,
+            "injectionOnly": true,
+            "elapsedRealtimeMs": 727452,
+            "model": "sdk_gphone64_arm64",
+            "sdk": 36,
+            "os": "16"
+          },
+          "readyState": "playing",
+          "loss": {
+            "focusChange": -2,
+            "elapsedRealtimeMs": 727579,
+            "source": "injected"
+          },
+          "writeError": "cancelled",
+          "nativeEvents": [
+            {
+              "focusChange": -2,
+              "elapsedRealtimeMs": 727579,
+              "source": "injected"
+            }
+          ],
+          "states": [
+            "buffering",
+            "playing",
+            "paused",
+            "stopped"
+          ],
+          "terminalCount": 1,
+          "failure": "Expected: Duration:<0:00:00.022666>\n  Actual: Duration:<0:00:00.045333>\n"
+        },
+        {
+          "platform": "android",
+          "phase": "playing",
+          "focus": "permanent",
+          "layer": "handling-contract",
+          "mode": "injected-focus",
+          "passed": false,
+          "device": {
+            "focusRequestResult": null,
+            "injectionOnly": true,
+            "elapsedRealtimeMs": 728142,
+            "model": "sdk_gphone64_arm64",
+            "sdk": 36,
+            "os": "16"
+          },
+          "readyState": "playing",
+          "loss": {
+            "focusChange": -1,
+            "elapsedRealtimeMs": 728197,
+            "source": "injected"
+          },
+          "writeError": "cancelled",
+          "oldOutcome": "stopped",
+          "nativeEvents": [
+            {
+              "focusChange": -1,
+              "elapsedRealtimeMs": 728197,
+              "source": "injected"
+            }
+          ],
+          "states": [
+            "buffering",
+            "playing",
+            "stopped"
+          ],
+          "terminalCount": 1,
+          "failure": "Timed out: host returns to foreground"
+        },
+        {
+          "platform": "android",
+          "phase": "paused",
+          "focus": "transient",
+          "layer": "handling-contract",
+          "mode": "injected-focus",
+          "passed": false,
+          "device": {
+            "focusRequestResult": null,
+            "injectionOnly": true,
+            "elapsedRealtimeMs": 758427,
+            "model": "sdk_gphone64_arm64",
+            "sdk": 36,
+            "os": "16"
+          },
+          "readyState": "paused",
+          "loss": {
+            "focusChange": -2,
+            "elapsedRealtimeMs": 758783,
+            "source": "injected"
+          },
+          "focusLossWindowVerified": true,
+          "gain": {
+            "focusChange": 1,
+            "elapsedRealtimeMs": 759138,
+            "source": "injected"
+          },
+          "userPausePreserved": true,
+          "writeError": "cancelled",
+          "oldOutcome": "stopped",
+          "nativeEvents": [
+            {
+              "focusChange": -2,
+              "elapsedRealtimeMs": 758783,
+              "source": "injected"
+            },
+            {
+              "focusChange": 1,
+              "elapsedRealtimeMs": 759138,
+              "source": "injected"
+            }
+          ],
+          "states": [
+            "paused",
+            "stopped"
+          ],
+          "terminalCount": 1,
+          "failure": "Timed out: host returns to foreground"
+        },
+        {
+          "platform": "android",
+          "phase": "paused",
+          "focus": "permanent",
+          "layer": "handling-contract",
+          "mode": "injected-focus",
+          "passed": false,
+          "device": {
+            "focusRequestResult": null,
+            "injectionOnly": true,
+            "elapsedRealtimeMs": 789567,
+            "model": "sdk_gphone64_arm64",
+            "sdk": 36,
+            "os": "16"
+          },
+          "readyState": "paused",
+          "loss": {
+            "focusChange": -1,
+            "elapsedRealtimeMs": 789811,
+            "source": "injected"
+          },
+          "writeError": "cancelled",
+          "oldOutcome": "stopped",
+          "nativeEvents": [
+            {
+              "focusChange": -1,
+              "elapsedRealtimeMs": 789811,
+              "source": "injected"
+            }
+          ],
+          "states": [
+            "paused",
+            "stopped"
+          ],
+          "terminalCount": 1,
+          "failure": "Timed out: host returns to foreground"
+        },
+        {
+          "platform": "android",
+          "phase": "buffering",
+          "focus": "transient",
+          "layer": "handling-contract",
+          "mode": "injected-focus",
+          "passed": false,
+          "device": {
+            "focusRequestResult": null,
+            "injectionOnly": true,
+            "elapsedRealtimeMs": 820043,
+            "model": "sdk_gphone64_arm64",
+            "sdk": 36,
+            "os": "16"
+          },
+          "readyState": "buffering",
+          "loss": {
+            "focusChange": -2,
+            "elapsedRealtimeMs": 821052,
+            "source": "injected"
+          },
+          "focusLossWindowVerified": true,
+          "gain": {
+            "focusChange": 1,
+            "elapsedRealtimeMs": 821410,
+            "source": "injected"
+          },
+          "resumedPositionUs": 1113375,
+          "oldOutcome": "stopped",
+          "nativeEvents": [
+            {
+              "focusChange": -2,
+              "elapsedRealtimeMs": 821052,
+              "source": "injected"
+            },
+            {
+              "focusChange": 1,
+              "elapsedRealtimeMs": 821410,
+              "source": "injected"
+            }
+          ],
+          "states": [
+            "buffering",
+            "playing",
+            "buffering",
+            "paused",
+            "buffering",
+            "playing",
+            "stopped"
+          ],
+          "terminalCount": 1,
+          "failure": "Timed out: host returns to foreground"
+        }
+      ]
+    }
+  ],
+  "checks": {
+    "python": {
+      "passed": 21,
+      "total": 21,
+      "source": "build/validation/m9/refactor/python-tests.log"
+    },
+    "integrationAnalyze": {
+      "passed": true,
+      "source": "build/validation/m9/refactor/analyze-integration-final.log"
+    },
+    "workspaceAnalyze": {
+      "passed": true,
+      "source": "build/validation/m9/refactor/analyze-workspace-final.log",
+      "initialWarning": {
+        "source": "build/validation/m9/refactor/analyze.log",
+        "message": "unnecessary_import in packages/stream_audio/test/support/player_test_support.dart, outside this task changes; final workspace analysis is clean"
+      }
+    },
+    "diffCheck": {
+      "passed": true
+    }
+  },
+  "environment": {
+    "initialDownloadAttempts": [
+      "ios-prepare.log",
+      "android-contract.log",
+      "download-check.log"
+    ],
+    "iosCachedSdk": "stable",
+    "androidMirror": "https://storage.flutter-io.cn",
+    "globalConfigurationChanged": false,
+    "temporaryAndroidEmulatorStopped": true
+  }
+}

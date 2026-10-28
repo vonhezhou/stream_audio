@@ -20,17 +20,19 @@ object InterruptionHarness {
         val main = Handler(Looper.getMainLooper())
         val events = mutableListOf<Map<String, Any>>()
         var capturing = false
+        var injectionOnly = false
         var previousKeepScreenOn = false
-        val listener = AudioManager.OnAudioFocusChangeListener { change ->
+        fun record(change: Int, source: String) {
             if (capturing) {
                 if (events.size == 128) events.removeAt(0)
                 events.add(mapOf(
                     "focusChange" to change,
                     "elapsedRealtimeMs" to SystemClock.elapsedRealtime(),
-                    "source" to "system"
+                    "source" to source
                 ))
             }
         }
+        val listener = AudioManager.OnAudioFocusChangeListener { change -> record(change, "system") }
         val attributes = AudioAttributes.Builder()
             .setUsage(AudioAttributes.USAGE_MEDIA)
             .setContentType(AudioAttributes.CONTENT_TYPE_MUSIC).build()
@@ -56,33 +58,45 @@ object InterruptionHarness {
                 try {
                     when (call.method) {
                         "beginCapture" -> {
-                            if (capturing) abandon()
+                            if (capturing && !injectionOnly) abandon()
                             events.clear()
                             if (!capturing) {
                                 val flags = (context as? Activity)?.window?.attributes?.flags ?: 0
                                 previousKeepScreenOn = flags and WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON != 0
                             }
+                            injectionOnly = (call.arguments as? Map<*, *>)?.get("injected") == true
                             capturing = true
                             (context as? Activity)?.window?.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
                             result.success(mapOf(
-                                "focusRequestResult" to acquire(),
+                                "focusRequestResult" to if (injectionOnly) null else acquire(),
+                                "injectionOnly" to injectionOnly,
                                 "elapsedRealtimeMs" to SystemClock.elapsedRealtime(),
                                 "model" to Build.MODEL,
                                 "sdk" to Build.VERSION.SDK_INT,
                                 "os" to Build.VERSION.RELEASE
                             ))
                         }
+                        "injectFocus" -> {
+                            check(capturing && injectionOnly) { "Focus injection requires an injection-only capture" }
+                            val change = ((call.arguments as? Map<*, *>)?.get("change") as? Number)?.toInt()
+                            require(change in listOf(-2, -1, 1)) { "Unsupported injected focus change" }
+                            // 与真实回调共用记录入口，明确标注来源；不申请或争用系统焦点。
+                            record(change!!, "injected")
+                            result.success(null)
+                        }
                         "events" -> result.success(events.toList())
                         "requestFocus" -> {
                             check(capturing) { "beginCapture must precede requestFocus" }
                             result.success(mapOf(
-                                "focusRequestResult" to acquire(),
+                                "focusRequestResult" to if (injectionOnly) 1 else acquire(),
+                                "source" to if (injectionOnly) "injected" else "system",
                                 "elapsedRealtimeMs" to SystemClock.elapsedRealtime()
                             ))
                         }
                         "endCapture" -> {
                             capturing = false
-                            abandon()
+                            if (!injectionOnly) abandon()
+                            injectionOnly = false
                             if (!previousKeepScreenOn) {
                                 (context as? Activity)?.window?.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
                             }

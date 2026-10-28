@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""编排设备音频竞争中断；默认真机，iOS 模拟器必须显式选择并单独归档。"""
+"""验证系统中断通知接入；默认代表性 playing 状态，完整处理矩阵由注入测试覆盖。"""
 
 import argparse
 import json
@@ -50,6 +50,8 @@ def validate_evidence(platform, phase, focus, evidence, exit_code, failure=None,
         errors.append(f"应收到一次 RESULT，实际 {len(results)} 次")
     for label, entries in (("READY", ready), ("RESULT", results)):
         for entry in entries:
+            if entry.get("layer") != "system-integration":
+                errors.append(f"{label} 不是系统通知接入层证据")
             if entry.get("platform") != platform or entry.get("phase") != phase:
                 errors.append(f"{label} 的平台或状态与本轮不符")
             if platform == "android" and entry.get("focus") != focus:
@@ -265,10 +267,10 @@ def run_case(args, phase, focus, output):
 
     drive = [args.flutter, "drive", "--debug", "-d", args.device,
              "--driver=test_driver/transport_driver.dart",
-             f"--target=integration_test/{args.platform}_interruption_test.dart",
+             f"--target=integration_test/{args.platform}_interruption_system_test.dart",
              f"--dart-define=M9_PHASE={phase}"]
     if args.platform == "ios":
-        drive += ["--dart-define=M9_REAL=true", "--dart-define=M9_AUTOMATED=true"]
+        drive += ["--dart-define=M9_AUTOMATED=true"]
         if getattr(args, "simulator", False):
             drive += ["--dart-define=M9_SIMULATOR=true"]
     else:
@@ -322,6 +324,8 @@ def run_case(args, phase, focus, output):
             if kind == "READY":
                 if len(evidence[kind]) != 1:
                     raise RuntimeError("重复 READY，拒绝重复触发辅助 App")
+                if value.get("layer") != "system-integration":
+                    raise RuntimeError("READY 不是系统通知接入层，拒绝触发辅助 App")
                 if value.get("platform") != args.platform or value.get("phase") != phase:
                     raise RuntimeError("READY 与本轮不符，未启动辅助 App")
                 if args.platform == "ios":
@@ -394,7 +398,7 @@ def run_case(args, phase, focus, output):
     simulator = getattr(args, "simulator", False)
     errors = validate_evidence(args.platform, phase, focus, evidence, exit_code, failure,
                                simulator=simulator)
-    result = {"phase": phase, "platform": args.platform, "focus": focus,
+    result = {"layer": "system-integration", "phase": phase, "platform": args.platform, "focus": focus,
               "reality": "simulated" if simulator else "physical",
               "passed": not errors, "errors": errors, "flutterExitCode": exit_code,
               "elapsedSeconds": round(time.monotonic() - started, 3),
@@ -404,7 +408,7 @@ def run_case(args, phase, focus, output):
     return result
 
 
-def main(argv=None):
+def parse_args(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--platform", choices=("ios", "android"), required=True)
     parser.add_argument("--device", required=True, help="设备 UDID 或 adb serial；模拟器须使用精确 UDID")
@@ -412,7 +416,8 @@ def main(argv=None):
     parser.add_argument("--team", help="仅本轮 iOS Flutter 构建使用的开发团队 ID")
     parser.add_argument("--helper-app", required=True, type=Path, help="预构建的 .app 或 .apk")
     parser.add_argument("--skip-install", action="store_true")
-    parser.add_argument("--phase", choices=PHASES + ("all",), default="all")
+    parser.add_argument("--phase", choices=PHASES + ("all",), default="playing",
+                        help="接入验证默认仅 playing；all 用于可选扩展诊断")
     parser.add_argument("--focus", choices=("transient", "permanent", "all"), default="all")
     parser.add_argument("--output", type=Path)
     parser.add_argument("--flutter", default="flutter")
@@ -431,14 +436,22 @@ def main(argv=None):
             parser.error("--team 必须为 10 位大写字母或数字")
     if args.timeout <= 0:
         parser.error("--timeout 必须大于 0")
+    return args
+
+
+def main(argv=None):
+    args = parse_args(argv)
     timestamp = datetime.now(ZoneInfo("Asia/Shanghai")).strftime("%Y-%m-%d_%H%M%S")
     output = (args.output or ROOT / "build" / "validation" / "m9" / timestamp).resolve()
     if output.exists() and any(output.iterdir()):
-        parser.error("输出目录非空；请为每次运行指定新目录，避免覆盖旧结果")
+        print("输出目录非空；请为每次运行指定新目录，避免覆盖旧结果", file=sys.stderr)
+        return 2
     output.mkdir(parents=True, exist_ok=True)
     phases = PHASES if args.phase == "all" else (args.phase,)
     focuses = (("transient", "permanent") if args.focus == "all" else (args.focus,)) if args.platform == "android" else (None,)
-    summary = {"platform": args.platform, "device": args.device, "team": args.team, "startedAt": timestamp,
+    summary = {"layer": "system-integration",
+               "scope": "extended-diagnostics" if args.phase == "all" else "representative-state",
+               "platform": args.platform, "device": args.device, "team": args.team, "startedAt": timestamp,
                "reality": "simulated" if args.simulator else "physical",
                "coverage": ("simulator-system-audio-competition" if args.simulator else
                             "system-audio-competition; not cellular-call acceptance"),

@@ -267,3 +267,19 @@ M10 回归边界更新：事件后的处理通过注入持续回归；真实系�
 属性订阅和只有设备 ID 改变时的失效，防止重现仅依赖引擎配置通知的代码 bug。
 仍需补齐三平台原生四状态注入覆盖；Dart 公共层回归不等于原生处理全通过。
 现有真实 macOS 8/8为接入证据保留，硬件兼容性未覆盖项独立记录。
+
+
+## M9 测试组织更新（2026-10-28）
+
+用户要求将中断处理与通知接入分别验收，已拆为ios/android_interruption_contract_test.dart与
+对应system入口，公共场景放在integration_test/support；旧入口保留兼容。
+第一层原生通知／焦点注入跑完整8项处理矩阵；第二层默认playing真实事件接入验证，
+Android临时／永久各一项，iOS辅助App或Siri选代表来源即可，无需穷举来源。
+run.py默认phase改playing，all仅作可选扩展；新报告layer区分handling-contract与system-integration，
+处理层证据不能进入系统接入归档。Android注入仅位于示例DEBUG宿主，不申请真实焦点。
+既有真机系统竞争和Siri证据原样保留；不要为本次测试拆分要求用户重跑全部真机矩阵。
+
+重构后的处理层已跑通：iOS26.5模拟器8/8、Android16模拟器8/8，Python脚本检查21/21，
+本轮集成目录与最终全仓分析均通过。
+Android注入不等待辅助App返回前台，暂停位置以连续稳定快照确认，仍验证失焦窗口内位置／背压不变且无GAIN。
+结果与首次失败保存在tool/m9/results/2026-10-28/test-layers.json；历史真实接入报告保持原样。

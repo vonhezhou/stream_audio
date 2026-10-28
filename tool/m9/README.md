@@ -1,9 +1,23 @@
-# M9 音频中断自动化
+# M9 中断处理与系统通知接入
 
-独立辅助 App 在真机上占用并释放系统音频会话／焦点，电脑脚本等待测试进入目标状态后
-启动辅助 App，收集系统事件与测试结果。默认覆盖 playing、paused、buffering、draining。
-iOS 真机结果标记为 `system-competition`、Android 为 `system-focus`；iOS 模拟器须显式传入
-`--simulator`，结果为 `simulator-competition`。模拟器竞争、真机竞争、通知注入及真实来电分别归档。
+M9 分成两层验收，完整状态矩阵由通知注入覆盖，真实事件只证明系统通知接入可用。
+无需为来电、Siri、其他 App 等每一种触发来源分别重跑全部状态。
+
+| 层 | 独立入口 | 验证范围 |
+| --- | --- | --- |
+| 处理契约 `handling-contract` | `ios_interruption_contract_test.dart` / `android_interruption_contract_test.dart` | iOS 四状态×ended options=0/1；Android四状态×临时／永久失焦，各8项 |
+| 系统接入 `system-integration` | `ios_interruption_system_test.dart` / `android_interruption_system_test.dart` | 默认playing；iOS一次真实began/ended，Android临时失焦／恢复及永久失焦各一次 |
+
+两层共用实际播放器、native→Dart事件路径和宿主处理场景，不复制处理策略。
+报告包含 `layer` 与事件来源；注入通过不计作系统接入通过。
+原 `ios_interruption_test.dart`（M9_REAL选择）与 `android_interruption_test.dart`保留为旧命令兼容入口。
+已有四状态系统竞争／Siri报告保留为额外覆盖，不再要求每轮重复。
+
+## 当前验收范围（2026-10-28）
+
+M9 已按 Android 焦点8/8、iOS 真机系统竞争4/4、Siri恢复4/4收尾。
+用户确认真实来电接听／拒接与进程挂起保留为未验证兼容性场景，不作为本阶段完成门槛；
+通话路由随 M10 跟踪。以下来电操作说明用于以后补验，不代表已覆盖来电。
 
 ## 真机自动化
 
@@ -23,10 +37,11 @@ python3 tool/m9/run.py --platform android --device <android-serial> \
   --helper-app tool/m9/android/app/build/outputs/apk/debug/app-debug.apk
 ```
 
-`--phase playing|paused|buffering|draining` 仅运行指定状态；默认 `all`。
+`--phase playing|paused|buffering|draining` 运行指定代表状态；默认 `playing`。
+`--phase all` 保留为可选扩展诊断，不是 M9 日常验收门槛。
 `--team` 为可选的 iOS 本轮签名覆盖，与辅助 App 使用同一开发团队；未传时沿用现有配置。
 脚本仅通过本轮 `signing.xcconfig` 和 Flutter 子进程环境传入，不修改工程或全局 Flutter 设置。
-Android 辅助 App 需要 API 26+，默认另覆盖 `--focus transient|permanent` 两种焦点，合计八项；iOS 四项。
+Android 辅助 App 需要 API 26+，默认另覆盖 `--focus transient|permanent` 两种焦点，默认合计两项；iOS一项。显式 `--phase all` 时才分别运行八项／四项。
 详细参数可用 `python3 tool/m9/run.py --help` 查看。
 结果默认写入 `build/validation/m9/<timestamp>/`，可用 `--output <directory>` 指定。
 每轮保留 Flutter、辅助 App、命令输出与结构化结果，汇总为 `summary.json`；
@@ -94,23 +109,31 @@ Android 使用 `external` 策略，由 Dart 测试宿主执行恢复策略，生
 欠载用例先预供1秒并确认播放位置前进再断供，恢复时也补足1秒，越过旧系统无法降低的
 `AudioTrack` 启播阈值；不会仅凭逻辑 `playing` 状态认定已经出声。
 
-## iOS 模拟器自动回归（通知注入）
+## 第一层：通知注入的完整处理回归
 
-在 example 目录运行，四状态 × ended options=0/1，共八项：
+在 example 目录运行，iOS四状态 × ended options=0/1，共八项。通知在原生NotificationCenter入口注入，经过生产监听与native→Dart通知链路：
 
 ```sh
 # 从真机切换后先刷新生成配置，避免 Flutter 使用缓存的旧产物目录。
 flutter build ios --simulator --debug --config-only --no-codesign --no-pub \
-  --target=integration_test/ios_interruption_test.dart
-flutter test integration_test/ios_interruption_test.dart -d <simulator-id>
+  --target=integration_test/ios_interruption_contract_test.dart
+flutter test integration_test/ios_interruption_contract_test.dart -d <simulator-id>
 ```
 
-paused 确认有满队列等待写入；buffering 先实际播放200ms再断供；draining 先提交EOF再恢复。
+Android在原生DEBUG宿主注入焦点事件，与系统回调共用记录入口及Dart宿主处理策略；
+注入capture不申请／争用系统焦点，永久失焦后的重新申请结果明确标记source=injected。
+四状态×临时／永久失焦，共八项：
+
+```sh
+flutter test integration_test/android_interruption_contract_test.dart -d <android-emulator-id>
+```
+
+paused 确认有满队列等待写入；buffering 先实际播放再断供（iOS200ms、Android1秒）；draining 先提交EOF再恢复。
 注入额外重复 began，验证终态只产生一次，ended 不自动恢复旧流。
 旧 `notifications_test.dart` 另覆盖 PCM/MP3/ADTS/AAC packets 双实例取消与输出失效。
 历史注入归档见 `results/2026-09-30/simulator-injected.json`。
 
-## 真实来电与 Siri 专项
+## 第二层：真实通知接入与可选专项
 
 音频竞争自动化验证真实系统会话／焦点链路，不能代替电话 UI、接听／拒接、通信路由和
 通话导致进程挂起的验收。当前工具主要使用 PCM 共用输出层，不能宣称完整格式矩阵通过。
@@ -123,18 +146,19 @@ iOS 真实事件支持自动恢复，也保留手工点击模式。在 example �
 ```sh
 flutter drive --debug -d <iphone-id> \
   --driver=test_driver/transport_driver.dart \
-  --target=integration_test/ios_interruption_test.dart \
-  --dart-define=M9_REAL=true --dart-define=M9_AUTO_RECOVER=true \
+  --target=integration_test/ios_interruption_system_test.dart \
   --dart-define=M9_PHASE=playing
 ```
 
-依次改为 playing / paused / buffering / draining。屏幕显示就绪后触发来电或 Siri，
+默认仅验证playing，屏幕显示就绪后触发一次Siri或使用上方辅助App自动化，
 结束并返回应用。`M9_AUTO_RECOVER=true` 仅预先授权测试宿主在真实 began、ended 都已收到、
 旧流终止后显式激活会话并新开流，结果记录 `automaticRecovery=true`；不注入通知，
 仍标记 `mode=real`，不能与辅助 App 的 `M9_AUTOMATED` 竞争模式混用来判定通过。
-省略此开关则需点击恢复按钮；该模式显式接收真机触摸并在收尾恢复测试绑定设置。
+新system入口默认自动恢复；显式 `M9_AUTO_RECOVER=false` 可测试手工点击恢复。旧兼容入口仍沿用原默认值。
+手工模式显式接收真机触摸并在收尾恢复测试绑定设置。
 手工排空场景预供三批20秒PCM（每批960000字节，总输入容量2880000字节），
 提交EOF后恢复播放，需在60秒内触发；辅助App自动竞争场景仍使用20秒。
+仅在需要调查来电、挂起或其他特殊分支时，显式选择扩展场景；不需要穷举所有中断来源。
 真实接听导致进程挂起时，事件和等待写入只能在进程重新获得执行机会后检查；
 不能将挂起时间记作插件死锁。系统不保证每次 began 都有 ended，无 ended 场景不能记为此项通过。
 
@@ -144,3 +168,25 @@ flutter drive --debug -d <iphone-id> \
 
 参考：[Apple 中断处理](https://developer.apple.com/library/archive/documentation/Audio/Conceptual/AudioSessionProgrammingGuide/HandlingAudioInterruptions/HandlingAudioInterruptions.html)、
 [Android 音频焦点](https://developer.android.com/media/optimize/audio-focus)。
+
+
+## 接入检查清单
+
+- iOS插件订阅 `AVAudioSession.interruptionNotification`，仅began终止旧流；宿主独立订阅ended，覆盖旧流销毁之后的通知。
+- 解析type、options和wasSuspended，回调转到既有串行队列处理；shutdown／测试收尾撤销对应监听。
+- 宿主遵守external策略：由宿主激活会话、决定是否重新开流；shouldResume不等于插件自动重播旧缓冲。
+- Android由宿主申请焦点并监听 `OnAudioFocusChangeListener`，API26+使用AudioFocusRequest，旧API沿用兼容路径。
+- 临时失焦暂停，恢复时保留用户原本暂停意图；永久失焦停止旧流并显式重新申请，不能等待必然出现的GAIN。
+- 真实接入层必须保留原始系统事件、设备／OS和恢复结果；模拟器竞争或注入不能冒充真机证据。
+
+对应代码：[iOS宿主](../../example/ios/Runner/AppDelegate.swift)、
+[Darwin输出监听](../../packages/stream_audio_darwin/darwin/stream_audio_darwin/Sources/stream_audio_darwin/PcmOutput.swift)、
+[Android测试宿主](../../example/android/app/src/debug/kotlin/dev/streamaudio/stream_audio_example/InterruptionHarness.kt)。
+来电、进程挂起、媒体服务重置、路由变化按各自分支单独记录；不把来源穷举作为完成条件。
+
+
+## 分层重构验证（2026-10-28）
+
+新入口已通过iOS模拟器8/8和Android模拟器8/8处理回归，脚本判定与隔离21/21通过。
+[归档](results/2026-10-28/test-layers.json)保留全部16项报告及首次Android注入测试失败。
+真实接入继续引用既有真机证据，本轮未重跑；历史报告未追溯补写layer。
