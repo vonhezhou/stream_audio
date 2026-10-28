@@ -999,3 +999,63 @@ M9未完成，M10未开始。运行说明见 [tool/m9](../tool/m9/README.md)。
 `--team` 仅通过本轮 xcconfig 传给 Flutter 子进程；签名检查在真机辅助 App 安装前执行，
 不提交个人团队配置。辅助 App 必须在构建成功、签名校验通过后安装，未签名产物在准备阶段失败。
 当前可用的 iOS 模拟器自动回归是通知注入；真机竞争与真实来电仍未验收，M9未完成，M10未开始。
+
+## 2026-10-28 — iOS 真机系统竞争及 Siri 自动恢复
+
+环境：iPhone 12（iPhone13,2）、iOS 27.0.1（24A446），Flutter 3.47.8 / Dart 3.13.7，
+Xcode 27.1。辅助 App 与 Runner 使用本轮开发签名，生产播放器无修改。
+
+### 系统音频竞争
+
+四状态分轮4/4通过，完整原始摘要归档在
+`tool/m9/results/2026-10-28/ios-system-competition.json`。
+
+| 状态 | 中断前状态序列 | 原始系统事件 | 旧流终态 / 恢复位置 |
+| --- | --- | --- | --- |
+| playing | buffering → playing | 非注入 began / ended，options=1 | 单次 failed/audioInterrupted / 300000µs |
+| paused | paused，满队列写入等待 | 非注入 began / ended，options=1 | 单次 failed/audioInterrupted / 300000µs |
+| buffering | buffering → playing → buffering | 非注入 began / ended，options=1 | 单次 failed/audioInterrupted / 300000µs |
+| draining | paused → buffering → draining | 非注入 began / ended，options=1 | 单次 failed/audioInterrupted / 300000µs |
+
+每轮均记录辅助 App 取得、释放会话及系统单调时钟，began 不早于本轮激活，
+无 wasSuspended=true；失败后缓冲归零、等待写入解除，显式激活后同一player新流完成，旧流终态不变。
+
+首次矩阵在playing、paused通过后，buffering因Flutter未发现VM Service在READY前超时，
+未触发该轮辅助App；失败原样保留在归档runs[0]，不计为中断通过或播放器失败。
+停止本项目遗留Xcode调试会话后分别完成buffering、draining；后两轮临时设置
+`FLUTTER_LLDB_DEBUGGING=true`，未增加240秒总超时或更改全局Flutter配置。
+
+### 测试工具修复与检查
+
+- 辅助App原先在真机以SIGTRAP退出；崩溃主线程为
+  `___UIApplicationEvaluateRuntimeIssueForNoSceneLifecycleAdoption_block_invoke`。
+  改用UIScene窗口与前台回调后，真机构建、签名、安装及上述真实会话竞争通过。
+- 进程清理曾出现Operation not permitted并导致该轮归档中止；现在将清理错误计为失败，
+  仍排空日志并保存结果。只有实际启动过helper才额外等待其结束日志。
+- 手工Siri首轮收到真实began/ended、旧流正确终止，但Flutter测试绑定默认丢弃物理触摸，
+  用户点击只打印finder，最终Recovery not requested失败；不算完整恢复通过。
+  手工点击模式已显式启用触摸并收尾恢复绑定设置；按用户要求另加`M9_AUTO_RECOVER=true`，
+  在收到真实结束通知并检查旧流终态后自动激活会话、新开流，仍使用mode=real且不注入通知。
+- Python工具18/18、Info.plist检查、Dart格式与静态分析通过；
+  静态分析日志为`build/validation/m9/2026-10-28-analyze-final.log`。
+
+### Siri 真实中断与自动恢复
+
+四状态分轮4/4通过，用户逐轮确认触发并结束Siri。归档为
+`tool/m9/results/2026-10-28/ios-siri-auto-recovery.json`，与辅助App竞争分开记录。
+每轮均为mode=real、automaticRecovery=true，记录非注入began/ended（options=1），
+中断前状态分别为playing、paused、buffering、draining；旧流单次failed/audioInterrupted，
+宿主收到ended后自动显式激活会话，新流精确完成300000µs，用户无需点击恢复按钮。
+
+首次手工点击轮次Recovery not requested未计通过。原20秒排空轮次因锁屏未触发中断，
+旧流自然completed、nativeEvents为空，同样保留为失败；用户确认后改为手工场景预供
+三批20秒PCM（每批960000字节、总输入容量2880000字节，仍在配置上限内），
+提交EOF后恢复并在draining触发，最终轮次记录drainDurationSeconds=60。
+辅助App自动竞争仍使用20秒，未延长事件等待时间或以playing替代draining。
+
+60秒首次重测被调试启动阻塞，手工停止后Flutter返回0但没有READY/RESULT，不计通过。
+停止本项目旧Xcode会话并清理其Runner后，最后一轮以240秒总上限启动并完成；
+用户额外确认该轮触发来源为Siri。以上失败与成功报告均在Siri归档中保留。
+
+真实来电、接听/拒接、通话路由及完整格式矩阵仍未验收，不由音频竞争或Siri结果替代。
+M9未完成，M10未开始。

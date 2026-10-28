@@ -107,7 +107,7 @@ await stream.done;
 | 裸 Opus | libopus 1.6.1，48 kHz mono/stereo 输出，完整2.5–120ms packets | `OpusPacketInput(channels: ...)` + `writePackets`，不含 Ogg/WebM |
 
 运行验证覆盖 PCM24k单声道/48k双声道，以及对应 MP3/AAC fixture。
-未覆盖的最低 OS、更多采样率、MPEG-2.5 与 CocoaPods 不视为已验收；iOS 真机已完成 Profile 对照，完整功能矩阵与真实中断仍保留边界。
+未覆盖的最低 OS、更多采样率、MPEG-2.5 与 CocoaPods 不视为已验收；iOS 真机已完成 Profile 对照、四状态系统音频竞争及 Siri 中断恢复，完整功能矩阵与真实来电仍保留边界。
 成熟解析器可能丢弃残尾/不兼容后续数据，completed 不证明音源完整；[平台边界](docs/FORMAT_SUPPORT.md)。
 系统 decoder 可能隐藏 payload 损坏；不支持 seek、混音、流内换格式或 gapless 裁剪。
 

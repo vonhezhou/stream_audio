@@ -31,7 +31,11 @@ Android 辅助 App 需要 API 26+，默认另覆盖 `--focus transient|permanent
 结果默认写入 `build/validation/m9/<timestamp>/`，可用 `--output <directory>` 指定。
 每轮保留 Flutter、辅助 App、命令输出与结构化结果，汇总为 `summary.json`；
 任何构建、安装、系统事件、恢复或超时失败均返回非零退出码，不用重试掩盖失败。
+子进程清理错误同样记录为失败并保留该轮日志、结果，不中止失败归档。
 首次运行须安装辅助 App；已安装相同产物时可以 `--skip-install` 跳过。
+若真机部署被遗留的 Xcode 调试会话阻塞，先停止本项目 Runner 的调试，再继续缺失状态，
+保留原失败轮次。可仅为本轮设置 `FLUTTER_LLDB_DEBUGGING=true` 使用 Flutter 的 LLDB 入口；
+不关闭其他项目、不改全局设置，也不延长事件等待时间掩盖启动失败。
 Android 的 `helper-events.log` 可能含一条既有日志，按本轮 `elapsedRealtimeMs` 对照；
 通过判定以宿主收到的原始系统回调为准。若自定义 Flutter 镜像缺少引擎依赖，可仅在本次命令前
 设置 `FLUTTER_STORAGE_BASE_URL=https://storage.googleapis.com`，无需改动全局配置。
@@ -111,18 +115,26 @@ paused 确认有满队列等待写入；buffering 先实际播放200ms再断供�
 音频竞争自动化验证真实系统会话／焦点链路，不能代替电话 UI、接听／拒接、通信路由和
 通话导致进程挂起的验收。当前工具主要使用 PCM 共用输出层，不能宣称完整格式矩阵通过。
 这些覆盖边界继续单独保留，真实事件未操作的场景不能勾选通过。
+2026-10-28 iPhone 12 / iOS 27.0.1 系统竞争四状态与Siri自动恢复四状态分别通过，
+原始报告及失败轮次见 `results/2026-10-28/`；真实来电尚未验收。
 
-iOS 手工运行方式保留。在 example 目录执行：
+iOS 真实事件支持自动恢复，也保留手工点击模式。在 example 目录执行：
 
 ```sh
 flutter drive --debug -d <iphone-id> \
   --driver=test_driver/transport_driver.dart \
   --target=integration_test/ios_interruption_test.dart \
-  --dart-define=M9_REAL=true --dart-define=M9_PHASE=playing
+  --dart-define=M9_REAL=true --dart-define=M9_AUTO_RECOVER=true \
+  --dart-define=M9_PHASE=playing
 ```
 
 依次改为 playing / paused / buffering / draining。屏幕显示就绪后触发来电或 Siri，
-结束并返回应用，看到中断开始和结束已记录后点击恢复按钮。排空音频仅20秒，需在完成前触发。
+结束并返回应用。`M9_AUTO_RECOVER=true` 仅预先授权测试宿主在真实 began、ended 都已收到、
+旧流终止后显式激活会话并新开流，结果记录 `automaticRecovery=true`；不注入通知，
+仍标记 `mode=real`，不能与辅助 App 的 `M9_AUTOMATED` 竞争模式混用来判定通过。
+省略此开关则需点击恢复按钮；该模式显式接收真机触摸并在收尾恢复测试绑定设置。
+手工排空场景预供三批20秒PCM（每批960000字节，总输入容量2880000字节），
+提交EOF后恢复播放，需在60秒内触发；辅助App自动竞争场景仍使用20秒。
 真实接听导致进程挂起时，事件和等待写入只能在进程重新获得执行机会后检查；
 不能将挂起时间记作插件死锁。系统不保证每次 began 都有 ended，无 ended 场景不能记为此项通过。
 

@@ -8,6 +8,7 @@ from pathlib import Path
 import tempfile
 import time
 import unittest
+from unittest.mock import patch
 
 from run import parse_marker, run_case, validate_evidence
 
@@ -184,6 +185,22 @@ class EvidenceTest(unittest.TestCase):
             self.assertTrue(any("构建产物路径异常" in error for error in result["errors"]))
             self.assertNotIn("READY", result["evidence"])
             self.assertFalse((output / "playing" / "helper.log").exists())
+
+    @unittest.skipUnless(os.name == "posix", "真机工具使用 POSIX 进程组")
+    def test_cleanup_permission_error_still_archives_failed_case(self):
+        with tempfile.TemporaryDirectory(prefix="m9-cleanup-") as directory:
+            output = Path(directory)
+            flutter = output / "fake-flutter"
+            flutter.write_text("#!/bin/sh\nprintf 'DRIVER_FAILED\\n'\nexit 1\n")
+            flutter.chmod(0o755)
+            args = Namespace(platform="ios", device="unused-device", flutter=str(flutter), timeout=2)
+            with patch("run.stop_process", side_effect=PermissionError("cleanup denied")):
+                result = run_case(args, "playing", None, output)
+            self.assertFalse(result["passed"])
+            self.assertEqual(result["flutterExitCode"], 1)
+            self.assertTrue(any("flutter 进程清理失败" in error for error in result["errors"]))
+            self.assertEqual(json.loads((output / "playing" / "result.json").read_text()), result)
+            self.assertIn("DRIVER_FAILED", (output / "playing" / "flutter.log").read_text())
 
     @unittest.skipUnless(os.name == "posix", "真机工具使用 POSIX 进程组")
     def test_timeout_archives_failure_and_terminates_real_driver_process(self):

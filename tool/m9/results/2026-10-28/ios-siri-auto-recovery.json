@@ -1,0 +1,285 @@
+{
+  "platform": "ios",
+  "device": {
+    "model": "iPhone 12",
+    "os": "27.0.1"
+  },
+  "coverage": "real-system-interruption; Siri attribution confirmed by user per case; not cellular-call acceptance",
+  "passedPhases": [
+    "playing",
+    "paused",
+    "buffering",
+    "draining"
+  ],
+  "cases": [
+    {
+      "phase": "playing",
+      "flutterExitCode": 0,
+      "sourceLog": "2026-10-28-ios-siri-auto-playing.log",
+      "triggerConfirmed": true,
+      "report": {
+        "phase": "playing",
+        "mode": "real",
+        "platform": "ios",
+        "automaticRecovery": true,
+        "device": {
+          "os": "27.0.1",
+          "model": "iPhone"
+        },
+        "readyState": "playing",
+        "readyUptimeMs": 209633090,
+        "preInterruptionState": "playing",
+        "writeError": "audioInterrupted",
+        "outcome": "failed",
+        "error": "audioInterrupted",
+        "nativeEvents": [
+          {
+            "uptimeMs": 209661471,
+            "applicationState": 1,
+            "injected": false,
+            "type": 1
+          },
+          {
+            "uptimeMs": 209667517,
+            "applicationState": 0,
+            "injected": false,
+            "type": 0,
+            "options": 1
+          }
+        ],
+        "recoveryPositionUs": 300000,
+        "passed": true,
+        "states": [
+          "buffering",
+          "playing",
+          "failed"
+        ],
+        "terminalCount": 1
+      }
+    },
+    {
+      "phase": "paused",
+      "flutterExitCode": 0,
+      "sourceLog": "2026-10-28-ios-siri-auto-paused.log",
+      "triggerConfirmed": true,
+      "report": {
+        "phase": "paused",
+        "mode": "real",
+        "platform": "ios",
+        "automaticRecovery": true,
+        "device": {
+          "os": "27.0.1",
+          "model": "iPhone"
+        },
+        "readyState": "paused",
+        "readyUptimeMs": 209752441,
+        "preInterruptionState": "paused",
+        "writeError": "audioInterrupted",
+        "outcome": "failed",
+        "error": "audioInterrupted",
+        "nativeEvents": [
+          {
+            "type": 1,
+            "uptimeMs": 209785154,
+            "injected": false,
+            "applicationState": 1
+          },
+          {
+            "applicationState": 0,
+            "injected": false,
+            "uptimeMs": 209790905,
+            "type": 0,
+            "options": 1
+          }
+        ],
+        "recoveryPositionUs": 300000,
+        "passed": true,
+        "states": [
+          "paused",
+          "failed"
+        ],
+        "terminalCount": 1
+      }
+    },
+    {
+      "phase": "buffering",
+      "flutterExitCode": 0,
+      "sourceLog": "2026-10-28-ios-siri-auto-buffering.log",
+      "triggerConfirmed": true,
+      "report": {
+        "phase": "buffering",
+        "mode": "real",
+        "platform": "ios",
+        "automaticRecovery": true,
+        "device": {
+          "os": "27.0.1",
+          "model": "iPhone"
+        },
+        "readyState": "buffering",
+        "readyUptimeMs": 209855170,
+        "preInterruptionState": "buffering",
+        "outcome": "failed",
+        "error": "audioInterrupted",
+        "nativeEvents": [
+          {
+            "injected": false,
+            "type": 1,
+            "uptimeMs": 209861478,
+            "applicationState": 1
+          },
+          {
+            "applicationState": 0,
+            "injected": false,
+            "options": 1,
+            "type": 0,
+            "uptimeMs": 209871109
+          }
+        ],
+        "recoveryPositionUs": 300000,
+        "passed": true,
+        "states": [
+          "buffering",
+          "playing",
+          "buffering",
+          "failed"
+        ],
+        "terminalCount": 1
+      }
+    },
+    {
+      "phase": "draining",
+      "flutterExitCode": 0,
+      "sourceLog": "2026-10-28-ios-siri-auto-draining-clean.log",
+      "triggerConfirmed": true,
+      "report": {
+        "phase": "draining",
+        "mode": "real",
+        "platform": "ios",
+        "automaticRecovery": true,
+        "device": {
+          "model": "iPhone",
+          "os": "27.0.1"
+        },
+        "drainDurationSeconds": 60,
+        "readyState": "draining",
+        "readyUptimeMs": 211333872,
+        "preInterruptionState": "draining",
+        "outcome": "failed",
+        "error": "audioInterrupted",
+        "nativeEvents": [
+          {
+            "type": 1,
+            "uptimeMs": 211366172,
+            "applicationState": 1,
+            "injected": false
+          },
+          {
+            "options": 1,
+            "applicationState": 0,
+            "type": 0,
+            "injected": false,
+            "uptimeMs": 211371640
+          }
+        ],
+        "recoveryPositionUs": 300000,
+        "passed": true,
+        "states": [
+          "paused",
+          "buffering",
+          "draining",
+          "failed"
+        ],
+        "terminalCount": 1
+      }
+    }
+  ],
+  "earlierAttempts": [
+    {
+      "sourceLog": "2026-10-28-ios-siri-playing.log",
+      "flutterExitCode": 1,
+      "passed": false,
+      "note": "真实Siri中断已收到；物理触摸被测试绑定丢弃，Recovery not requested。",
+      "reports": [
+        {
+          "phase": "playing",
+          "mode": "real",
+          "platform": "ios",
+          "device": {
+            "model": "iPhone",
+            "os": "27.0.1"
+          },
+          "readyState": "playing",
+          "readyUptimeMs": 209321236,
+          "preInterruptionState": "playing",
+          "writeError": "audioInterrupted",
+          "outcome": "failed",
+          "error": "audioInterrupted",
+          "nativeEvents": [
+            {
+              "injected": false,
+              "applicationState": 1,
+              "type": 1,
+              "uptimeMs": 209326500
+            },
+            {
+              "applicationState": 0,
+              "options": 1,
+              "uptimeMs": 209331335,
+              "type": 0,
+              "injected": false
+            }
+          ],
+          "states": [
+            "buffering",
+            "playing",
+            "failed"
+          ],
+          "terminalCount": 1,
+          "passed": false,
+          "failure": "Recovery not requested"
+        }
+      ]
+    },
+    {
+      "sourceLog": "2026-10-28-ios-siri-auto-draining.log",
+      "flutterExitCode": 1,
+      "passed": false,
+      "note": "用户确认锁屏，20秒排空自然完成，无中断事件。",
+      "reports": [
+        {
+          "phase": "draining",
+          "mode": "real",
+          "platform": "ios",
+          "automaticRecovery": true,
+          "device": {
+            "os": "27.0.1",
+            "model": "iPhone"
+          },
+          "readyState": "draining",
+          "readyUptimeMs": 209948357,
+          "outcome": "completed",
+          "error": null,
+          "nativeEvents": [],
+          "states": [
+            "paused",
+            "buffering",
+            "draining",
+            "completed"
+          ],
+          "terminalCount": 1,
+          "passed": false,
+          "failure": "Expected: AudioOutcome:<AudioOutcome.failed>\n  Actual: AudioOutcome:<AudioOutcome.completed>\n"
+        }
+      ]
+    },
+    {
+      "sourceLog": "2026-10-28-ios-siri-auto-draining-60s.log",
+      "flutterExitCode": 0,
+      "passed": false,
+      "note": "锁屏及旧调试会话导致启动阻塞，手工停止；没有READY/RESULT，Flutter退出0不代表通过。",
+      "reports": []
+    }
+  ],
+  "trigger": "Siri",
+  "triggerConfirmation": "用户逐轮确认；最后60秒排空轮次另行确认触发并结束Siri。"
+}

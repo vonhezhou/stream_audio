@@ -296,7 +296,7 @@ def run_case(args, phase, focus, output):
             except queue.Empty:
                 if flutter_eof and processes["flutter"].poll() is not None:
                     # 两条 stdout 读取线程的调度顺序可能不同；短暂排空辅助日志。
-                    if args.platform == "ios" and not evidence.get("HELPER_RELEASED") and time.monotonic() - flutter_eof_at < 2:
+                    if "helper" in processes and not evidence.get("HELPER_RELEASED") and time.monotonic() - flutter_eof_at < 2:
                         continue
                     break
                 continue
@@ -358,8 +358,13 @@ def run_case(args, phase, focus, output):
     except (OSError, ValueError, RuntimeError, TimeoutError, subprocess.SubprocessError) as error:
         failure = str(error)
     finally:
-        for process in reversed(list(processes.values())):
-            stop_process(process)
+        for source, process in reversed(list(processes.items())):
+            try:
+                stop_process(process)
+            except (OSError, subprocess.SubprocessError) as error:
+                # 清理失败也要排空日志并归档，不能覆盖最初的设备或测试错误。
+                cleanup_error = f"{source} 进程清理失败: {error}"
+                failure = f"{failure}; {cleanup_error}" if failure else cleanup_error
         for thread in threads:
             thread.join(timeout=2)
         for process in processes.values():

@@ -1,0 +1,446 @@
+{
+  "platform": "ios",
+  "coverage": "physical-system-audio-competition; not cellular-call acceptance",
+  "passedPhases": [
+    "playing",
+    "paused",
+    "buffering",
+    "draining"
+  ],
+  "note": "四状态分轮通过；首次矩阵的欠载项在 READY 前因启动连接超时失败，原始失败保留在 runs[0]，未将其计为播放中断失败或通过。后两轮临时使用 FLUTTER_LLDB_DEBUGGING=true；未修改全局 Flutter 设置。",
+  "sourceDirectories": [
+    "2026-10-28-ios-system-matrix",
+    "2026-10-28-ios-buffering-lldb",
+    "2026-10-28-ios-draining-lldb"
+  ],
+  "runs": [
+    {
+      "platform": "ios",
+      "device": "00008101-000110183612001E",
+      "team": "22VQ6699VC",
+      "startedAt": "2026-10-28_174719",
+      "reality": "physical",
+      "coverage": "system-audio-competition; not cellular-call acceptance",
+      "requestedCases": 4,
+      "cases": [
+        {
+          "phase": "playing",
+          "platform": "ios",
+          "focus": null,
+          "reality": "physical",
+          "passed": true,
+          "errors": [],
+          "flutterExitCode": 0,
+          "elapsedSeconds": 49.806,
+          "evidence": {
+            "READY": [
+              {
+                "platform": "ios",
+                "phase": "playing",
+                "mode": "system-competition",
+                "uptimeMs": 208323074
+              }
+            ],
+            "HELPER_STARTED": [
+              {
+                "applicationState": 2,
+                "delayMs": 0,
+                "holdMs": 3000,
+                "uptimeMs": 208323347
+              }
+            ],
+            "HELPER_ACQUIRING": [
+              {
+                "applicationState": 0,
+                "uptimeMs": 208323802
+              }
+            ],
+            "HELPER_ACQUIRED": [
+              {
+                "applicationState": 0,
+                "holdMs": 3000,
+                "uptimeMs": 208324583
+              }
+            ],
+            "HELPER_RELEASED": [
+              {
+                "applicationState": 2,
+                "uptimeMs": 208327756
+              }
+            ],
+            "RESULT": [
+              {
+                "phase": "playing",
+                "mode": "system-competition",
+                "platform": "ios",
+                "device": {
+                  "model": "iPhone",
+                  "os": "27.0.1"
+                },
+                "readyState": "playing",
+                "readyUptimeMs": 208323074,
+                "preInterruptionState": "playing",
+                "writeError": "audioInterrupted",
+                "outcome": "failed",
+                "error": "audioInterrupted",
+                "nativeEvents": [
+                  {
+                    "applicationState": 1,
+                    "type": 1,
+                    "uptimeMs": 208324842,
+                    "injected": false
+                  },
+                  {
+                    "applicationState": 0,
+                    "uptimeMs": 208327755,
+                    "options": 1,
+                    "type": 0,
+                    "injected": false
+                  }
+                ],
+                "recoveryPositionUs": 300000,
+                "passed": true,
+                "states": [
+                  "buffering",
+                  "playing",
+                  "failed"
+                ],
+                "terminalCount": 1
+              }
+            ]
+          },
+          "logs": "playing"
+        },
+        {
+          "phase": "paused",
+          "platform": "ios",
+          "focus": null,
+          "reality": "physical",
+          "passed": true,
+          "errors": [],
+          "flutterExitCode": 0,
+          "elapsedSeconds": 51.744,
+          "evidence": {
+            "READY": [
+              {
+                "platform": "ios",
+                "phase": "paused",
+                "mode": "system-competition",
+                "uptimeMs": 208374972
+              }
+            ],
+            "HELPER_STARTED": [
+              {
+                "applicationState": 2,
+                "delayMs": 0,
+                "holdMs": 3000,
+                "uptimeMs": 208375220
+              }
+            ],
+            "HELPER_ACQUIRING": [
+              {
+                "applicationState": 0,
+                "uptimeMs": 208375670
+              }
+            ],
+            "HELPER_ACQUIRED": [
+              {
+                "applicationState": 0,
+                "holdMs": 3000,
+                "uptimeMs": 208376448
+              }
+            ],
+            "HELPER_RELEASED": [
+              {
+                "applicationState": 2,
+                "uptimeMs": 208379623
+              }
+            ],
+            "RESULT": [
+              {
+                "phase": "paused",
+                "mode": "system-competition",
+                "platform": "ios",
+                "device": {
+                  "model": "iPhone",
+                  "os": "27.0.1"
+                },
+                "readyState": "paused",
+                "readyUptimeMs": 208374972,
+                "preInterruptionState": "paused",
+                "writeError": "audioInterrupted",
+                "outcome": "failed",
+                "error": "audioInterrupted",
+                "nativeEvents": [
+                  {
+                    "type": 1,
+                    "applicationState": 1,
+                    "injected": false,
+                    "uptimeMs": 208376700
+                  },
+                  {
+                    "uptimeMs": 208379622,
+                    "type": 0,
+                    "injected": false,
+                    "applicationState": 0,
+                    "options": 1
+                  }
+                ],
+                "recoveryPositionUs": 300000,
+                "passed": true,
+                "states": [
+                  "paused",
+                  "failed"
+                ],
+                "terminalCount": 1
+              }
+            ]
+          },
+          "logs": "paused"
+        },
+        {
+          "phase": "buffering",
+          "platform": "ios",
+          "focus": null,
+          "reality": "physical",
+          "passed": false,
+          "errors": [
+            "本轮超过 240 秒",
+            "Flutter 退出码为 None",
+            "应收到一次 READY，实际 0 次",
+            "应收到一次 RESULT，实际 0 次",
+            "缺少唯一的 HELPER_ACQUIRING 系统会话证据",
+            "缺少唯一的 HELPER_ACQUIRED 系统会话证据",
+            "缺少唯一的 HELPER_RELEASED 系统会话证据"
+          ],
+          "flutterExitCode": null,
+          "elapsedSeconds": 240.354,
+          "evidence": {},
+          "logs": "buffering"
+        }
+      ],
+      "passed": false,
+      "deviceInfo": {
+        "id": "00008101-000110183612001E",
+        "model": "iPhone 12",
+        "productType": "iPhone13,2",
+        "reality": "physical",
+        "os": "27.0.1"
+      }
+    },
+    {
+      "platform": "ios",
+      "device": "00008101-000110183612001E",
+      "team": "22VQ6699VC",
+      "startedAt": "2026-10-28_175626",
+      "reality": "physical",
+      "coverage": "system-audio-competition; not cellular-call acceptance",
+      "requestedCases": 1,
+      "cases": [
+        {
+          "phase": "buffering",
+          "platform": "ios",
+          "focus": null,
+          "reality": "physical",
+          "passed": true,
+          "errors": [],
+          "flutterExitCode": 0,
+          "elapsedSeconds": 179.484,
+          "evidence": {
+            "READY": [
+              {
+                "platform": "ios",
+                "phase": "buffering",
+                "mode": "system-competition",
+                "uptimeMs": 208999962
+              }
+            ],
+            "HELPER_STARTED": [
+              {
+                "applicationState": 2,
+                "delayMs": 0,
+                "holdMs": 3000,
+                "uptimeMs": 209000273
+              }
+            ],
+            "HELPER_ACQUIRING": [
+              {
+                "applicationState": 0,
+                "uptimeMs": 209000718
+              }
+            ],
+            "HELPER_ACQUIRED": [
+              {
+                "applicationState": 0,
+                "holdMs": 3000,
+                "uptimeMs": 209001532
+              }
+            ],
+            "HELPER_RELEASED": [
+              {
+                "applicationState": 2,
+                "uptimeMs": 209004708
+              }
+            ],
+            "RESULT": [
+              {
+                "phase": "buffering",
+                "mode": "system-competition",
+                "platform": "ios",
+                "device": {
+                  "os": "27.0.1",
+                  "model": "iPhone"
+                },
+                "readyState": "buffering",
+                "readyUptimeMs": 208999962,
+                "preInterruptionState": "buffering",
+                "outcome": "failed",
+                "error": "audioInterrupted",
+                "nativeEvents": [
+                  {
+                    "type": 1,
+                    "uptimeMs": 209001791,
+                    "injected": false,
+                    "applicationState": 1
+                  },
+                  {
+                    "uptimeMs": 209004707,
+                    "applicationState": 0,
+                    "type": 0,
+                    "options": 1,
+                    "injected": false
+                  }
+                ],
+                "recoveryPositionUs": 300000,
+                "passed": true,
+                "states": [
+                  "buffering",
+                  "playing",
+                  "buffering",
+                  "failed"
+                ],
+                "terminalCount": 1
+              }
+            ]
+          },
+          "logs": "buffering"
+        }
+      ],
+      "passed": true,
+      "deviceInfo": {
+        "id": "00008101-000110183612001E",
+        "model": "iPhone 12",
+        "productType": "iPhone13,2",
+        "reality": "physical",
+        "os": "27.0.1"
+      }
+    },
+    {
+      "platform": "ios",
+      "device": "00008101-000110183612001E",
+      "team": "22VQ6699VC",
+      "startedAt": "2026-10-28_180023",
+      "reality": "physical",
+      "coverage": "system-audio-competition; not cellular-call acceptance",
+      "requestedCases": 1,
+      "cases": [
+        {
+          "phase": "draining",
+          "platform": "ios",
+          "focus": null,
+          "reality": "physical",
+          "passed": true,
+          "errors": [],
+          "flutterExitCode": 0,
+          "elapsedSeconds": 54.94,
+          "evidence": {
+            "READY": [
+              {
+                "platform": "ios",
+                "phase": "draining",
+                "mode": "system-competition",
+                "uptimeMs": 209112270
+              }
+            ],
+            "HELPER_STARTED": [
+              {
+                "applicationState": 2,
+                "delayMs": 0,
+                "holdMs": 3000,
+                "uptimeMs": 209112560
+              }
+            ],
+            "HELPER_ACQUIRING": [
+              {
+                "applicationState": 0,
+                "uptimeMs": 209113013
+              }
+            ],
+            "HELPER_ACQUIRED": [
+              {
+                "applicationState": 0,
+                "holdMs": 3000,
+                "uptimeMs": 209113789
+              }
+            ],
+            "HELPER_RELEASED": [
+              {
+                "applicationState": 2,
+                "uptimeMs": 209116965
+              }
+            ],
+            "RESULT": [
+              {
+                "phase": "draining",
+                "mode": "system-competition",
+                "platform": "ios",
+                "device": {
+                  "os": "27.0.1",
+                  "model": "iPhone"
+                },
+                "readyState": "draining",
+                "readyUptimeMs": 209112270,
+                "preInterruptionState": "draining",
+                "outcome": "failed",
+                "error": "audioInterrupted",
+                "nativeEvents": [
+                  {
+                    "type": 1,
+                    "uptimeMs": 209114036,
+                    "injected": false,
+                    "applicationState": 1
+                  },
+                  {
+                    "uptimeMs": 209116965,
+                    "applicationState": 0,
+                    "options": 1,
+                    "injected": false,
+                    "type": 0
+                  }
+                ],
+                "recoveryPositionUs": 300000,
+                "passed": true,
+                "states": [
+                  "paused",
+                  "buffering",
+                  "draining",
+                  "failed"
+                ],
+                "terminalCount": 1
+              }
+            ]
+          },
+          "logs": "draining"
+        }
+      ],
+      "passed": true,
+      "deviceInfo": {
+        "id": "00008101-000110183612001E",
+        "model": "iPhone 12",
+        "productType": "iPhone13,2",
+        "reality": "physical",
+        "os": "27.0.1"
+      }
+    }
+  ]
+}

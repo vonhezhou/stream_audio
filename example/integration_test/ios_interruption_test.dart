@@ -15,9 +15,13 @@ void main() {
   const native = MethodChannel('dev.streamaudio/example-notifications');
   const real = bool.fromEnvironment('M9_REAL');
   const automated = bool.fromEnvironment('M9_AUTOMATED');
+  const autoRecover = bool.fromEnvironment('M9_AUTO_RECOVER');
   const simulator = bool.fromEnvironment('M9_SIMULATOR');
   if (automated && !real) {
     throw ArgumentError('M9_AUTOMATED requires M9_REAL=true');
+  }
+  if (autoRecover && !real) {
+    throw ArgumentError('M9_AUTO_RECOVER requires M9_REAL=true');
   }
   final mode = automated
       ? (simulator ? 'simulator-competition' : 'system-competition')
@@ -37,6 +41,7 @@ void main() {
             'phase': phase,
             'mode': mode,
             'platform': 'ios',
+            'automaticRecovery': automated || autoRecover,
           };
           reports.add(report);
           StreamAudioPlayer? player;
@@ -50,6 +55,8 @@ void main() {
           var writing = false;
           var acceptedWrites = 0;
           final states = <String>[];
+          final devicePointerEventsBefore =
+              binding.shouldPropagateDevicePointerEvents;
           Future<void> waitFor(
             bool Function() condition,
             String reason, {
@@ -94,6 +101,10 @@ void main() {
           }
 
           try {
+            // 测试绑定默认丢弃物理触摸；手工真机验收需要接收用户的恢复点击。
+            if (real && !automated && !autoRecover) {
+              binding.shouldPropagateDevicePointerEvents = true;
+            }
             report['device'] = await native.invokeMethod<Object>(
               'beginInterruptionCapture',
             );
@@ -106,7 +117,9 @@ void main() {
                 startPaused: phase == 'paused' || phase == 'draining',
                 buffers: AudioBufferLimits(
                   maxWriteBytes: phase == 'draining' ? 960000 : 48000,
-                  inputCapacityBytes: phase == 'draining' ? 960000 : 48000,
+                  inputCapacityBytes: phase == 'draining'
+                      ? (real && !automated ? 2880000 : 960000)
+                      : 48000,
                 ),
               ),
             );
@@ -154,7 +167,12 @@ void main() {
                 'underrun',
               );
             } else {
-              await stream.write(pcmTone(frames: real ? 480000 : 48000));
+              // 手工触发需留出操作时间；每批仍小于1MiB，EOF后才进入排空。
+              final chunks = real && !automated ? 3 : 1;
+              report['drainDurationSeconds'] = real ? chunks * 20 : 2;
+              for (var chunk = 0; chunk < chunks; chunk++) {
+                await stream.write(pcmTone(frames: real ? 480000 : 48000));
+              }
               await stream.endInput();
               await stream.resume();
             }
@@ -181,7 +199,7 @@ void main() {
               automated
                   ? '等待辅助 App 触发会话中断，随后自动验证恢复。'
                   : real
-                  ? '现在触发来电或 Siri 中断，然后结束并返回应用。\n排空场景请在 20 秒内触发。'
+                  ? '现在触发来电或 Siri 中断，然后结束并返回应用。\n${autoRecover ? "收到中断结束后自动验证恢复。\n" : ""}排空场景请在 60 秒内触发。'
                   : '通知注入回归',
             );
             report['readyUptimeMs'] = await native.invokeMethod<int>(
@@ -254,7 +272,7 @@ void main() {
               phase,
               reason: 'Interruption must occur in the requested playback phase',
             );
-            if (real && !automated) {
+            if (real && !automated && !autoRecover) {
               var recover = false;
               await screen(
                 '已记录中断开始和结束。点击按钮验证恢复。',
@@ -270,6 +288,11 @@ void main() {
                 await tester.pump(const Duration(milliseconds: 100));
                 await Future<void>.delayed(const Duration(milliseconds: 50));
               }
+              report['userRecoveryRequested'] = true;
+              debugPrint('M9_USER_RECOVERY $phase');
+              await screen('正在恢复会话并播放新测试音。');
+            } else if (real && autoRecover) {
+              await screen('已记录中断开始和结束，正在自动恢复会话并播放新测试音。');
             }
             // shouldResume 缺失时，宿主仍可根据用户意图显式恢复会话。
             await native.invokeMethod<void>('activateInterruptionSession');
@@ -298,6 +321,8 @@ void main() {
             failure = error;
             failureStack = stack;
           } finally {
+            binding.shouldPropagateDevicePointerEvents =
+                devicePointerEventsBefore;
             stopWriter = true;
             // 任一步失败仍继续收尾，避免遗留观察者、活动会话或等待写入。
             for (final cleanup in <Future<void> Function()>[

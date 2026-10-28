@@ -3,6 +3,7 @@
 辅助 App 的 bundle ID 为 `dev.streamaudio.interrupter`，与 Flutter 示例宿主独立。
 它在前台激活非混音 `.playback` 会话、循环播放短音，再按时停止并通过
 `.notifyOthersOnDeactivation` 释放会话。通知来自 iOS，不向被测 App 注入通知。
+窗口与前台激活使用 UIScene 生命周期，兼容 iOS 27 对场景生命周期的要求。
 
 ```sh
 python3 tool/m9/ios/build.py --device <iphone-udid> --team <development-team-id>

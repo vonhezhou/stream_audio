@@ -4,7 +4,6 @@ import UIKit
 // 独立进程真实占用音频会话；不向被测 App 注入 NotificationCenter 通知。
 @main
 final class Interrupter: UIResponder, UIApplicationDelegate {
-  var window: UIWindow?
   private var player: AVAudioPlayer?
   private var delayMs = 0
   private var holdMs = 2000
@@ -16,16 +15,6 @@ final class Interrupter: UIResponder, UIApplicationDelegate {
     _ application: UIApplication,
     didFinishLaunchingWithOptions options: [UIApplication.LaunchOptionsKey: Any]?
   ) -> Bool {
-    let controller = UIViewController()
-    controller.view.backgroundColor = .systemBackground
-    status.frame = controller.view.bounds.insetBy(dx: 24, dy: 120)
-    status.autoresizingMask = [.flexibleWidth, .flexibleHeight]
-    status.numberOfLines = 0
-    status.textAlignment = .center
-    controller.view.addSubview(status)
-    window = UIWindow(frame: UIScreen.main.bounds)
-    window?.rootViewController = controller
-    window?.makeKeyAndVisible()
     do {
       delayMs = try argument("--delay-ms", defaultValue: 0, range: 0...60000)
       holdMs = try argument("--hold-ms", defaultValue: 2000, range: 100...30000)
@@ -35,7 +24,31 @@ final class Interrupter: UIResponder, UIApplicationDelegate {
     return true
   }
 
-  func applicationDidBecomeActive(_ application: UIApplication) {
+  func application(
+    _ application: UIApplication,
+    configurationForConnecting session: UISceneSession,
+    options: UIScene.ConnectionOptions
+  ) -> UISceneConfiguration {
+    let configuration = UISceneConfiguration(name: "M9", sessionRole: session.role)
+    configuration.delegateClass = InterrupterScene.self
+    return configuration
+  }
+
+  func makeWindow(in scene: UIWindowScene) -> UIWindow {
+    let controller = UIViewController()
+    controller.view.backgroundColor = .systemBackground
+    status.frame = controller.view.bounds.insetBy(dx: 24, dy: 120)
+    status.autoresizingMask = [.flexibleWidth, .flexibleHeight]
+    status.numberOfLines = 0
+    status.textAlignment = .center
+    controller.view.addSubview(status)
+    let window = UIWindow(windowScene: scene)
+    window.rootViewController = controller
+    window.makeKeyAndVisible()
+    return window
+  }
+
+  func becameActive() {
     guard prepared, !scheduled else { return }
     scheduled = true
     // 先等窗口成为前台，再激活会话，避免后台抢占被系统拒绝。
@@ -128,5 +141,21 @@ final class Interrupter: UIResponder, UIApplicationDelegate {
       u16(UInt16(bitPattern: sample))
     }
     return data
+  }
+}
+
+// iOS 27 要求采用场景生命周期；窗口与前台回调均由场景持有。
+final class InterrupterScene: UIResponder, UIWindowSceneDelegate {
+  var window: UIWindow?
+
+  func scene(_ scene: UIScene, willConnectTo session: UISceneSession,
+             options connectionOptions: UIScene.ConnectionOptions) {
+    guard let scene = scene as? UIWindowScene,
+          let helper = UIApplication.shared.delegate as? Interrupter else { return }
+    window = helper.makeWindow(in: scene)
+  }
+
+  func sceneDidBecomeActive(_ scene: UIScene) {
+    (UIApplication.shared.delegate as? Interrupter)?.becameActive()
   }
 }
