@@ -1,5 +1,15 @@
 # 新仓库接续开发 Prompt
 
+## 当前执行入口（2026-11-19）
+
+M0–M9 已按各自范围完成或阶段收尾，M10 未完成。仅按 [PLAN](PLAN.md) 的剩余清单推进：
+P1 路由处理回归与独立通道接入 → P2 问题追踪和兼容性覆盖 → P3 延后优化与平台扩展。
+已完成项不重做，真实耳机最后处理；接入验收与常规回归的边界见 PLAN 和 tool/m10/README.md。
+以下为历史接续记录，阶段性“下一步”“未完成”和旧任务顺序不再作为当前指令；
+实现约束与原始结果继续保留，状态以 PLAN、STATUS 和 VALIDATION 的最新记录为准。
+
+## 历史接续记录
+
 你正在实现 stream_audio：独立 Flutter Federated Plugin，首期覆盖 iOS、macOS、Android。
 先阅读 README.md、docs/STATUS.md、docs/ARCHITECTURE.md、docs/PLAN.md、docs/VALIDATION.md。
 并阅读 docs/decisions/0001-native-foundations.md 和 0002-stream-contracts.md。
@@ -283,3 +293,13 @@ run.py默认phase改playing，all仅作可选扩展；新报告layer区分handli
 本轮集成目录与最终全仓分析均通过。
 Android注入不等待辅助App返回前台，暂停位置以连续稳定快照确认，仍验证失焦窗口内位置／背压不变且无GAIN。
 结果与首次失败保存在tool/m9/results/2026-10-28/test-layers.json；历史真实接入报告保持原样。
+
+
+## 当前口径：M10 明确未完成（2026-10-29）
+
+M9已完成，M10未完成。仍待补齐其他独立通知通道的真实接入证据，以及各平台原生四状态注入覆盖。
+真实物理切换按每个独立通道选代表场景，仅作为接入验收；已验收且实现未变的通道只在相关bug后针对性复测。
+新增通道或改变监听接入实现按新的接入验收处理，不因日常开发或依赖升级自动要求硬件复跑。
+真实切换不纳入常规测试／PR／发布流程，不要求重复macOS已通过的8项或穷举所有耳机和切换组合。
+常规回归保留通知注入、处理契约及API边界测试；未覆盖的原生处理不能写成已完成。
+本节覆盖此前关于物理接入复验频率的接续口径，既有真实结果不变。

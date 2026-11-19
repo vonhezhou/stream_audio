@@ -39,7 +39,7 @@ flutter run -d macos
 
 ## 开发入口
 
-- [分阶段计划与验收](docs/PLAN.md)
+- [剩余任务与优先级](docs/PLAN.md)
 - [架构边界与待定事项](docs/ARCHITECTURE.md)
 - [测试与性能验证](docs/VALIDATION.md)
 - [继续开发的 Prompt](docs/IMPLEMENTATION_PROMPT.md)
@@ -151,7 +151,8 @@ iOS 中断开始会使当前流以 `failed/audioInterrupted` 结束，并解除�
 构建、运行和真实来电的覆盖边界见 [中断验证](tool/m9/README.md)。
 macOS 默认输出设备切换（包括同采样率切换）以 `routeChanged` 结束旧流；
 自动回归与真实回调接入专项见 [路由验证](tool/m10/README.md)。日常 PR 不要求物理插拔；
-首次接入或监听实现变更时针对性验证系统回调，有线耳机与蓝牙的兼容性覆盖另行记录。
+每个独立通知通道在接入时用代表性真实切换验收；已验收且接入实现未变时，仅在相关bug后针对性复测。
+M10当前未完成，其他通道接入及原生处理注入仍有覆盖缺口；有线耳机与蓝牙的兼容性覆盖另行记录。
 
 | 错误码 | 含义与处理 |
 | --- | --- |
