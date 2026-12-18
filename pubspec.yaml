@@ -7,6 +7,7 @@ workspace:
   - packages/stream_audio_platform_interface
   - packages/stream_audio_darwin
   - packages/stream_audio_android
+  - packages/stream_audio_windows
   - example
 dev_dependencies:
   flutter_lints: ^6.0.0

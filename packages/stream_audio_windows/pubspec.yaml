@@ -1,0 +1,23 @@
+name: stream_audio_windows
+description: Windows PCM, MP3, AAC and Opus streaming playback for stream_audio.
+version: 0.0.1
+publish_to: none
+resolution: workspace
+environment:
+  sdk: ^3.13.0
+  flutter: '>=3.47.0'
+dependencies:
+  ffi: ^2.1.4
+  flutter:
+    sdk: flutter
+  stream_audio_platform_interface: ^0.0.1
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+flutter:
+  plugin:
+    implements: stream_audio
+    platforms:
+      windows:
+        dartPluginClass: StreamAudioWindows
+        ffiPlugin: true

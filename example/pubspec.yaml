@@ -1,5 +1,5 @@
 name: stream_audio_example
-description: Three-platform development harness for stream_audio.
+description: Development harness for stream_audio.
 publish_to: none
 version: 0.0.1+1
 resolution: workspace
@@ -21,6 +21,8 @@ flutter:
     - assets/fixtures/gemini/long_continuous/
 
 dev_dependencies:
+  ffi: ^2.1.4
+  stream_audio_windows: ^0.0.1
   stream_audio_platform_interface: ^0.0.1
   flutter_driver:
     sdk: flutter

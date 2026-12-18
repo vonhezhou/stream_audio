@@ -6,6 +6,32 @@ import 'package:stream_audio/stream_audio.dart';
 void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();
 
+  playerLifecycleTests();
+
+  testWidgets(
+    'native dispose invalidates the ID and protocol mismatch is rejected',
+    (tester) async {
+      const channel = MethodChannel('dev.streamaudio/control');
+      await expectLater(
+        channel.invokeMethod<void>('create', {'protocol': 999}),
+        throwsA(
+          isA<PlatformException>().having((e) => e.code, 'code', 'protocol'),
+        ),
+      );
+      final id = await channel.invokeMethod<int>('create', {'protocol': 1});
+      expect(id, isPositive);
+      await channel.invokeMethod<void>('dispose', {'playerId': id});
+      await expectLater(
+        channel.invokeMethod<void>('open', {'playerId': id, 'generation': 1}),
+        throwsA(
+          isA<PlatformException>().having((e) => e.code, 'code', 'disposed'),
+        ),
+      );
+    },
+  );
+}
+
+void playerLifecycleTests() {
   testWidgets(
     'native handles are independent, reusable, and explicitly reject unsupported AAC profile',
     (tester) async {
@@ -55,28 +81,6 @@ void main() {
         await player.dispose();
         await player.dispose();
       }
-    },
-  );
-
-  testWidgets(
-    'native dispose invalidates the ID and protocol mismatch is rejected',
-    (tester) async {
-      const channel = MethodChannel('dev.streamaudio/control');
-      await expectLater(
-        channel.invokeMethod<void>('create', {'protocol': 999}),
-        throwsA(
-          isA<PlatformException>().having((e) => e.code, 'code', 'protocol'),
-        ),
-      );
-      final id = await channel.invokeMethod<int>('create', {'protocol': 1});
-      expect(id, isPositive);
-      await channel.invokeMethod<void>('dispose', {'playerId': id});
-      await expectLater(
-        channel.invokeMethod<void>('open', {'playerId': id, 'generation': 1}),
-        throwsA(
-          isA<PlatformException>().having((e) => e.code, 'code', 'disposed'),
-        ),
-      );
     },
   );
 }

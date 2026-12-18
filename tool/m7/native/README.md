@@ -1,7 +1,7 @@
 # libopus bridge sources
 
 Canonical wrapper/JNI sources used by `../vendor_opus.py`. Edit these files and
-regenerate both platform copies; do not edit the copies independently.
+regenerate the platform copies; do not edit the copies independently.
 The upstream source archive and every vendored upstream file are checksum checked.
 
 The wrapper fixes decode output to 48 kHz and mono/stereo, rejects empty/oversized

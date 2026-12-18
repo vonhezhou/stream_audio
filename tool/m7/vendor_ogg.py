@@ -16,7 +16,8 @@ libraries = {
         ['src/info.c', 'src/internal.c', 'src/internal.h', 'src/opusfile.c', 'src/stream.c', 'include/opusfile.h', 'COPYING', 'AUTHORS']),
 }
 for base in [root / 'packages/stream_audio_darwin/darwin/stream_audio_darwin/Sources/StreamAudioOpus',
-             root / 'packages/stream_audio_android/android/src/main/cpp']:
+             root / 'packages/stream_audio_android/android/src/main/cpp',
+             root / 'packages/stream_audio_windows/windows/opus']:
     manifest = {}
     c_files = []
     for name, (checksum, files) in libraries.items():

@@ -19,36 +19,7 @@ List<Uint8List> splitAdts(Uint8List data) {
 
 void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();
-  for (final stereo in [false, true]) {
-    testWidgets(
-      'raw AAC ${stereo ? "stereo" : "mono"} matches ADTS across packet batches',
-      (_) async {
-        final data = (await rootBundle.load(
-          'assets/audio/tone${stereo ? "_stereo" : ""}.aac',
-        )).buffer.asUint8List();
-        final baseline = await decode('adts', data, 0);
-        final packets = splitAdts(data);
-        final asc = Uint8List.fromList(stereo ? [0x11, 0x90] : [0x13, 0x08]);
-        for (final batch in [1, 3, 64, 3, 3, 3, 3]) {
-          final result = await decode(
-            'aacPackets',
-            Uint8List(0),
-            batch,
-            asc: asc,
-            packets: packets,
-          );
-          expect(result['state'], 'completed', reason: '$result');
-          for (final key in ['decodedFrames', 'pcmHash', 'positionUs']) {
-            expect(result[key], baseline[key], reason: '$key batch=$batch');
-          }
-          // ignore: avoid_print
-          print(
-            'AAC stereo=$stereo batch=$batch frames=${result["decodedFrames"]} hash=${result["pcmHash"]}',
-          );
-        }
-      },
-    );
-  }
+  aacPlaybackTests();
   testWidgets(
     'native raw AAC rejects unsupported ASC and malformed packet envelopes',
     (_) async {
@@ -120,6 +91,39 @@ void main() {
       }
     },
   );
+}
+
+void aacPlaybackTests() {
+  for (final stereo in [false, true]) {
+    testWidgets(
+      'raw AAC ${stereo ? "stereo" : "mono"} matches ADTS across packet batches',
+      (_) async {
+        final data = (await rootBundle.load(
+          'assets/audio/tone${stereo ? "_stereo" : ""}.aac',
+        )).buffer.asUint8List();
+        final baseline = await decode('adts', data, 0);
+        final packets = splitAdts(data);
+        final asc = Uint8List.fromList(stereo ? [0x11, 0x90] : [0x13, 0x08]);
+        for (final batch in [1, 3, 64, 3, 3, 3, 3]) {
+          final result = await decode(
+            'aacPackets',
+            Uint8List(0),
+            batch,
+            asc: asc,
+            packets: packets,
+          );
+          expect(result['state'], 'completed', reason: '$result');
+          for (final key in ['decodedFrames', 'pcmHash', 'positionUs']) {
+            expect(result[key], baseline[key], reason: '$key batch=$batch');
+          }
+          // ignore: avoid_print
+          print(
+            'AAC stereo=$stereo batch=$batch frames=${result["decodedFrames"]} hash=${result["pcmHash"]}',
+          );
+        }
+      },
+    );
+  }
   testWidgets('raw AAC paused EOF, backpressure cancellation and restart', (
     _,
   ) async {

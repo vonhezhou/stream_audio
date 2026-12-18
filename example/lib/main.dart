@@ -46,6 +46,8 @@ class _StreamAudioExampleState extends State<StreamAudioExample> {
       final stream = await player.start(
         AudioStreamConfig(
           input: switch (_format) {
+            'Ogg Opus' => const OggOpusInput(),
+            'Opus packets' => OpusPacketInput(channels: 2),
             'MP3' => const Mp3Input(),
             'AAC-ADTS' => const AdtsInput(),
             'AAC packets' => AacPacketInput(
@@ -63,12 +65,23 @@ class _StreamAudioExampleState extends State<StreamAudioExample> {
       );
       final data = _format == 'PCM'
           ? pcmTone(frames: 72000)
-          : (await rootBundle.load(
-              'assets/audio/tone.${_format == 'MP3' ? 'mp3' : 'aac'}',
-            )).buffer.asUint8List();
+          : (await rootBundle.load(switch (_format) {
+              'Ogg Opus' => 'assets/audio/opus_stereo.ogg',
+              'Opus packets' => 'assets/audio/opus_stereo.packets',
+              'MP3' => 'assets/audio/tone.mp3',
+              _ => 'assets/audio/tone.aac',
+            })).buffer.asUint8List();
       final random = Random(42);
       for (var offset = 0; offset < data.length;) {
-        if (_format == 'AAC packets') {
+        if (_format == 'Opus packets') {
+          // 两字节小端长度仅属于测试夹具，交给解码器的每个元素都是完整裸包。
+          final length = data[offset] | data[offset + 1] << 8;
+          offset += 2;
+          await stream.writePackets([
+            Uint8List.sublistView(data, offset, offset + length),
+          ]);
+          offset += length;
+        } else if (_format == 'AAC packets') {
           // This fixture has 7-byte ADTS headers; the public API receives only
           // complete raw access units and the matching fixed ASC above.
           final length =
@@ -147,6 +160,8 @@ class _StreamAudioExampleState extends State<StreamAudioExample> {
               'MP3',
               'AAC-ADTS',
               'AAC packets',
+              'Ogg Opus',
+              'Opus packets',
             ].map((f) => DropdownMenuItem(value: f, child: Text(f))).toList(),
             onChanged: _running
                 ? null

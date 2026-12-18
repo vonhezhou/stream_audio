@@ -1,0 +1,10 @@
+EXPORTS
+  sa_opus_create
+  sa_opus_decode
+  sa_opus_destroy
+  sa_ogg_create
+  sa_ogg_feed
+  sa_ogg_end
+  sa_ogg_poll
+  sa_ogg_destroy
+  sa_ogg_idle

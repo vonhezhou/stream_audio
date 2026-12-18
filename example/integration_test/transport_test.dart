@@ -45,46 +45,7 @@ void main() {
     }
   });
 
-  testWidgets('public bytes and packet lists can be reused immediately', (
-    _,
-  ) async {
-    final player = await StreamAudioPlayer.create();
-    try {
-      var stream = await player.start(
-        AudioStreamConfig(input: const AdtsInput()),
-      );
-      final data = Uint8List.fromList(
-        (await rootBundle.load('assets/audio/tone.aac')).buffer.asUint8List(),
-      );
-      final writing = stream.write(data);
-      data.fillRange(0, data.length, 0);
-      await writing;
-      await stream.endInput();
-      expect(
-        (await stream.done.timeout(const Duration(seconds: 10))).outcome,
-        AudioOutcome.completed,
-      );
-      expect(stream.snapshot.position.inMicroseconds, 384000);
-      stream = await player.start(
-        AudioStreamConfig(input: OpusPacketInput(channels: 1)),
-      );
-      final packets = await opusFixture(1);
-      final packetWriting = stream.writePackets(packets);
-      for (final packet in packets) {
-        packet.fillRange(0, packet.length, 0);
-      }
-      packets.clear();
-      await packetWriting;
-      await stream.endInput();
-      expect(
-        (await stream.done.timeout(const Duration(seconds: 10))).outcome,
-        AudioOutcome.completed,
-      );
-      expect(stream.snapshot.position.inMicroseconds, 300000);
-    } finally {
-      await player.dispose();
-    }
-  });
+  inputReuseTests();
 
   testWidgets(
     'native tickets reject cross-player use, replay and disposed owners',
@@ -140,4 +101,47 @@ void main() {
       }
     },
   );
+}
+
+void inputReuseTests() {
+  testWidgets('public bytes and packet lists can be reused immediately', (
+    _,
+  ) async {
+    final player = await StreamAudioPlayer.create();
+    try {
+      var stream = await player.start(
+        AudioStreamConfig(input: const AdtsInput()),
+      );
+      final data = Uint8List.fromList(
+        (await rootBundle.load('assets/audio/tone.aac')).buffer.asUint8List(),
+      );
+      final writing = stream.write(data);
+      data.fillRange(0, data.length, 0);
+      await writing;
+      await stream.endInput();
+      expect(
+        (await stream.done.timeout(const Duration(seconds: 10))).outcome,
+        AudioOutcome.completed,
+      );
+      expect(stream.snapshot.position.inMicroseconds, 384000);
+      stream = await player.start(
+        AudioStreamConfig(input: OpusPacketInput(channels: 1)),
+      );
+      final packets = await opusFixture(1);
+      final packetWriting = stream.writePackets(packets);
+      for (final packet in packets) {
+        packet.fillRange(0, packet.length, 0);
+      }
+      packets.clear();
+      await packetWriting;
+      await stream.endInput();
+      expect(
+        (await stream.done.timeout(const Duration(seconds: 10))).outcome,
+        AudioOutcome.completed,
+      );
+      expect(stream.snapshot.position.inMicroseconds, 300000);
+    } finally {
+      await player.dispose();
+    }
+  });
 }

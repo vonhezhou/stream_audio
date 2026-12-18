@@ -14,7 +14,7 @@ final class AudioCapabilities {
        systemDecoders = Set.unmodifiable(systemDecoders),
        softwareDecoders = Set.unmodifiable(softwareDecoders);
 
-  /// android, ios or macos.
+  /// android, ios, macos or windows.
   final String platform;
   final String osVersion;
 

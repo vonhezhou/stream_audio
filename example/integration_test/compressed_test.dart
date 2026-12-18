@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:io';
 import 'dart:math';
 
 import 'package:flutter/services.dart';
@@ -6,6 +7,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
 import 'package:stream_audio/stream_audio.dart';
 import 'package:stream_audio_platform_interface/src/native_data.dart';
+
+import 'support/windows_decode.dart';
 
 const control = MethodChannel('dev.streamaudio/control');
 
@@ -28,50 +31,65 @@ Future<Map<dynamic, dynamic>> decode(
   final playbackRecovered = Completer<void>();
   var withholdingInput = false;
   var supplyResumed = false;
-  final reply = await control.invokeMethod<Object>('create', {
-    'protocol': 1,
-    'nativeData': !channelData,
-  });
-  final id = reply is Map ? reply['playerId'] as int : reply as int;
-  final nativeData = reply is Map
-      ? NativeAudioData(reply['dataOwner'] as int)
-      : null;
-  expect(
-    nativeData != null,
-    !channelData,
-    reason: 'Requested data transport must be active',
-  );
+  final windows = Platform.isWindows ? WindowsDecodeProbe() : null;
+  int? id;
+  NativeAudioData? nativeData;
+  if (windows == null) {
+    final reply = await control.invokeMethod<Object>('create', {
+      'protocol': 1,
+      'nativeData': !channelData,
+    });
+    id = reply is Map ? reply['playerId'] as int : reply as int;
+    nativeData = reply is Map
+        ? NativeAudioData(reply['dataOwner'] as int)
+        : null;
+    expect(
+      nativeData != null,
+      !channelData,
+      reason: 'Requested data transport must be active',
+    );
+  }
   final ready = Completer<void>(),
       terminal = Completer<Map<dynamic, dynamic>>();
-  final subscription = EventChannel('dev.streamaudio/events/$id')
-      .receiveBroadcastStream()
-      .listen((dynamic value) {
-        final event = value as Map<dynamic, dynamic>;
-        lastSnapshot = event;
-        if (event['state'] == 'playing' &&
-            (event['positionUs'] as int? ?? 0) > 0) {
-          if (!playingWithProgress.isCompleted) playingWithProgress.complete();
-          if (supplyResumed && !playbackRecovered.isCompleted) {
-            playbackRecovered.complete();
-          }
-        }
-        if (withholdingInput &&
-            event['state'] == 'buffering' &&
-            (event['positionUs'] as int? ?? 0) > 0 &&
-            !playbackStarved.isCompleted) {
-          playbackStarved.complete();
-        }
-        if (event['type'] == 'ready') {
-          if (!ready.isCompleted) ready.complete();
-        } else if (['completed', 'failed'].contains(event['state']) &&
-            !terminal.isCompleted) {
-          terminal.complete(event);
-        }
-      });
+  final events =
+      windows?.events.stream ??
+      EventChannel('dev.streamaudio/events/$id').receiveBroadcastStream();
+  if (windows != null) ready.complete();
+  final subscription = events.listen((dynamic value) {
+    final event = value as Map<dynamic, dynamic>;
+    lastSnapshot = event;
+    if (event['state'] == 'playing' && (event['positionUs'] as int? ?? 0) > 0) {
+      if (!playingWithProgress.isCompleted) playingWithProgress.complete();
+      if (supplyResumed && !playbackRecovered.isCompleted) {
+        playbackRecovered.complete();
+      }
+    }
+    if (withholdingInput &&
+        event['state'] == 'buffering' &&
+        (event['positionUs'] as int? ?? 0) > 0 &&
+        !playbackStarved.isCompleted) {
+      playbackStarved.complete();
+    }
+    if (event['type'] == 'ready') {
+      if (!ready.isCompleted) ready.complete();
+    } else if (['completed', 'failed'].contains(event['state']) &&
+        !terminal.isCompleted) {
+      terminal.complete(event);
+    }
+  });
   Future<void> call(
     String method, [
     Map<String, Object> extra = const {},
   ]) async {
+    if (windows != null) {
+      return switch (method) {
+        'write' => windows.call('write', extra['bytes']),
+        'writePackets' => windows.call('write', extra['packets']),
+        'endInput' => windows.call('end'),
+        'stop' => windows.call('stop'),
+        _ => throw StateError(method),
+      };
+    }
     int? token;
     if (nativeData != null && (method == 'write' || method == 'writePackets')) {
       final packets = method == 'writePackets';
@@ -98,20 +116,23 @@ Future<Map<dynamic, dynamic>> decode(
 
   try {
     await ready.future.timeout(const Duration(seconds: 5));
-    await call('open', {
-      'config': AudioStreamConfig(
-        buffers: buffers,
-        input: opusChannels != null
-            ? OpusPacketInput(channels: opusChannels)
-            : asc != null
-            ? AacPacketInput(audioSpecificConfig: asc)
-            : kind == 'oggOpus'
-            ? const OggOpusInput()
-            : kind == 'mp3'
-            ? const Mp3Input()
-            : const AdtsInput(),
-      ).toMessage(),
-    });
+    final config = AudioStreamConfig(
+      buffers: buffers,
+      input: opusChannels != null
+          ? OpusPacketInput(channels: opusChannels)
+          : asc != null
+          ? AacPacketInput(audioSpecificConfig: asc)
+          : kind == 'oggOpus'
+          ? const OggOpusInput()
+          : kind == 'mp3'
+          ? const Mp3Input()
+          : const AdtsInput(),
+    );
+    if (windows != null) {
+      await windows.call('open', config);
+    } else {
+      await call('open', {'config': config.toMessage()});
+    }
     if (packets != null) {
       for (var i = 0; i < packets.length; i += chunk) {
         await call('writePackets', {
@@ -171,7 +192,11 @@ Future<Map<dynamic, dynamic>> decode(
   } finally {
     await call('stop');
     await subscription.cancel();
-    await control.invokeMethod<void>('dispose', {'playerId': id});
+    if (windows != null) {
+      await windows.events.close();
+    } else {
+      await control.invokeMethod<void>('dispose', {'playerId': id});
+    }
   }
 }
 
@@ -241,7 +266,10 @@ void main() {
             final result = await stream.done.timeout(
               const Duration(seconds: 10),
             );
-            if (bytes.length == data.length - 1) {
+            if (bytes.length == data.length - 1 && Platform.isWindows) {
+              expect(result.outcome, AudioOutcome.failed);
+              expect(result.error?.code, 'truncatedInput');
+            } else if (bytes.length == data.length - 1) {
               // The mature parsers tolerate a partial tail; this is not a claim
               // that every encoded frame has been validated or recovered.
               expect(result.outcome, AudioOutcome.completed);

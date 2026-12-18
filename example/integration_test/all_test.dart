@@ -1,3 +1,7 @@
+import 'dart:io';
+
+import 'windows_all_test.dart' as windows;
+import 'windows_decode_test.dart' as windows_decode;
 import 'ogg_opus_test.dart' as ogg;
 import 'opus_packets_test.dart' as opus;
 import 'capabilities_test.dart' as capabilities;
@@ -11,6 +15,11 @@ import 'mimo_fixture_test.dart' as mimo;
 import 'gemini_fixture_test.dart' as gemini;
 
 void main() {
+  if (Platform.isWindows) {
+    windows.main();
+    windows_decode.main();
+    return;
+  }
   transport.main();
   capabilities.main();
   opus.main();

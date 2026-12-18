@@ -71,7 +71,8 @@ python3 tool/m7/vendor_opus.py build/validation/m7/sources/opus-1.6.1
 ```
 
 需同目录保留opus-1.6.1.tar.gz，脚本先核对固定archive SHA-256，再逐文件比对解包内容。
-两平台包独立包含相同portable源码；wrapper/JNI的规范源位于tool/m7/native，禁止单独改平台复制件。
+Android、Darwin 和 Windows 包独立包含相同 portable 源码，Windows 用 USE_ALLOCA 适配 MSVC。
+wrapper/JNI的规范源位于tool/m7/native，禁止单独改平台复制件。
 
 原创fixture使用既有生成器（默认960samples）；2.5ms输入用第三参数120，120ms输入用5760：
 后者由upstream repacketizer将两个60ms包合成，不手写Opus framing。

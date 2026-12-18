@@ -11,11 +11,17 @@ import 'package:integration_test/integration_test.dart';
 import 'package:stream_audio/stream_audio.dart';
 
 import 'aac_packets_test.dart' show splitAdts;
+import 'support/windows_performance.dart';
 
 const _batches = int.fromEnvironment('PERF_BATCHES', defaultValue: 32);
 const _caseFilter = String.fromEnvironment('PERF_CASE');
 const _rounds = int.fromEnvironment('PERF_ROUNDS', defaultValue: 2);
 const _resources = MethodChannel('dev.streamaudio/example-reliability');
+
+Future<Map<String, dynamic>> _readResources() async {
+  if (Platform.isWindows) return windowsResources();
+  return (await _resources.invokeMapMethod<String, dynamic>('resources'))!;
+}
 
 class _Run {
   _Run(this.kind, this.chunk, this.round);
@@ -47,7 +53,7 @@ Future<Map<String, Object?>> _measure(
   int batches,
 ) async {
   // Prepare caller views outside the timed region. Public API ownership copies
-  // and the real MethodChannel/decoder/output path remain inside it.
+  // and the real transport/decoder/output path remain inside it.
   final chunks = <Uint8List>[
     if (run.kind == 'adts')
       for (var i = 0; i < adts.length; i += run.chunk)
@@ -58,9 +64,7 @@ Future<Map<String, Object?>> _measure(
       for (var i = 0; i < packets.length; i += run.chunk)
         packets.sublist(i, min(packets.length, i + run.chunk)),
   ];
-  final resourcesBefore = (await _resources.invokeMapMethod<String, dynamic>(
-    'resources',
-  ))!;
+  final resourcesBefore = await _readResources();
   final rssBefore = ProcessInfo.currentRss;
   final wall = Stopwatch()..start();
   final player = await StreamAudioPlayer.create();
@@ -135,9 +139,7 @@ Future<Map<String, Object?>> _measure(
     await player.dispose().timeout(const Duration(seconds: 5));
   }
   final wallUs = wall.elapsedMicroseconds;
-  final resourcesAfter = (await _resources.invokeMapMethod<String, dynamic>(
-    'resources',
-  ))!;
+  final resourcesAfter = await _readResources();
   final cpuUs =
       (resourcesAfter['processCpuUs'] as int) -
       (resourcesBefore['processCpuUs'] as int);

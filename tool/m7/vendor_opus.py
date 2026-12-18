@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Copy reviewed portable libopus sources identically into both publishable packages.
+"""Copy reviewed portable libopus sources identically into the platform packages.
 No network access. Input is the unpacked official opus-1.6.1 release directory.
 """
 import hashlib
@@ -42,7 +42,11 @@ manifest = {'version': '1.6.1', 'url': 'https://downloads.xiph.org/releases/opus
             'configuration': 'Portable float, no intrinsics/ASM, no DRED/OSCE/deep PLC, VAR_ARRAYS',
             'files': {p: hashlib.sha256((source / p).read_bytes()).hexdigest() for p in sorted(files)}}
 for base in [root / 'packages/stream_audio_darwin/darwin/stream_audio_darwin/Sources/StreamAudioOpus',
-             root / 'packages/stream_audio_android/android/src/main/cpp']:
+             root / 'packages/stream_audio_android/android/src/main/cpp',
+             root / 'packages/stream_audio_windows/windows/opus']:
+    package_manifest = manifest
+    if base.name == 'opus':
+        package_manifest = dict(manifest, configuration=manifest['configuration'].replace('VAR_ARRAYS', 'USE_ALLOCA'))
     vendor = base / 'vendor'
     vendor.mkdir(parents=True, exist_ok=True)
     for name in sorted(files):
@@ -52,7 +56,7 @@ for base in [root / 'packages/stream_audio_darwin/darwin/stream_audio_darwin/Sou
     (base / 'include').mkdir(exist_ok=True)
     shutil.copyfile(root / 'tool/m7/native/stream_audio_opus.h', base / 'include/stream_audio_opus.h')
     shutil.copyfile(root / 'tool/m7/native/stream_audio_opus.c', base / 'stream_audio_opus.c')
-    (base / 'vendor-manifest.json').write_text(json.dumps(manifest, indent=2) + '\n')
+    (base / 'vendor-manifest.json').write_text(json.dumps(package_manifest, indent=2) + '\n')
     (base / 'sources.cmake').write_text('set(OPUS_SOURCES\n' + ''.join(f'  vendor/{p}\n' for p in sources) + ')\n')
 shutil.copyfile(root / 'tool/m7/native/opus_jni.c', root / 'packages/stream_audio_android/android/src/main/cpp/opus_jni.c')
 print(f'Vendored {len(sources)} portable C sources and {len(files)} total upstream files per platform package')
