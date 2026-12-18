@@ -1,0 +1,170 @@
+00:00 +0: engine detach frees undelivered FFI payloads across engine-local IDs
+00:00 +1: requested transport is negotiated explicitly
+00:00 +2: public bytes and packet lists can be reused immediately
+00:00 +2: loading example/integration_test/all_test.dart
+No widgets found at Offset(70.0, 223.4).
+00:01 +3: native tickets reject cross-player use, replay and disposed owners
+00:01 +4: capabilities query works before, during and after player lifetime
+M7_CAPABILITIES {"platform":"android","osVersion":"16 (API 36)","inputs":["pcm","opusPackets","oggOpus","mp3","adts","aacPackets"],"systemDecoders":["mp3","aac","opus"]}
+00:01 +5: Opus 1 channels keeps every sample across packet batches
+OPUS channels=1 batch=1 frames=14400 hash=1855199216
+OPUS channels=1 batch=4 frames=14400 hash=1855199216
+OPUS channels=1 batch=64 frames=14400 hash=1855199216
+00:02 +6: Opus 2 channels keeps every sample across packet batches
+OPUS channels=2 batch=1 frames=14400 hash=2631594573
+OPUS channels=2 batch=4 frames=14400 hash=2631594573
+OPUS channels=2 batch=64 frames=14400 hash=2631594573
+00:03 +7: Opus accepts 2.5ms and 120ms packet durations without padding
+00:05 +8: Opus empty EOF, underflow recovery, pause and restart use public API
+00:06 +9: Opus malformed packets fail and do not poison the next generation
+00:06 +10: Ogg Opus mono applies pre-skip and end trim across chunks
+OGG mono chunk=0 frames=14400 hash=1403094840
+OGG mono chunk=1 frames=14400 hash=1403094840
+OGG mono chunk=-1 frames=14400 hash=1403094840
+00:08 +11: Ogg Opus stereo applies pre-skip and end trim across chunks
+OGG stereo chunk=0 frames=14400 hash=2911305825
+OGG stereo chunk=1 frames=14400 hash=2911305825
+OGG stereo chunk=-1 frames=14400 hash=2911305825
+00:11 +12: Ogg Opus mono_mapping1 applies pre-skip and end trim across chunks
+OGG mono_mapping1 chunk=0 frames=14400 hash=1403094840
+OGG mono_mapping1 chunk=1 frames=14400 hash=1403094840
+OGG mono_mapping1 chunk=-1 frames=14400 hash=1403094840
+00:13 +13: Ogg Opus stereo_mapping1 applies pre-skip and end trim across chunks
+OGG stereo_mapping1 chunk=0 frames=14400 hash=2911305825
+OGG stereo_mapping1 chunk=1 frames=14400 hash=2911305825
+OGG stereo_mapping1 chunk=-1 frames=14400 hash=2911305825
+00:17 +14: Ogg library tail recovery and unsupported stream errors remain reusable
+00:18 +15: Independent Ogg files require separate streams and failure remains reusable
+00:31 +16: Ogg speech resumes after 2.5s starvation following playback
+00:48 +17: Ogg starvation, paused EOF and empty input preserve lifecycle
+00:49 +18: Ogg stop cancels header read and paused decoder output repeatedly
+00:49 +19: native handles are independent, reusable, and explicitly reject unsupported AAC profile
+00:49 +20: native dispose invalidates the ID and protocol mismatch is rejected
+00:49 +21: PCM arbitrary chunks drain exact mono and stereo frame counts
+00:50 +22: empty paused EOF and short paused tail preserve intent
+00:51 +23: truncated stereo frame fails and next generation works
+00:51 +24: paused full queue write cancels on stop and dispose
+00:52 +25: underflow recovers after long input gap and players remain independent
+00:53 +26: capacity-sized writes after a split frame never deadlock
+00:53 +27: EOF after underflow drains without adding silence to position
+00:53 +28: rapid stop and restart isolate old callbacks
+00:55 +29: captured MiMo PCM continuous drains and recovers
+mimo/continuous: positionUs=2720000, feedUs=488640, peakBufferedUs=2280000, underruns=0, recoveries=0
+00:58 +30: captured MiMo PCM jitter drains and recovers
+mimo/jitter: positionUs=2720000, feedUs=1345502, peakBufferedUs=2080000, underruns=1, recoveries=1
+01:02 +31: captured MiMo PCM long_continuous drains and recovers
+mimo/long_continuous: positionUs=49920000, feedUs=43969047, peakBufferedUs=5961333, underruns=0, recoveries=0
+01:52 +32: MiMo derived prefix recovers from three supply gaps
+02:01 +33: MiMo derived truncated frame fails then short tail drains
+02:01 +34: captured Gemini PCM continuous drains and recovers
+gemini/continuous: positionUs=2520000, feedUs=1715551, peakBufferedUs=1360000, underruns=2, recoveries=2
+02:04 +35: captured Gemini PCM jitter drains and recovers
+gemini/jitter: positionUs=2520000, feedUs=2576191, peakBufferedUs=1320000, underruns=2, recoveries=2
+02:08 +36: captured Gemini PCM long_continuous drains and recovers
+gemini/long_continuous: positionUs=48400000, feedUs=42482563, peakBufferedUs=5961333, underruns=0, recoveries=0
+02:57 +37: mp3 decoder output is invariant to whole, single-byte and random chunks
+mp3 chunk=0 frames=8640 hash=3525751261 position=360000
+mp3 chunk=1 frames=8640 hash=3525751261 position=360000
+mp3 chunk=-1 frames=8640 hash=3525751261 position=360000
+03:00 +38: mp3 reports parser EOF behavior and rejects invalid input
+03:01 +39: adts decoder output is invariant to whole, single-byte and random chunks
+adts chunk=0 frames=9216 hash=3290405245 position=384000
+adts chunk=1 frames=9216 hash=3290405245 position=384000
+adts chunk=-1 frames=9216 hash=3290405245 position=384000
+03:04 +40: adts reports parser EOF behavior and rejects invalid input
+03:05 +41: mp3_stereo decoder output is invariant to whole, single-byte and random chunks
+mp3_stereo chunk=0 frames=16128 hash=4104743597 position=336000
+mp3_stereo chunk=1 frames=16128 hash=4104743597 position=336000
+mp3_stereo chunk=-1 frames=16128 hash=4104743597 position=336000
+03:09 +42: mp3_stereo reports parser EOF behavior and rejects invalid input
+03:09 +43: adts_stereo decoder output is invariant to whole, single-byte and random chunks
+adts_stereo chunk=0 frames=16384 hash=3758369825 position=341333
+adts_stereo chunk=1 frames=16384 hash=3758369825 position=341333
+adts_stereo chunk=-1 frames=16384 hash=3758369825 position=341333
+03:13 +44: adts_stereo reports parser EOF behavior and rejects invalid input
+03:14 +45: mp3 resumes after 200ms, 1s and 2s input gaps
+03:19 +46: adts resumes after 200ms, 1s and 2s input gaps
+03:24 +47: compressed empty paused EOF completes and paused writes cancel
+03:24 +48: raw AAC mono matches ADTS across packet batches
+AAC stereo=false batch=1 frames=9216 hash=3290405245
+AAC stereo=false batch=3 frames=9216 hash=3290405245
+AAC stereo=false batch=64 frames=9216 hash=3290405245
+AAC stereo=false batch=3 frames=9216 hash=3290405245
+AAC stereo=false batch=3 frames=9216 hash=3290405245
+AAC stereo=false batch=3 frames=9216 hash=3290405245
+AAC stereo=false batch=3 frames=9216 hash=3290405245
+03:29 +49: raw AAC stereo matches ADTS across packet batches
+AAC stereo=true batch=1 frames=16384 hash=3758369825
+AAC stereo=true batch=3 frames=16384 hash=3758369825
+AAC stereo=true batch=64 frames=16384 hash=3758369825
+AAC stereo=true batch=3 frames=16384 hash=3758369825
+AAC stereo=true batch=3 frames=16384 hash=3758369825
+AAC stereo=true batch=3 frames=16384 hash=3758369825
+AAC stereo=true batch=3 frames=16384 hash=3758369825
+03:33 +50: raw AAC releases codec input budget across full batches
+03:37 +51: raw AAC paused EOF, backpressure cancellation and restart
+03:38 +52: native raw AAC rejects unsupported ASC and malformed packet envelopes
+03:38 +53: 60 sequential AAC streams drain exact content
+AAC drain iteration=0 passed
+AAC drain iteration=1 passed
+AAC drain iteration=2 passed
+AAC drain iteration=3 passed
+AAC drain iteration=4 passed
+AAC drain iteration=5 passed
+AAC drain iteration=6 passed
+AAC drain iteration=7 passed
+AAC drain iteration=8 passed
+AAC drain iteration=9 passed
+AAC drain iteration=10 passed
+AAC drain iteration=11 passed
+AAC drain iteration=12 passed
+AAC drain iteration=13 passed
+AAC drain iteration=14 passed
+AAC drain iteration=15 passed
+AAC drain iteration=16 passed
+AAC drain iteration=17 passed
+AAC drain iteration=18 passed
+AAC drain iteration=19 passed
+AAC drain iteration=20 passed
+AAC drain iteration=21 passed
+AAC drain iteration=22 passed
+AAC drain iteration=23 passed
+AAC drain iteration=24 passed
+AAC drain iteration=25 passed
+AAC drain iteration=26 passed
+AAC drain iteration=27 passed
+AAC drain iteration=28 passed
+AAC drain iteration=29 passed
+AAC drain iteration=30 passed
+AAC drain iteration=31 passed
+AAC drain iteration=32 passed
+AAC drain iteration=33 passed
+AAC drain iteration=34 passed
+AAC drain iteration=35 passed
+AAC drain iteration=36 passed
+AAC drain iteration=37 passed
+AAC drain iteration=38 passed
+AAC drain iteration=39 passed
+AAC drain iteration=40 passed
+AAC drain iteration=41 passed
+AAC drain iteration=42 passed
+AAC drain iteration=43 passed
+AAC drain iteration=44 passed
+AAC drain iteration=45 passed
+AAC drain iteration=46 passed
+AAC drain iteration=47 passed
+AAC drain iteration=48 passed
+AAC drain iteration=49 passed
+AAC drain iteration=50 passed
+AAC drain iteration=51 passed
+AAC drain iteration=52 passed
+AAC drain iteration=53 passed
+AAC drain iteration=54 passed
+AAC drain iteration=55 passed
+AAC drain iteration=56 passed
+AAC drain iteration=57 passed
+AAC drain iteration=58 passed
+AAC drain iteration=59 passed
+04:11 +54: two players sustain bounded input and independent cancellation
+04:42 +55: (tearDownAll)
+04:43 +55: All tests passed!

@@ -1,8 +1,8 @@
 # 开发状态
 
-2026-12-18：Android 解码和输出调度优化已完成 [Redmi Release CPU 对照](VALIDATION.md#android-解码与输出-cpu-对照)。功能回归和优化后小时长播待补。
+2026-12-18：Redmi K70 Pro / Android 16 完成[解码和输出调度优化](VALIDATION.md#android-解码与输出-cpu-对照)后的真机回归，55 项全部通过。Release 小时长播零欠载，稳态单核 CPU 从 16.801% 降至 13.192%。两轮 Dart 版本不同。RSS 平稳，PSS 约第 13 分钟上升后趋稳，原因待查。
 
-2026-12-18：Android 16 真机 Release 小时长播通过，零欠载，稳态 RSS 和 PSS 未见持续增长。见 [Android 与桌面对比](VALIDATION.md#android-真机与桌面-release-长播)。iOS 真机基线待补。
+2026-12-18：iPhone 12 mini / iOS 27.3 完成相同 AAC 负载的 Release 小时长播，零欠载，单核 CPU 6.135%，稳态 RSS 后段中位数比前段低 1.453 MiB。
 
 2026-12-18：Apple 共享输出改为渲染后回收，流尾等待播放确认。macOS Release 复测 61 分 26.4 秒，稳态 RSS 增加 0.047 MiB，零欠载。iOS 模拟器 PCM 8 项通过，见 [Apple 长播回收复测](VALIDATION.md#apple-长播回收复测)。
 

@@ -27,7 +27,7 @@ M0–M5 已通过当前功能矩阵，M6 已阶段收尾，M7、M8 已按当前�
 
 ## P2 — 问题追踪与兼容性覆盖
 
-- [ ] 换机后在授权 Android 真机上完成 [调度优化回归](../tool/m6/README.md#换机后的-android-回归)，补测优化后 Release 小时长播。
+- [ ] 排查 Redmi 长播约第 13 分钟 PSS 突增的原因。固定 Flutter 版本和设备后台负载复测，采集突增前后的私有页与共享页明细。
 
 以下保留为独立追踪，不阻塞已收尾里程碑；未完成前不扩大支持或验收声明。
 
@@ -44,8 +44,8 @@ M0–M5 已通过当前功能矩阵，M6 已阶段收尾，M7、M8 已按当前�
 
 以下按需求和测量证据启动，不作为 M10 前置条件。
 
-- [ ] 补充更多格式的分配归因，以及已授权 iOS 真机从干净启动的一小时 Release 内存基线。
-  Android、Windows、macOS 已完成 [AAC 小时级 Release 采样](VALIDATION.md#android-真机与桌面-release-长播)。保留 Android Debug 长播和 Profile 归因，不扩大为全平台无泄漏保证。
+- [ ] 补充更多格式的分配归因。
+- [x] iOS、Android、Windows、macOS 已完成 AAC 小时级 Release 采样。保留 Android Debug 长播和 Profile 归因，不扩大为全平台无泄漏保证。
 - [ ] 仅在端到端热点证据支持时进一步优化批处理或传输，并完成对应压力验收。
   M8 FFI 音频载荷迁移及限定对照已经完成，不重复列为待办，不预设零拷贝或整体 CPU 收益。
 - [ ] Windows：补充物理设备播放、拔插及音频会话断开的真实接入验证。默认输出已用两个 VB-CABLE 端点验证，见 [Windows 记录](VALIDATION.md#windows-parity)。
