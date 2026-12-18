@@ -36,7 +36,9 @@ final class PcmOutput: NativeOutput {
   private var running = false
   private var started = false
   private var scheduled = 0
-  private var played: Int64 = 0
+  private enum Drain { case idle, pending, confirmed }
+  private var drain = Drain.idle
+  private var rendered: Int64 = 0
   private var totalBytes: Int64 = 0
   private var lastState = ""
   private var lastEvent = Date.distantPast
@@ -182,7 +184,7 @@ final class PcmOutput: NativeOutput {
   private func pump() {
     guard !closed, let node = node, let format = format else { return }
     admit()
-    if running && scheduled == 0 && size < frame { node.pause(); running = false }
+    if running && !ended && scheduled == 0 && size < frame { node.pause(); running = false }
     while size >= frame && scheduled < decoded {
       // Coalesce tiny writes before allocating system buffers. A small input
       // capacity still makes progress; EOF always schedules the final short tail.
@@ -201,22 +203,42 @@ final class PcmOutput: NativeOutput {
         }
       }
       size -= frames * frame; scheduled += frames
-      node.scheduleBuffer(buffer, completionCallbackType: .dataPlayedBack) { [weak self] _ in
+      // 逐块请求播放完成会在节点停止前累积系统调度对象。渲染后即可归还内容容量。
+      node.scheduleBuffer(buffer, completionCallbackType: .dataRendered) { [weak self] _ in
         guard let self = self else { return }
         self.queue.async {
           guard !self.closed else { return }
-          self.scheduled -= frames; self.played += Int64(frames); self.pump()
+          self.scheduled -= frames; self.rendered += Int64(frames); self.pump()
         }
       }
       admit()
     }
+    if ended && size == 0 && totalBytes > 0 && drain == .idle {
+      // EOF 可能晚于最后一块的调度甚至渲染。用一个静音帧确认整条输出已播放，
+      // 不计入内容位置和水位。等待回调期间不能因内容队列已空而暂停节点。
+      guard let tail = AVAudioPCMBuffer(pcmFormat: format, frameCapacity: 1),
+        let samples = tail.floatChannelData else {
+        emit("failed", code: "nativeFailure", message: "Drain buffer allocation failed"); shutdown(); return
+      }
+      tail.frameLength = 1
+      for channel in 0..<channels { samples[channel][0] = 0 }
+      drain = .pending
+      node.scheduleBuffer(tail, completionCallbackType: .dataPlayedBack) { [weak self] _ in
+        guard let self = self else { return }
+        self.queue.async {
+          guard !self.closed else { return }
+          self.drain = .confirmed
+          self.pump()
+        }
+      }
+    }
     let available = scheduled + size / frame
-    if !paused && !running && available > 0 && (ended || available >= (started ? resume : startup)) {
+    if !paused && !running && (available > 0 || drain == .pending) && (ended || available >= (started ? resume : startup)) {
       node.play(); running = true; started = true
     }
-    if ended && size == 0 && scheduled == 0 { emit("completed"); shutdown(); return }
+    if ended && size == 0 && scheduled == 0 && (totalBytes == 0 || drain == .confirmed) { emit("completed"); shutdown(); return }
     let now = Int64(ProcessInfo.processInfo.systemUptime * 1000)
-    if progress.stalled(now: now, position: played, eof: ended, paused: paused) {
+    if progress.stalled(now: now, position: rendered, eof: ended, paused: paused) {
       emit("failed", code: "outputStalled", message: "No playback progress for 10 seconds after EOF"); shutdown(); return
     }
     emit(paused ? "paused" : ended ? "draining" : running ? "playing" : "buffering")
@@ -226,7 +248,7 @@ final class PcmOutput: NativeOutput {
     if state == lastState && now.timeIntervalSince(lastEvent) < 0.1 { return }
     lastState = state; lastEvent = now
     var data: [String: Any] = ["type": "snapshot", "generation": generation, "state": state,
-      "positionUs": played * 1000000 / Int64(rate),
+      "positionUs": rendered * 1000000 / Int64(rate),
       "bufferedUs": state == "completed" || state == "failed" ? 0 : (scheduled + size / frame) * 1000000 / rate]
     if let code = code { data["errorCode"] = code; data["errorMessage"] = message ?? code }
     DispatchQueue.main.async { [event] in event(data) }

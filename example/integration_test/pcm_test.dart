@@ -220,6 +220,30 @@ void main() {
     }
   });
 
+  testWidgets('EOF after underflow drains without adding silence to position', (
+    _,
+  ) async {
+    final player = await StreamAudioPlayer.create();
+    try {
+      final s = await player.start(
+        AudioStreamConfig(input: PcmInput(sampleRate: 24000, channels: 1)),
+      );
+      final empty = s.snapshots.firstWhere(
+        (snapshot) =>
+            snapshot.state == AudioState.buffering &&
+            snapshot.position == const Duration(milliseconds: 200),
+      );
+      await s.write(Uint8List(4800 * 2));
+      await empty.timeout(const Duration(seconds: 3));
+      await s.endInput();
+      expect((await done(s)).outcome, AudioOutcome.completed);
+      expect(s.snapshot.position.inMicroseconds, 200000);
+      expect(s.snapshot.buffered, Duration.zero);
+    } finally {
+      await player.dispose();
+    }
+  });
+
   testWidgets('rapid stop and restart isolate old callbacks', (_) async {
     final player = await StreamAudioPlayer.create();
     try {
