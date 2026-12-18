@@ -14,6 +14,15 @@ class OutputGuardTest {
         assertFalse(guard.stalled(138999, 1, true, false))
         assertTrue(guard.stalled(139000, 1, true, false))
     }
+    @Test fun pcmAcknowledgementRestartsDeadlineAfterLongBackpressure() {
+        val guard = OutputGuard()
+        assertFalse(guard.stalled(0, 1, true, false))
+        // PCM 暂停期间解码线程不再轮询。恢复后若一直没有新输出，仍应报超时。
+        guard.reset()
+        assertFalse(guard.stalled(30000, 1, true, false))
+        assertTrue(guard.stalled(40000, 1, true, false))
+    }
+
     @Test fun zeroIsAValidMonotonicOrigin() {
         val guard = OutputGuard()
         assertFalse(guard.stalled(0, 0, true, false))

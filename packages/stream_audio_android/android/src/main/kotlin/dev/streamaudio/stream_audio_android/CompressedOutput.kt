@@ -41,6 +41,7 @@ internal class CompressedOutput(private val generation: Long, private val config
     private var paused = config["startPaused"] == true
     private var codec: MediaCodec? = null
     private var packet: EncodedPacket? = null
+    private val outputInfo = MediaCodec.BufferInfo()
     private val freeInputs = java.util.ArrayDeque<Int>()
     private val inputBytes = mutableMapOf<Int, Int>()
     private var timestamp = 0L
@@ -140,11 +141,11 @@ internal class CompressedOutput(private val generation: Long, private val config
     }
     private val tick = object : Runnable {
         override fun run() {
-            if (closed) return
+            if (closed || transferring || eofForwarded) return
             safelyPump()
             if (!closed && progress.stalled(android.os.SystemClock.uptimeMillis(), timestamp + decodedFrames, ended && !eofForwarded, paused || transferring))
                 fail("decoderStalled", "No decoder progress for 10 seconds after EOF")
-            if (!closed) worker.postDelayed(this, 5)
+            if (!closed && !transferring && !eofForwarded) worker.postDelayed(this, 5)
         }
     }
     private fun safelyPump() {
@@ -180,17 +181,35 @@ internal class CompressedOutput(private val generation: Long, private val config
             return
         }
         val decoder = codec ?: return
-        // Returned input slots release their compressed-payload budget. Retain
-        // free slot IDs instead of queueing empty data or accumulating packets.
-        if (!eosSent) {
-            for (attempt in 0 until 32) {
-                val index = decoder.dequeueInputBuffer(0)
-                if (index < 0) break
-                inputBytes.remove(index); freeInputs.addLast(index)
+        // 先送入下一包，再取上一包的输出。否则每次有输出都要等 PCM 回执后
+        // 才能再送包，并额外经历一次空输出查询和 5 ms 轮询。
+        val sendEnd = !eosSent && packet == null && ended && pending == null &&
+            pendingPackets == null && packets.bytes == 0 && (rawFormat != null || parser.finished)
+        // 一轮只送一包。若写入被压缩字节预算阻塞，即使没有新包也必须回收
+        // 已归还的槽位，否则小容量输入可能一直等不到空间。
+        val needsSlot = packet != null || sendEnd
+        val waitingForBudget = inputBytes.isNotEmpty() && (pending != null || pendingPackets != null)
+        if (!eosSent && ((needsSlot && freeInputs.isEmpty()) || waitingForBudget)) {
+            val index = decoder.dequeueInputBuffer(0)
+            if (index >= 0) {
+                inputBytes.remove(index)
+                freeInputs.addLast(index)
+                admit()
             }
         }
-        admit()
-        val info = MediaCodec.BufferInfo()
+        if (needsSlot) {
+            val input = freeInputs.pollFirst() ?: -1
+            if (input >= 0) {
+                val p = packet
+                if (p != null) {
+                    val buffer = decoder.getInputBuffer(input)!!; buffer.clear()
+                    if (p.bytes.size > buffer.remaining()) throw StreamFailure("unsupportedFormat", "Codec input buffer too small")
+                    buffer.put(p.bytes); inputBytes[input] = p.bytes.size; decoder.queueInputBuffer(input, 0, p.bytes.size, p.timeUs ?: timestamp, 0)
+                    timestamp = p.timeUs?.plus(1) ?: (timestamp + p.format.samples * 1000000L / p.format.rate); packet = null
+                } else { decoder.queueInputBuffer(input, 0, 0, timestamp, MediaCodec.BUFFER_FLAG_END_OF_STREAM); eosSent = true }
+            }
+        }
+        val info = outputInfo
         val out = decoder.dequeueOutputBuffer(info, 0)
         if (out == MediaCodec.INFO_OUTPUT_FORMAT_CHANGED) {
             val format = decoder.outputFormat
@@ -208,21 +227,9 @@ internal class CompressedOutput(private val generation: Long, private val config
                 return
             }
         }
-        if (eosReceived) {
-            if (!eofForwarded) { eofForwarded = true; main.post { pcm?.call("endInput", null, completion {}) } }
-            return
-        }
-        if (packet != null || (ended && pending == null && pendingPackets == null && packets.bytes == 0 && (rawFormat != null || parser.finished) && !eosSent)) {
-            val input = freeInputs.pollFirst() ?: -1
-            if (input >= 0) {
-                val p = packet
-                if (p != null) {
-                    val buffer = decoder.getInputBuffer(input)!!; buffer.clear()
-                    if (p.bytes.size > buffer.remaining()) throw StreamFailure("unsupportedFormat", "Codec input buffer too small")
-                    buffer.put(p.bytes); inputBytes[input] = p.bytes.size; decoder.queueInputBuffer(input, 0, p.bytes.size, p.timeUs ?: timestamp, 0)
-                    timestamp = p.timeUs?.plus(1) ?: (timestamp + p.format.samples * 1000000L / p.format.rate); packet = null
-                } else { decoder.queueInputBuffer(input, 0, 0, timestamp, MediaCodec.BUFFER_FLAG_END_OF_STREAM); eosSent = true }
-            }
+        if (eosReceived && !eofForwarded) {
+            eofForwarded = true
+            main.post { pcm?.call("endInput", null, completion {}) }
         }
     }
     private fun oggError(status: Int): String = when (status) {
@@ -261,7 +268,17 @@ internal class CompressedOutput(private val generation: Long, private val config
         }
         val stats = mapOf<String, Any>("decodedFrames" to decodedFrames, "pcmHash" to hash, "pcmPeak" to peak)
         transferring = true
-        main.post { diagnostics = stats; pcm?.call("write", data, completion { transferring = false; safelyPump() }) }
+        main.post {
+            diagnostics = stats
+            pcm?.call("write", data, completion {
+                // PCM 背压期间没有可推进的解码工作。回执在同一解码线程上
+                // 恢复调度，清除由外部 write 触发传输前尚未执行的定时任务。
+                transferring = false
+                worker.removeCallbacks(tick)
+                progress.reset()
+                tick.run()
+            })
+        }
     }
     private fun setup(f: EncodedFormat) {
         pcmOpening = true

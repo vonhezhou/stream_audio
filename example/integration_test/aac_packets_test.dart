@@ -124,6 +124,34 @@ void aacPlaybackTests() {
       },
     );
   }
+  testWidgets('raw AAC releases codec input budget across full batches', (
+    _,
+  ) async {
+    final data = (await rootBundle.load('assets/audio/tone_stereo.aac')).buffer
+        .asUint8List();
+    final batch = splitAdts(data);
+    // 单批能放入 8 KiB，但两批放不下，后续写入必须等解码器归还输入槽。
+    final packets = [for (var i = 0; i < 5; i++) ...batch];
+    Future<Map<dynamic, dynamic>> run(int capacity) => decode(
+      'aacPackets',
+      Uint8List(0),
+      batch.length,
+      packets: packets,
+      asc: Uint8List.fromList([0x11, 0x90]),
+      buffers: AudioBufferLimits(
+        maxWriteBytes: 8192,
+        inputCapacityBytes: capacity,
+      ),
+    );
+    final reference = await run(65536);
+    final bounded = await run(8192);
+    expect(reference['state'], 'completed');
+    expect(bounded['state'], 'completed', reason: '$bounded');
+    for (final key in ['decodedFrames', 'pcmHash', 'positionUs']) {
+      expect(bounded[key], reference[key], reason: key);
+    }
+  });
+
   testWidgets('raw AAC paused EOF, backpressure cancellation and restart', (
     _,
   ) async {

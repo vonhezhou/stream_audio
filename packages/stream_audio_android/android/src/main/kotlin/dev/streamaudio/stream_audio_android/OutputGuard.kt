@@ -4,6 +4,9 @@ package dev.streamaudio.stream_audio_android
 internal class OutputGuard {
     private var since: Long? = null
     private var position = 0L
+    // 恢复解码时重新计时，不能把下游接管 PCM 的等待算作解码停滞。
+    fun reset() { since = null }
+
     fun stalled(now: Long, position: Long, eof: Boolean, paused: Boolean): Boolean {
         if (!eof || paused || position != this.position || since == null) since = now
         this.position = position

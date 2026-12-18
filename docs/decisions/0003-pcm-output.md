@@ -9,7 +9,9 @@ M1 基线提交 `a05b7d8`。本轮不增加第三方音频实现依赖。
   AVAudioEngine + AVAudioPlayerNode 输出。播放回调只把完成通知送回串行队列，
   不在音频回调中移动输入缓冲或调用 Flutter。
 - Android：每流 HandlerThread 持有 AudioTrack，以 WRITE_NON_BLOCKING 写入。
-  控制不排在等待容量的 Future 后；每 10 ms 检查播放头并补充系统输出。
+  控制不排在等待容量的 Future 后；起播、短缓冲和排空时每 10 ms 检查播放头。
+  播放中 AudioTrack 已接管的未播内容至少 120 ms 时，下次检查延至 30 ms。
+  write、暂停、恢复与 EOF 仍直接触发处理。
 - Flutter 结果与事件回到主线程。写入入口在入工作队列前独立限制字节数及单个在途写入。
   事件带固定 generation，实例再次核对代次。相同状态的进度最多 10 Hz；状态变化立即发送。
 - audioSessionPolicy 仍为 external；插件不设置 AVAudioSession，也不请求 Android focus。
@@ -20,7 +22,7 @@ M1 基线提交 `a05b7d8`。本轮不增加第三方音频实现依赖。
 待接收块。待接收块可分段移入环形缓冲，只有全部接管才应答，避免满容量块加半帧死锁。
 原生拒绝容纳不了一帧的 inputCapacity 或 decodedCapacity 配置。
 
-- Darwin 已调度未播放的 float32 帧数不超过 floor(decodedCapacityUs × rate / 1e6)。
+- Darwin 已调度未渲染的 float32 内容帧数不超过 floor(decodedCapacityUs × rate / 1e6)。
   每帧 channels × 4 字节；转换块最多 50 ms，且受剩余 decoded 容量约束。
   小写入优先合并为 10 ms 块；小输入容量和 EOF 可以产生更小的块。
   系统 buffer 对象数量也受已调度帧数约束，不存在无限 buffer 列表。
@@ -29,7 +31,7 @@ M1 基线提交 `a05b7d8`。本轮不增加第三方音频实现依赖。
   AudioTrack 系统缓冲申请 max(getMinBufferSize, decodedFrames × frameBytes)，
   实际系统分配可按设备要求取整，不属于插件环形输入队列。
 - 内存边界另外包含系统输出缓冲、线程及系统对象开销；不是整个进程的 RSS 上限。
-  测试断言暂停时内容缓冲边界，尚未做长时间 RSS 性能测量。
+  测试断言暂停时内容缓冲边界，长播采样见 [验证记录](../VALIDATION.md#apple-长播回收复测)。
 
 ## 水位、EOF 与完成
 
@@ -37,7 +39,11 @@ M1 基线提交 `a05b7d8`。本轮不增加第三方音频实现依赖。
 非空暂停 EOF 等待 resume；零样本 EOF 直接完成。最后一小段在 EOF 后绕过水位。
 EOF 遇到非完整帧返回 truncatedInput 并释放输出，禁止静默截断。
 
-Darwin 使用 dataPlayedBack 回调确认完整调度块已播放，position 以块为粒度推进。
+Darwin 逐块用 dataRendered 归还容量并推进 position。设备输出仍有延迟，位置可能领先听到的声音。
+2026-12-18 的 macOS 长播显示，逐块请求 dataPlayedBack 会在节点停止前持续累积资源。
+因此非空 EOF 在最后一个内容块之后调度一个静音帧，只对它请求一次 dataPlayedBack。
+该帧不计入 position 和 buffered。即使 EOF 晚于欠载，也需启动节点送出此帧。
+确认播放且所有内容块已回收后才能 completed，不能仅凭 buffered 为零判断完成。
 Android 扩展 32 位 playbackHeadPosition 为单调 64 位计数，夹在已写内容范围内；
 只有输入为空且内容播放头追上全部已写帧才 completed，不使用时间超时模拟 drain。
 API 31+ 将启动阈值设为 1 帧；较旧 API 的短 EOF 系统缓冲补零至启动阈值，

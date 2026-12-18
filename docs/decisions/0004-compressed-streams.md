@@ -32,6 +32,8 @@ FFmpeg 仅用于开发时生成原创测试音，不打包进插件。
 Darwin 每流一个 AVAudioConverter，AVAudioCompressedBuffer 每次提供完整 packet；
 临时断供使用 noDataNow，只有真实 EOF 才 endOfStream。convert 输出经内部 PCM
 通路送 AVAudioEngine。Android 每流一个 MediaCodec，AAC 用 csd-0 传 ASC；
+每轮最多提交一个输入，再取一次输出。仅在需送包、送 EOF 或写入等候空间时回收输入槽，
+避免无条件查询。等待下游接管 PCM 时暂停解码轮询，收到回执后恢复并重置解码超时计时。
 输入 EOF 后继续取输出，直到输出 BUFFER_FLAG_END_OF_STREAM 才关闭 PCM 输入。
 解码器的 EOS 不等于播放完成；最终完成沿用 PCM 的系统输出 drain。
 

@@ -130,7 +130,13 @@ internal class PcmOutput(private val generation: Long, config: Map<*, *>,
         override fun run() {
             if (closed) return
             try { pump() } catch (e: Exception) { fail("nativeFailure", e.toString()) }
-            if (!closed) worker.postDelayed(this, 10)
+            if (!closed) {
+                // 仅用 AudioTrack 已接管且尚未播放的内容估算余量。保持至少
+                // 四个检查周期，短缓冲、起播和排空仍按原节奏检查。
+                val ahead = written - played
+                val delay = if (running && !ended && ahead * 1000 >= rate * 120L) 30L else 10L
+                worker.postDelayed(this, delay)
+            }
         }
     }
     private fun pump() {
