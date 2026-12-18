@@ -1,0 +1,30 @@
+heap-disposed.txt
+Date/Time:       2026-12-18 12:51:25.572 +0800
+Launch Time:     2026-12-18 11:49:52.402 +0800
+Physical footprint:         52.5M
+     845      42784      50.6   __NSMallocBlock__                                 ObjC    libsystem_blocks.dylib
+     172      22016     128.0   dispatch_source_t                                 ObjC    libdispatch.dylib
+vm-30.txt
+Date/Time:       2026-12-18 12:19:54.796 +0800
+Launch Time:     2026-12-18 11:49:52.402 +0800
+Physical footprint:         111.4M
+MALLOC ZONE                                      SIZE       SIZE       SIZE       SIZE      COUNT  ALLOCATED  FRAG SIZE  % FRAG   COUNT
+TOTAL                                          124.4M      79.4M      78.7M         0K    1148289      72.2M      6681K      9%     107
+vm-5.txt
+Date/Time:       2026-12-18 11:54:57.067 +0800
+Launch Time:     2026-12-18 11:49:52.402 +0800
+Physical footprint:         54.8M
+MALLOC ZONE                                      SIZE       SIZE       SIZE       SIZE      COUNT  ALLOCATED  FRAG SIZE  % FRAG   COUNT
+TOTAL                                           72.4M      28.1M      27.4M         0K     262845      21.9M      5583K     20%      94
+vm-59.txt
+Date/Time:       2026-12-18 12:48:53.604 +0800
+Launch Time:     2026-12-18 11:49:52.402 +0800
+Physical footprint:         174.2M
+MALLOC ZONE                                      SIZE       SIZE       SIZE       SIZE      COUNT  ALLOCATED  FRAG SIZE  % FRAG   COUNT
+TOTAL                                          176.9M     136.0M     135.4M         0K    2124799     127.8M      7732K      6%     121
+vm-disposed.txt
+Date/Time:       2026-12-18 12:51:24.685 +0800
+Launch Time:     2026-12-18 11:49:52.402 +0800
+Physical footprint:         52.5M
+MALLOC ZONE                                      SIZE       SIZE       SIZE       SIZE      COUNT  ALLOCATED  FRAG SIZE  % FRAG   COUNT
+TOTAL                                          184.9M     140.5M      26.2M         0K      69504      10.2M      15.9M     61%     119

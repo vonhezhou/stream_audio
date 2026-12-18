@@ -5,7 +5,25 @@ Android 最低 API 24、iOS 15、macOS 12 是部署目标，不代表这些最�
 
 ## 当前插件输入
 
-三平台共用以下公开输入范围；具体设备还必须有对应 decoder。
+Windows（2026-12-18）使用 WinMM 输出。无 waveOut 设备时 inputs 为空，否则提供
+pcm 和可创建对应 Media Foundation 解码器的 mp3、adts、aacPackets。
+随包的 Opus DLL 可用时，softwareDecoders 含 opus，有输出设备时 inputs 增加 oggOpus 和 opusPackets。
+systemDecoders 独立报告可实例化的 mp3 和 aac，实际采样率及声道组合仍需系统协商。
+
+- PCM 沿用 PcmInput 的 s16le 范围。
+- MP3 支持 MPEG-1/2 Layer III、索引码率、前导 ID3v2.2–2.4（每个标签内容至多 16 MiB）
+  和尾部 ID3v1。暂不支持 MPEG-2.5、free-format 或流内变更声道数和采样率。
+- AAC-LC 支持索引频率 8–96 kHz、单声道或双声道。ADTS 每帧仅允许一个 raw_data_block，
+  可带 CRC（跳过，不验值）。裸 AAC 需要规范双字节 ASC，1024 样本，每包非空且不超过 8192 字节。
+  不支持 HE-AAC、PCE、MP4 容器或流内换格式。
+- MP3 / ADTS 残缺帧在 EOF 报 truncatedInput，不保证探测编码载荷中的所有损坏。
+- Opus 输出 48 kHz 单声道或双声道。Ogg 接受任意切块的单逻辑流，支持 mapping family 0/1、
+  pre-skip、末尾裁剪和增益。裸包须按序提供完整 packet，每包至多 65536 字节，无容器裁剪。
+  不支持 WebM、RTP 封装或链式 Ogg。
+- 裸 Opus 的 inputCapacityBytes 至少 65536，其余压缩格式至少 8192，裸包队列至多 1024 包。
+  设备与样本见 [Windows 对齐验证](VALIDATION.md#windows-parity)、[Opus](VALIDATION.md#windows-opus) 和 [MP3 / AAC](VALIDATION.md#windows-mp3-aac)。
+
+Android、iOS 和 macOS 三平台共用以下公开输入范围；具体设备还必须有对应 decoder。
 
 | 输入 | Android | iOS | macOS | 当前范围与限制来源 |
 | --- | --- | --- | --- | --- |

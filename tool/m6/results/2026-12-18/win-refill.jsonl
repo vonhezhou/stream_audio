@@ -1,0 +1,8 @@
+{"checks":807,"round":0,"event":false,"wallUs":12368957,"cpuUs":390625,"gaps":0,"positionUs":12288000}
+{"checks":647,"round":1,"event":true,"wallUs":12375763,"cpuUs":593750,"gaps":0,"positionUs":12288000}
+{"checks":646,"round":2,"event":true,"wallUs":12317555,"cpuUs":734375,"gaps":0,"positionUs":12288000}
+{"checks":803,"round":3,"event":false,"wallUs":12341341,"cpuUs":421875,"gaps":0,"positionUs":12288000}
+{"checks":807,"round":4,"event":false,"wallUs":12395863,"cpuUs":843750,"gaps":0,"positionUs":12288000}
+{"checks":646,"round":5,"event":true,"wallUs":12382561,"cpuUs":515625,"gaps":0,"positionUs":12288000}
+{"checks":646,"round":6,"event":true,"wallUs":12382595,"cpuUs":812500,"gaps":0,"positionUs":12288000}
+{"checks":802,"round":7,"event":false,"wallUs":12379438,"cpuUs":609375,"gaps":0,"positionUs":12288000}

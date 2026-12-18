@@ -1,0 +1,431 @@
+--- a/packages/stream_audio_windows/windows/route.cpp
++++ b/packages/stream_audio_windows/windows/route.cpp
+@@ -67,6 +67,8 @@
+
+ struct Monitor {
+   HANDLE stop = CreateEventW(nullptr, TRUE, FALSE, nullptr);
++  // WinMM 归还多个块时通知可以合并，输出端一次回收全部 WHDR_DONE。
++  HANDLE returned = CreateEventW(nullptr, FALSE, FALSE, nullptr);
+   std::thread worker;
+   ~Monitor() {
+     if (worker.joinable()) {
+@@ -74,6 +76,7 @@
+       worker.join();
+     }
+     if (stop) CloseHandle(stop);
++    if (returned) CloseHandle(returned);
+   }
+
+   void listen(Notify notify, std::promise<HRESULT>& ready) {
+@@ -104,9 +107,16 @@
+     if (SUCCEEDED(hr)) hr = session->RegisterAudioSessionNotification(events.Get());
+     ready.set_value(hr);
+     if (SUCCEEDED(hr)) {
+-      HANDLE handles[] = {stop, events->changed};
+-      if (WaitForMultipleObjects(2, handles, FALSE, INFINITE) == WAIT_OBJECT_0 + 1)
+-        notify(events->reason.load());
++      HANDLE handles[] = {stop, events->changed, returned};
++      for (;;) {
++        const DWORD index = WaitForMultipleObjects(3, handles, FALSE, INFINITE);
++        if (index == WAIT_OBJECT_0 + 2) {
++          notify(0);
++          continue;
++        }
++        if (index == WAIT_OBJECT_0 + 1) notify(events->reason.load());
++        break;
++      }
+       session->UnregisterAudioSessionNotification(events.Get());
+     }
+     // 枚举器不持有回调引用；注销异常时也不能留下悬空指针。
+@@ -118,7 +128,7 @@
+ extern "C" __declspec(dllexport) HRESULT sa_watch(Notify notify, Monitor** out) {
+   try {
+     auto monitor = std::make_unique<Monitor>();
+-    if (!monitor->stop) return E_OUTOFMEMORY;
++    if (!monitor->stop || !monitor->returned) return E_OUTOFMEMORY;
+     std::promise<HRESULT> ready;
+     auto result = ready.get_future();
+     monitor->worker = std::thread([m = monitor.get(), notify, ready = std::move(ready)]() mutable {
+@@ -138,6 +148,10 @@
+   }
+ }
+
++extern "C" __declspec(dllexport) HANDLE sa_output_event(Monitor* monitor) {
++  return monitor->returned;
++}
++
+ extern "C" __declspec(dllexport) void sa_unwatch(Monitor* monitor) {
+   delete monitor;
+ }
+--- a/packages/stream_audio_windows/lib/src/route.dart
++++ b/packages/stream_audio_windows/lib/src/route.dart
+@@ -20,10 +20,27 @@
+       'sa_unwatch',
+     );
+
++final _outputEvent = _library
++    .lookupFunction<
++      UintPtr Function(Pointer<Void>),
++      int Function(Pointer<Void>)
++    >('sa_output_event');
++
+ typedef WatchOutput = void Function() Function(void Function(AudioException));
+
+-void Function() watchOutput(void Function(AudioException) onError) {
++void Function() watchOutput(
++  void Function(AudioException) onError, {
++  void Function()? onReturned,
++  void Function(int)? setEvent,
++}) {
++  var active = true;
+   final callback = NativeCallable<_Notify>.listener((int reason) {
++    // 关闭前已排入 isolate 的通知不应驱动下一代播放。
++    if (!active) return;
++    if (reason == 0) {
++      onReturned?.call();
++      return;
++    }
+     onError(switch (reason) {
+       1 => const AudioException(
+         'routeChanged',
+@@ -49,7 +66,9 @@
+       );
+     }
+     final handle = out.value;
++    setEvent?.call(_outputEvent(handle));
+     return () {
++      active = false;
+       // 先等待原生发送线程退出，再撤销回调入口。
+       _unwatch(handle);
+       callback.close();
+--- a/packages/stream_audio_windows/lib/src/worker.dart
++++ b/packages/stream_audio_windows/lib/src/worker.dart
+@@ -40,10 +40,18 @@
+
+ void runWorker(SendPort client) {
+   final commands = ReceivePort();
+-  final worker = Worker(
++  var event = 0;
++  late final Worker worker;
++  worker = Worker(
+     client.send,
+-    WaveOut.new,
+-    watch: Platform.isWindows ? watchOutput : null,
++    (input) => WaveOut(input, event: event),
++    watch: Platform.isWindows
++        ? (fail) => watchOutput(
++            fail,
++            onReturned: worker.pump,
++            setEvent: (handle) => event = handle,
++          )
++        : null,
+   );
+   client.send(commands.sendPort);
+   commands.cast<Request>().listen((request) {
+@@ -185,8 +193,7 @@
+     timer = null;
+     final p = current;
+     current = null;
+-    unwatch?.call();
+-    unwatch = null;
++
+     if (pending != null) {
+       send((
+         pending!.$1,
+@@ -199,6 +206,10 @@
+     } catch (e) {
+       broken = audioError(e);
+       rethrow;
++    } finally {
++      // waveOutClose 完成之前驱动仍可写入通知句柄。
++      unwatch?.call();
++      unwatch = null;
+     }
+   }
+ }
+--- a/packages/stream_audio_windows/lib/src/wave_out.dart
++++ b/packages/stream_audio_windows/lib/src/wave_out.dart
+@@ -6,6 +6,7 @@
+ import 'package:stream_audio_platform_interface/audio_models.dart';
+
+ abstract interface class PcmOutput {
++  bool get completionEvents;
+   void submit(Uint8List bytes);
+   int collect();
+   void pause(bool paused);
+@@ -91,7 +92,10 @@
+
+ final class WaveOut implements PcmOutput {
+   static bool get available => _devices() > 0;
+-  WaveOut(PcmInput input) {
++  final int event;
++  @override
++  bool get completionEvents => event != 0;
++  WaveOut(PcmInput input, {this.event = 0}) {
+     using((arena) {
+       final format = arena<_Format>();
+       format.ref
+@@ -103,7 +107,18 @@
+         ..bits = 16
+         ..extra = 0;
+       final handle = arena<_Handle>();
+-      _check(_open(handle, 0xffffffff, format, 0, 0, 0), 'Open');
++      const callbackEvent = 0x50000;
++      _check(
++        _open(
++          handle,
++          0xffffffff,
++          format,
++          event,
++          0,
++          event == 0 ? 0 : callbackEvent,
++        ),
++        'Open',
++      );
+       _handle = handle.value;
+     });
+   }
+--- a/example/integration_test/support/windows_decode.dart
++++ b/example/integration_test/support/windows_decode.dart
+@@ -15,6 +15,8 @@
+     return this;
+   }, watch: watchOutput);
+   late final WaveOut _output;
++  @override
++  bool get completionEvents => _output.completionEvents;
+   late final int _frameSize;
+   int _hash = 0x811c9dc5, _peak = 0, _frames = 0, _id = 0;
+   final _requests = <int, Completer<void>>{};
+--- a/packages/stream_audio_windows/test/windows_test.dart
++++ b/packages/stream_audio_windows/test/windows_test.dart
+@@ -8,6 +8,8 @@
+ import 'package:stream_audio_windows/stream_audio_windows.dart';
+
+ class Device implements PcmOutput {
++  @override
++  bool completionEvents = false;
+   final data = <int>[];
+   final pauses = <bool>[];
+   int returned = 0;
+@@ -231,6 +233,38 @@
+     expect(event.position.inMilliseconds, 3);
+   });
+
++  test(
++    'event-driven output collects several buffers and keeps the drain watchdog',
++    () {
++      device.completionEvents = true;
++      final p = Playback(
++        1,
++        pcm,
++        AudioStreamConfig(input: pcm),
++        device,
++        messages.add,
++      );
++      p.accept(Uint8List(3200));
++      p.pump(0);
++      expect(p.delay(0), 250);
++      device.returned = 1920;
++      p.pump(60);
++      expect(p.played, 1920);
++      p.pause(true, 60);
++      p.pump(200);
++      expect(p.delay(200), isNull);
++      p.pause(false, 210);
++      p.end(210);
++      expect(
++        () => p.pump(10210),
++        throwsA(
++          isA<AudioException>().having((e) => e.code, 'code', 'outputStalled'),
++        ),
++      );
++      p.close();
++    },
++  );
++
+   test('paused drain suspends watchdog, resumed stall fails', () {
+     final p = Playback(1, pcm, config(), device, messages.add);
+     p.accept(Uint8List(32));
+--- a/packages/stream_audio_windows/lib/src/playback.dart
++++ b/packages/stream_audio_windows/lib/src/playback.dart
+@@ -51,7 +51,11 @@
+
+   @override
+   int? delay(int now) {
+-    if (!paused && scheduled > 0) return 5;
++    if (!paused && scheduled > 0) {
++      // 正常回收由设备唤醒。保留低频兜底，防止遗漏通知时 EOF 看门狗停摆。
++      if (output.completionEvents) return 250;
++      return 5;
++    }
+     if (reportedBytes != length + scheduled) {
+       return max(1, 100 - (now - lastUpdate));
+     }
+@@ -120,10 +124,18 @@
+
+   @override
+   bool pump(int now) {
++    collect(now);
++    return schedule(now);
++  }
++
++  void collect(int now) {
+     final returned = output.collect();
+     scheduled -= returned;
+     played += returned;
+     if (returned > 0) progress = now;
++  }
++
++  bool schedule(int now) {
+     final frame = input.bytesPerFrame;
+     final available = length ~/ frame * frame;
+     if (scheduled == 0 && available == 0) running = false;
+--- a/packages/stream_audio_windows/lib/src/compressed.dart
++++ b/packages/stream_audio_windows/lib/src/compressed.dart
+@@ -159,13 +159,12 @@
+
+   @override
+   bool pump(int now) {
++    // 先回收再解码，使新释放的容量在本次唤醒内即可填满，避免额外的 1 ms 定时器。
++    pcm?.collect(now);
+     _fill(now);
+     final p = pcm;
+     if (p == null) return ogg?.done ?? eof;
+-    final full = p.free == 0;
+-    final done = p.pump(now);
+-    if (full && p.free > 0 && !p.eof) more = true;
+-    return done;
++    return p.schedule(now);
+   }
+
+   @override
+--- /dev/null
++++ b/example/tool/windows_output_benchmark.dart
+@@ -0,0 +1,127 @@
++// 同一 AOT 进程交错测试。隔离输出唤醒策略，省去 Flutter Driver、跨 isolate 传输和构建差异。
++import 'dart:async';
++import 'dart:convert';
++import 'dart:io';
++import 'dart:typed_data';
++
++import 'package:stream_audio_platform_interface/audio_models.dart';
++import 'package:stream_audio_windows/src/route.dart';
++import 'package:stream_audio_windows/src/wave_out.dart';
++import 'package:stream_audio_windows/src/worker.dart';
++
++import '../integration_test/support/windows_performance.dart';
++
++final class _Output implements PcmOutput {
++  _Output(this.device);
++  final WaveOut device;
++  int checks = 0;
++  @override
++  bool get completionEvents => device.completionEvents;
++  @override
++  void submit(Uint8List bytes) => device.submit(bytes);
++  @override
++  int collect() {
++    checks++;
++    return device.collect();
++  }
++
++  @override
++  void pause(bool paused) => device.pause(paused);
++  @override
++  void close() => device.close();
++}
++
++Future<void> main() async {
++  final data = await File('example/assets/audio/tone.aac').readAsBytes();
++  for (final (round, event) in [
++    false,
++    true,
++    true,
++    false,
++    false,
++    true,
++    true,
++    false,
++  ].indexed) {
++    final terminal = Completer<AudioPlatformEvent>();
++    var calls = 0, handle = 0, gaps = 0;
++    var played = false;
++    AudioState? last;
++    final cpu = windowsResources()['processCpuUs'] as int;
++    final clock = Stopwatch()..start();
++    late final Worker worker;
++    late final _Output output;
++    late Completer<void> ack;
++    worker = Worker(
++      (message) {
++        if (message is Reply) {
++          if (message.$2 != null) {
++            ack.completeError(message.$2!);
++          } else {
++            ack.complete();
++          }
++        }
++        if (message is AudioPlatformEvent) {
++          if (message.state == AudioState.playing) played = true;
++          if (played &&
++              message.state == AudioState.buffering &&
++              last != message.state) {
++            gaps++;
++          }
++          last = message.state;
++          if (last == AudioState.failed || last == AudioState.completed) {
++            terminal.complete(message);
++          }
++        }
++      },
++      (input) => output = _Output(WaveOut(input, event: handle)),
++      watch: (fail) => watchOutput(
++        fail,
++        onReturned: event ? worker.pump : null,
++        setEvent: event ? (v) => handle = v : null,
++      ),
++    );
++    Future<void> send(String op, [Object? value]) {
++      ack = Completer<void>();
++      worker.handle((++calls, op, 1, value));
++      return ack.future.timeout(const Duration(seconds: 5));
++    }
++
++    try {
++      await send(
++        'open',
++        AudioStreamConfig(
++          input: const AdtsInput(),
++          buffers: AudioBufferLimits(
++            maxWriteBytes: 8192,
++            inputCapacityBytes: 8192,
++          ),
++        ),
++      );
++      for (var i = 0; i < 32; i++) {
++        await send('write', data);
++      }
++      await send('end');
++      final result = await terminal.future.timeout(const Duration(seconds: 15));
++      if (result.state != AudioState.completed ||
++          result.position.inMicroseconds != 12288000) {
++        throw StateError('Drain failed: ${result.error}');
++      }
++      final us = clock.elapsedMicroseconds;
++      final used = (windowsResources()['processCpuUs'] as int) - cpu;
++      stdout.writeln(
++        jsonEncode({
++          'checks': output.checks,
++          'round': round,
++          'event': event,
++          'wallUs': us,
++          'cpuUs': used,
++          'gaps': gaps,
++          'positionUs': result.position.inMicroseconds,
++        }),
++      );
++    } finally {
++      worker.close();
++    }
++  }
++}

@@ -1,5 +1,379 @@
 # 验证策略
 
+## Android 解码与输出 CPU 对照
+
+2026-12-18，Redmi K70 Pro，Android 16，arm64 Release。沿用下节的静音 AAC 和预送限制，
+每次冷启动播放 480 批，取第 30 至 180 秒的进程和线程 CPU 时间差，一个逻辑核为 100%。
+[七轮原始记录](../tool/m6/results/2026-12-18/android-cpu/)按执行顺序如下。
+[复跑步骤和统计脚本](../tool/m6/README.md#redmi-线程-cpu-对照)也列出了换机后待做的功能回归。
+
+| 记录 | 版本 | 进程 % | 解码线程 % | MediaCodec_loop % | PCM 线程 % |
+| --- | --- | ---: | ---: | ---: | ---: |
+| before | 原版 | 12.793 | 3.580 | 3.353 | 1.420 |
+| after | 仅解码调度 | 12.459 | 3.126 | 3.100 | 1.453 |
+| after2 | 仅解码调度 | 15.380 | 4.686 | 4.453 | 1.413 |
+| before2 | 原版 | 16.954 | 5.560 | 5.000 | 1.473 |
+| paced | 最终版 | 11.054 | 2.253 | 3.060 | 0.960 |
+| paced2 | 最终版 | 13.134 | 3.046 | 4.380 | 0.867 |
+| before3 | 原版 | 13.320 | 3.713 | 3.473 | 1.440 |
+
+原版三轮平均 14.36%，仅调整 MediaCodec 送取顺序、按需取输入槽及复用 BufferInfo 后两轮平均
+13.92%。最终版在 PCM 接管期间暂停解码轮询，系统已有至少 120 ms 未播内容时降低播放头检查频率，
+两轮平均 12.09%。解码线程均值从 4.28% 降至 2.65%，PCM 线程从 1.44% 降至 0.91%。
+进程均值相差 2.26 个百分点，约 15.8%。样本少、范围重叠，USB 连接状态也有变化，不能据此推断
+其他机型、编码或功耗的改善幅度。七轮均精确排空至 184.32 秒，峰值缓冲 500 ms，未记录欠载。
+下节的小时级 Android 结果来自优化前，最终版尚未重跑一小时。
+
+JBR 17 下 15 项 Android 单测通过，Flutter 静态分析通过。最初用 Java 25 时 Byte Buddy
+无法创建 FlutterPluginBinding 的 Mockito 替身，3 项生命周期用例失败，换用 JBR 17 后全部通过。
+真机功能回归待跑。本机 Flutter 配置禁用了 Android，使用独立配置后能构建 Debug APK，
+但手机取消 USB 安装，随后连接断开。测试未启动，新增的 8 KiB 裸 AAC 回归尚无真机结论。
+
+
+## Android 真机与桌面 Release 长播
+
+2026-12-18，[Redmi K70 Pro / Android 16](../tool/m6/results/2026-12-18/android-soak/)
+使用独立 arm64 Release APK 冷启动，无 VM 采样驱动。与同日
+[修复后 macOS](../tool/m6/results/2026-12-18/mac-drain/)和
+[Windows NUC](../tool/m6/results/2026-12-18/)的记录用同一脚本复算。
+三者均为 24 kHz 单声道 AAC-LC，9600 批共 3686.4 秒，输入容量 8192 字节，
+最终位置 3686400000 µs，缓冲峰值 500 ms、完成时 0，起播后至 EOF 前未记录欠载。
+
+| 平台 | 墙钟（秒） | 单核 CPU | 进程内存指标 | 前 / 中 / 后段中位数（MiB） | 后段减前段（MiB） |
+| --- | ---: | ---: | --- | ---: | ---: |
+| Android | 3686.721 | 16.801% | RSS | 256.752 / 257.441 / 255.350 | −1.402 |
+| Android | 同上 | 同上 | PSS | 149.813 / 150.613 / 148.457 | −1.356 |
+| macOS | 3687.264 | 5.105% | RSS | 116.172 / 116.172 / 116.219 | +0.047 |
+| Windows | 3686.445 | 7.244% | 工作集 | 36.555 / 37.250 / 37.266 | +0.711 |
+
+每平台每 30 秒采样，共 125 点，取第 5 至 60 分钟的 110 点，前中后各 10 点。
+Android PID 692 未变，EOF 后 1.888 秒排空，释放后末次 RSS 256.641 MiB、PSS 150.211 MiB。
+稳态 RSS 范围 245.547–268.629 MiB、PSS 138.790–161.635 MiB，呈反复升降，
+未见持续增长。USB 中途断开，手机本地写入未中断，重连后取回并校验完整日志。
+Android 既有 Debug 长播的 PSS 增长未在本轮 Release 重现，构建模式、输入与采样方法均有差异。
+
+Android 和 macOS 使用每批 99 字节的静音样本及相同预送限制，Windows 使用每批 2882 字节的
+有声样本及 VB-CABLE。Android 进程内采样，桌面外部采样。CPU 包含宿主与采样开销，设备、
+输出和系统内存口径不同，仅比较各自趋势，不据此推断插件分配量或系统效率。
+iOS 无可用的已授权真机，未纳入对比。复跑见 [移动端步骤](../tool/m6/README.md#android-与-ios-真机-release-长播)。
+
+Android 首次构建所用镜像缺少 Flutter Release 依赖，切换到官方源后又发现 --no-pub 沿用了
+含 integration_test 的注册表，恢复插件自动生成后构建成功。USB 安装前两次被系统取消，
+机主确认弹窗后安装成功。常规 Release 另行构建并核对默认包名和 MainActivity。
+
+## Apple 长播回收复测
+
+2026-12-18，macOS 27.3 arm64 Release。与[修复前](../tool/m6/results/2026-12-18/mac-paced/)使用同一台 Mac、
+同一内置输出、同一 24 kHz 单声道静音 AAC、预送策略及采样窗口。
+[修复后原始数据](../tool/m6/results/2026-12-18/mac-drain/)包含播放事件、进程采样和 vmmap 摘录。
+按 [M6 步骤](../tool/m6/README.md#macos-长播与回调诊断)在新目录复跑。
+
+| 指标 | 修复前 | 修复后 |
+| --- | ---: | ---: |
+| MALLOC 已分配，5 / 30 / 59 分钟（MiB） | 21.9 / 72.2 / 127.8 | 10.4 / 10.4 / 10.5 |
+| 物理占用，5 / 30 / 59 分钟（MiB） | 54.8 / 111.4 / 174.2 | 42.3 / 42.5 / 42.4 |
+| 释放后已分配 / 物理占用（MiB） | 10.2 / 52.5 | 9.8 / 42.3 |
+| RSS 前 / 中 / 后段中位数（MiB） | 138.016 / 191.562 / 245.930 | 116.172 / 116.172 / 116.219 |
+| 进程平均 CPU（单核） | 10.558% | 5.105% |
+| EOF 至完成（秒） | 1.779 | 1.892 |
+
+修复后 PID 41452，共 125 点，稳态 110 点。9600 批最终位置 3686400000 µs，墙钟 3687.264 秒，
+最大缓冲 500 ms，完成时为零，未记录起播后至 EOF 前的欠载。稳态 RSS 前后相差 0.047 MiB，
+未再观察到此前的持续增长。每个版本各一次长播，CPU 差异仅作本机观察。
+
+[共享输出层](decisions/0003-pcm-output.md)在渲染后归还容量，非空流只在流尾请求一次播放完成通知。
+进度可能领先实际听感，completed 仍等待系统播放确认。新增欠载后 EOF 回归，验证节点重新启动、
+排空不挂起且静音帧不计入内容位置。macOS all_test 通过 53 项，另 1 项仅适用 Android。
+iPhone 17 模拟器（iOS 27.2）通过 pcm_test 全部 8 项。iPhone 真机离线，未验证 iOS 真机长播。
+
+## 长播扩展与回收策略
+
+2026-12-18。见 [复跑步骤](../tool/m6/README.md)和[原始记录](../tool/m6/results/2026-12-18/)。
+CPU 以一个逻辑核为 100%，欠载按起播后至 EOF 前的 buffering 事件统计。
+
+### NUC 多格式与反复开流
+
+Windows 11 Release 使用默认 VB-CABLE，同一进程先轮换 MP3、ADTS、Ogg Opus 开流 300 次，
+暂停后分别执行 150 次 stop 和 150 次直接 dispose。随后顺序播放三条长流，最高解码缓冲 500 ms。
+[每段](../tool/m6/results/2026-12-18/win-matrix/)去掉首尾各 60 秒，剩余 36 点，前后各取 10 点中位数。
+
+| 格式 | 最终位置（秒） | 欠载 | 平均 CPU | 私有字节（MiB） | 句柄 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| MP3 | 1200.026 | 0 | 7.23% | 24.535 → 24.531 | 414.5 → 414 |
+| Ogg Opus | 1200.000 | 0 | 9.92% | 24.805 → 25.059 | 398 → 398 |
+| 裸 Opus | 1200.000 | 0 | 10.08% | 22.875 → 23.375 | 394 → 394 |
+
+MP3 共 50002 帧，按每帧 576 个采样、24 kHz 计为 1200.048 秒，差值 22 ms 在起始一帧裁剪容差内。
+全部释放后剩 366 个句柄。长流窗口未见明显累积，开流阶段仅约 35 秒，采样不足以推断逐次释放趋势。
+
+### WinMM 事件通知实验
+
+原版 5 ms 轮询与 CALLBACK_EVENT 初版各跑 8 组 Profile，均无欠载。
+整批 ADTS 的 CPU 从 12.28–22.64% 变为 22.55–27.88%，四类输入未见一致收益。
+同进程 AOT 另做交错测试，每种策略各 4 次，下表为中位数。每行仅对比同轮的两种策略。
+
+| 实验 | 轮询回收调用次数 | 事件回收调用次数 | 轮询 CPU | 事件 CPU |
+| --- | ---: | ---: | ---: | ---: |
+| 初版 win-output | 804 | 1215.5 | 7.51% | 6.51% |
+| 先回收再补帧 win-refill | 805 | 646 | 4.17% | 5.38% |
+
+初版在解码缓冲满时还会触发 1 ms 重试。调整顺序后事件版少调用约 20%，CPU 却更高。
+保留生产轮询逻辑，[实验补丁](../tool/m6/results/2026-12-18/win-event.patch)仅供复现。
+
+### macOS 小时级 Release
+
+内置扬声器采用静音 AAC，每批 99 字节，采样率、帧数和批数与 Windows 一致。
+[首次运行](../tool/m6/results/2026-12-18/mac-unpaced/)写完 9600 批时尚余约 31 秒音频，
+超过 15 秒 EOF 排空时限。原因是 8192 字节的输入队列可容纳约 31.8 秒静音数据。
+测试入口改为按播放位置限制预送，保留原超时。
+
+[第二轮](../tool/m6/results/2026-12-18/mac-paced/)播放 3686.4 秒，墙钟 3687.025 秒，
+EOF 后 1.779 秒排空，欠载 0，最高缓冲 500 ms。125 次采样中稳态 110 次，平均 CPU 10.56%。
+RSS 前、中、后段中位数为 138.016、191.562、245.930 MiB，释放后末次采样仍为 254.516 MiB。
+输入大小、预送、硬件和内存指标不同，不能据此给平台性能排名。
+
+| vmmap（MiB） | 5 分钟 | 30 分钟 | 59 分钟 | 释放后 |
+| --- | ---: | ---: | ---: | ---: |
+| Physical footprint | 54.8 | 111.4 | 174.2 | 52.5 |
+| MALLOC 已分配 | 21.9 | 72.2 | 127.8 | 10.2 |
+
+播放通过，流内内存稳定性未通过。释放后已分配量明显下降，尚不能判定永久泄漏。
+[独立 Swift 探针](../tool/m6/PlaybackCallbackProbe.swift)调度 4200 个静音缓冲，
+在第 5、54、64 秒（最后一点已停止）测得 .dataPlayedBack 已分配量为 1433、3090、938 KiB，
+.dataRendered 为 1281、1281、874 KiB。第 54 秒 dispatch_source_t 分别为 3793 和 115 个，
+见[诊断摘录](../tool/m6/results/2026-12-18/mac-unpaced/diagnostics.txt)。
+回调可能贡献部分增长，尚未解释全部差额。渲染完成早于实际播放完成，不能直接替换 EOF 判定。
+
+## Windows 长播与性能
+
+2026-12-18，NUC i7-10710U，Windows 11 x64 build 26200，Flutter 3.47.5 / Dart 3.13.4，
+默认输出为 VB-CABLE。复跑命令见 [M6](../tool/m6/README.md#windows-长播和性能对照)。
+
+### Release 连续播放
+
+独立进程冷启动，未连接 VM 采样驱动。重用 Android 小时测试的 24 kHz 单声道 ADTS，
+9600 批 × 9 包 × 1024 帧，输入容量 8192 字节。最终位置 3686400000 µs，墙钟 3686.445 秒，
+播放后至 EOF 前观测到 0 次 buffering，解码缓冲最高 500 ms，排空后为零。
+[播放记录](../tool/m6/results/2026-12-18/playback.jsonl)包含排空、释放、35 秒后结束三阶段。
+采样脚本初次启动因输出路径参数为空而未拉起播放进程。修正后的一次完整运行中，
+[资源采样](../tool/m6/results/2026-12-18/resources.jsonl)每 30 秒一次，共 125 次，PID 10044 未变。
+
+采样器第 5 至 60 分钟内共 110 个样本，进程 CPU 平均占一个逻辑核的 7.24%。
+前、中、后各取 10 点中位数，最后一列为释放后的单点值。
+
+| 进程指标 | 稳态范围 | 前段 | 中段 | 后段 | 释放后 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 工作集 MiB | 36.46–37.28 | 36.55 | 37.25 | 37.27 | 36.13 |
+| 私有字节 MiB | 22.32–24.13 | 22.49 | 23.13 | 23.13 | 21.84 |
+| 线程 | 14–18 | 14.5 | 14 | 14 | 14 |
+| 句柄 | 407–408 | 407 | 407 | 407 | 353 |
+
+前后窗口工作集增加 0.71 MiB，私有字节增加 0.64 MiB，中后段趋稳，未见线程或句柄累积。
+Android 16 历史 Debug 同负载也精确排空，PSS 增加约 57.1 MiB，后续 Profile 另有 Timeline
+元数据增长的归因证据。两次运行模式、分配器、系统指标不同，不能用 PSS 和 Windows 工作集
+直接计算平台差距。iOS 尚无小时级 Release 样本，macOS 静音样本见上节。
+结论限于单条 AAC 流和本设备，未覆盖多次重开、其他编码或系统音频服务的分配。
+
+### Profile 与三平台历史对照
+
+[Windows 原始报告](../tool/m6/results/2026-12-18/windows-performance.json)及
+[三平台 M6 优化版记录](../tool/m6/results/2026-09-30/)均通过 performance_report.py 校验。
+Windows 系统查询为 Windows 11 专业版，Dart 的 osVersion 字符串保留原值 Windows 10 Pro，
+build 26200。首次编译 Profile 时第三方 Opus 源码有 C4244 转换警告。
+
+各平台关闭 Timeline，预热 4 批，每组 32 批、12.288 秒，两轮反向执行，表中为两轮范围。
+Windows 8 组全部精确完成，最大缓冲不超过 500 ms，起播后至 EOF 前未观察到欠载。
+进程 CPU 按一个逻辑核为 100% 计算。对照设备为 Android 16 真机、iPhone 12 和 arm64 Mac，
+沿用 2026-09-30 的测量，三平台本次未重跑。设备、输出路径和插件版本不同，不能归因于 OS 或单一实现差异。
+
+| 输入 | Windows CPU % | Android CPU % | iOS CPU % | macOS CPU % |
+| --- | ---: | ---: | ---: | ---: |
+| ADTS 17 字节 | 22.55–26.21 | 46.42–63.94 | 31.27–31.36 | 11.98–18.79 |
+| ADTS 整批 | 19.63–19.79 | 30.18–30.93 | 16.27–16.59 | 5.82–13.81 |
+| 裸 AAC 单包 | 13.80–17.73 | 33.91–34.11 | 17.63–17.93 | 6.35–12.39 |
+| 裸 AAC 9 包 | 18.24–19.53 | 31.08–31.34 | 16.34–16.37 | 11.56–11.63 |
+
+| Windows 输入 | 写入次数 | 首次 playing 事件 ms | 写入 p99 ms | EOF 排空 ms |
+| --- | ---: | ---: | ---: | ---: |
+| ADTS 17 字节 | 5440 | 24.33–24.67 | 47.76–48.80 | 1662.81–1665.40 |
+| ADTS 整批 | 32 | 22.27–22.53 | 405.33–409.11 | 1658.22–1684.17 |
+| 裸 AAC 单包 | 288 | 20.98–22.46 | 97.00–100.33 | 1670.84–1683.22 |
+| 裸 AAC 9 包 | 32 | 22.12–22.94 | 408.61–409.91 | 1670.95–1673.66 |
+
+Windows 首次 playing 在 20.98–24.67 ms，接近 macOS 的 19.12–21.90 ms。
+iOS 为 49.06–68.38 ms，Android 为 97.62–160.59 ms。该值为首次写入到应用收到事件，
+未测声学延迟。ADTS 已有整批数据时避免主动拆成 17 字节，整批为 2882 字节。
+写入等待包含背压，整批和 9 包组的 p99 等于当轮最大值。裸包批量增大未呈现稳定 CPU 收益。
+长播 Release 与 Profile 测试宿主、取样和写入方式不同，不将两者 CPU 差值解释为优化收益。
+
+## Windows parity
+
+2026-12-18，NUC Windows 11 25H2 x64，Flutter 3.47.5，VS 2022，VB-CABLE。
+本地静态分析通过，按下方 PCM 说明加载测试库后 58 项通过。NUC 的 Windows 包 18 项通过。
+在仓库根目录和 example 中依次运行：
+
+```sh
+flutter test packages/stream_audio_windows/test
+cd example
+flutter test integration_test/windows_all_test.dart -d windows -r expanded
+flutter test integration_test/windows_decode_test.dart -d windows -r expanded
+flutter build windows
+```
+
+- [播放器回归](../example/integration_test/windows_all_test.dart) 37 项通过。验证能力查询、
+  独立生命周期、调用后立即改写输入及六种输入路径的播放行为。MiMo 49.92 秒与
+  Gemini 48.40 秒长流均排空至预期位置，短流抖动后恢复，覆盖 MiMo 三次断供及截断重开。
+- [解码内容与可靠性](../example/integration_test/windows_decode_test.dart) 30 项通过。
+  Windows 测试在真实 waveOut 提交点统计帧数、峰值及 PCM 哈希，比较同设备同实现的不同切块
+  与裸包批次。另测 Ogg 残尾和独立文件、8 秒语音中途断供 2.5 秒、连续 60 次 AAC 排空及
+  双播放器独立取消。MP3 / ADTS 保留明确的截断错误。与 VB-CABLE 回录的测量点不同。
+- Debug 和 Release 构建通过。独立 AOT 探针搭配 Release DLL，在 VB-CABLE 上验证单、双声道
+  PCM 均完成 100 ms。另用 FFmpeg 生成 440 Hz 测试音，对单声道 AAC-LC 的全部 12 个索引频率
+  （8000、11025、12000、16000、22050、24000、32000、44100、48000、64000、88200、96000 Hz）
+  分别按 31 字节切分 ADTS 和逐包去头加 ASC 播放。24 次位置均等于包数 × 1024 帧折算的微秒值。
+  双声道 MPEG-1/2 Layer III 的 16、22.05、24、32、44.1、48 kHz 样本均完成播放。
+  采样率探针在 NUC 工作目录独立执行，检查播放完成和位置，不逐档回录频谱。
+- 上述两个集成入口分别执行。Windows 上的 `all_test.dart` 组合两组，移动端和 macOS 继续走
+  原有通道测试。Windows 使用独立 isolate 转交音频数据，不使用其他平台的原生票据或通道协议。
+- Windows 包用替身注入 playing、paused、buffering、draining 四状态失效；
+  [C++ 事件测试](../packages/stream_audio_windows/test/route_test.cpp) 用 MSVC 编译通过并执行，
+  覆盖端点和角色过滤、首个原因保留、设备失效及六种会话断开原因。
+- [默认输出切换专项](../example/integration_test/windows_route_test.dart) 1 项通过。暂停中写满缓冲后，
+  将 Windows 默认播放从 VB-CABLE 普通端点切至 CABLE In 16 Ch。等待写入和旧流均报
+  `routeChanged`，缓冲归零，同一 player 在新端点完成 100 ms PCM。恢复后逐一核对
+  eConsole、eMultimedia、eCommunications 三个默认角色。操作步骤见 [M10](../tool/m10/README.md)。
+  未触发真实独占抢占、系统音频服务重启、物理拔插或蓝牙切换。未复跑其他平台设备测试。
+
+## Windows Opus
+
+2026-12-18，NUC Windows 11 x64，工具链及虚拟声卡同下方 PCM 记录。
+macOS 静态分析通过，按 PCM 一节加载测试库后 52 项测试通过。Windows 包 12 项、
+[Opus 集成](../example/integration_test/windows_opus_test.dart) 11 项、MP3 / AAC 回归 8 项、PCM 回归 7 项通过。
+另在 NUC 上用临时界面测试分别选择 Ogg Opus 和 Opus packets，点击 Play，均显示 `completed · 300 ms`。
+示例 Release 构建成功，Debug 用于集成测试。首次编译第三方源码时 MSVC 报 C4244 数值转换警告。
+对照随包清单校验了 libopus、libogg、opusfile 共 293 个上游文件的 SHA-256。
+
+```sh
+flutter test packages/stream_audio_windows/test
+cd example
+flutter build windows
+flutter test integration_test/windows_opus_test.dart -d windows
+flutter test integration_test/windows_compressed_test.dart -d windows
+flutter test integration_test/pcm_test.dart -d windows
+```
+
+- 经公共 API 验证 Ogg 单双声道、mapping family 0/1、跨页切块与首尾裁剪。8 秒语音用
+  8192 字节输入环验证 EOF 前播放、断供和恢复。暂停时测试写满后停止、等待头部和输出槽时取消。
+- 裸包按 1、4、64 的批量上限写入，验证单双声道时长、2.5 ms 和 120 ms 包经 40 ms
+  解码缓冲排空。另测错误包与链式 Ogg 失败后重开、空 Ogg 和暂停后恢复至完成。
+
+NUC 专项回录使用独立 AOT 探针、同一播放 worker 和 Release 的 `stream_audio_opus.dll`，
+按下方 MP3 / AAC 的方法从 VB-CABLE 采样并检查频点。Ogg 每次送 31 字节，裸包逐包发送。
+仓库双声道 Ogg 的两路都是 660 Hz，回录改用 FFmpeg 的 libopus 编码 300 ms 双声道
+48 kHz 正弦波（左 440 Hz、右 660 Hz，各振幅 0.09）。其余三组用仓库夹具。
+单声道期望两路均为 440 Hz。下表单位为 s16 振幅，非目标取两声道较大值。
+
+| 输入 | 播放位置（ms） | 左侧目标峰值 | 右侧目标峰值 | 非目标峰值 |
+| --- | ---: | ---: | ---: | ---: |
+| 单声道 Ogg Opus | 300 | 4097.5 | 4097.5 | 125.0 |
+| 单声道裸 Opus | 300 | 3003.5 | 3003.5 | 117.2 |
+| 双声道 Ogg Opus | 300 | 2948.3 | 2962.1 | 155.7 |
+| 双声道裸 Opus | 300 | 3015.9 | 3015.8 | 148.9 |
+
+首组峰值窗口距开始采集 7050 ms，包含启动探针进程等耗时，未单独测量起播延迟。
+集成命令不含专项回录。本次未验证物理声卡、设备切换或其他 Windows 版本。
+
+## Windows MP3 AAC
+
+2026-12-18，沿用下方 Windows 11 x64 和 VB-CABLE 环境。macOS 静态分析通过，
+按 PCM 一节的方式加载 M8 测试库后 51 项测试通过。NUC 上 Windows 包 11 项、
+[压缩音频集成](../example/integration_test/windows_compressed_test.dart) 8 项、
+PCM 回归 7 项通过。Windows 直接使用 Dart 插件与 FFI，压缩集成通过公共播放器调用，
+不依赖其他平台专用的 MethodChannel 诊断计数器。
+
+```sh
+flutter pub get
+flutter test packages/stream_audio_windows/test
+cd example
+flutter test integration_test/windows_compressed_test.dart -d windows
+flutter test integration_test/pcm_test.dart -d windows
+flutter build windows
+```
+
+- 直接探测 MFT 时，MFAudioFormat_AAC 将 24 kHz 单声道协商为 48 kHz 双声道，
+  按原格式设置输出收到 0xC00D36B4。改用 MEDIASUBTYPE_RAW_AAC1 和两字节 ASC 后，
+  两种 AAC 样本均保留原采样率、声道数。最后 1024 帧在 drain 后才返回。
+- 整批与跨帧切块比较播放位置，断供后要求在 EOF 前恢复。ADTS 与裸包比较位置，
+  另按包数断言完整时长。连续输入测试用 8192 字节输入容量、80 ms 解码容量，
+  从首个单字节开始跨帧写满批次，63 个 AAC 包共 2688 ms。另测暂停取消、残帧失败和重开。
+- 用独立 AOT 探针调用同一输出 worker 和 Release 解码 DLL，字节流每次 31 字节，
+  裸 AAC 从同一 ADTS 样本去头后逐包写入。回录使用下方 PCM 的 waveIn 采样和频点测量方法。
+  单声道要求左右两路均有 440 Hz，双声道要求左 440 Hz、右 660 Hz。目标频点峰值须大于
+  500，非目标频点小于 500。该探针是 NUC 工作目录内的专项验证，以上集成命令不包含回录。
+  MP3 位置表示系统解码输出，未做 gapless 裁剪。未覆盖物理声卡、其他系统版本和长时间资源稳定性。
+
+最终回录结果如下。峰值为 s16 振幅，非目标列取两路中的较大值。
+
+| 输入 | 播放位置（ms） | 左侧目标峰值 | 右侧目标峰值 | 非目标峰值 |
+| --- | ---: | ---: | ---: | ---: |
+| 24 kHz 单声道 MP3 | 338 | 3890.4 | 3890.4 | 94.6 |
+| 24 kHz 单声道 ADTS | 384 | 4187.3 | 4187.3 | 107.2 |
+| 24 kHz 单声道裸 AAC | 384 | 4188.7 | 4188.7 | 113.4 |
+| 48 kHz 双声道 MP3 | 325 | 3115.4 | 3113.1 | 115.3 |
+| 48 kHz 双声道 ADTS | 341.333 | 3298.7 | 3460.6 | 121.4 |
+| 48 kHz 双声道裸 AAC | 341.333 | 3335.1 | 3466.6 | 104.9 |
+
+首个单声道 MP3 回录的峰值窗口在启动采集约 5.16 秒后，包含探针进程启动等时间。
+这次测量没有分离进程启动、解码器初始化和首帧延迟，不能据此给出起播性能结论。
+
+## Windows PCM
+
+2026-12-17，Flutter 3.47.5 / Dart 3.13.4。macOS 上静态分析通过。
+运行 `python3 tool/m8/check_data.py` 后设置
+`STREAM_AUDIO_DATA_TEST_LIBRARY=$PWD/build/validation/m8/libdata.dylib`，
+执行 `flutter test packages/stream_audio_windows/test packages/stream_audio/test packages/stream_audio_platform_interface/test`，
+共 47 项通过，无跳过。Windows 包 7 项覆盖输出替身下的跨帧、环形回绕、背压解除与取消、
+欠载水位、EOF、暂停停滞、写入与关闭失败，以及真实 isolate 拒绝压缩格式。
+
+NUC Windows 11 25H2 x64，安装虚拟声卡前，SSH 会话中 Audiosrv 正在运行，无音频端点。
+运行 [probe.dart](../packages/stream_audio_windows/tool/probe.dart)，真实 worker 探测到零台 waveOut 设备。
+24 kHz 单声道、双声道打开均返回 MMRESULT 2（nativeFailure），随后 dispose 正常退出。
+
+安装 VB-CABLE Pack 46 后，WinMM 可枚举输出端点。相同探测脚本在独立 Dart 和
+Flutter 自带 Dart 上均报告单声道、双声道各 100 ms。使用 Flutter 3.47.5、
+Visual Studio Community 2022 17.14.47、MSVC 14.44、Windows SDK 10.0.26100.0，
+`flutter doctor -v` 的 Windows 和 Visual Studio 检查通过，Windows 包的 7 项测试在 NUC 上通过。
+示例 Windows x64 Release 和 Debug 均构建成功。使用 VB-CABLE 执行
+[PCM 集成测试](../example/integration_test/pcm_test.dart)，7 项全部通过，覆盖任意切块和精确排空、
+暂停空流与短尾、残帧失败后重开、满队列取消、欠载与多实例、容量边界、快速停止重开。
+
+另用一次性回录脚本将探测脚本的静音替换为振幅 2000 的正弦波，保留首字节切块、
+暂停开流、EOF 和恢复操作。通过 waveIn 只读取 VB-CABLE 的 CABLE Output，
+以 48 kHz 双声道 s16le 采样，用 50 ms 窗口、10 ms 步长测量各频点的峰值振幅。
+
+| 24 kHz 输入 | 回录左声道 | 回录右声道 |
+| --- | ---: | ---: |
+| 单声道 440 Hz | 1963.4 | 1963.4 |
+| 双声道左侧 880 Hz | 1998.7 | 36.8 |
+| 双声道右侧 1320 Hz | 48.5 | 1997.4 |
+
+目标声道峰值均超过 100，非目标声道均低于 80。回录确认测试音及声道映射，
+不覆盖物理扬声器听感、硬件延迟、设备拔插或切换。
+
+具备 Flutter Windows 工具链及输出设备后，从仓库根目录运行：
+
+```sh
+flutter pub get
+cd example
+flutter build windows
+dart compile exe ../packages/stream_audio_windows/tool/probe.dart -o build/windows/x64/runner/Release/pcm_probe.exe
+build/windows/x64/runner/Release/pcm_probe.exe
+flutter test integration_test/pcm_test.dart -d windows
+```
+
+接入路由监听后，探测程序需要与 `stream_audio_route.dll` 同目录。探测脚本使用 100 ms 静音，只有两种声道均报告 100 ms 才算通过输出路径。
+无设备时脚本只检查错误处理。听感另用示例中的 PCM 测试音验证。
+
 ## 当前阶段
 
 M0 只检查依赖、格式、静态分析和工程结构，不写镜像实现的占位测试。

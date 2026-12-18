@@ -10,7 +10,7 @@ Apple 各42项、Android真机43项回归及有限Profile对照已通过，M8按
 复制、所有权及有限对照结果见 [0014](docs/decisions/0014-native-data-transport.md)。
 
 首期目标：iOS、macOS、Android；raw PCM、MP3、AAC/ADTS、裸 AAC-LC + ASC。
-后续接入 Windows/Linux。独立于 tts_flow、网络协议和具体 TTS Provider。
+Windows 已接入 PCM、MP3、AAC-ADTS、裸 AAC、Ogg Opus 和裸 Opus 包，已通过虚拟声卡回录。Linux 待接入。独立于 tts_flow、网络协议和具体 TTS Provider。
 
 ## 工程结构
 
@@ -20,7 +20,8 @@ Apple 各42项、Android真机43项回归及有限Profile对照已通过，M8按
 | packages/stream_audio_platform_interface | 共享模型、平台契约与通道适配器 |
 | packages/stream_audio_darwin | iOS/macOS 共用 Swift / AVAudioEngine 输出 |
 | packages/stream_audio_android | Android Kotlin / AudioTrack 输出 |
-| example | 三平台开发和集成验证应用 |
+| packages/stream_audio_windows | Windows Media Foundation 与内置 Opus 解码 / WinMM 输出 |
+| example | 开发和集成验证应用 |
 
 ## 开始开发
 
@@ -97,11 +98,17 @@ await stream.done;
 
 ## 支持范围
 
+Windows 支持 PCM、MP3（MPEG-1/2 Layer III）、AAC-LC（ADTS 字节流或带双字节 ASC 的完整裸包）、Ogg Opus 和裸 Opus 包。
+Windows 示例可用 `flutter run -d windows`。需要当前会话有音频输出设备，MP3 和 AAC 需要对应的
+Media Foundation 系统解码器。Opus 使用随包提供的软件解码器。见[支持边界](docs/FORMAT_SUPPORT.md)与[虚拟声卡验收](docs/VALIDATION.md#windows-opus)。
+
+下表为 Android、iOS、macOS 和 Windows 的支持范围。
+
 | 输入 | 当前支持 | 入口 |
 | --- | --- | --- |
 | PCM | s16le interleaved，8–192 kHz，mono/stereo | `write(bytes)`，可任意切块 |
-| MP3 | Android：Media3（Android 16 真机通过）；Apple：AudioFileStream；free-format不支持 | `write(bytes)`，增量解析 |
-| AAC-ADTS | AAC-LC mono/stereo；Apple 使用系统解析器，Android Media3 新路径已在 Android 16 真机验证 | `write(bytes)`，增量解析 |
+| MP3 | Android：Media3（Android 16 真机通过）；Apple：AudioFileStream；Windows：MPEG-1/2 Layer III；free-format不支持 | `write(bytes)`，增量解析 |
+| AAC-ADTS | AAC-LC mono/stereo；Apple 使用系统解析器，Android 使用 Media3，Windows 自行分帧后交给 Media Foundation | `write(bytes)`，增量解析 |
 | 裸 AAC | 双字节 AAC-LC ASC，索引频率8–96 kHz，mono/stereo，1024样本 | `writePackets(packets)`，每包完整且≤8192字节 |
 | Ogg Opus | libogg + opusfile + libopus，48 kHz mono/stereo，单逻辑流，包含裁剪与gain | `OggOpusInput()` + `write` |
 | 裸 Opus | libopus 1.6.1，48 kHz mono/stereo 输出，完整2.5–120ms packets | `OpusPacketInput(channels: ...)` + `writePackets`，不含 Ogg/WebM |
@@ -127,9 +134,9 @@ print(capabilities.systemDecoders); // 相关系统 codec；不等于插件支�
 
 - 每个 stream 同时只能有一个未完成写入；必须 await 后再写。默认单批≤64KiB、
   编码输入容量256KiB、每批≤64包、解码容量500ms。配置范围见 `AudioBufferLimits`。
-- 调用返回 Future 前同步复制输入（默认复制到原生内存），可立即复用入参。写入完成表示已接管，`endInput()` 表示不再接收输入，
+- 调用返回 Future 前同步复制输入（Windows 使用 TransferableTypedData，其他平台默认复制到原生内存），可立即复用入参。写入完成表示已接管，`endInput()` 表示不再接收输入，
   `done` 才表示最终播放结果。不要把这三个阶段混为一谈。
-- 解码与输出在 native 串行工作队列进行，PCM 不回传 Dart。队列满时施加背压，
+- Windows 在独立 isolate 调用原生解码与输出，其他平台使用原生工作队列。解码 PCM 不回传应用 isolate。队列满时施加背压，
   不继续积累 Dart 写入；stop/dispose 会解除等待，旧流句柄不能写入新一代。
 - 编码队列预算另允许一个受 maxWriteBytes 限制的待接收批次和一个有上限的输出块；
   系统 codec/音频缓冲和 Flutter 运行时不属于该预算。详细容量见决策0003–0005，
@@ -149,6 +156,11 @@ iOS 中断开始会使当前流以 `failed/audioInterrupted` 结束，并解除�
 
 仓库保留 iOS／Android 独立辅助 App 和真机自动化脚本，覆盖四种播放状态下的音频竞争。
 构建、运行和真实来电的覆盖边界见 [中断验证](tool/m9/README.md)。
+Windows 监听默认播放端点及进程音频会话。切换默认输出、移除设备或会话格式失效报
+`routeChanged`，独占抢占或会话断开报 `audioInterrupted`，音频服务关闭报
+`mediaServicesReset`。普通共享播放、音量变化和静音不会主动结束流。
+见 [Windows 验收](docs/VALIDATION.md#windows-parity)。
+
 macOS 默认输出设备切换（包括同采样率切换）以 `routeChanged` 结束旧流；
 自动回归与真实回调接入专项见 [路由验证](tool/m10/README.md)。日常 PR 不要求物理插拔；
 每个独立通知通道在接入时用代表性真实切换验收；已验收且接入实现未变时，仅在相关bug后针对性复测。

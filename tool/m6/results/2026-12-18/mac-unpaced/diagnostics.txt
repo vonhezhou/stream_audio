@@ -1,0 +1,78 @@
+heap-early.txt
+Date/Time:       2026-12-18 10:53:17.756 +0800
+Launch Time:     2026-12-18 10:45:29.214 +0800
+Physical footprint:         64.7M
+   32515    4161920     128.0   dispatch_source_t                                 ObjC    libdispatch.dylib
+   65590    3150736      48.0   __NSMallocBlock__                                 ObjC    libsystem_blocks.dylib
+heap-played.txt
+Date/Time:       2026-12-18 11:47:43.614 +0800
+Launch Time:     2026-12-18 11:46:48.949 +0800
+Physical footprint:         7841K
+    3793     485504     128.0   dispatch_source_t                                 ObjC    libdispatch.dylib
+    7565     363392      48.0   __NSMallocBlock__                                 ObjC    libsystem_blocks.dylib
+heap-rendered.txt
+Date/Time:       2026-12-18 11:48:53.777 +0800
+Launch Time:     2026-12-18 11:47:59.116 +0800
+Physical footprint:         5905K
+     115      14720     128.0   dispatch_source_t                                 ObjC    libdispatch.dylib
+     209      10304      49.3   __NSMallocBlock__                                 ObjC    libsystem_blocks.dylib
+played-5.txt
+Date/Time:       2026-12-18 11:46:53.970 +0800
+Launch Time:     2026-12-18 11:46:48.949 +0800
+Physical footprint:         6193K
+MALLOC ZONE                                      SIZE       SIZE       SIZE       SIZE      COUNT  ALLOCATED  FRAG SIZE  % FRAG   COUNT
+TOTAL                                           43.4M      3584K      3584K         0K       9710      1433K      2151K     61%      21
+played-54.txt
+Date/Time:       2026-12-18 11:47:42.973 +0800
+Launch Time:     2026-12-18 11:46:48.949 +0800
+Physical footprint:         7809K
+MALLOC ZONE                                      SIZE       SIZE       SIZE       SIZE      COUNT  ALLOCATED  FRAG SIZE  % FRAG   COUNT
+TOTAL                                           43.4M      5264K      5264K         0K      36760      3090K      2174K     42%      21
+played-64.txt
+Date/Time:       2026-12-18 11:47:52.973 +0800
+Launch Time:     2026-12-18 11:46:48.949 +0800
+Physical footprint:         8001K
+MALLOC ZONE                                      SIZE       SIZE       SIZE       SIZE      COUNT  ALLOCATED  FRAG SIZE  % FRAG   COUNT
+TOTAL                                           47.4M      5616K      5520K         0K       6991       938K      4582K     84%      22
+rendered-5.txt
+Date/Time:       2026-12-18 11:48:04.141 +0800
+Launch Time:     2026-12-18 11:47:59.116 +0800
+Physical footprint:         5857K
+MALLOC ZONE                                      SIZE       SIZE       SIZE       SIZE      COUNT  ALLOCATED  FRAG SIZE  % FRAG   COUNT
+TOTAL                                           43.4M      3488K      3488K         0K       7389      1281K      2207K     64%      21
+rendered-54.txt
+Date/Time:       2026-12-18 11:48:53.138 +0800
+Launch Time:     2026-12-18 11:47:59.116 +0800
+Physical footprint:         5921K
+MALLOC ZONE                                      SIZE       SIZE       SIZE       SIZE      COUNT  ALLOCATED  FRAG SIZE  % FRAG   COUNT
+TOTAL                                           43.4M      3488K      3488K         0K       7389      1281K      2207K     64%      21
+rendered-64.txt
+Date/Time:       2026-12-18 11:49:03.141 +0800
+Launch Time:     2026-12-18 11:47:59.116 +0800
+Physical footprint:         5857K
+MALLOC ZONE                                      SIZE       SIZE       SIZE       SIZE      COUNT  ALLOCATED  FRAG SIZE  % FRAG   COUNT
+TOTAL                                           43.4M      3536K      3440K         0K       6990       874K      2566K     75%      21
+vm-10.txt
+Date/Time:       2026-12-18 10:55:45.596 +0800
+Launch Time:     2026-12-18 10:45:29.214 +0800
+Physical footprint:         70.2M
+MALLOC ZONE                                      SIZE       SIZE       SIZE       SIZE      COUNT  ALLOCATED  FRAG SIZE  % FRAG   COUNT
+TOTAL                                           88.4M      21.3M      21.3M      20.2M     477229      33.9M      7780K     19%     103
+vm-30.txt
+Date/Time:       2026-12-18 11:15:33.755 +0800
+Launch Time:     2026-12-18 10:45:29.214 +0800
+Physical footprint:         115.6M
+MALLOC ZONE                                      SIZE       SIZE       SIZE       SIZE      COUNT  ALLOCATED  FRAG SIZE  % FRAG   COUNT
+TOTAL                                          124.4M      63.9M      63.8M      18.4M    1183364      73.9M      8588K     11%     112
+vm-59.txt
+Date/Time:       2026-12-18 11:44:31.690 +0800
+Launch Time:     2026-12-18 10:45:29.214 +0800
+Physical footprint:         182.2M
+MALLOC ZONE                                      SIZE       SIZE       SIZE       SIZE      COUNT  ALLOCATED  FRAG SIZE  % FRAG   COUNT
+TOTAL                                          184.9M     125.5M     125.5M      16.8M    2223878     133.2M      9408K      7%     128
+vm-early.txt
+Date/Time:       2026-12-18 10:53:07.946 +0800
+Launch Time:     2026-12-18 10:45:29.214 +0800
+Physical footprint:         64.4M
+MALLOC ZONE                                      SIZE       SIZE       SIZE       SIZE      COUNT  ALLOCATED  FRAG SIZE  % FRAG   COUNT
+TOTAL                                           80.4M      16.0M      16.0M      20.2M     386410      28.5M      7799K     22%     101

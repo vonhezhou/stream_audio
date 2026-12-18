@@ -25,6 +25,7 @@ android {
         // is added automatically by Flutter. (https://developer.android.com/studio/build/configure-apk-splits#configure-APK-versions)
         // You can force using the value of versionCode by specifying the `-P force-version-code-ignoring-abi=true`
         // flag during build.
+        manifestPlaceholders["exampleActivity"] = ".MainActivity"
         versionCode = flutter.versionCode
         versionName = flutter.versionName
     }
@@ -34,6 +35,15 @@ android {
             // TODO: Add your own signing config for the release build.
             // Signing with the debug keys for now, so `flutter run --release` works.
             signingConfig = signingConfigs.getByName("debug")
+        }
+    }
+
+    // 只有独立长播 APK 需要常亮与资源采样，普通 Release 不打包该入口。
+    if (providers.gradleProperty("audioSoak").orNull == "true") {
+        sourceSets.getByName("release").java.srcDir("src/soak/kotlin")
+        buildTypes.getByName("release") {
+            applicationIdSuffix = ".soak"
+            manifestPlaceholders["exampleActivity"] = "dev.streamaudio.stream_audio_example.SoakActivity"
         }
     }
 

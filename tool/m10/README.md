@@ -1,6 +1,6 @@
 # M10 输出路由验证
 
-当前状态（2026-10-29）：**未完成**。macOS默认输出接入已验证，其他独立通知通道及各平台原生四状态注入仍有覆盖缺口。
+当前状态（2026-12-18）：**未完成**。macOS 和 Windows 默认输出接入已验证，其他独立通知通道及各平台原生四状态注入仍有覆盖缺口。
 
 ## 日常回归与接入验证
 
@@ -29,6 +29,23 @@ Dart 四状态测试验证跨平台公共层，不能据此宣称三平台原生
 路由契约独立于通用 `player_test.dart`；两者只共享 `test/support/player_test_support.dart` 的平台替身与辅助函数。
 现有 iOS `notifications_test.dart` 保留原生通知注入检查；各平台原生四状态注入覆盖仍需补齐。
 仓库当前没有 GitHub Actions 工作流，上述为可接入 PR 检查的命令，未声称已配置 CI。
+
+## Windows
+
+单测用输出替身覆盖四种播放状态、阻塞写入、终态和代际。原生测试直接调用生产 COM 回调，
+覆盖角色及端点过滤、重复事件和六种会话断开原因。在 VS x64 Native Tools 命令行从仓库根目录运行：
+
+```bat
+flutter test packages/stream_audio_windows/test
+cl /nologo /std:c++17 /utf-8 /W4 /EHsc packages\stream_audio_windows\test\route_test.cpp ole32.lib /Fe:build\route_test.exe /Fo:build\route_test.obj
+build\route_test.exe
+```
+
+接入专项需要两个可用的播放端点。先记录当前默认输出，在 example 目录执行
+`flutter test integration_test/windows_route_test.dart -d windows -r expanded`，
+出现 `WINDOWS_SWITCH_READY` 后在 Windows 中切换默认播放设备，结束后恢复原设置。
+测试检查暂停中阻塞的写入与旧流均收到 routeChanged、缓冲清空以及同一 player 重开。
+该测试不自行改动系统设置。实测范围见 [Windows 记录](../../docs/VALIDATION.md#windows-parity)。
 
 ## 真实回调接入专项
 

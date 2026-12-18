@@ -4,11 +4,12 @@
 
 ```sh
 flutter run -d macos
+flutter run -d windows  # PCM、MP3、AAC-ADTS、AAC packets、Ogg Opus、Opus packets
 flutter run -d <ios-or-android-device-id>
 ```
 
-当前可选择 PCM、MP3、AAC-ADTS 原创测试音，提供暂停/恢复/停止、随机切块、抖动注入、
-缓冲量和进度显示。PCM fixture 由 lib/fixtures/pcm_tone.dart 生成；压缩 fixture 的生成脚本为
+当前可选择 PCM、MP3、AAC-ADTS、AAC packets、Ogg Opus 和 Opus packets 测试音，提供暂停/恢复/停止、随机切块、抖动注入、
+缓冲量和进度显示。PCM fixture 由 lib/fixtures/pcm_tone.dart 生成；Opus 样本见 [tool/m7](../tool/m7/README.md)，MP3 和 ADTS 的生成脚本为
 ../tool/m3/generate_fixtures.sh，解码/标签边界见 ../docs/decisions/0004-compressed-streams.md。主包通过 default_package 关联原生插件。
 应用标识 dev.streamaudio 是开发占位，不代表已注册域名或发布身份。
 
@@ -22,6 +23,8 @@ macOS 和 iOS 26.5 模拟器各三项通过；来源和启播阈值等测试边�
 
 
 集成测试：`flutter test integration_test/all_test.dart -d <device-id>`。
+Windows 可用 `-d windows` 运行上述入口，也可分开运行 `windows_all_test.dart`（公共播放和真实语音）
+与 `windows_decode_test.dart`（解码内容、断供恢复和并发）。切换设备仅在[专项](../tool/m10/README.md)执行。
 各平台 Flutter 构建/集成测试需串行执行，因为它们更新共享的插件注册文件。
 测试结束后临时 Dart 入口会被清理；若随后执行 Xcode XCTest，请传
 `FLUTTER_TARGET=lib/main.dart` 或先重新构建普通 example。

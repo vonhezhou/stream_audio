@@ -1,5 +1,23 @@
 # 开发状态
 
+2026-12-18：Android 解码和输出调度优化已完成 [Redmi Release CPU 对照](VALIDATION.md#android-解码与输出-cpu-对照)。功能回归和优化后小时长播待补。
+
+2026-12-18：Android 16 真机 Release 小时长播通过，零欠载，稳态 RSS 和 PSS 未见持续增长。见 [Android 与桌面对比](VALIDATION.md#android-真机与桌面-release-长播)。iOS 真机基线待补。
+
+2026-12-18：Apple 共享输出改为渲染后回收，流尾等待播放确认。macOS Release 复测 61 分 26.4 秒，稳态 RSS 增加 0.047 MiB，零欠载。iOS 模拟器 PCM 8 项通过，见 [Apple 长播回收复测](VALIDATION.md#apple-长播回收复测)。
+
+2026-12-18：NUC 完成 300 次开流与 MP3、Ogg Opus、裸 Opus 各 20 分钟长播。事件通知未稳定降低 CPU，保留轮询。macOS 小时级播放通过，流内内存持续增长，见[长播扩展与回收策略](VALIDATION.md#长播扩展与回收策略)。
+
+2026-12-18：Windows NUC + VB-CABLE 完成 61 分 26.4 秒 Release AAC 长播及 8 组 Profile 对照，未观测到欠载，私有字节中后段中位数均为 23.125 MiB。见 [长播与性能](VALIDATION.md#windows-长播与性能)。
+
+2026-12-18：Windows 增加默认输出及会话失效监听、同步输入所有权转交和 8–96 kHz AAC-LC。NUC 上 37 项播放器、30 项解码与可靠性、1 项真实默认输出切换通过，见 [Windows 验收](VALIDATION.md#windows-parity)。
+
+2026-12-18：Windows 已接入 Ogg Opus 和裸 Opus 包。NUC 上 11 项 Opus 集成测试通过，VB-CABLE 回录验证了两种输入的单声道和双声道播放。见 [Windows Opus 验收](VALIDATION.md#windows-opus)。
+
+2026-12-18：Windows 新增 MP3、AAC-LC ADTS 和裸 AAC，NUC 上 11 项 Windows 包测试、8 项压缩音频集成测试和 7 项 PCM 回归通过。详见[压缩音频验收](VALIDATION.md#windows-mp3-aac)。
+
+2026-12-17：Windows 独立实现包及示例 runner 首次接入 PCM。NUC Windows 11 x64 已通过 Debug / Release 构建、7 项 Windows 包测试和 7 项 PCM 集成测试，VB-CABLE 回录确认测试音与声道映射。物理输出设备尚未验证。见[验证记录](VALIDATION.md#windows-pcm)。
+
 当前状态（2026-11-19）：**M9 已完成；M10 未完成**。M10仍缺少部分独立通知通道的接入证据及原生四状态处理注入覆盖。
 真实物理切换是接入验收和相关bug复测专项，不纳入常规测试流程；已通过的macOS证据继续保留。
 
@@ -103,7 +121,7 @@ M3 已提交 `1fa3701`；M4 已提交 `c4ceae7`；M5 已提交 `85bdcdf`；M6 �
 - 不裁剪 encoder delay/padding；跨平台解码 hash 不同，不承诺位精确互换。
 - 无完整 bitstream 完整性/CRC 检查；系统 codec 可能隐藏压缩 payload 损坏。
 - audioSessionPolicy 为 external；宿主管理焦点。M5已接入输出失效处理，真实路由仍待验收。
-  没有声学回环或蓝牙延迟验证；已有Android小时级RSS采样与Profile分配归因；尚无从干净启动关闭Timeline的一小时release基线。
+  没有声学回环或蓝牙延迟验证；已有Android小时级RSS采样与Profile分配归因；Android 冷启动 Release 基线见上方真机对比。
 - Android API 24–30 短 EOF 补零路径与 MPEG-2.5 fixture 尚无设备验证。
 - 构建/集成测试串行；Android CLI 测试后恢复 false，下载源只在命令中临时覆盖。
   未修改手机安全设置；本轮启动的 iOS 模拟器测试后恢复关闭。

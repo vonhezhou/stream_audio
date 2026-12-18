@@ -3,10 +3,35 @@
 ## 已确定
 
 - Federated Plugin：入口 → 平台接口；平台实现 → 平台接口，不反向依赖入口。
-  入口通过 endorsed default_package 引入 Darwin/Android 实现。
+  入口通过 endorsed default_package 引入 Darwin/Android/Windows 实现。
+- Windows 由 Dart 插件注册，每个播放器在独立 isolate 内通过 FFI 调用 WinMM waveOut。
+  写入时同步复制有效字节到 TransferableTypedData，裸包另外传递长度，接收侧重建视图。
+  原始 PCM 环形队列和已提交字节合计受输入容量加解码容量约束（解码容量至少一帧），另有一个待接收批次。
+  环形队列预分配总容量，设备另持有不超过解码容量的原生块。每块至多约 20 ms，
+  通过 WHDR_DONE 回收并计入位置。进度反映驱动归还的内容，不计设备下游延迟。
+  暂停及欠载不持续轮询，EOF 后非暂停状态连续 10 秒无进度报 outputStalled。
+- Windows 每流通过独立的 `stream_audio_route.dll` 在 MTA 线程注册 IMMNotificationClient
+  和默认播放端点的进程会话 IAudioSessionEvents，不改变系统设置。监听 eRender/eConsole，
+  忽略采集、通信角色及无关设备。COM 回调只记录首个失效原因并唤醒监听线程。
+  NativeCallable.listener 将错误发到对应 worker，核对流代际后解除阻塞写入、清理并发布失败。
+  关闭时先停止并等待监听线程退出，再释放 Dart 回调。新流重新读取端点并打开设备。
+- Windows MP3 和 AAC 在工作 isolate 内增量分帧，FFI 插件通过 CMake 打包
+  `stream_audio_decoder.dll`。每流首次收到完整帧时在专用 COM MTA 线程创建同步
+  Media Foundation Transform，逐帧送入并取尽输出。ADTS 去头后和裸 AAC 共用
+  MEDIASUBTYPE_RAW_AAC1。EOF 才发送 drain，解码器和 waveOut 都排空才完成。
+  编码队列按 inputCapacityBytes 预分配，允许额外一个待接收批次。解码后的 PCM
+  仅在原生内存间复制，环形队列中的有效内容与设备未归还内容合计不超过 decodedCapacity
+  （至少一帧），另有一个最多 64 KiB 的原生暂存块及 MF 的样本缓冲。同步系统调用
+  期间无法抢占，停滞计时只在工作 isolate 能继续调度时生效。
+- Windows Opus 随包编译为独立的 `stream_audio_opus.dll`，不依赖系统 Opus 解码器。
+  裸包经工作 isolate 的有界队列逐包交给 libopus。Ogg 字节进入原生环形缓冲，
+  专用线程用 opusfile 读流并等待单个 PCM 输出槽可用。工作 isolate 每次仅保留一个
+  未提交完的 PCM 块，按 48 kHz 进入上述 waveOut 路径。缺输入时停止轮询，
+  新写入或 EOF 会重新驱动解码。取消时唤醒读写等待并等待线程退出，再释放缓冲区。
 - iOS/macOS 共享一个 Darwin 包与 Swift 核心；平台音频会话、路由事件分别处理。
 - Android 使用 Kotlin 优先；解码器候选为 MediaCodec，输出候选为 AudioTrack。
-- Apple 候选为 AudioFileStream/AudioConverter 与 AVAudioEngine/AVAudioPlayerNode。
+- Apple 使用 AVAudioEngine/AVAudioPlayerNode 输出。按渲染进度回收内容块，
+  非空流尾独立等待播放完成，见 [PCM 输出与容量](decisions/0003-pcm-output.md)。
 - 输入按连续流处理，不通过 localhost HTTP、临时文件或有限 source 播放列表拼接。
 - 同一编码流保留解析与解码状态；decoded PCM 在 native 内部交给播放器。
 - 包不认识 TtsChunk、requestKey、SSE、Base64 或 Provider；由上游适配。

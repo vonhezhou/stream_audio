@@ -1,0 +1,24 @@
+vm-5.txt
+Date/Time:       2026-12-18 14:17:04.689 +0800
+Launch Time:     2026-12-18 14:12:04.656 +0800
+Physical footprint:         42.3M
+MALLOC ZONE                                      SIZE       SIZE       SIZE       SIZE      COUNT  ALLOCATED  FRAG SIZE  % FRAG   COUNT
+TOTAL                                           68.4M      16.6M      16.3M         0K      71389      10.4M      6054K     37%      99
+vm-30.txt
+Date/Time:       2026-12-18 14:42:04.684 +0800
+Launch Time:     2026-12-18 14:12:04.656 +0800
+Physical footprint:         42.5M
+MALLOC ZONE                                      SIZE       SIZE       SIZE       SIZE      COUNT  ALLOCATED  FRAG SIZE  % FRAG   COUNT
+TOTAL                                           68.4M      16.6M      16.3M         0K      71392      10.4M      6053K     37%      99
+vm-59.txt
+Date/Time:       2026-12-18 15:11:04.687 +0800
+Launch Time:     2026-12-18 14:12:04.656 +0800
+Physical footprint:         42.4M
+MALLOC ZONE                                      SIZE       SIZE       SIZE       SIZE      COUNT  ALLOCATED  FRAG SIZE  % FRAG   COUNT
+TOTAL                                           68.4M      16.6M      16.4M         0K      71629      10.5M      6048K     37%      99
+vm-disposed.txt
+Date/Time:       2026-12-18 15:13:39.681 +0800
+Launch Time:     2026-12-18 14:12:04.656 +0800
+Physical footprint:         42.3M
+MALLOC ZONE                                      SIZE       SIZE       SIZE       SIZE      COUNT  ALLOCATED  FRAG SIZE  % FRAG   COUNT
+TOTAL                                           68.4M      16.6M      16.3M         0K      70479       9.8M      6619K     40%      95

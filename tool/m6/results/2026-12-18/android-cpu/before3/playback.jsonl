@@ -1,0 +1,11 @@
+{"phase":"start","pid":21348,"elapsedUs":43631,"batches":480,"bytesPerBatch":99,"platform":"android","os":"BP2A.250605.031.A3","dart":"3.13.4 (stable) (Tue Sep 15 01:01:15 2026 -0700) on \"android_arm64\""}
+{"phase":"playing","pid":21348,"elapsedUs":30082181,"writes":82,"positionUs":29760000,"maxBufferedUs":500000,"gaps":0}
+{"phase":"playing","pid":21348,"elapsedUs":60076508,"writes":160,"positionUs":59720000,"maxBufferedUs":500000,"gaps":0}
+{"phase":"playing","pid":21348,"elapsedUs":90082264,"writes":238,"positionUs":89760000,"maxBufferedUs":500000,"gaps":0}
+{"phase":"playing","pid":21348,"elapsedUs":120083636,"writes":316,"positionUs":119760000,"maxBufferedUs":500000,"gaps":0}
+{"phase":"playing","pid":21348,"elapsedUs":150081303,"writes":394,"positionUs":149760000,"maxBufferedUs":500000,"gaps":0}
+{"phase":"playing","pid":21348,"elapsedUs":180081516,"writes":473,"positionUs":179800000,"maxBufferedUs":500000,"gaps":0}
+{"phase":"eof","pid":21348,"elapsedUs":182716922,"writes":480,"positionUs":182480000,"maxBufferedUs":500000,"gaps":0}
+{"phase":"drained","pid":21348,"elapsedUs":184594931,"writes":480,"positionUs":184320000,"maxBufferedUs":500000,"bufferedUs":0,"gaps":0,"wallUs":184528132,"outcome":"completed"}
+{"phase":"disposed","pid":21348,"elapsedUs":184618683}
+{"phase":"finished","pid":21348,"elapsedUs":219624400}
