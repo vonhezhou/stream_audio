@@ -1,0 +1,116 @@
+units.log
+00:00 +18: All tests passed!
+workspace/all.log
+mimo/long_continuous: positionUs=49920000, feedUs=43977002, peakBufferedUs=5960000, underruns=0, recoveries=0
+gemini/long_continuous: positionUs=48400000, feedUs=42463951, peakBufferedUs=5960000, underruns=0, recoveries=0
+02:43 +38: All tests passed!
+workspace/decode.log
+02:08 +31: All tests passed!
+verify_windows_switch.log
+Verified all original roles restored
+WINDOWS_SWITCH_READY
+00:01 +1: All tests passed!
+check_parity_rates.log
+rate11025.aac raw=false 0:00:00.371519
+rate11025.aac raw=true 0:00:00.371519
+rate12000.aac raw=false 0:00:00.341333
+rate12000.aac raw=true 0:00:00.341333
+rate16000.aac raw=false 0:00:00.320000
+rate16000.aac raw=true 0:00:00.320000
+rate22050.aac raw=false 0:00:00.278639
+rate22050.aac raw=true 0:00:00.278639
+rate24000.aac raw=false 0:00:00.256000
+rate24000.aac raw=true 0:00:00.256000
+rate32000.aac raw=false 0:00:00.256000
+rate32000.aac raw=true 0:00:00.256000
+rate44100.aac raw=false 0:00:00.232199
+rate44100.aac raw=true 0:00:00.232199
+rate48000.aac raw=false 0:00:00.234666
+rate48000.aac raw=true 0:00:00.234666
+rate64000.aac raw=false 0:00:00.224000
+rate64000.aac raw=true 0:00:00.224000
+rate8000.aac raw=false 0:00:00.384000
+rate8000.aac raw=true 0:00:00.384000
+rate88200.aac raw=false 0:00:00.220589
+rate88200.aac raw=true 0:00:00.220589
+rate96000.aac raw=false 0:00:00.213333
+rate96000.aac raw=true 0:00:00.213333
+stereo16000.mp3 raw=false 0:00:00.363000
+stereo22050.mp3 raw=false 0:00:00.341768
+stereo24000.mp3 raw=false 0:00:00.338000
+stereo32000.mp3 raw=false 0:00:00.343500
+stereo44100.mp3 raw=false 0:00:00.327619
+stereo48000.mp3 raw=false 0:00:00.325000
+capture.log
+waveOut device available: true
+1 channel(s): 0:00:00.100000
+2 channel(s): 0:00:00.100000
+frames: 120960
+440 Hz ch0 amplitude 1999.7 at 1930 ms
+440 Hz ch1 amplitude 1999.7 at 1930 ms
+880 Hz ch0 amplitude 1947.9 at 2060 ms
+880 Hz ch1 amplitude 49.2 at 2010 ms
+1320 Hz ch0 amplitude 32.1 at 2020 ms
+1320 Hz ch1 amplitude 1949.2 at 2060 ms
+loopback.log
+example\assets\audio\tone.mp3 raw=false 0:00:00.338000
+frames: 37920
+440 Hz ch0 amplitude 3890.4 at 320 ms
+440 Hz ch1 amplitude 3890.4 at 320 ms
+660 Hz ch0 amplitude 139.5 at 250 ms
+660 Hz ch1 amplitude 139.6 at 250 ms
+example\assets\audio\tone.aac raw=false 0:00:00.384000
+frames: 38880
+440 Hz ch0 amplitude 4188.7 at 380 ms
+440 Hz ch1 amplitude 4188.8 at 380 ms
+660 Hz ch0 amplitude 111.5 at 450 ms
+660 Hz ch1 amplitude 111.5 at 450 ms
+example\assets\audio\tone.aac raw=true 0:00:00.384000
+frames: 37920
+440 Hz ch0 amplitude 4188.6 at 380 ms
+440 Hz ch1 amplitude 4188.7 at 380 ms
+660 Hz ch0 amplitude 99.9 at 490 ms
+660 Hz ch1 amplitude 99.9 at 490 ms
+example\assets\audio\tone_stereo.mp3 raw=false 0:00:00.325000
+frames: 35040
+440 Hz ch0 amplitude 3115.9 at 160 ms
+440 Hz ch1 amplitude 100.9 at 110 ms
+660 Hz ch0 amplitude 89.9 at 430 ms
+660 Hz ch1 amplitude 3112.4 at 160 ms
+example\assets\audio\tone_stereo.aac raw=false 0:00:00.341333
+frames: 35520
+440 Hz ch0 amplitude 3334.1 at 300 ms
+440 Hz ch1 amplitude 102.9 at 140 ms
+660 Hz ch0 amplitude 101.5 at 410 ms
+660 Hz ch1 amplitude 3465.1 at 190 ms
+example\assets\audio\tone_stereo.aac raw=true 0:00:00.341333
+frames: 36480
+440 Hz ch0 amplitude 3335.9 at 300 ms
+440 Hz ch1 amplitude 138.9 at 140 ms
+660 Hz ch0 amplitude 126.8 at 160 ms
+660 Hz ch1 amplitude 3470.0 at 190 ms
+opus_loopback.log
+example\assets\audio\opus_mono.ogg raw=false 0:00:00.300000
+frames: 248640
+440 Hz ch0 amplitude 4097.3 at 4720 ms
+440 Hz ch1 amplitude 4097.3 at 4720 ms
+660 Hz ch0 amplitude 117.4 at 4830 ms
+660 Hz ch1 amplitude 117.4 at 4830 ms
+example\assets\audio\opus_mono.packets raw=true 0:00:00.300000
+frames: 34560
+440 Hz ch0 amplitude 3003.1 at 240 ms
+440 Hz ch1 amplitude 3003.0 at 240 ms
+660 Hz ch0 amplitude 143.5 at 110 ms
+660 Hz ch1 amplitude 143.5 at 110 ms
+stereo_split.ogg raw=false 0:00:00.300000
+frames: 34560
+440 Hz ch0 amplitude 2948.6 at 340 ms
+440 Hz ch1 amplitude 175.8 at 180 ms
+660 Hz ch0 amplitude 161.0 at 150 ms
+660 Hz ch1 amplitude 2962.0 at 300 ms
+example\assets\audio\opus_stereo.packets raw=true 0:00:00.300000
+frames: 35040
+440 Hz ch0 amplitude 3013.1 at 170 ms
+440 Hz ch1 amplitude 99.5 at 120 ms
+660 Hz ch0 amplitude 155.3 at 150 ms
+660 Hz ch1 amplitude 3015.8 at 320 ms

@@ -187,6 +187,68 @@ VM_SERVICE_URL='<本次带authCode的URL>' PERF_RESULT_FILE=ios-performance-afte
 服务不能通过USB接入，显式IPv4监听后可用。转发工具只绑定Mac loopback，只使用已有USB配对，
 不读写配对密钥。协议依据[libusbmuxd](https://github.com/libimobiledevice/libusbmuxd/blob/master/src/libusbmuxd.c)。
 
+## Linux PipeWire 与性能采样
+
+使用 Ubuntu 24.04 x64 的隔离普通用户会话，安装[桌面依赖](../../README.md#支持范围)及
+`pipewire-pulse wireplumber dbus-daemon pulseaudio-utils xvfb xauth libgl1-mesa-dri`。
+插件使用 libpulse 协议。用单独的运行目录，避免连接或修改已有桌面服务。
+以下命令在仓库根目录执行，整个测试期间保持同一个 shell 和服务。
+
+```sh
+export XDG_RUNTIME_DIR=$(mktemp -d)
+dbus-run-session -- bash -c 'pipewire & wireplumber & exec pipewire-pulse' >"$XDG_RUNTIME_DIR/service.log" 2>&1 &
+# 待服务启动后核对 Server Name 中含 PipeWire，若没有则停止排查。
+pactl info
+pactl load-module module-null-sink sink_name=sa1 rate=48000 channels=2
+pactl load-module module-null-sink sink_name=sa2 rate=44100 channels=2
+pactl set-default-sink sa1
+pactl list short sinks
+flutter pub get
+(cd example && xvfb-run -a flutter test -d linux integration_test/linux_monitor_test.dart -r expanded)
+(cd example && xvfb-run -a flutter test -d linux integration_test/all_test.dart -r expanded)
+```
+
+[路由专项](../../docs/VALIDATION.md#linux)单独运行。恢复 sa1 后串行运行以下两项，
+避免其他构建、回录或测试共享测量窗口。每次使用新结果目录和文件名。
+
+```sh
+(cd example && flutter build linux --release --target=tool/windows_soak.dart)
+xvfb-run -a python3 tool/m6/linux_soak.py build/validation/m6/linux-soak
+python3 tool/m6/windows_soak_report.py build/validation/m6/linux-soak
+(cd example && PERF_RESULT_FILE=linux-performance xvfb-run -a flutter drive --profile -d linux \
+  --driver=test_driver/performance_driver.dart --target=integration_test/performance_test.dart)
+python3 tool/m6/performance_report.py Linux=build/validation/m6/linux-performance.json
+```
+
+长播使用与 macOS 相同的 99 字节静音 ADTS 和预送限制，9600 批共 3686.4 秒。
+外部 Python 采样器每 30 秒读取子进程的 `/proc/<pid>/stat`、`smaps_rollup`、`smaps` 和 `fd`，
+需要同用户访问权限。稳态统计使用第 5 至 60 分钟，释放后保留进程 35 秒。
+Linux 长播同时记录进程匿名内存和匿名大页，以及 `[heap]` 映射的总大小、驻留量和匿名大页。
+这些值单位均为字节。主堆不覆盖所有匿名映射，驻留量不等于运行时仍在使用的对象字节数。
+若 RSS 阶跃增长，先对照同一时段的 `anonHugePagesBytes` 和 `heapRssBytes`。
+Profile 使用有声样本，应用预热时读取 `getconf CLK_TCK`，测量前后读取
+`/proc/self/stat` 的用户态和内核态时间。单核 CPU 统计包含 Flutter 宿主和工作线程，
+不含独立的 PipeWire、WirePlumber、Xvfb 和采样器进程。写入耗时含背压等待。
+
+### Linux 轮询与调频对照
+
+分别保存修改前后的 Release bundle，串行运行下列命令。每次传入新的输出目录。
+先核对拓扑和允许使用的 CPU，示例中的逻辑核 5 仅适用于本次 NUC。仅在专用测试环境
+添加 `--load-core 5`，它会将播放器排除在该物理核及其 SMT 同胞之外，第 180–210 秒
+在核 5 上运行忙循环以观察调频，不修改系统电源策略。省略该选项则不绑核、不加负载。
+
+```sh
+lscpu -e=CPU,CORE,SOCKET,ONLINE
+xvfb-run -a python3 tool/m6/linux_polling.py ~/tuning/old/stream_audio_example ~/tuning/before --load-core 5
+xvfb-run -a python3 tool/m6/linux_polling.py ~/tuning/opt/stream_audio_example ~/tuning/after --load-core 5
+```
+
+短测每 5 秒采样，第 270 秒终止播放器，不能用来验证排空。正式长播独立运行。
+两者的 `medianKHz` 是采样时各逻辑核 `scaling_cur_freq` 的中位数（缺少 cpufreq 时长播省略）。
+`workerSwitches` 和 `ioSwitches` 记录相邻采样都存在的 DartWorker 和 Dart I/O 线程
+主动上下文切换增量。区间统计用结束与起始点的 CPU 时间差除以墙钟差，切换次数从起点
+下一行累加至终点再除以秒数。线程重建可能低估切换，切换次数也不能直接等同于定时器触发次数。
+
 ## Windows 长播和性能对照
 
 使用 Windows x64，确认默认播放端点是预期的虚拟声卡。以下命令从 `example`

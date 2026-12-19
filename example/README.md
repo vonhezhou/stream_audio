@@ -4,6 +4,7 @@
 
 ```sh
 flutter run -d macos
+flutter run -d linux  # 依赖见根目录 README
 flutter run -d windows  # PCM、MP3、AAC-ADTS、AAC packets、Ogg Opus、Opus packets
 flutter run -d <ios-or-android-device-id>
 ```

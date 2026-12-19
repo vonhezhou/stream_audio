@@ -14,12 +14,12 @@ final class AudioCapabilities {
        systemDecoders = Set.unmodifiable(systemDecoders),
        softwareDecoders = Set.unmodifiable(softwareDecoders);
 
-  /// android, ios, macos or windows.
+  /// android, ios, macos, windows or linux.
   final String platform;
   final String osVersion;
 
   /// Plugin input routes with an available system or bundled decoder.
-  /// Current identifiers: pcm, mp3, adts, aacPackets, opusPackets. An absent route must not be
+  /// Current identifiers: pcm, mp3, adts, aacPackets, oggOpus, opusPackets. An absent route must not be
   /// inferred from [systemDecoders]; for example opus does not imply Ogg support.
   final Set<String> inputs;
 

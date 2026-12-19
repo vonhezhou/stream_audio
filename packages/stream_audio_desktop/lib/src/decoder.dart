@@ -8,9 +8,11 @@ import 'package:stream_audio_platform_interface/audio_models.dart';
 import 'framer.dart';
 
 final _library = DynamicLibrary.open(
-  File(Platform.resolvedExecutable).parent.uri
-      .resolve('stream_audio_decoder.dll')
-      .toFilePath(),
+  Platform.isLinux
+      ? 'libstream_audio_linux.so'
+      : File(Platform.resolvedExecutable).parent.uri
+            .resolve('stream_audio_decoder.dll')
+            .toFilePath(),
 );
 final _probe = _library.lookupFunction<Int32 Function(), int Function()>(
   'sa_codecs',
@@ -47,6 +49,16 @@ int codecs() {
 
 void _check(int hr, String operation) {
   if (hr < 0) {
+    if (Platform.isLinux) {
+      throw AudioException(
+        hr == -2
+            ? 'unsupportedFormat'
+            : hr == -3
+            ? 'malformedInput'
+            : 'nativeFailure',
+        'FFmpeg $operation failed ($hr)',
+      );
+    }
     final hex = hr.toUnsigned(32).toRadixString(16);
     throw AudioException(
       operation == 'open' || hex == 'c00d36b4'

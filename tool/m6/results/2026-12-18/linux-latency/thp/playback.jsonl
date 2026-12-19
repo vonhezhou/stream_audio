@@ -1,0 +1,6 @@
+{"phase":"start","pid":542,"elapsedUs":17,"batches":135,"bytesPerBatch":99,"platform":"linux","os":"Linux 6.12.113+deb13-amd64 #1 SMP PREEMPT_DYNAMIC Debian 6.12.113-1 (2026-10-15)","dart":"3.13.4 (stable) (Tue Sep 15 01:01:15 2026 -0700) on \"linux_x64\""}
+{"phase":"playing","pid":542,"elapsedUs":30024995,"writes":82,"positionUs":29948000,"maxBufferedUs":479541,"gaps":0}
+{"phase":"eof","pid":542,"elapsedUs":50027557,"writes":135,"positionUs":50002375,"maxBufferedUs":479541,"gaps":0}
+{"phase":"drained","pid":542,"elapsedUs":51882948,"writes":135,"positionUs":51840000,"maxBufferedUs":492791,"bufferedUs":0,"gaps":0,"wallUs":51859606,"outcome":"completed"}
+{"phase":"disposed","pid":542,"elapsedUs":51889433}
+{"phase":"finished","pid":542,"elapsedUs":86892318}

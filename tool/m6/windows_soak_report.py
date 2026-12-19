@@ -47,11 +47,13 @@ def summarize(events, samples):
     if platform == 'windows':
         metrics = [('workingSetBytes', 2**20), ('privateBytes', 2**20), ('threads', 1), ('handles', 1)]
     else:
-        require(platform in ('macos', 'android', 'ios') and events[0]['bytesPerBatch'] == 99,
+        require(platform in ('macos', 'android', 'ios', 'linux') and events[0]['bytesPerBatch'] == 99,
                 'Unexpected platform or silent fixture')
         metrics = [('rssBytes', 2**20)]
-        if platform == 'android':
+        if platform in ('android', 'linux'):
             metrics.append(('pssBytes', 2**20))
+        if platform == 'linux':
+            metrics.extend([('threads', 1), ('fds', 1)])
     require(all(a['cpuMs'] <= b['cpuMs'] for a, b in zip(samples, samples[1:])),
             'Process CPU clock moved backwards')
     for key, scale in metrics:

@@ -3,14 +3,8 @@ import 'dart:ffi';
 import 'dart:typed_data';
 
 import 'package:ffi/ffi.dart';
+import 'package:stream_audio_desktop/worker.dart';
 import 'package:stream_audio_platform_interface/audio_models.dart';
-
-abstract interface class PcmOutput {
-  void submit(Uint8List bytes);
-  int collect();
-  void pause(bool paused);
-  void close();
-}
 
 @Packed(1)
 final class _Format extends Struct {

@@ -3,9 +3,10 @@ import 'dart:io';
 import 'dart:isolate';
 import 'dart:typed_data';
 
+import 'package:stream_audio_desktop/worker.dart';
 import 'package:stream_audio_platform_interface/audio_models.dart';
+import 'package:stream_audio_windows/src/route.dart';
 import 'package:stream_audio_windows/src/wave_out.dart';
-import 'package:stream_audio_windows/src/worker.dart';
 
 /// 无需 Flutter runner，在真实输出 isolate 中检查当前 Windows 会话。
 Future<void> main() async {
@@ -14,7 +15,7 @@ Future<void> main() async {
   final inbox = ReceivePort();
   final messages = StreamIterator(inbox);
   final worker = await Isolate.spawn(
-    runWorker,
+    (SendPort port) => runWorker(port, WaveOut.new, watchOutput),
     inbox.sendPort,
     onExit: inbox.sendPort,
   );

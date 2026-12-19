@@ -1,4 +1,5 @@
-// 接入专项。启动前准备两个可用的 Windows 播放端点，收到提示后切换默认输出。
+// 接入专项。启动前准备两个可用的桌面播放端点，收到提示后切换默认输出。
+import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
@@ -41,7 +42,7 @@ void main() {
       await Future<void>.delayed(const Duration(milliseconds: 200));
       expect(settled, isFalse);
       // ignore: avoid_print
-      print('WINDOWS_SWITCH_READY');
+      print(Platform.isLinux ? 'LINUX_SWITCH_READY' : 'WINDOWS_SWITCH_READY');
       final result = await stream.done.timeout(const Duration(seconds: 30));
       expect(result.error?.code, 'routeChanged');
       expect(await blocked.timeout(const Duration(seconds: 3)), 'routeChanged');

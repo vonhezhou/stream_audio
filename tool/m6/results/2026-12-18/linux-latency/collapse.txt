@@ -1,0 +1,22 @@
+start uordblks=236735552 hblkhd=11710464 arena=244969472
+Rss:              196976 kB
+Pss:              146719 kB
+AnonHugePages:      2048 kB
+target=heap sizeKiB=152292
+promoted=14
+after uordblks=236739952 hblkhd=11710464 arena=244969472
+Rss:              212064 kB
+Pss:              161807 kB
+AnonHugePages:     30720 kB
+target=aligned sizeKiB=12488
+promoted=1
+after uordblks=236739952 hblkhd=11710464 arena=244969472
+Rss:              213504 kB
+Pss:              163247 kB
+AnonHugePages:     32768 kB
+target=aligned sizeKiB=65532
+promoted=1
+after uordblks=236740256 hblkhd=11710464 arena=244969472
+Rss:              214908 kB
+Pss:              164651 kB
+AnonHugePages:     34816 kB

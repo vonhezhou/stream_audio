@@ -1,10 +1,8 @@
 import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:stream_audio_desktop/stream_audio_desktop.dart';
 import 'package:stream_audio_platform_interface/stream_audio_platform_interface.dart';
-import 'package:stream_audio_windows/src/playback.dart';
-import 'package:stream_audio_windows/src/wave_out.dart';
-import 'package:stream_audio_windows/src/worker.dart';
 import 'package:stream_audio_windows/stream_audio_windows.dart';
 
 class Device implements PcmOutput {

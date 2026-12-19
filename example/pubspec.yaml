@@ -22,6 +22,8 @@ flutter:
 
 dev_dependencies:
   ffi: ^2.1.4
+  stream_audio_desktop: ^0.0.1
+  stream_audio_linux: ^0.0.1
   stream_audio_windows: ^0.0.1
   stream_audio_platform_interface: ^0.0.1
   flutter_driver:

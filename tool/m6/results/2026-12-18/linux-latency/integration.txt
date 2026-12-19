@@ -1,0 +1,14 @@
+MONITOR PcmInput [2000, 21, 2000, 21]
+MONITOR Mp3Input [3113, 20, 25, 3113]
+MONITOR AdtsInput [3303, 43, 31, 3370]
+MONITOR AacPacketInput [3310, 44, 53, 3367]
+MONITOR OggOpusInput [4094, 55, 4094, 55]
+MONITOR OpusPacketInput [2997, 34, 2997, 34]
+00:03 +1: All tests passed!
+LINUX_SWITCH_READY
+00:00 +1: All tests passed!
+M7_CAPABILITIES {"platform":"linux","osVersion":"Linux 6.12.113+deb13-amd64 #1 SMP PREEMPT_DYNAMIC Debian 6.12.113-1 (2026-10-15)","inputs":["pcm","mp3","adts","aacPackets","oggOpus","opusPackets"],"systemDecoders":["mp3","aac","opus"]}
+mimo/long_continuous: positionUs=49920000, feedUs=43953543, peakBufferedUs=5951041, underruns=0, recoveries=0
+gemini/long_continuous: positionUs=48400000, feedUs=42445234, peakBufferedUs=5953333, underruns=0, recoveries=0
+AAC drain iteration=59 passed
+04:33 +69: All tests passed!

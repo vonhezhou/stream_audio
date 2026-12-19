@@ -1,3 +1,4 @@
+import 'dart:io';
 import 'dart:math';
 import 'dart:typed_data';
 
@@ -22,12 +23,15 @@ Future<void> _finish(AudioStream stream, int frames) async {
 
 void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();
-  testWidgets('Windows reports both Opus routes and a bundled decoder', (
+  testWidgets('Desktop reports both Opus routes and an available decoder', (
     _,
   ) async {
     final caps = await StreamAudioPlayer.capabilities();
     expect(caps.inputs, containsAll(['oggOpus', 'opusPackets']));
-    expect(caps.softwareDecoders, contains('opus'));
+    expect(
+      Platform.isLinux ? caps.systemDecoders : caps.softwareDecoders,
+      contains('opus'),
+    );
   });
 
   for (final channels in [1, 2]) {

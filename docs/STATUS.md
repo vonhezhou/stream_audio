@@ -1,5 +1,9 @@
 # 开发状态
 
+2026-12-18：NUC Linux PipeWire [背压优化](VALIDATION.md#linux-背压写入优化)将 17 字节写入 p99 从约 43 ms 降至 23 ms。71 项集成检查通过，61 分 26.4 秒长播零欠载，稳态单核 CPU 从最初 32.523% 经合并轮询后的 8.766% 到本次 8.999%。[内存复测](VALIDATION.md#linux-长播内存归因)未复现此前约 19 MiB 的增长，大页合并可产生相近增量，原轮缺少归因数据。[此前 Windows 共享模块回归](VALIDATION.md#windows-桌面共享模块回归)通过。
+
+2026-12-18：Linux 实现包已接入六种输入，复用 Windows 桌面播放队列与分帧器。NUC Ubuntu 24.04 容器已通过 Debug / Release 构建、PulseAudio 虚拟声卡回录和跨采样率默认输出切换。见 [Linux 验证](VALIDATION.md#linux)。
+
 2026-12-18：Redmi K70 Pro / Android 16 完成[解码和输出调度优化](VALIDATION.md#android-解码与输出-cpu-对照)后的真机回归，55 项全部通过。Release 小时长播零欠载，稳态单核 CPU 从 16.801% 降至 13.192%。两轮 Dart 版本不同。RSS 平稳，PSS 约第 13 分钟上升后趋稳，原因待查。
 
 2026-12-18：iPhone 12 mini / iOS 27.3 完成相同 AAC 负载的 Release 小时长播，零欠载，单核 CPU 6.135%，稳态 RSS 后段中位数比前段低 1.453 MiB。

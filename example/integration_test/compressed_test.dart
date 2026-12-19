@@ -8,7 +8,7 @@ import 'package:integration_test/integration_test.dart';
 import 'package:stream_audio/stream_audio.dart';
 import 'package:stream_audio_platform_interface/src/native_data.dart';
 
-import 'support/windows_decode.dart';
+import 'support/desktop_decode.dart';
 
 const control = MethodChannel('dev.streamaudio/control');
 
@@ -31,10 +31,12 @@ Future<Map<dynamic, dynamic>> decode(
   final playbackRecovered = Completer<void>();
   var withholdingInput = false;
   var supplyResumed = false;
-  final windows = Platform.isWindows ? WindowsDecodeProbe() : null;
+  final desktop = (Platform.isWindows || Platform.isLinux)
+      ? DesktopDecodeProbe()
+      : null;
   int? id;
   NativeAudioData? nativeData;
-  if (windows == null) {
+  if (desktop == null) {
     final reply = await control.invokeMethod<Object>('create', {
       'protocol': 1,
       'nativeData': !channelData,
@@ -52,9 +54,9 @@ Future<Map<dynamic, dynamic>> decode(
   final ready = Completer<void>(),
       terminal = Completer<Map<dynamic, dynamic>>();
   final events =
-      windows?.events.stream ??
+      desktop?.events.stream ??
       EventChannel('dev.streamaudio/events/$id').receiveBroadcastStream();
-  if (windows != null) ready.complete();
+  if (desktop != null) ready.complete();
   final subscription = events.listen((dynamic value) {
     final event = value as Map<dynamic, dynamic>;
     lastSnapshot = event;
@@ -81,12 +83,12 @@ Future<Map<dynamic, dynamic>> decode(
     String method, [
     Map<String, Object> extra = const {},
   ]) async {
-    if (windows != null) {
+    if (desktop != null) {
       return switch (method) {
-        'write' => windows.call('write', extra['bytes']),
-        'writePackets' => windows.call('write', extra['packets']),
-        'endInput' => windows.call('end'),
-        'stop' => windows.call('stop'),
+        'write' => desktop.call('write', extra['bytes']),
+        'writePackets' => desktop.call('write', extra['packets']),
+        'endInput' => desktop.call('end'),
+        'stop' => desktop.call('stop'),
         _ => throw StateError(method),
       };
     }
@@ -128,8 +130,8 @@ Future<Map<dynamic, dynamic>> decode(
           ? const Mp3Input()
           : const AdtsInput(),
     );
-    if (windows != null) {
-      await windows.call('open', config);
+    if (desktop != null) {
+      await desktop.call('open', config);
     } else {
       await call('open', {'config': config.toMessage()});
     }
@@ -192,8 +194,8 @@ Future<Map<dynamic, dynamic>> decode(
   } finally {
     await call('stop');
     await subscription.cancel();
-    if (windows != null) {
-      await windows.events.close();
+    if (desktop != null) {
+      await desktop.events.close();
     } else {
       await control.invokeMethod<void>('dispose', {'playerId': id});
     }
@@ -266,7 +268,8 @@ void main() {
             final result = await stream.done.timeout(
               const Duration(seconds: 10),
             );
-            if (bytes.length == data.length - 1 && Platform.isWindows) {
+            if (bytes.length == data.length - 1 &&
+                (Platform.isWindows || Platform.isLinux)) {
               expect(result.outcome, AudioOutcome.failed);
               expect(result.error?.code, 'truncatedInput');
             } else if (bytes.length == data.length - 1) {

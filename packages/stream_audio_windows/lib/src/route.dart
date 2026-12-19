@@ -20,8 +20,6 @@ final _unwatch = _library
       'sa_unwatch',
     );
 
-typedef WatchOutput = void Function() Function(void Function(AudioException));
-
 void Function() watchOutput(void Function(AudioException) onError) {
   final callback = NativeCallable<_Notify>.listener((int reason) {
     onError(switch (reason) {

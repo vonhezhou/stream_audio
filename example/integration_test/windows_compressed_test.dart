@@ -1,3 +1,4 @@
+import 'dart:io';
 import 'dart:math';
 
 import 'package:flutter/services.dart';
@@ -24,9 +25,9 @@ Future<Duration> _finish(AudioStream s) async {
 
 void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();
-  testWidgets('Windows exposes system MP3 and AAC routes', (_) async {
+  testWidgets('Desktop exposes system MP3 and AAC routes', (_) async {
     final caps = await StreamAudioPlayer.capabilities();
-    expect(caps.platform, 'windows');
+    expect(caps.platform, Platform.operatingSystem);
     expect(caps.inputs, containsAll(['pcm', 'mp3', 'adts', 'aacPackets']));
     expect(caps.systemDecoders, containsAll(['mp3', 'aac']));
   });

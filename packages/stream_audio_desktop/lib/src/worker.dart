@@ -1,5 +1,4 @@
 import 'dart:async';
-import 'dart:io';
 import 'dart:isolate';
 import 'dart:typed_data';
 
@@ -7,8 +6,9 @@ import 'package:stream_audio_platform_interface/audio_models.dart';
 
 import 'compressed.dart';
 import 'playback.dart';
-import 'route.dart';
-import 'wave_out.dart';
+import 'output.dart';
+
+typedef WatchOutput = void Function() Function(void Function(AudioException));
 
 typedef Request = (int, String, int, Object?);
 typedef Reply = (int, AudioException?);
@@ -38,13 +38,13 @@ final class Payload {
   }
 }
 
-void runWorker(SendPort client) {
+void runWorker(
+  SendPort client,
+  PcmOutput Function(PcmInput) create,
+  WatchOutput? watch,
+) {
   final commands = ReceivePort();
-  final worker = Worker(
-    client.send,
-    WaveOut.new,
-    watch: Platform.isWindows ? watchOutput : null,
-  );
+  final worker = Worker(client.send, create, watch: watch);
   client.send(commands.sendPort);
   commands.cast<Request>().listen((request) {
     worker.handle(request);

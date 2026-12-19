@@ -18,8 +18,20 @@ const _caseFilter = String.fromEnvironment('PERF_CASE');
 const _rounds = int.fromEnvironment('PERF_ROUNDS', defaultValue: 2);
 const _resources = MethodChannel('dev.streamaudio/example-reliability');
 
+// 仅 Linux 首次预热时读取系统时钟频率，测量窗口内不创建子进程。
+final _ticksPerSecond = int.parse(
+  (Process.runSync('getconf', ['CLK_TCK']).stdout as String).trim(),
+);
+
 Future<Map<String, dynamic>> _readResources() async {
   if (Platform.isWindows) return windowsResources();
+  if (Platform.isLinux) {
+    final stat = File('/proc/self/stat').readAsStringSync();
+    // comm 可包含空格和括号，右括号后从字段 3 开始。14、15 为整个进程的用户和内核时钟。
+    final fields = stat.substring(stat.lastIndexOf(')') + 2).split(' ');
+    final ticks = int.parse(fields[11]) + int.parse(fields[12]);
+    return {'pid': pid, 'processCpuUs': ticks * 1000000 ~/ _ticksPerSecond};
+  }
   return (await _resources.invokeMapMethod<String, dynamic>('resources'))!;
 }
 

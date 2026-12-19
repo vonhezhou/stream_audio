@@ -78,7 +78,10 @@ Future<void> main() async {
 
   try {
     if (!kReleaseMode ||
-        !(Platform.isWindows || Platform.isMacOS || mobile) ||
+        !(Platform.isWindows ||
+            Platform.isMacOS ||
+            Platform.isLinux ||
+            mobile) ||
         batches < 1) {
       throw StateError('Expected Release and a positive batch count');
     }

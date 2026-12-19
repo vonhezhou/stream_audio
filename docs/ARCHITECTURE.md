@@ -3,7 +3,16 @@
 ## 已确定
 
 - Federated Plugin：入口 → 平台接口；平台实现 → 平台接口，不反向依赖入口。
-  入口通过 endorsed default_package 引入 Darwin/Android/Windows 实现。
+  入口通过 endorsed default_package 引入 Darwin/Android/Windows/Linux 实现。
+- Windows 和 Linux 复用 stream_audio_desktop 的连接、分帧、队列、背压和终态处理，平台包注入输出和路由监听。
+  Linux 通过 FFI 动态库调用 libavcodec，ADTS 去头后和裸包共用 ASC，libswresample 转为等采样率 s16。
+  Opus / Ogg 适配器沿用项目内 C 实现，动态链接系统库，Ogg 解码线程等待新输入时停止解码轮询。
+  每流订阅 PulseAudio 默认输出，收到首帧后按实际格式创建播放流；暂停或无数据时每 50 ms 处理服务通知。
+  播放中按插值时钟回收中间帧，尾帧等待 drain 回调。关闭时断开连接，下一流重新读取默认设备。
+  Linux 播放时，设备已接收且未归还的音频至少有 20 ms 才合并轮询，间隔取剩余整毫秒数的
+  1/4 向下取整，最长 20 ms。低于阈值仍按需用 1 ms 补充或 5 ms 检查。未提交的 PCM 不计入余量。
+  Linux 分帧器因容量不足阻塞写入时，先回收设备已播放的帧，再解码、提交和重试写入。
+  同一轮只查询一次设备，不改变输入队列容量。Ogg 仍由原生队列管理背压。
 - Windows 由 Dart 插件注册，每个播放器在独立 isolate 内通过 FFI 调用 WinMM waveOut。
   写入时同步复制有效字节到 TransferableTypedData，裸包另外传递长度，接收侧重建视图。
   原始 PCM 环形队列和已提交字节合计受输入容量加解码容量约束（解码容量至少一帧），另有一个待接收批次。

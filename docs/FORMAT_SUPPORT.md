@@ -10,6 +10,12 @@ pcm 和可创建对应 Media Foundation 解码器的 mp3、adts、aacPackets。
 随包的 Opus DLL 可用时，softwareDecoders 含 opus，有输出设备时 inputs 增加 oggOpus 和 opusPackets。
 systemDecoders 独立报告可实例化的 mp3 和 aac，实际采样率及声道组合仍需系统协商。
 
+Linux（Ubuntu 24.04 x64）通过 PulseAudio 输出，无法连接服务时 inputs 为空。
+MP3 与 AAC 来自系统 FFmpeg，Opus 来自系统 libopus，均列在 systemDecoders。
+运行时需要安装构建时链接的共享库，已验证 [PipeWire 1.0.5 的 PulseAudio 兼容服务](VALIDATION.md#linux-pipewire)，未验证其他发行版。
+
+Windows 和 Linux 共用以下分帧与输入约束。
+
 - PCM 沿用 PcmInput 的 s16le 范围。
 - MP3 支持 MPEG-1/2 Layer III、索引码率、前导 ID3v2.2–2.4（每个标签内容至多 16 MiB）
   和尾部 ID3v1。暂不支持 MPEG-2.5、free-format 或流内变更声道数和采样率。

@@ -1,0 +1,14 @@
+/tmp/pw-monitor.log:MONITOR PcmInput [2000, 23, 2000, 23]
+/tmp/pw-monitor.log:MONITOR Mp3Input [3113, 42, 44, 3113]
+/tmp/pw-monitor.log:MONITOR AdtsInput [3304, 41, 51, 3366]
+/tmp/pw-monitor.log:MONITOR AacPacketInput [3305, 38, 61, 3368]
+/tmp/pw-monitor.log:MONITOR OggOpusInput [4094, 34, 4094, 34]
+/tmp/pw-monitor.log:MONITOR OpusPacketInput [2997, 39, 2997, 39]
+/tmp/pw-monitor.log:00:03 +1: All tests passed!
+/tmp/pw-route.log:LINUX_SWITCH_READY
+/tmp/pw-route.log:00:01 +1: All tests passed!
+/tmp/pw-all.log:M7_CAPABILITIES {"platform":"linux","osVersion":"Linux 6.12.113+deb13-amd64 #1 SMP PREEMPT_DYNAMIC Debian 6.12.113-1 (2026-10-15)","inputs":["pcm","mp3","adts","aacPackets","oggOpus","opusPackets"],"systemDecoders":["mp3","aac","opus"]}
+/tmp/pw-all.log:mimo/long_continuous: positionUs=49920000, feedUs=43955786, peakBufferedUs=5958333, underruns=0, recoveries=0
+/tmp/pw-all.log:gemini/long_continuous: positionUs=48400000, feedUs=42436760, peakBufferedUs=5959875, underruns=0, recoveries=0
+/tmp/pw-all.log:AAC drain iteration=59 passed
+/tmp/pw-all.log:04:31 +69: All tests passed!

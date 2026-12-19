@@ -15,7 +15,7 @@ import 'mimo_fixture_test.dart' as mimo;
 import 'gemini_fixture_test.dart' as gemini;
 
 void main() {
-  if (Platform.isWindows) {
+  if (Platform.isWindows || Platform.isLinux) {
     windows.main();
     windows_decode.main();
     return;

@@ -1,6 +1,6 @@
 # M10 输出路由验证
 
-当前状态（2026-12-18）：**未完成**。macOS 和 Windows 默认输出接入已验证，其他独立通知通道及各平台原生四状态注入仍有覆盖缺口。
+当前状态（2026-12-18）：**未完成**。macOS、Windows 和 Linux 默认输出接入已验证，其他独立通知通道及各平台原生四状态注入仍有覆盖缺口。
 
 ## 日常回归与接入验证
 
@@ -29,6 +29,12 @@ Dart 四状态测试验证跨平台公共层，不能据此宣称三平台原生
 路由契约独立于通用 `player_test.dart`；两者只共享 `test/support/player_test_support.dart` 的平台替身与辅助函数。
 现有 iOS `notifications_test.dart` 保留原生通知注入检查；各平台原生四状态注入覆盖仍需补齐。
 仓库当前没有 GitHub Actions 工作流，上述为可接入 PR 检查的命令，未声称已配置 CI。
+
+## Linux
+
+使用独立的 [PipeWire 测试服务](../m6/README.md#linux-pipewire-与性能采样) 或 [PulseAudio](../../docs/VALIDATION.md#linux)。
+在 example 目录运行 `xvfb-run -a flutter test -d linux integration_test/windows_route_test.dart -r expanded`。
+看到 `LINUX_SWITCH_READY` 后在同一服务运行 `pactl set-default-sink sa2`，测试结束后恢复 sa1。
 
 ## Windows
 

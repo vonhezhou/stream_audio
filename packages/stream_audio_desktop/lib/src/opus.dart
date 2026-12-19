@@ -9,9 +9,11 @@ import 'package:stream_audio_platform_interface/audio_models.dart';
 import 'decoder.dart';
 
 final _library = DynamicLibrary.open(
-  File(Platform.resolvedExecutable).parent.uri
-      .resolve('stream_audio_opus.dll')
-      .toFilePath(),
+  Platform.isLinux
+      ? 'libstream_audio_linux.so'
+      : File(Platform.resolvedExecutable).parent.uri
+            .resolve('stream_audio_opus.dll')
+            .toFilePath(),
 );
 typedef _Create = Pointer<Void> Function(Int32);
 typedef _Destroy = Void Function(Pointer<Void>);

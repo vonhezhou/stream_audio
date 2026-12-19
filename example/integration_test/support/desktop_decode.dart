@@ -1,20 +1,23 @@
 import 'dart:async';
+import 'dart:io';
 import 'dart:typed_data';
 
+import 'package:stream_audio_desktop/stream_audio_desktop.dart';
+import 'package:stream_audio_linux/src/pulse_output.dart';
 import 'package:stream_audio_platform_interface/audio_models.dart';
 import 'package:stream_audio_windows/src/route.dart';
 import 'package:stream_audio_windows/src/wave_out.dart';
-import 'package:stream_audio_windows/src/worker.dart';
 
-/// 在生产 worker 与真实 waveOut 之间统计提交的 PCM，只在测试进程内使用。
-final class WindowsDecodeProbe implements PcmOutput {
+/// 在生产 worker 与真实设备之间统计提交的 PCM，只在测试进程内使用。
+final class DesktopDecodeProbe implements PcmOutput {
   final events = StreamController<Map<String, Object?>>();
+  final _pulse = PulseSession();
   late final _worker = Worker(_receive, (input) {
     _frameSize = input.bytesPerFrame;
-    _output = WaveOut(input);
+    _output = Platform.isLinux ? _pulse.open(input) : WaveOut(input);
     return this;
-  }, watch: watchOutput);
-  late final WaveOut _output;
+  }, watch: Platform.isLinux ? _pulse.watch : watchOutput);
+  late final PcmOutput _output;
   late final int _frameSize;
   int _hash = 0x811c9dc5, _peak = 0, _frames = 0, _id = 0;
   final _requests = <int, Completer<void>>{};

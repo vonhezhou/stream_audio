@@ -1,5 +1,276 @@
 # 验证策略
 
+## Linux
+
+2026-12-18，NUC Debian 13 宿主上的 Ubuntu 24.04 x64 Docker 容器，Flutter 3.47.5 /
+Dart 3.13.4，Clang 18.1.3，PulseAudio 16.1，libavcodec 60.31.102，libopus 1.4，
+opusfile 0.12，libogg 1.3.5。使用 Xvfb 和两个 PulseAudio 虚拟输出，无需映射宿主声卡。
+未验证独立 Ubuntu 虚拟机、物理设备或其他发行版。PipeWire 兼容服务见[专项验证](#linux-pipewire)。
+
+Debug 集成构建和 Release 示例构建通过。共 71 项 Linux 集成测试通过。分别运行
+`windows_all_test.dart`（38 项）和 `windows_decode_test.dart`（31 项），另有下述回录和路由各 1 项。
+前两组在两个工作目录并行执行，也可通过 `all_test.dart` 一起运行。
+MiMo 49.92 秒和 Gemini 48.40 秒连续样本均零欠载。60 次 AAC 连续开流、
+双播放器独立取消和断供恢复通过。桌面共享逻辑在本机通过 18 项单测。
+
+安装 [构建依赖](../README.md#支持范围) 及 pulseaudio、pulseaudio-utils、xvfb、xauth、
+libgl1-mesa-dri 后，在**隔离的普通用户会话**运行以下命令。切换只用于测试服务。
+
+```sh
+export XDG_RUNTIME_DIR=$(mktemp -d)
+pulseaudio --start --exit-idle-time=-1
+pactl unload-module module-suspend-on-idle
+pactl load-module module-null-sink sink_name=sa1 rate=48000 channels=2
+pactl load-module module-null-sink sink_name=sa2 rate=44100 channels=2
+pactl set-default-sink sa1
+# 持续读取 monitor，避免空闲虚拟设备的首块调度延迟。
+parec --device=sa1.monitor --rate=48000 --channels=2 --latency-msec=10 >/dev/null &
+parec --device=sa2.monitor --rate=44100 --channels=2 --latency-msec=10 >/dev/null &
+flutter pub get
+cd example
+flutter build linux --release
+xvfb-run -a flutter test -d linux integration_test/linux_monitor_test.dart -r expanded
+xvfb-run -a flutter test -d linux integration_test/all_test.dart -r expanded
+xvfb-run -a flutter test -d linux integration_test/windows_route_test.dart -r expanded
+```
+
+路由测试打印 `LINUX_SWITCH_READY` 后，在同一服务执行 `pactl set-default-sink sa2`，
+结束后恢复 sa1。NUC 实测暂停且满队列时，旧流和等待写入均报 `routeChanged`，
+缓冲归零，同一播放器在新输出上播放 100 ms 成功。共享桌面测试保留原 windows 文件名。
+
+回录读取 sa1.monitor 的 48 kHz 双声道 s16le，用 100 ms 窗口测振幅，目标频点大于 500，
+非目标小于 500。以下为单次实测，单声道测试使用 440 Hz，双声道为左 440 Hz、右 660 Hz。
+
+| 输入 | 左 440 Hz | 左 660 Hz | 右 440 Hz | 右 660 Hz |
+| --- | ---: | ---: | ---: | ---: |
+| PCM mono | 2000 | 14 | 2000 | 14 |
+| MP3 stereo | 3113 | 44 | 43 | 3113 |
+| ADTS stereo | 3304 | 23 | 3 | 3371 |
+| AAC packets stereo | 3303 | 44 | 49 | 3376 |
+| Ogg Opus mono | 4094 | 57 | 4094 | 57 |
+| Opus packets mono | 2997 | 44 | 2997 | 44 |
+
+原生探针初次使用零预缓冲时，300 ms 流在 5 秒后仍有一帧未确认。改用非零预缓冲后，
+三次均回收 14400 字节。连续播放 3 秒并暂停 200 ms 的探针在约 3.22 秒回收 144000 字节。
+播放位置按内容计时，最终完成需收到服务端 drain 确认。
+
+## Linux PipeWire
+
+2026-12-18，同一 NUC 的 Ubuntu 24.04.5 x64 容器，单独的运行目录和 D-Bus 会话。
+`pactl info` 确认服务为 PulseAudio (on PipeWire 1.0.5)，使用 WirePlumber 0.4.17。
+应用通过 libpulse 连接 pipewire-pulse。虚拟输出为 48 和 44.1 kHz 双声道，
+PipeWire 图时钟为 48 kHz。容器无 RTKit 实时调度权限，测试使用普通调度。
+[复跑命令](../tool/m6/README.md#linux-pipewire-与性能采样)。
+
+[集成日志摘录](../tool/m6/results/2026-12-18/linux-pipewire/integration.txt)记录了 69 项桌面回归、
+1 项六输入回录和 1 项默认输出切换，共 71 项通过。MiMo 49.92 秒和 Gemini 48.40 秒
+连续样本均零欠载，含抖动的短样本能恢复。60 次 AAC 排空、两播放器独立取消均通过。
+回录频点顺序和阈值同上，目标振幅最小 2000，非目标最大 61。暂停且写满时切换到 sa2，
+等待写入与旧流均报 routeChanged，新流成功播放 100 ms，测试后恢复 sa1。
+
+### Linux Profile
+
+[原始数据](../tool/m6/results/2026-12-18/linux-pipewire/linux-performance.json)通过
+`performance_report.py` 校验。关闭 Timeline 记录后预热，四种负载按正序和逆序各跑一次。
+每组 32 批、12.288 秒，8 组位置均精确，最高缓冲 499.875 ms，播放后转回 buffering 共 0 次。
+CPU 以一个逻辑核为 100%，使用应用进程时间，包含 Flutter 和解码输出线程，不含进程外音频服务。
+首个 playing 事件只表示应用状态变化，未测扬声器延迟。
+
+| 输入 | 每组写入 | 单核 CPU | 写入 p99（ms） | 首个 playing（ms） |
+| --- | ---: | ---: | ---: | ---: |
+| ADTS 每次 17 字节 | 5440 | 10.04–11.74% | 23.19–23.28 | 62.98–70.91 |
+| ADTS 整批 | 32 | 5.36–5.68% | 387.02–387.04 | 7.78–9.39 |
+| 裸 AAC 单包 | 288 | 5.36–6.09% | 86.99–87.07 | 8.89–8.96 |
+| 裸 AAC 每次 9 包 | 32 | 5.69–5.77% | 387.05–387.39 | 8.96–9.28 |
+
+17 字节切块在两轮中 CPU 都最高。若上游已有完整批次，直接写入可减少调用。
+写入耗时包含背压，每批对应 384 ms 音频，32 次写入时 p99 等于当轮最大值。
+当前数据不足以推断单个函数耗时、跨平台效率或长期内存趋势。
+
+### Linux Release 长播
+
+[播放事件](../tool/m6/results/2026-12-18/linux-pipewire/playback.jsonl)和
+[进程采样](../tool/m6/results/2026-12-18/linux-pipewire/resources.jsonl)通过
+`windows_soak_report.py` 校验。独立 Release 进程使用 24 kHz 单声道静音 AAC-LC，
+每批 99 字节，9600 批 × 9 包 × 1024 帧。最终位置 3686400000 µs，墙钟 3686.419 秒，
+EOF 后 1.827 秒排空，最高缓冲 499.250 ms，结束缓冲为零，观测到 0 次播放后欠载。
+六种格式的有声输出由单独的 monitor 回录验证，长播未持续回录。
+
+PID 2603 不变，每 30 秒一次共 125 点。第 5 至 60 分钟共 110 点，前、中、后各取 10 点中位数，
+释放后保留进程 35 秒。最后一列取进程退出前的末次采样。
+
+| 进程指标 | 稳态范围 | 前段 | 中段 | 后段 | 释放后 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| RSS MiB | 194.992–195.078 | 195.008 | 195.051 | 195.074 | 194.484 |
+| PSS MiB | 172.752–172.878 | 172.808 | 172.851 | 172.874 | 172.242 |
+| 线程 | 62–63 | 62 | 62 | 62 | 62 |
+| 文件描述符 | 22–23 | 22 | 22 | 22 | 18 |
+
+RSS 和 PSS 前后窗口各增加 0.066 MiB，未见明显资源累积。稳态 CPU 平均占一个逻辑核的
+**32.523%**。前 120 秒平均 5.65%，第 2 至 5 分钟为 28.91%。宿主机使用 powersave，
+约第 5、30、60 分钟抽查逻辑核频率约为 900、800、900 MHz。第 5 分钟附近短时抽查
+DartWorker 和 Dart I/O 事件线程，3 秒分别有 1489、2986 次主动上下文切换。
+原长播的频率和线程均为独立抽查，下节补充同步采样及对照。
+Profile 的短时有声输入与 Release 长播负载、运行时长和宿主状态不同，不按比例推断性能退化。
+Xvfb 启动时有 ATK 无障碍桥接告警，未影响播放、排空和采样。结论仅覆盖此次单流和应用进程。
+
+### Linux 轮询与调频对照
+
+同一 NUC、PipeWire、Release 入口和静音 AAC 输入，保留原电源策略。两版 Linux 原生插件
+SHA-256 均为 `509ef672c5a53c17d98cfa84989d02d4f39b1ae63ae15a1a10fc3eec26fe2ec3`。
+按[短测步骤](../tool/m6/README.md#linux-轮询与调频对照)串行采集
+[优化前](../tool/m6/results/2026-12-18/linux-polling/before.jsonl)和
+[优化后](../tool/m6/results/2026-12-18/linux-polling/after.jsonl)各 270 秒，每 5 秒一个点。
+下表各列按旧版 → 新版列出。频率是各点全机逻辑核频率中位数再取窗口中位数，
+不能代表播放器运行时的精确核频。切换是线程主动上下文切换次数，包含其他异步工作。
+
+| 秒数与负载 | MHz | 进程单核 CPU | DartWorker 次/秒 | Dart I/O 次/秒 |
+| --- | ---: | ---: | ---: | ---: |
+| 120–180，无额外负载 | 1140 → 908 | 31.07% → 8.37% | 480.7 → 67.3 | 965.5 → 134.7 |
+| 180–210，另一物理核忙循环 | 3988 → 3984 | 4.60% → 1.30% | 511.1 → 69.4 | 1024.3 → 140.1 |
+| 210–270，撤去负载 | 900 → 901 | 30.01% → 7.95% | 484.0 → 67.6 | 971.6 → 135.0 |
+
+同一版本升频后切换次数没有下降，CPU 却大幅下降，撤去负载后反弹。相近低频下新版切换减少
+约 86%，CPU 减少约 74%。结果支持降频放大了轮询成本，无法据此精确分解原长播每分钟的变化。
+旧版压缩流在解码队列满后回收 PCM，PulseAudio 插值时钟只要归还几帧就触发 1 ms 补充。
+新版 Linux 按设备持有的剩余时长合并检查，最多等 20 ms。低余量和 Windows 沿用原间隔。
+
+### Linux 优化后长播
+
+复用短测新版 Release 包，不绑核、不施加负载。沿用原输入、输出和稳态窗口。
+[播放事件](../tool/m6/results/2026-12-18/linux-polling/playback.jsonl)及
+[进程采样](../tool/m6/results/2026-12-18/linux-polling/resources.jsonl)
+通过相同校验。PID 1945，共 124 点，稳态 110 点。末次采样发生在 dispose 后、进程退出前。
+
+| 指标 | 原版 | 合并轮询后 |
+| --- | ---: | ---: |
+| 第 5 至 60 分钟平均单核 CPU | 32.523% | 8.766% |
+| 播放墙钟秒 | 3686.419 | 3686.420 |
+| 最终位置 µs | 3686400000 | 3686400000 |
+| 欠载次数 / 结束缓冲 ms | 0 / 0 | 0 / 0 |
+| 峰值缓冲 ms | 499.250 | 492.333 |
+| EOF 至排空秒 | 1.827 | 1.894 |
+| 稳态 RSS 前段 → 后段 MiB | 195.008 → 195.074 | 194.957 → 214.125 |
+| 稳态 PSS 前段 → 后段 MiB | 172.808 → 172.874 | 172.495 → 191.663 |
+| 释放后 RSS / PSS MiB | 194.484 / 172.242 | 213.594 / 191.132 |
+| 稳态线程 / 文件描述符 | 62–63 / 22–23 | 62–63 / 22 |
+
+单核 CPU 下降 23.757 个百分点，相对下降 73.0%。新版稳态频率中位数 1160 MHz，
+DartWorker 和 I/O 主动切换各为 67.3 和 134.7 次/秒。每版一次长播，原版仅有零星频率读数，
+两轮频率不完全相同，调度的独立效果参照上面的近似同频短测。
+
+新版 RSS、PSS 前后各增加 19.168 MiB，主要发生在第 30 至 33 分钟。从第 33.5 分钟到稳态
+窗口末，RSS 在 214.043–214.141 MiB。释放后文件描述符回落至 18，内存仍高于初期。
+当轮仅有进程级汇总，后续[复现及大页对照](#linux-长播内存归因)单独记录。
+
+### Linux 合并轮询后的有声回归
+
+[71 项集成检查](../tool/m6/results/2026-12-18/linux-polling/integration.txt)通过，含六种格式回录、
+默认输出切换、连续播放和 AAC 排空。[首轮 Profile](../tool/m6/results/2026-12-18/linux-polling/linux-performance.json)
+未同步采集频率。长播后在容器临时恢复原调度，再恢复新版，两次分别构建并按相同顺序跑 Profile，
+未额外施加负载。下表使用[原调度](../tool/m6/results/2026-12-18/linux-polling/linux-profile-before.json)
+和[新调度](../tool/m6/results/2026-12-18/linux-polling/linux-profile-after.json)的各两轮范围，均无再缓冲。
+
+| 有声输入 | 原单核 CPU | 新单核 CPU | 原写入 p99 ms | 新写入 p99 ms |
+| --- | ---: | ---: | ---: | ---: |
+| ADTS 17 字节 | 16.44–18.46% | 21.60–25.12% | 22.69–23.34 | 43.34–43.35 |
+| ADTS 8192 字节 | 25.50–25.59% | 10.23–10.24% | 385.98–387.72 | 401.47–402.19 |
+| 裸 AAC 单包 | 25.98–26.97% | 11.70–12.09% | 86.08–86.44 | 86.63–107.14 |
+| 裸 AAC 每次 9 包 | 25.98–27.18% | 9.74–10.23% | 385.60–387.54 | 401.03–402.09 |
+
+[原版频率](../tool/m6/results/2026-12-18/linux-polling/profiles/before.jsonl)和
+[新版频率](../tool/m6/results/2026-12-18/linux-polling/profiles/after.jsonl)每秒采集一次，
+`runs` 为日志中已完成的用例数。各用例完成前最后 12 点的中位数近似反映当时的频率。
+首轮大块 ADTS、裸 AAC 单包两版均约 800 MHz。17 字节两轮原版约 3213、3334 MHz，
+新版约 1153、800 MHz，无法从该组断言同频 CPU 退化。小块首个 playing 事件也由
+63–69 ms 延至 81–90 ms。合并轮询使背压等待可多出约一个检查间隔，延迟敏感场景需考虑此代价。
+
+### Linux 长播内存归因
+
+在 NUC 保留原电源和内存设置，重复使用上一轮 `libapp.so`
+（SHA-256 `201f14afa80740e1fd0683c83df4ea61c8184da5d0472d68d98bacf751513555`）。
+[同包复播](../tool/m6/results/2026-12-18/linux-latency/mem/playback.jsonl)
+完整播放 3686.4 秒，零欠载。每 30 秒采集进程 smaps，
+[124 份映射汇总](../tool/m6/results/2026-12-18/linux-latency/mapping.jsonl)
+中第 30 和 33 分钟 RSS 均为 199280 KiB，主堆驻留均为 51744 KiB。
+第 5 至 59.5 分钟 RSS 共增加 232 KiB，匿名大页保持 2048 KiB。
+本轮主要用于归因，最后阶段另有诊断进程并行，不用于对比 CPU 或跨进程共享页的 PSS。
+
+宿主透明大页设置为 `always`。另用[独立短播](../tool/m6/results/2026-12-18/linux-latency/thp/playback.jsonl)
+在第 30 **秒**对自身主堆及 64 MiB 对齐的可写匿名区执行一次
+[`MADV_COLLAPSE`](https://man7.org/linux/man-pages/man2/madvise.2.html)。
+只处理部分驻留的 2 MiB 区间，不改系统配置，不在插件或正式长播中强制合并。
+[合并前后记录](../tool/m6/results/2026-12-18/linux-latency/collapse.txt)
+显示匿名大页从 2 增至 34 MiB，RSS 和 PSS 各增加 17932 KiB，其中主堆贡献 15088 KiB。
+glibc `mallinfo2` 的 `uordblks` 仅增加 4704 字节，`hblkhd`、`arena` 不变。
+这说明稀疏堆页合并即可造成相近量级的驻留增长。原异常轮没有大页或分配记录，无法追溯确认。
+
+### Linux 背压写入优化
+
+原来解码在回收前执行，输入已满时，解码器看不到本轮新释放的预算，重试写入可能再等一轮。
+新版 Linux 分帧器阻塞时将解码移到回收和提交之间，仍只回收一次。PCM、Ogg、Windows
+和没有阻塞写入的调度保持原顺序。
+
+在同一 NUC 串行运行[合并轮询版](../tool/m6/results/2026-12-18/linux-latency/linux-latency-before.json)
+与[先回收版](../tool/m6/results/2026-12-18/linux-latency/linux-latency-after.json)的有声 Profile，
+两版各 8 组，均无再缓冲。每种输入两次，耗时包括背压。
+
+| 输入 | 原写入 p99 ms | 新写入 p99 ms | 原单核 CPU | 新单核 CPU |
+| --- | ---: | ---: | ---: | ---: |
+| ADTS 17 字节 | 43.26–43.38 | 23.07–23.08 | 24.10–24.53% | 25.88–26.03% |
+| ADTS 8192 字节 | 400.98–402.90 | 401.07–401.56 | 10.05–10.23% | 9.99–10.15% |
+| 裸 AAC 单包 | 87.22–87.29 | 87.45–87.92 | 12.10–12.27% | 12.18–12.18% |
+| 裸 AAC 每次 9 包 | 402.59–406.08 | 401.48–403.06 | 9.91–10.15% | 10.14–10.23% |
+
+17 字节每次测试 5440 次写入，p99 降低约 47%，最大值从 86.35–86.38 ms 降至
+66.25–66.26 ms。代价是平均单核 CPU 上升约 1.64 个百分点。首个 playing 事件从
+67.53–89.31 ms 变为 83.52–94.30 ms，未观察到启动延迟改善。
+按上节短测方法统计的[原版](../tool/m6/results/2026-12-18/linux-latency/latprofiles/before.jsonl)
+和[新版](../tool/m6/results/2026-12-18/linux-latency/latprofiles/after.jsonl)频率，
+小块两轮分别约 935、1126 MHz 和 949、1673 MHz，其他各组约 800 MHz。未固定频率。
+
+#### 背压优化后的正式长播
+
+[71 项集成检查](../tool/m6/results/2026-12-18/linux-latency/integration.txt)通过。
+恢复标准 runner 后独立运行 Release，同一输入和限制，未施加额外负载。
+[播放事件](../tool/m6/results/2026-12-18/linux-latency/playback.jsonl)和
+[资源采样](../tool/m6/results/2026-12-18/linux-latency/resources.jsonl)通过原长播校验。
+播放 3686.419 秒，位置 3686400000 µs，零欠载，峰值缓冲 492.208 ms，EOF 后
+1.794 秒排空。124 个采样点中，110 个在第 5 至 60 分钟稳态窗口。
+
+| 指标 | 合并轮询版 | 背压优化版 |
+| --- | ---: | ---: |
+| 单核 CPU | 8.766% | 8.999% |
+| 全机频率中位数 MHz | 1160 | 1177 |
+| DartWorker 主动切换次数/秒 | 67.3 | 67.3 |
+| RSS 前段 → 后段 MiB | 194.957 → 214.125 | 194.551 → 194.762 |
+| PSS 前段 → 后段 MiB | 172.495 → 191.663 | 170.813 → 171.024 |
+| 释放后 RSS / PSS MiB | 213.594 / 191.132 | 194.164 / 170.427 |
+
+相对于最早的 32.523%，单核 CPU 降低 72.3%，按本机单次测量保留了约 99% 的降幅。
+新版稳态主堆映射大小 152292 KiB，驻留 52176 KiB，主堆匿名大页为零，进程匿名大页
+2048 KiB，均未变化。线程数 62–63，文件描述符 22，释放后为 18。原包复播同样没有
+出现约 19 MiB 的增长，不能将内存差异归功于背压优化。
+
+## Windows 桌面共享模块回归
+
+2026-12-18，NUC 上 Windows 11 x64 虚拟机、实际 WinMM / Media Foundation 与 VB-CABLE。
+新工作目录使用当前工作树，重新编译共享 worker 和 Release 探针，未沿用旧的播放实现。
+按 [Windows 验收步骤](#windows-parity) 分组执行，[日志摘录](../tool/m6/results/2026-12-18/windows-desktop-regression.txt)
+记录 18 项 Windows 包单测、38 项播放器、31 项解码与可靠性、1 项默认输出切换通过。
+另用 MSVC 编译执行原生路由事件测试。Debug 与 Release 构建均通过，仍有既有 libopus C4244 警告。
+切换后三个默认播放角色均恢复。长 PCM 样本无欠载，60 次 AAC 连续排空和双播放器独立取消通过。
+独立 AOT 探针的 12 档 AAC（ADTS 和裸包各 12 次）与 6 档双声道 MP3 通过。
+
+初次 MP3 回录失败，归类为测试环境问题。无桌面登录会话时，系统播放器、重构前探针和当前探针
+均仅录得 s16 峰值 1。播放、录音端点均未静音，重启虚拟设备和 Windows Audio 服务后仍然如此。
+系统参考音的应用会话峰值约 0.084，输出端点约 2.3 × 10⁻¹⁰。登录一次测试桌面后端点恢复，
+旧版与新版播放同一 MP3 的 440 Hz 左右声道峰值均为 3890.4。
+当前版本六种输入的单、双声道回录均通过，PCM 分路测试为左 880 Hz、右 1320 Hz，
+压缩格式双声道为左 440 Hz、右 660 Hz。注销后再次检查，端点仍有信号，默认角色未变。
+本轮未复现共享模块引起的行为回归。上述现象只描述此虚拟机，不推断所有 Windows 主机的登录要求。
+未覆盖物理设备拔插，也未重做 Windows 小时级长播。
+
 ## Android 解码与输出 CPU 对照
 
 2026-12-18，Redmi K70 Pro，Android 16，arm64 Release。沿用下节的静音 AAC 和预送限制，

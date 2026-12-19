@@ -1,11 +1,12 @@
 import 'dart:ffi';
+import 'dart:io';
 import 'dart:math';
 import 'dart:typed_data';
 
 import 'package:ffi/ffi.dart';
 import 'package:stream_audio_platform_interface/audio_models.dart';
 
-import 'wave_out.dart';
+import 'output.dart';
 
 abstract interface class Session {
   int get generation;
@@ -50,7 +51,15 @@ final class Playback implements Session {
   }
 
   @override
-  int? delay(int now) {
+  int? delay(int now, {bool refill = false}) {
+    // PulseAudio 插值时钟每次都可能归还几帧。设备仍有余量时合并补充，
+    // 最多等一个 20 ms 输出块，且不超过已提交时长的 1/4。
+    if (Platform.isLinux && !paused && scheduled > 0) {
+      final queuedMs =
+          scheduled ~/ input.bytesPerFrame * 1000 ~/ input.sampleRate;
+      if (queuedMs >= 20) return min(20, queuedMs ~/ 4);
+    }
+    if (refill) return 1;
     if (!paused && scheduled > 0) return 5;
     if (reportedBytes != length + scheduled) {
       return max(1, 100 - (now - lastUpdate));
@@ -119,11 +128,12 @@ final class Playback implements Session {
   }
 
   @override
-  bool pump(int now) {
+  bool pump(int now, {void Function(int now)? afterCollect}) {
     final returned = output.collect();
     scheduled -= returned;
     played += returned;
     if (returned > 0) progress = now;
+    afterCollect?.call(now);
     final frame = input.bytesPerFrame;
     final available = length ~/ frame * frame;
     if (scheduled == 0 && available == 0) running = false;

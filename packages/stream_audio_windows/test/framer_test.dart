@@ -1,8 +1,8 @@
 import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:stream_audio_desktop/stream_audio_desktop.dart';
 import 'package:stream_audio_platform_interface/audio_models.dart';
-import 'package:stream_audio_windows/src/framer.dart';
 
 Framer _new(AudioInput input) => Framer(
   AudioStreamConfig(

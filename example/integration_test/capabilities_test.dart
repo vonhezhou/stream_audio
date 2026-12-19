@@ -23,7 +23,10 @@ void main() {
         before.systemDecoders.contains('aac'),
       );
       expect(before.inputs, contains('opusPackets'));
-      expect(before.softwareDecoders, contains('opus'));
+      expect(
+        Platform.isLinux ? before.systemDecoders : before.softwareDecoders,
+        contains('opus'),
+      );
       expect(before.inputs, contains('oggOpus'));
       final player = await StreamAudioPlayer.create();
       try {

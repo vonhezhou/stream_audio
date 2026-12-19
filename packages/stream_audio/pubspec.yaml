@@ -12,6 +12,7 @@ dependencies:
   stream_audio_platform_interface: ^0.0.1
   stream_audio_darwin: ^0.0.1
   stream_audio_android: ^0.0.1
+  stream_audio_linux: ^0.0.1
   stream_audio_windows: ^0.0.1
 flutter:
   plugin:
@@ -22,6 +23,8 @@ flutter:
         default_package: stream_audio_darwin
       android:
         default_package: stream_audio_android
+      linux:
+        default_package: stream_audio_linux
       windows:
         default_package: stream_audio_windows
 

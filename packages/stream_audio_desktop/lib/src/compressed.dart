@@ -1,3 +1,4 @@
+import 'dart:io';
 import 'dart:math';
 import 'dart:typed_data';
 
@@ -7,7 +8,7 @@ import 'decoder.dart';
 import 'framer.dart';
 import 'opus.dart';
 import 'playback.dart';
-import 'wave_out.dart';
+import 'output.dart';
 
 final class Compressed implements Session {
   Compressed(this.generation, this.config, this.create, this.emit)
@@ -17,7 +18,7 @@ final class Compressed implements Session {
       if (!opusAvailable()) {
         throw const AudioException(
           'unsupportedFormat',
-          'Bundled Opus decoder unavailable',
+          'Opus decoder unavailable',
         );
       }
       if (input is OggOpusInput) {
@@ -49,11 +50,15 @@ final class Compressed implements Session {
   int lastDecode = 0;
   bool paused, eof = false, draining = false, pulling = false, more = false;
   int inputsWithoutOutput = 0;
+  bool _waitingForInputSpace = false;
 
   @override
   bool accept(Object batch) {
     if (eof) throw const AudioException('inputClosed', 'Input closed');
-    return ogg?.accept(batch) ?? framer.accept(batch);
+    if (ogg case final source?) return source.accept(batch);
+    final accepted = framer.accept(batch);
+    _waitingForInputSpace = !accepted;
+    return accepted;
   }
 
   @override
@@ -159,6 +164,12 @@ final class Compressed implements Session {
 
   @override
   bool pump(int now) {
+    // 背压时先回收再解码，让本轮写入重试立即用上新腾出的空间。
+    // 未阻塞的长播沿用原节奏，不为小块写入提高全局轮询频率。
+    final active = pcm;
+    if (_waitingForInputSpace && Platform.isLinux && active != null) {
+      return active.pump(now, afterCollect: _fill);
+    }
     _fill(now);
     final p = pcm;
     if (p == null) return ogg?.done ?? eof;
@@ -170,7 +181,7 @@ final class Compressed implements Session {
 
   @override
   int? delay(int now) {
-    if (more) return 1;
+    if (more) return pcm?.delay(now, refill: true) ?? 1;
     if (pcm?.free != 0 && ogg?.needsPoll == true) return 5;
     return pcm?.delay(now);
   }
