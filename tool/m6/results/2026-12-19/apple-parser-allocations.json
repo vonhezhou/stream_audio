@@ -1,0 +1,167 @@
+{
+  "tone.aac": {
+    "workload": "ALLOCATION_WORKLOAD rounds=1000 packets=9000 checksum=4390000",
+    "heap": {
+      "category": "All Heap Allocations",
+      "persistent-bytes": "374000",
+      "count-persistent": "3249",
+      "total-bytes": "236468080",
+      "transient-bytes": "236094080",
+      "count-events": "413756",
+      "count-transient": "205738",
+      "count-total": "208987"
+    },
+    "largestMallocBucketsByBytes": [
+      {
+        "category": "Malloc 16.00 KiB",
+        "persistent-bytes": "32768",
+        "count-persistent": "2",
+        "total-bytes": "65568768",
+        "transient-bytes": "65536000",
+        "count-events": "8002",
+        "count-transient": "4000",
+        "count-total": "4002"
+      },
+      {
+        "category": "Malloc 20.00 KiB",
+        "persistent-bytes": "20480",
+        "count-persistent": "1",
+        "total-bytes": "41000960",
+        "transient-bytes": "40980480",
+        "count-events": "4003",
+        "count-transient": "2001",
+        "count-total": "2002"
+      },
+      {
+        "category": "Malloc 6.00 KiB",
+        "persistent-bytes": "0",
+        "count-persistent": "0",
+        "total-bytes": "24582144",
+        "transient-bytes": "24582144",
+        "count-events": "8002",
+        "count-transient": "4001",
+        "count-total": "4001"
+      },
+      {
+        "category": "Malloc 8.00 KiB",
+        "persistent-bytes": "0",
+        "count-persistent": "0",
+        "total-bytes": "16465920",
+        "transient-bytes": "16465920",
+        "count-events": "4020",
+        "count-transient": "2010",
+        "count-total": "2010"
+      }
+    ]
+  },
+  "tone.mp3": {
+    "workload": "ALLOCATION_WORKLOAD rounds=1000 packets=15000 checksum=8214000",
+    "heap": {
+      "category": "All Heap Allocations",
+      "persistent-bytes": "299904",
+      "count-persistent": "2979",
+      "total-bytes": "30289424",
+      "transient-bytes": "29989520",
+      "count-events": "258201",
+      "count-transient": "129095",
+      "count-total": "132074"
+    },
+    "largestMallocBucketsByBytes": [
+      {
+        "category": "Malloc 192 Bytes",
+        "persistent-bytes": "2496",
+        "count-persistent": "13",
+        "total-bytes": "3077376",
+        "transient-bytes": "3074880",
+        "count-events": "32043",
+        "count-transient": "16015",
+        "count-total": "16028"
+      },
+      {
+        "category": "Malloc 512 Bytes",
+        "persistent-bytes": "4096",
+        "count-persistent": "8",
+        "total-bytes": "1029632",
+        "transient-bytes": "1025536",
+        "count-events": "4014",
+        "count-transient": "2003",
+        "count-total": "2011"
+      },
+      {
+        "category": "Malloc 384 Bytes",
+        "persistent-bytes": "1536",
+        "count-persistent": "4",
+        "total-bytes": "779904",
+        "transient-bytes": "778368",
+        "count-events": "4058",
+        "count-transient": "2027",
+        "count-total": "2031"
+      },
+      {
+        "category": "Malloc 640 Bytes",
+        "persistent-bytes": "640",
+        "count-persistent": "1",
+        "total-bytes": "643200",
+        "transient-bytes": "642560",
+        "count-events": "2009",
+        "count-transient": "1004",
+        "count-total": "1005"
+      }
+    ]
+  },
+  "tone_mpeg25.mp3": {
+    "workload": "ALLOCATION_WORKLOAD rounds=1000 packets=12000 checksum=7213000",
+    "heap": {
+      "category": "All Heap Allocations",
+      "persistent-bytes": "257600",
+      "count-persistent": "1967",
+      "total-bytes": "22334496",
+      "transient-bytes": "22076896",
+      "count-events": "120105",
+      "count-transient": "60053",
+      "count-total": "62020"
+    },
+    "largestMallocBucketsByBytes": [
+      {
+        "category": "Malloc 224 Bytes",
+        "persistent-bytes": "672",
+        "count-persistent": "3",
+        "total-bytes": "2916032",
+        "transient-bytes": "2915360",
+        "count-events": "26033",
+        "count-transient": "13015",
+        "count-total": "13018"
+      },
+      {
+        "category": "Malloc 512 Bytes",
+        "persistent-bytes": "4096",
+        "count-persistent": "8",
+        "total-bytes": "1029632",
+        "transient-bytes": "1025536",
+        "count-events": "4014",
+        "count-transient": "2003",
+        "count-total": "2011"
+      },
+      {
+        "category": "Malloc 384 Bytes",
+        "persistent-bytes": "1536",
+        "count-persistent": "4",
+        "total-bytes": "402048",
+        "transient-bytes": "400512",
+        "count-events": "2090",
+        "count-transient": "1043",
+        "count-total": "1047"
+      },
+      {
+        "category": "Malloc 80 Bytes",
+        "persistent-bytes": "9280",
+        "count-persistent": "116",
+        "total-bytes": "245200",
+        "transient-bytes": "235920",
+        "count-events": "5046",
+        "count-transient": "2949",
+        "count-total": "3065"
+      }
+    ]
+  }
+}

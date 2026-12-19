@@ -1,6 +1,6 @@
 # M10 输出路由验证
 
-当前状态（2026-12-18）：**未完成**。macOS、Windows 和 Linux 默认输出接入已验证，其他独立通知通道及各平台原生四状态注入仍有覆盖缺口。
+当前状态（2026-12-19）：Android、iOS、macOS 原生 PCM 四状态注入已通过。macOS、Windows 和 Linux 默认输出接入已验证，其他独立通知通道的真实接入仍待验收。
 
 ## 日常回归与接入验证
 
@@ -27,7 +27,18 @@ python3 tool/m10/check_default_output.py
 这能防止将默认输出监听退化为只依赖引擎通知；不验证操作系统实际发出回调。
 Dart 四状态测试验证跨平台公共层，不能据此宣称三平台原生缓冲清理均已验证。
 路由契约独立于通用 `player_test.dart`；两者只共享 `test/support/player_test_support.dart` 的平台替身与辅助函数。
-现有 iOS `notifications_test.dart` 保留原生通知注入检查；各平台原生四状态注入覆盖仍需补齐。
+原生 PCM 四状态回归在 example 目录执行，使用 Debug 宿主和可用音频输出，无需物理切换。
+将设备 ID 替换为本机 `flutter devices` 列出的模拟器 ID。
+
+```sh
+cd example
+flutter test --no-pub -d macos integration_test/route_contract_test.dart -r expanded
+flutter test --no-pub -d "$IOS_SIMULATOR_ID" integration_test/route_contract_test.dart -r expanded
+flutter test --no-pub -d "$ANDROID_EMULATOR_ID" integration_test/route_contract_test.dart -r expanded
+```
+
+iOS 使用原有通知入口，另保留 `notifications_test.dart` 的多流覆盖。Android 和 macOS 示例通过反射定位唯一活动 PCM 输出，
+私有字段重命名时需同步更新测试宿主。不要将注入结果计入物理切换报告。见[验证记录](../../docs/VALIDATION.md#m10-原生路由注入)。
 仓库当前没有 GitHub Actions 工作流，上述为可接入 PR 检查的命令，未声称已配置 CI。
 
 ## Linux

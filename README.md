@@ -37,8 +37,8 @@ flutter run -d macos
 
 暂以 Flutter >=3.47.0 / Dart ^3.13.0 为开发基线，不代表最终最低支持版本。
 使用 Dart workspace，共享根目录 pubspec.lock，不要求 Melos。
-部署目标采用 iOS 15 / macOS 12 / Android API 24；最低版本设备尚未实测。
-当前 Apple 验证 SPM 路径，CocoaPods 尚未验证。
+部署目标采用 iOS 15 / macOS 12 / Android API 24。Android 最低版本已在模拟器回归。
+Apple 已验证 SPM 和 CocoaPods 本地路径接入，详见[兼容性记录](docs/VALIDATION.md#旧版-android-与-apple-接入)。
 
 ## 开发入口
 
@@ -141,7 +141,7 @@ flutter run -d linux
 | 裸 Opus | libopus（Linux 使用系统版本，其余平台为 1.6.1），48 kHz mono/stereo 输出，完整2.5–120ms packets | `OpusPacketInput(channels: ...)` + `writePackets`，不含 Ogg/WebM |
 
 运行验证覆盖 PCM24k单声道/48k双声道，以及对应 MP3/AAC fixture。
-未覆盖的最低 OS、更多采样率、MPEG-2.5 与 CocoaPods 不视为已验收；iOS 真机已完成 Profile 对照、四状态系统音频竞争及 Siri 中断恢复，完整功能矩阵与真实来电仍保留边界。
+MPEG-2.5 仅验证了部分平台的 8 kHz 单声道样本，见[格式边界](docs/FORMAT_SUPPORT.md)。iOS 真机已完成 Profile 对照、四状态系统音频竞争及 Siri 中断恢复，完整功能矩阵与真实来电仍保留边界。
 成熟解析器可能丢弃残尾/不兼容后续数据，completed 不证明音源完整；[平台边界](docs/FORMAT_SUPPORT.md)。
 系统 decoder 可能隐藏 payload 损坏；不支持 seek、混音、流内换格式或 gapless 裁剪。
 
@@ -193,7 +193,7 @@ Linux 默认输出切换或播放流被移动时以 `routeChanged` 结束旧流�
 macOS 默认输出设备切换（包括同采样率切换）以 `routeChanged` 结束旧流；
 自动回归与真实回调接入专项见 [路由验证](tool/m10/README.md)。日常 PR 不要求物理插拔；
 每个独立通知通道在接入时用代表性真实切换验收；已验收且接入实现未变时，仅在相关bug后针对性复测。
-M10当前未完成，其他通道接入及原生处理注入仍有覆盖缺口；有线耳机与蓝牙的兼容性覆盖另行记录。
+M10 已通过 Android、iOS、macOS 原生 PCM 四状态注入，部分系统通知通道的真实接入仍待验证；有线耳机与蓝牙的兼容性覆盖另行记录。
 
 | 错误码 | 含义与处理 |
 | --- | --- |

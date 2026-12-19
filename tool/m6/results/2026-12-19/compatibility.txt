@@ -1,0 +1,291 @@
+[api24base]
+00:00 +0: PCM arbitrary chunks drain exact mono and stereo frame counts
+00:01 +1: empty paused EOF and short paused tail preserve intent
+00:01 +2: truncated stereo frame fails and next generation works
+00:01 +3: paused full queue write cancels on stop and dispose
+00:02 +4: underflow recovers after long input gap and players remain independent
+Expected: AudioState:<AudioState.buffering>
+  Actual: AudioState:<AudioState.playing>
+00:02 +4 -1: underflow recovers after long input gap and players remain independent [E]
+00:02 +4 -1: capacity-sized writes after a split frame never deadlock
+00:03 +5 -1: EOF after underflow drains without adding silence to position
+TimeoutException after 0:00:03.000000: Future not completed
+00:06 +5 -2: EOF after underflow drains without adding silence to position [E]
+00:06 +5 -2: rapid stop and restart isolate old callbacks
+00:07 +6 -2: MPEG-2.5 Layer III 8 kHz preserves frames across chunks
+00:09 +7 -2: Opus 1 channels keeps every sample across packet batches
+00:10 +8 -2: Opus 2 channels keeps every sample across packet batches
+00:11 +9 -2: Opus accepts 2.5ms and 120ms packet durations without padding
+00:13 +10 -2: Opus empty EOF, underflow recovery, pause and restart use public API
+Expected: AudioState:<AudioState.buffering>
+  Actual: AudioState:<AudioState.playing>
+00:14 +10 -3: Opus empty EOF, underflow recovery, pause and restart use public API [E]
+00:14 +10 -3: Opus malformed packets fail and do not poison the next generation
+00:14 +11 -3: native route change during playing
+00:15 +12 -3: native route change during paused
+00:15 +13 -3: native route change during buffering
+TimeoutException after 0:00:05.000000: Future not completed
+00:20 +13 -4: native route change during buffering [E]
+00:20 +13 -4: native route change during draining
+00:21 +14 -4: (tearDownAll)
+00:21 +14 -4: Some tests failed.
+
+[api28]
+00:00 +0: PCM arbitrary chunks drain exact mono and stereo frame counts
+00:01 +1: empty paused EOF and short paused tail preserve intent
+00:01 +2: truncated stereo frame fails and next generation works
+00:01 +3: paused full queue write cancels on stop and dispose
+00:02 +4: underflow recovers after long input gap and players remain independent
+Expected: AudioState:<AudioState.buffering>
+  Actual: AudioState:<AudioState.playing>
+00:03 +4 -1: underflow recovers after long input gap and players remain independent [E]
+00:03 +4 -1: capacity-sized writes after a split frame never deadlock
+00:03 +5 -1: EOF after underflow drains without adding silence to position
+TimeoutException after 0:00:03.000000: Future not completed
+00:06 +5 -2: EOF after underflow drains without adding silence to position [E]
+00:06 +5 -2: rapid stop and restart isolate old callbacks
+00:07 +6 -2: MPEG-2.5 Layer III 8 kHz preserves frames across chunks
+00:09 +7 -2: Opus 1 channels keeps every sample across packet batches
+00:10 +8 -2: Opus 2 channels keeps every sample across packet batches
+00:11 +9 -2: Opus accepts 2.5ms and 120ms packet durations without padding
+00:13 +10 -2: Opus empty EOF, underflow recovery, pause and restart use public API
+Expected: AudioState:<AudioState.buffering>
+  Actual: AudioState:<AudioState.playing>
+00:14 +10 -3: Opus empty EOF, underflow recovery, pause and restart use public API [E]
+00:14 +10 -3: Opus malformed packets fail and do not poison the next generation
+00:14 +11 -3: native route change during playing
+00:14 +12 -3: native route change during paused
+00:15 +13 -3: native route change during buffering
+TimeoutException after 0:00:05.000000: Future not completed
+00:20 +13 -4: native route change during buffering [E]
+00:20 +13 -4: native route change during draining
+00:20 +14 -4: (tearDownAll)
+00:21 +14 -4: Some tests failed.
+
+[api24fix]
+00:00 +0: PCM arbitrary chunks drain exact mono and stereo frame counts
+00:00 +1: empty paused EOF and short paused tail preserve intent
+00:01 +2: truncated stereo frame fails and next generation works
+00:01 +3: paused full queue write cancels on stop and dispose
+00:01 +4: underflow recovers after long input gap and players remain independent
+00:02 +5: capacity-sized writes after a split frame never deadlock
+00:03 +6: EOF after underflow drains without adding silence to position
+00:03 +7: rapid stop and restart isolate old callbacks
+00:03 +8: MPEG-2.5 Layer III 8 kHz preserves frames across chunks
+00:05 +9: Opus 1 channels keeps every sample across packet batches
+00:06 +10: Opus 2 channels keeps every sample across packet batches
+00:07 +11: Opus accepts 2.5ms and 120ms packet durations without padding
+00:09 +12: Opus empty EOF, underflow recovery, pause and restart use public API
+00:10 +13: Opus malformed packets fail and do not poison the next generation
+00:10 +14: native route change during playing
+00:11 +15: native route change during paused
+00:11 +16: native route change during buffering
+00:12 +17: native route change during draining
+00:12 +18: (tearDownAll)
+00:12 +18: All tests passed!
+
+[api28fix]
+00:00 +0: PCM arbitrary chunks drain exact mono and stereo frame counts
+00:00 +1: empty paused EOF and short paused tail preserve intent
+00:01 +2: truncated stereo frame fails and next generation works
+00:01 +3: paused full queue write cancels on stop and dispose
+00:01 +4: underflow recovers after long input gap and players remain independent
+00:02 +5: capacity-sized writes after a split frame never deadlock
+00:03 +6: EOF after underflow drains without adding silence to position
+00:03 +7: rapid stop and restart isolate old callbacks
+00:03 +8: MPEG-2.5 Layer III 8 kHz preserves frames across chunks
+00:05 +9: Opus 1 channels keeps every sample across packet batches
+00:06 +10: Opus 2 channels keeps every sample across packet batches
+00:07 +11: Opus accepts 2.5ms and 120ms packet durations without padding
+00:09 +12: Opus empty EOF, underflow recovery, pause and restart use public API
+00:09 +13: Opus malformed packets fail and do not poison the next generation
+00:10 +14: native route change during playing
+00:10 +15: native route change during paused
+00:11 +16: native route change during buffering
+00:11 +17: native route change during draining
+00:12 +18: (tearDownAll)
+00:12 +18: All tests passed!
+
+[podmac]
+00:00 +0: PCM arbitrary chunks drain exact mono and stereo frame counts
+00:01 +1: empty paused EOF and short paused tail preserve intent
+00:01 +2: truncated stereo frame fails and next generation works
+00:01 +3: paused full queue write cancels on stop and dispose
+00:02 +4: underflow recovers after long input gap and players remain independent
+00:03 +5: capacity-sized writes after a split frame never deadlock
+00:03 +6: EOF after underflow drains without adding silence to position
+00:03 +7: rapid stop and restart isolate old callbacks
+00:04 +8: MPEG-2.5 Layer III 8 kHz preserves frames across chunks
+00:06 +9: Opus 1 channels keeps every sample across packet batches
+00:08 +10: Opus 2 channels keeps every sample across packet batches
+00:09 +11: Opus accepts 2.5ms and 120ms packet durations without padding
+00:11 +12: Opus empty EOF, underflow recovery, pause and restart use public API
+00:11 +13: Opus malformed packets fail and do not poison the next generation
+00:12 +14: native route change during playing
+00:12 +15: native route change during paused
+00:13 +16: native route change during buffering
+00:14 +17: native route change during draining
+00:14 +18: (tearDownAll)
+00:14 +18: All tests passed!
+
+[podios]
+00:00 +0: PCM arbitrary chunks drain exact mono and stereo frame counts
+00:01 +1: empty paused EOF and short paused tail preserve intent
+00:01 +2: truncated stereo frame fails and next generation works
+00:01 +3: paused full queue write cancels on stop and dispose
+00:02 +4: underflow recovers after long input gap and players remain independent
+00:03 +5: capacity-sized writes after a split frame never deadlock
+00:03 +6: EOF after underflow drains without adding silence to position
+00:03 +7: rapid stop and restart isolate old callbacks
+00:05 +8: MPEG-2.5 Layer III 8 kHz preserves frames across chunks
+00:06 +9: Opus 1 channels keeps every sample across packet batches
+00:08 +10: Opus 2 channels keeps every sample across packet batches
+00:09 +11: Opus accepts 2.5ms and 120ms packet durations without padding
+00:11 +12: Opus empty EOF, underflow recovery, pause and restart use public API
+00:11 +13: Opus malformed packets fail and do not poison the next generation
+00:12 +14: native route change during playing
+00:12 +15: native route change during paused
+00:13 +16: native route change during buffering
+00:14 +17: native route change during draining
+00:14 +18: (tearDownAll)
+00:15 +18: All tests passed!
+
+[compressed]
+00:00 +0: Ogg speech resumes after 2.5s starvation following playback
+00:16 +1: mp3 decoder output is invariant to whole, single-byte and random chunks
+00:19 +2: mp3 reports parser EOF behavior and rejects invalid input
+00:19 +3: adts decoder output is invariant to whole, single-byte and random chunks
+00:22 +4: adts reports parser EOF behavior and rejects invalid input
+00:22 +5: mp3_stereo decoder output is invariant to whole, single-byte and random chunks
+00:25 +6: mp3_stereo reports parser EOF behavior and rejects invalid input
+00:25 +7: adts_stereo decoder output is invariant to whole, single-byte and random chunks
+00:28 +8: adts_stereo reports parser EOF behavior and rejects invalid input
+00:28 +9: mp3 resumes after 200ms, 1s and 2s input gaps
+00:33 +10: adts resumes after 200ms, 1s and 2s input gaps
+00:37 +11: compressed empty paused EOF completes and paused writes cancel
+00:38 +12: raw AAC mono matches ADTS across packet batches
+00:41 +13: raw AAC stereo matches ADTS across packet batches
+00:44 +14: raw AAC releases codec input budget across full batches
+00:47 +15: raw AAC paused EOF, backpressure cancellation and restart
+00:48 +16: native raw AAC rejects unsupported ASC and malformed packet envelopes
+00:48 +17: (tearDownAll)
+00:49 +17: All tests passed!
+
+[api37]
+00:00 +0: PCM arbitrary chunks drain exact mono and stereo frame counts
+00:00 +1: empty paused EOF and short paused tail preserve intent
+00:01 +2: truncated stereo frame fails and next generation works
+00:01 +3: paused full queue write cancels on stop and dispose
+00:01 +4: underflow recovers after long input gap and players remain independent
+00:02 +5: capacity-sized writes after a split frame never deadlock
+00:03 +6: EOF after underflow drains without adding silence to position
+00:03 +7: rapid stop and restart isolate old callbacks
+00:03 +8: MPEG-2.5 Layer III 8 kHz preserves frames across chunks
+00:05 +9: Opus 1 channels keeps every sample across packet batches
+00:06 +10: Opus 2 channels keeps every sample across packet batches
+00:07 +11: Opus accepts 2.5ms and 120ms packet durations without padding
+00:09 +12: Opus empty EOF, underflow recovery, pause and restart use public API
+00:10 +13: Opus malformed packets fail and do not poison the next generation
+00:10 +14: native route change during playing
+00:11 +15: native route change during paused
+00:11 +16: native route change during buffering
+00:12 +17: native route change during draining
+00:12 +18: (tearDownAll)
+00:12 +18: All tests passed!
+
+[api24-reliability]
+00:00 +0: 60 sequential AAC streams drain exact content
+AAC drain iteration=59 passed
+00:27 +1: two players sustain bounded input and independent cancellation
+01:00 +2: (tearDownAll)
+01:00 +2: All tests passed!
+
+[api24 initial fix, 700 ms capacity]
+00:00 +0: small PCM queue refills after underflow
+TimeoutException after 0:00:03.000000: Future not completed
+00:03 +0 -1: small PCM queue refills after underflow [E]
+00:03 +0 -1: small PCM queue refills after pause
+TimeoutException after 0:00:03.000000: Future not completed
+00:06 +0 -2: small PCM queue refills after pause [E]
+00:06 +0 -2: (tearDownAll)
+00:06 +0 -2: Some tests failed.
+
+[review final24]
+00:00 +0: PCM arbitrary chunks drain exact mono and stereo frame counts
+00:00 +1: empty paused EOF and short paused tail preserve intent
+00:01 +2: truncated stereo frame fails and next generation works
+00:01 +3: paused full queue write cancels on stop and dispose
+00:01 +4: underflow recovers after long input gap and players remain independent
+00:02 +5: capacity-sized writes after a split frame never deadlock
+00:03 +6: EOF after underflow drains without adding silence to position
+00:03 +7: rapid stop and restart isolate old callbacks
+00:03 +8: small PCM queue refills after underflow
+00:04 +9: small PCM queue refills after pause
+00:05 +10: MPEG-2.5 Layer III 8 kHz preserves frames across chunks
+00:07 +11: Opus 1 channels keeps every sample across packet batches
+00:08 +12: Opus 2 channels keeps every sample across packet batches
+00:09 +13: Opus accepts 2.5ms and 120ms packet durations without padding
+00:11 +14: Opus empty EOF, underflow recovery, pause and restart use public API
+00:12 +15: Opus malformed packets fail and do not poison the next generation
+00:12 +16: native route change during playing
+00:12 +17: native route change during paused
+00:13 +18: native route change during buffering
+00:14 +19: native route change during draining
+00:14 +20: (tearDownAll)
+00:14 +20: All tests passed!
+
+[review final28]
+00:00 +0: PCM arbitrary chunks drain exact mono and stereo frame counts
+00:00 +1: empty paused EOF and short paused tail preserve intent
+00:01 +2: truncated stereo frame fails and next generation works
+00:01 +3: paused full queue write cancels on stop and dispose
+00:01 +4: underflow recovers after long input gap and players remain independent
+00:02 +5: capacity-sized writes after a split frame never deadlock
+00:03 +6: EOF after underflow drains without adding silence to position
+00:03 +7: rapid stop and restart isolate old callbacks
+00:03 +8: small PCM queue refills after underflow
+00:04 +9: small PCM queue refills after pause
+00:05 +10: MPEG-2.5 Layer III 8 kHz preserves frames across chunks
+00:07 +11: Opus 1 channels keeps every sample across packet batches
+00:08 +12: Opus 2 channels keeps every sample across packet batches
+00:09 +13: Opus accepts 2.5ms and 120ms packet durations without padding
+00:10 +14: Opus empty EOF, underflow recovery, pause and restart use public API
+00:11 +15: Opus malformed packets fail and do not poison the next generation
+00:11 +16: native route change during playing
+00:12 +17: native route change during paused
+00:12 +18: native route change during buffering
+00:13 +19: native route change during draining
+00:13 +20: (tearDownAll)
+00:13 +20: All tests passed!
+
+[review final37]
+00:00 +0: PCM arbitrary chunks drain exact mono and stereo frame counts
+00:00 +1: empty paused EOF and short paused tail preserve intent
+00:01 +2: truncated stereo frame fails and next generation works
+00:01 +3: paused full queue write cancels on stop and dispose
+00:01 +4: underflow recovers after long input gap and players remain independent
+00:02 +5: capacity-sized writes after a split frame never deadlock
+00:03 +6: EOF after underflow drains without adding silence to position
+00:03 +7: rapid stop and restart isolate old callbacks
+00:03 +8: small PCM queue refills after underflow
+00:04 +9: small PCM queue refills after pause
+00:05 +10: MPEG-2.5 Layer III 8 kHz preserves frames across chunks
+00:07 +11: Opus 1 channels keeps every sample across packet batches
+00:08 +12: Opus 2 channels keeps every sample across packet batches
+00:09 +13: Opus accepts 2.5ms and 120ms packet durations without padding
+00:11 +14: Opus empty EOF, underflow recovery, pause and restart use public API
+00:11 +15: Opus malformed packets fail and do not poison the next generation
+00:12 +16: native route change during playing
+00:12 +17: native route change during paused
+00:13 +18: native route change during buffering
+00:13 +19: native route change during draining
+00:14 +20: (tearDownAll)
+00:14 +20: All tests passed!
+
+[review compressed]
+00:00 +0: Ogg speech resumes after 2.5s starvation following playback
+00:16 +1: mp3 resumes after 200ms, 1s and 2s input gaps
+00:21 +2: adts resumes after 200ms, 1s and 2s input gaps
+00:25 +3: raw AAC releases codec input budget across full batches
+00:29 +4: (tearDownAll)
+00:29 +4: All tests passed!

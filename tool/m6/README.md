@@ -99,35 +99,38 @@ python3 tool/m6/performance_report.py \
 
 ## Instruments 原生归因
 
-`FramerAllocationCheck.swift`用同一tone.aac重复10,000次，退出前输出包数与checksum。
-用`swiftc -O -g`分别编译M5源码和当前源码；可复用上面脚本导出的
-`build/validation/m6/CompressedFramer-before.swift`。示例：
+当前 `FramerAllocationCheck.swift` 按扩展名选择生产 AppleStreamParser 的 MP3 / ADTS 分支。
+容量为 8192 字节，使用能一次写入的 tone.aac、tone.mp3、tone_mpeg25.mp3。复现
+[解析对照](../../docs/VALIDATION.md#apple-解析分配对照)时各运行 1000 轮，分别保存到新 trace。
 
 ```sh
-swiftc -O -g build/validation/m6/CompressedFramer-before.swift \
-  tool/m6/FramerAllocationCheck.swift -o build/validation/m6/alloc-before
-swiftc -O -g \
-  packages/stream_audio_darwin/darwin/stream_audio_darwin/Sources/stream_audio_darwin/CompressedFramer.swift \
+src=packages/stream_audio_darwin/darwin/stream_audio_darwin/Sources/stream_audio_darwin
+mkdir -p build/validation/m6
+swiftc -O -g "$src/EncodedPacket.swift" "$src/AppleStreamParser.swift" \
   tool/m6/FramerAllocationCheck.swift -o build/validation/m6/alloc-after
 ```
+
+历史 M5/M6 对照使用对应提交的 CompressedFramer.swift 替换以上两个生产源文件，
+编译时增加 `-D LEGACY_FRAMER`，沿用当时的 tone.aac 和 10000 轮。
 
 Instruments需要可调试签名。本轮只给上述生成的测试可执行文件添加临时ad-hoc签名，
 entitlements plist仅含`com.apple.security.get-task-allow=true`；不修改系统安全设置。
 在仓库根目录分别采集，目标trace路径必须不存在：
 
 ```sh
+echo '<plist version="1.0"><dict><key>com.apple.security.get-task-allow</key><true/></dict></plist>' > build/validation/m6/trace-entitlements.plist
 codesign --force --sign - --entitlements build/validation/m6/trace-entitlements.plist \
   build/validation/m6/alloc-after
-xcrun xctrace record --template Allocations --instrument 'Time Profiler' \
+xcrun xctrace record --template Allocations \
   --output build/validation/m6/alloc-after.trace --time-limit 30s \
   --target-stdout "$PWD/build/validation/m6/alloc-after.stdout" --launch -- \
-  "$PWD/build/validation/m6/alloc-after" "$PWD/example/assets/audio/tone.aac" 10000
+  "$PWD/build/validation/m6/alloc-after" "$PWD/example/assets/audio/tone.aac" 1000
 xcrun xctrace export --input build/validation/m6/alloc-after.trace \
   --xpath '/trace-toc/run[@number="1"]/tracks/track[@name="Allocations"]/details/detail[@name="Statistics"]' \
   --output build/validation/m6/alloc-after-statistics.xml
 ```
 
-将after换成before重复。比较All Heap Allocations与类型桶的count-total/total-bytes，
+历史对照将 after 换成 before 重复。比较All Heap Allocations与类型桶的count-total/total-bytes，
 不要把聚合行再与子类别求和；默认Allocations List只导出存活对象，无法代表全部瞬态调用栈。
 
 实际播放的本机macOS CPU采样：
@@ -488,3 +491,12 @@ flutter test integration_test/all_test.dart -d "${ANDROID_SERIAL:?请先指定�
 重点检查 8 KiB 裸 AAC 输入背压、分块解码、断供恢复、取消、反复排空及双播放器。
 功能回归通过后，按[真机长播](#android-与-ios-真机-release-长播)运行普通 9600 批采样，
 不要带短测的 SOAK_THREADS 或 SOAK_BATCHES 参数。保存到新目录，与优化前 android-soak 对照。
+
+## Android 内存明细
+
+复测 Redmi PSS 阶跃时，在上面的独立 Release 构建命令加 `--dart-define=SOAK_MEMORY=true`。
+保留 9600 批及 30 秒采样，固定 Flutter 版本并记录后台负载。对照组也启用同一采样选项。
+`resources.jsonl` 的 `smapsBytes` 记录本进程 /proc/self/smaps_rollup 中可用的字段，单位为字节。
+对比阶跃前后的 Private_Clean、Private_Dirty、Shared_Clean、Shared_Dirty、Pss_Anon、
+Pss_File、Pss_Shmem 和 SwapPss。读取失败时为 null，缺失字段不能按零计算。
+内核汇总与原有 RSS / PSS 依次读取，时间及口径可能不同。普通长播默认不增加这次读取。

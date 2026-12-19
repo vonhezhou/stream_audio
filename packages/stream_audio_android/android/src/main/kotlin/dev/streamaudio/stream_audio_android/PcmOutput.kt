@@ -101,7 +101,7 @@ internal class PcmOutput(private val generation: Long, config: Map<*, *>,
                     pending = bytes to result
                     admit()
                 }
-                "pause" -> { paused = true; track?.pause(); running = false; reply(result) }
+                "pause" -> { paused = true; track?.let { pauseForRefill(it) }; reply(result) }
                 "resume" -> { paused = false; reply(result) }
                 "endInput" -> {
                     if (pending != null) { error(result, "busy", "Write pending"); return@post }
@@ -139,6 +139,16 @@ internal class PcmOutput(private val generation: Long, config: Map<*, *>,
             }
         }
     }
+    private fun pauseForRefill(t: AudioTrack) {
+        t.pause()
+        // 旧系统播放时缩小了有效缓冲。暂停或断供后恢复预填空间，否则小输入环
+        // 加上起播缓冲可能达不到续播水位，导致写入和播放互相等待。
+        if (running && android.os.Build.VERSION.SDK_INT < 31) {
+            check(t.setBufferSizeInFrames(decoded) > 0) { "Cannot restore AudioTrack buffer" }
+        }
+        running = false
+    }
+
     private fun pump() {
         val t = track ?: return
         val raw = t.playbackHeadPosition.toLong() and 0xffffffffL
@@ -147,7 +157,7 @@ internal class PcmOutput(private val generation: Long, config: Map<*, *>,
         played = minOf(written, wraps + raw)
         admit()
         var outstanding = written - played
-        if (running && outstanding == 0L && size < frame) { t.pause(); running = false }
+        if (running && outstanding == 0L && size < frame) pauseForRefill(t)
         // Transfer only complete frames; the ring retains 0..frame-1 residual bytes.
         val n = minOf(size / frame, (decoded - outstanding).toInt(), maxOf(1, rate / 20)) * frame
         if (n > 0) {
@@ -159,8 +169,7 @@ internal class PcmOutput(private val generation: Long, config: Map<*, *>,
             outstanding = written - played
             admit()
         }
-        // Before API 31 the startup threshold cannot be lowered. Pad only the
-        // final system buffer with silence; never count padding as content.
+        // 旧系统的有效缓冲仍可能大于短尾，仅 EOF 补静音，且不计入内容进度。
         if (android.os.Build.VERSION.SDK_INT < 31 && ended && size == 0 && written > 0) {
             val needed = (t.bufferSizeInFrames.toLong() - outstanding - tailPadding).coerceAtLeast(0)
             if (needed > 0) {
@@ -173,6 +182,11 @@ internal class PcmOutput(private val generation: Long, config: Map<*, *>,
         val available = outstanding + size / frame
         val watermark = if (started) resume else startup
         if (!paused && !running && available > 0 && (ended || available >= watermark)) {
+            // API 24–30 默认需填满 AudioTrack 才播放，按本次起播或续播水位限制门槛。
+            if (android.os.Build.VERSION.SDK_INT < 31) {
+                val target = watermark.coerceAtLeast(1).toInt()
+                check(t.setBufferSizeInFrames(target) > 0) { "Cannot set AudioTrack start buffer" }
+            }
             t.play(); running = true; started = true
         }
         if (ended && size == 0 && outstanding == 0L) {

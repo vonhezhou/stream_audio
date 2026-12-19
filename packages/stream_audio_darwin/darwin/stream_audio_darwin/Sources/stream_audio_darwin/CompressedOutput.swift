@@ -1,6 +1,6 @@
 import Foundation
 import AVFoundation
-#if canImport(StreamAudioOpus)
+#if !COCOAPODS && canImport(StreamAudioOpus)
 import StreamAudioOpus
 #endif
 #if os(iOS)

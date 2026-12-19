@@ -41,6 +41,10 @@ Android、iOS 和 macOS 三平台共用以下公开输入范围；具体设备�
 | Ogg Opus bytes | 已接入 | 已接入 | 已接入 | libogg/opusfile/libopus；单逻辑流、mono/stereo（mapping family 0/1已在macOS、iOS模拟器和Android真机验证）、48kHz；裁剪与gain；验收见 VALIDATION |
 | WebM Opus bytes | 未接入 | 未接入 | 未接入 | 另需 WebM demux，不能当作 Ogg 或裸 packets 输入 |
 
+[MPEG-2.5 专项](VALIDATION.md#旧版-android-与-apple-接入)仅验证 8 kHz、单声道、24 kbps CBR 的 Layer III。
+Android API 24、28、37 模拟器、iOS 27.2 模拟器和 macOS 27.3 通过。该样本不扩展 Windows / Linux 的格式范围，
+也不代表其他系统解码器、码率或 free-format 均可用。
+
 MP3/ADTS 的输入可任意切块；AAC packets 必须保留 access unit 边界。
 `Mp3Input` 不表示支持 MP4/WebM 中的音轨，`AdtsInput` 不表示支持 .m4a/MP4 或任意 AAC profile。
 MP3/AAC 不支持切换流内参数，不做 gapless encoder delay/padding 裁剪。两端依成熟解析器行为，可能丢弃残尾、垃圾或不兼容后续数据，不保证所有变化都报错。

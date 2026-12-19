@@ -5,12 +5,11 @@
 Pod::Spec.new do |s|
   s.name             = 'stream_audio_darwin'
   s.version          = '0.0.1'
-  s.summary          = 'Shared iOS/macOS registration scaffold for stream_audio.'
-  s.description      = <<-DESC
-Shared iOS/macOS registration scaffold for stream_audio.
-                       DESC
-  # Local development only. Set homepage, author and license before publication.
-  s.source           = { :path => '.' }
+  s.summary          = 'Native streaming audio playback for iOS and macOS.'
+  s.homepage         = 'https://github.com/vonhezhou/stream_audio'
+  s.author           = 'fenghezhou'
+  # Flutter 通过本地路径接入，发布前另行确定许可证和版本标签。
+  s.source           = { :git => 'https://github.com/vonhezhou/stream_audio.git' }
   s.source_files = 'stream_audio_darwin/Sources/stream_audio_darwin/**/*', 'stream_audio_darwin/Sources/StreamAudioOpus/**/*.{c,h}'
   s.public_header_files = 'stream_audio_darwin/Sources/StreamAudioOpus/include/*.h'
   opus_root = '$(PODS_TARGET_SRCROOT)/stream_audio_darwin/Sources/StreamAudioOpus'

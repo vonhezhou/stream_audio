@@ -3,6 +3,8 @@ package dev.streamaudio.stream_audio_example
 import android.app.Activity
 import android.view.WindowManager
 import android.content.Context
+import android.media.AudioRouting
+import android.media.AudioTrack
 import android.os.Handler
 import android.os.Looper
 import io.flutter.embedding.engine.FlutterEngine
@@ -12,10 +14,39 @@ import dev.streamaudio.stream_audio_android.StreamAudioAndroidPlugin
 
 /** Debug/profile example only: exercise native lifecycle and report process resources. */
 object ReliabilityHarness {
+    // 只在示例宿主模拟旧设备 ID，在输出线程调用实际注册的监听器。
+    private fun injectRouteChange(host: FlutterEngine, result: MethodChannel.Result) {
+        fun Any.field(name: String) = javaClass.getDeclaredField(name).apply { isAccessible = true }
+        fun Any.read(name: String) = checkNotNull(field(name).get(this))
+        fun failure(error: Exception) = result.error("routeCapture", error.toString(), null)
+        try {
+            val plugin = checkNotNull(host.plugins.get(StreamAudioAndroidPlugin::class.java))
+            val player = (plugin.read("players") as Map<*, *>).values.single()
+            val output = checkNotNull(player).read("output")
+            val worker = output.read("worker") as Handler
+            val main = Handler(Looper.getMainLooper())
+            check(worker.post {
+                try {
+                    val track = output.read("track") as AudioTrack
+                    val listener = output.read("routing") as AudioRouting.OnRoutingChangedListener
+                    output.field("routeId").set(output, -1)
+                    listener.onRoutingChanged(track)
+                    listener.onRoutingChanged(track)
+                    check(output.field("track").get(output) == null && output.field("pending").get(output) == null)
+                    main.post { result.success(null) }
+                } catch (e: Exception) { main.post { failure(e) } }
+            })
+        } catch (e: Exception) { failure(e) }
+    }
+
     @JvmStatic fun install(host: FlutterEngine, context: Context) {
         var dataEngine: FlutterEngine? = null
         (context as? Activity)?.window?.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
         MethodChannel(host.dartExecutor.binaryMessenger, "dev.streamaudio/example-reliability").setMethodCallHandler { call, result ->
+            if (call.method == "routeChanged") {
+                injectRouteChange(host, result)
+                return@setMethodCallHandler
+            }
             if (call.method == "dataEngineCreate") {
                 if (dataEngine != null) { result.error("busy", "Data engine already exists", null); return@setMethodCallHandler }
                 val engine = FlutterEngine(context.applicationContext, null, false)

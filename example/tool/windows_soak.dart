@@ -9,6 +9,8 @@ import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:stream_audio/stream_audio.dart';
 
+import 'android_memory.dart';
+
 const batches = int.fromEnvironment('SOAK_BATCHES', defaultValue: 9600);
 
 // 仅在 Android 短时归因构建中读取本进程线程，避免给正常长播增加采样开销。
@@ -66,6 +68,8 @@ Future<void> main() async {
       'rssBytes': ProcessInfo.currentRss,
       'cpuMs': (stats['processCpuUs'] as int) ~/ 1000,
       if (Platform.isAndroid) 'pssBytes': stats['pssBytes'],
+      if (Platform.isAndroid && const bool.fromEnvironment('SOAK_MEMORY'))
+        'smapsBytes': await readMemoryRollup(),
       if (Platform.isAndroid && const bool.fromEnvironment('SOAK_THREADS'))
         'threadTicks': _threadTicks(),
     };

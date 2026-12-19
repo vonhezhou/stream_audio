@@ -46,8 +46,10 @@ Darwin 逐块用 dataRendered 归还容量并推进 position。设备输出仍�
 确认播放且所有内容块已回收后才能 completed，不能仅凭 buffered 为零判断完成。
 Android 扩展 32 位 playbackHeadPosition 为单调 64 位计数，夹在已写内容范围内；
 只有输入为空且内容播放头追上全部已写帧才 completed，不使用时间超时模拟 drain。
-API 31+ 将启动阈值设为 1 帧；较旧 API 的短 EOF 系统缓冲补零至启动阈值，
-补零不计入内容 position。旧 API 路径尚无设备验证。
+API 31+ 将启动阈值设为 1 帧。API 24–30 在每次 play 前按当前起播或续播水位（至少 1 帧）
+请求调整有效缓冲，系统可限制实际大小。主动暂停和断供时恢复到配置的解码容量，
+避免小输入队列加上缩小后的系统缓冲仍达不到续播水位，导致写入和播放互相等待。
+短 EOF 仍按系统有效缓冲补零，补零不计入内容 position。见 [API 24、28 模拟器验证](../VALIDATION.md#旧版-android-与-apple-接入)。
 
 stop/dispose 取消 pending write、清空输入并停止/释放输出；等待确认后才可复用。
 自然完成/失败释放音频输出；Android 控制线程在该流被替换或 dispose 时退出。

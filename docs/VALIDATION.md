@@ -1,5 +1,108 @@
 # 验证策略
 
+## 旧版 Android 与 Apple 接入
+
+2026-12-19，[测试日志摘录](../tool/m6/results/2026-12-19/compatibility.txt)保留修复前后的断言和终态。
+[兼容性入口](../example/integration_test/compatibility_test.dart)组合 PCM 8 项、MPEG-2.5 1 项、Opus 裸包 5 项及原生路由注入 4 项。
+Android 另有 [2 项小输入队列回归](../example/integration_test/android_refill_test.dart)。
+在 example 目录运行 `flutter test --no-pub -d "$DEVICE" integration_test/compatibility_test.dart -r expanded`。
+因包含可选格式，未加入五端通用矩阵。
+
+| 环境 | 结果 |
+| --- | --- |
+| Android API 24、28 ARM64 模拟器 | 首轮各从 14/18 恢复到 18/18，补充小队列回归后各 20/20，含暂停 1 ms 尾音及补零进度 |
+| Android API 37 ARM64 模拟器 | 20/20，新系统起播分支未改 |
+| iPhone 17 模拟器 iOS 27.2、macOS 27.3 arm64 | CocoaPods 本地路径各 18/18，原 SPM 路径各通过 MPEG-2.5 专项 |
+
+API 24 和 28 原有缺陷相同。PCM 200 ms 和 Opus 100 ms 到达后没有 EOF 时，
+AudioTrack 仍在等默认 500 ms 缓冲填满，快照停在 playing。PCM 断供恢复、断供后 EOF、
+Opus 断供恢复、buffering 状态路由注入失败。每次 play 前使用
+[setBufferSizeInFrames](https://developer.android.com/reference/android/media/AudioTrack#setBufferSizeInFrames(int))
+按水位限制有效缓冲，不提前缩减暂停预填。原断言和超时不变，设备仍可限制最小缓冲。
+提交前在 API 24 复现初版修复引入的阻塞。24 kHz 单声道每次写入 480 字节，输入队列仅容纳 10 ms。
+首次 play 将有效缓冲缩至 60 ms 后未恢复，断供和主动暂停后都无法预填到 400 ms 的续播水位，
+第二轮写入超时。改为暂停和断供时恢复预填容量，续播时再调整。保留原 3 秒写入超时，
+两条路径均验证 650 ms 内容完整排空。最初的暂停用例使用 500 ms 解码容量，在 API 37 发生正常背压：
+暂停时最多剩余 200 ms，再预填 400 ms 可能超过容量。改为 700 ms 后在 API 24 旧实现上仍复现两项写入超时，修复后 API 24、28、37 全部通过。
+API 28 另复跑 MP3、ADTS、Ogg 断供恢复和裸 AAC 背压 4 项，均通过。
+
+插件 JVM 15 项、API 28 压缩输入 17 项（含 8 KiB 背压、Ogg 断供和格式错误）通过。
+API 24 另通过 60 次连续 AAC 排空及双播放器独立取消，未复现历史 AAC mono 偶发超时，仍保留追踪。
+
+CocoaPods 1.16.2 首次安装发现 podspec 缺作者与主页。补齐后 macOS 宿主仍无法解析 StreamAudioOpus：
+Pod 已将 C 头导出到同一模块，Swift 又引入 SPM 独立模块。按 COCOAPODS 条件隔离导入后两端通过。
+复现时使用独立工作区副本，设置临时 XDG_CONFIG_HOME，执行 `flutter config --no-enable-swift-package-manager`
+和 `flutter pub get`，再运行上面的测试。确认两端 Podfile.lock 含本地 stream_audio_darwin。
+不涉及发布、最低 Apple OS 运行验证或 iOS 真机完整矩阵。
+
+MPEG-2.5 为独立合成夹具。整块和 17 字节分块均解出 6912 帧，进度 864 ms，
+峰值非零且同设备哈希一致。生成命令如下。
+
+```sh
+ffmpeg -f lavfi -i 'sine=frequency=440:sample_rate=8000:duration=0.72' -ac 1 -c:a libmp3lame -b:a 24k -write_xing 0 -id3v2_version 0 example/assets/audio/tone_mpeg25.mp3
+```
+
+仓库历史仅找到原有 tone 和 tone_stereo MP3，本地代码目录未找到 MiMo 原始 MP3 与到达时序。
+现有 MiMo 夹具是 PCM，不能用上述合成样本推断原始问题。
+
+## Apple 解析分配对照
+
+2026-12-19，macOS 27.3 arm64，Instruments Allocations，生产 AppleStreamParser，容量 8192 字节。
+[统计摘录](../tool/m6/results/2026-12-19/apple-parser-allocations.json)记录同一可执行文件分别启动的三个进程。
+每个进程读一次文件，重复创建解析器、整块输入与 EOF 取包 1000 次，记录包数及校验值。
+
+| 夹具 | 包数 | 堆分配次数 | 累计分配字节 |
+| --- | ---: | ---: | ---: |
+| tone.aac | 9000 | 208987 | 236468080 |
+| tone.mp3 | 15000 | 132074 | 30289424 |
+| tone_mpeg25.mp3 | 12000 | 62020 | 22334496 |
+
+ADTS 以 16 和 20 KiB 的 malloc 桶最突出，合计 106569728 字节。两种 MP3 最大的 malloc 桶分别为
+192 和 224 字节。统计包含系统解析器及进程启动，未按调用栈区分所有者。不同样本时长与包数不同，
+这里测量反复开流的累计分配，不代表稳态内存、解码或播放成本。没有据此修改传输或批处理策略。
+
+## Android 内存采样冒烟
+
+2026-12-19，独立 Release 入口启用 [SOAK_MEMORY](../tool/m6/README.md#android-内存明细)，12 批静音 AAC。
+初次 --no-pub 构建沿用 Debug 集成测试的注册表，compileReleaseJavaWithJavac 缺少 IntegrationTestPlugin。
+按标准流程重新生成注册表后，API 24、37 模拟器均到达 4608 ms，零欠载，释放后采样并正常退出。
+API 37 两个采样点均有私有页、共享页和分类 PSS，API 24 无 smaps_rollup，明细为 null，原 RSS/PSS 保留。
+Redmi 旧记录第 750–780 秒 PSS 增加 35.60 MiB、RSS 增加 6.64 MiB，未记录页分类，原因仍需原机复测。
+
+## 路由格式与接入边界
+
+审查现有 PCM 输出路径后，按通知源分别记录。三端均为每条新流创建独立输出，不重放旧流。
+
+| 通道 | 当前可验证的失效条件 | 仍需硬件确认 |
+| --- | --- | --- |
+| Android AudioRouting | 已知设备 ID 变更或变为 null；首个有效 ID 建立基线 | 初次选路前、同 ID 格式变化和真实切换回调 |
+| iOS AVAudioSession | 路由变化通知进入生产观察器后结束旧流 | 真机路由变化和宿主会话恢复 |
+| Apple AVAudioEngine | 引擎对象匹配的配置通知结束旧流，macOS 已注入 | 系统因硬件格式变化实际投递通知 |
+| macOS CoreAudio | 默认设备 ID 改变，已实测同为 48 kHz 的切换 | 硬件采样率或输出声道改变 |
+
+不能将 Android 首次选路直接判为失效，否则正常起播可能误杀新流。缺少通知时不推断硬件已经换格式。
+
+## M10 原生路由注入
+
+2026-12-19，使用 [Debug 宿主](../tool/m10/README.md) 运行 [PCM 集成测试](../example/integration_test/route_contract_test.dart)。
+三端分别覆盖 playing、paused、buffering、draining。buffering 要求已播放后断供；
+paused 确认第二次写入仍被阻塞，失效后以 routeChanged 或 cancelled 解除。
+每项检查仅一次失败终态、错误码 routeChanged、缓冲归零、旧流位置不再变化。
+同一 player 从 24 kHz 单声道改开 48 kHz 双声道，静音 PCM 播放位置精确到达 300 ms。
+
+| 环境 | 注入边界 | 结果 |
+| --- | --- | --- |
+| macOS 27.3 arm64 | 对实际引擎连发两次 AVAudioEngineConfigurationChange，检查引擎停止、通知监听及环形缓冲清空 | 4/4 |
+| iPhone 17 模拟器 iOS 27.2 | AVAudioSession.routeChangeNotification，原因 oldDeviceUnavailable；通过写入解除及重开验证恢复，未直接检查资源释放 | 4/4 |
+| Android 模拟器 API 37 arm64 | 设置模拟旧设备 ID，在工作线程用当前 AudioTrack 连调两次生产监听器，检查 track 和 pending 清空 | 4/4 |
+
+另通过 Dart 路由契约 4 项（含旧代际晚到事件）和 CoreAudio 默认设备观察器检查。
+输入格式改变不代表硬件采样率或声道改变。Android 人工提供已知旧路由，不覆盖设备 ID 尚未建立的情形。
+本轮没有切换物理设备，也不证明系统实际发出了通知。
+
+环境记录：Flutter 全局禁用 Android，使用独立 XDG_CONFIG_HOME；默认镜像缺少引擎依赖导致 mergeDebugAssets 失败，
+本次进程改用官方源后构建通过。macOS 提示应用未置前，测试进程正常完成。
+
 ## 桌面 CPU 专项
 
 2026-12-19，在 NUC 上基于 `10571c4` 验证。性能实验分别执行，未锁定 CPU 频率。

@@ -1,6 +1,7 @@
 import Cocoa
 import FlutterMacOS
 #if DEBUG
+import AVFoundation
 import CoreAudio
 #endif
 
@@ -55,8 +56,38 @@ class MainFlutterWindow: NSWindow {
         "status": status, "rateStatus": rateStatus, "nameStatus": nameStatus]
     }
     var previous: [String: Any] = [:]
-    routeChannel.setMethodCallHandler { call, result in
+    routeChannel.setMethodCallHandler { [weak flutterViewController] call, result in
       switch call.method {
+      case "routeChanged":
+        // 仅 DEBUG 宿主定位当前唯一 PCM 引擎，避免给生产插件增加注入接口。
+        func field(_ object: Any, _ name: String) -> Any? {
+          Mirror(reflecting: object).children.first { $0.label == name }?.value
+        }
+        guard let plugin = flutterViewController?.valuePublished(byPlugin: "StreamAudioDarwinPlugin"),
+          let players = field(plugin, "players") as? [Int64: NSObject], players.count == 1,
+          let player = players.values.first, let output = field(player, "output") as? AnyObject,
+          let queue = field(output, "queue") as? DispatchQueue else {
+          result(FlutterError(code: "routeCapture", message: "Expected a single PCM output", details: nil)); return
+        }
+        queue.async {
+          guard let engine = field(output, "engine") as? AVAudioEngine else {
+            DispatchQueue.main.async { result(FlutterError(code: "routeCapture", message: "Missing engine", details: nil)) }
+            return
+          }
+          for _ in 0..<2 {
+            NotificationCenter.default.post(name: .AVAudioEngineConfigurationChange, object: engine)
+          }
+          // 通知处理也排在该串行队列中，在两次回调之后检查原生清理。
+          queue.async {
+            let released = !engine.isRunning && field(output, "closed") as? Bool == true
+              && (field(output, "observers") as? [NSObjectProtocol])?.isEmpty == true
+              && (field(output, "ring") as? [UInt8])?.isEmpty == true
+            DispatchQueue.main.async {
+              if released { result(nil) }
+              else { result(FlutterError(code: "routeCleanup", message: "PCM output still active", details: nil)) }
+            }
+          }
+        }
       case "begin":
         if let existing = listener {
           AudioObjectRemovePropertyListenerBlock(AudioObjectID(kAudioObjectSystemObject), &address, .main, existing)

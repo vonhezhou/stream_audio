@@ -1,5 +1,9 @@
 # 开发状态
 
+2026-12-19：[兼容性回归](VALIDATION.md#旧版-android-与-apple-接入)修复 API 24–30 短输入起播停滞和 CocoaPods 接入失败，增加 MPEG-2.5 样本、Apple 解析分配对照与 Android 长播内存明细采样。
+
+2026-12-19：[M10 原生路由注入](VALIDATION.md#m10-原生路由注入)通过 12 项。三端覆盖四状态失败及异格式重开，真实硬件切换另行验收。
+
 2026-12-19：[桌面 CPU 专项](VALIDATION.md#桌面-cpu-专项)完成。Windows 压缩流改为先回收再解码，按设备余量调度，Release AAC 小时级长播单核 CPU 7.774%，零欠载。Linux 小块主要成本来自逐次确认，提供可选的已到达片段合并示例，保留原传输和背压契约。
 
 2026-12-19：[NUC 桌面稳定性回归](VALIDATION.md#nuc-桌面稳定性回归)完成。Windows 共享模块 AAC 长播 61 分 26.4 秒，20 项单测、70 项集成检查、六种输入回录通过。Linux 完成 300 次开关流，MP3、Ogg Opus、裸 Opus 各 20 分钟，73 项集成检查含两套音频服务重启恢复。两端长播均零欠载。修复 Windows PowerShell 长播脚本编码问题。
@@ -125,12 +129,12 @@ M3 已提交 `1fa3701`；M4 已提交 `c4ceae7`；M5 已提交 `85bdcdf`；M6 �
 ## 边界
 
 - Flutter 3.47.5 / Dart 3.13.4；Xcode 27.0 / Swift 6.4；Android API 24 / compile 36。
-- Apple 验证 SPM；iOS真机已完成Profile性能对照、四状态系统竞争及Siri中断恢复，完整集成/真实来电验收仍未完成；CocoaPods、最低 OS 设备未测。
+- Apple 验证 SPM；iOS真机已完成Profile性能对照、四状态系统竞争及Siri中断恢复，完整集成/真实来电验收仍未完成；CocoaPods 本地路径已验证，最低 OS 真机未测。
 - 不裁剪 encoder delay/padding；跨平台解码 hash 不同，不承诺位精确互换。
 - 无完整 bitstream 完整性/CRC 检查；系统 codec 可能隐藏压缩 payload 损坏。
 - audioSessionPolicy 为 external；宿主管理焦点。M5已接入输出失效处理，真实路由仍待验收。
   没有声学回环或蓝牙延迟验证；已有Android小时级RSS采样与Profile分配归因；Android 冷启动 Release 基线见上方真机对比。
-- Android API 24–30 短 EOF 补零路径与 MPEG-2.5 fixture 尚无设备验证。
+- Android API 24、28 模拟器短 EOF 补零通过，MPEG-2.5 覆盖范围见[格式说明](FORMAT_SUPPORT.md)。
 - 构建/集成测试串行；Android CLI 测试后恢复 false，下载源只在命令中临时覆盖。
   未修改手机安全设置；本轮启动的 iOS 模拟器测试后恢复关闭。
 
@@ -138,7 +142,7 @@ M3 已提交 `1fa3701`；M4 已提交 `c4ceae7`；M5 已提交 `85bdcdf`；M6 �
 
 活动清单统一维护在 [PLAN](PLAN.md)，已完成任务不再作为下一步重复执行：
 
-1. P1：补齐 M10 原生四状态路由注入、格式／引擎变化处理及独立通知通道接入证据。
+1. P1：跟踪 M10 硬件格式／引擎变化处理及独立通知通道接入证据。
 2. P2：跟踪偶发超时与 MiMo 原始样本，补充设备和兼容性覆盖；真实耳机最后处理。
 3. P3：按需求恢复性能测量或平台扩展，不阻塞 M10。
 

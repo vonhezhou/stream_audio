@@ -4,7 +4,7 @@ import Flutter
 import FlutterMacOS
 #endif
 import Foundation
-#if canImport(StreamAudioOpus)
+#if !COCOAPODS && canImport(StreamAudioOpus)
 import StreamAudioOpus
 #endif
 
