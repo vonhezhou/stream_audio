@@ -4,6 +4,8 @@
 
 - Federated Plugin：入口 → 平台接口；平台实现 → 平台接口，不反向依赖入口。
   入口通过 endorsed default_package 引入 Darwin/Android/Windows/Linux 实现。
+  packages 下各包之间使用仓库内相对 path，外部 Git 消费时由 Pub 将这些依赖解析到主包所在提交。
+  不要只写 hosted 版本号，工作区能解析本地包，但外部应用会改为查询包服务器。
 - Windows 和 Linux 复用 stream_audio_desktop 的连接、分帧、队列、背压和终态处理，平台包注入输出和路由监听。
   Linux 通过 FFI 动态库调用 libavcodec，ADTS 去头后和裸包共用 ASC，libswresample 转为等采样率 s16。
   Opus / Ogg 适配器沿用项目内 C 实现，动态链接系统库，Ogg 解码线程等待新输入时停止解码轮询。

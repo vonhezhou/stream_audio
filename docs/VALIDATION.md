@@ -1,5 +1,25 @@
 # 验证策略
 
+## 独立应用 Git 接入
+
+2026-12-19，Flutter 3.47.5。旧提交 97b9a39 只声明主包时，Pub 在包服务器找不到
+stream_audio_windows。工作区内的 example 会解析本地包，无法发现这个问题。
+
+在仓库根目录运行以下命令。脚本创建临时五端 Flutter 应用，仅依赖 Flutter SDK 和
+[主包](../README.md#通过-git-接入)，不使用覆盖。默认检查本地已提交的 HEAD，不包含未提交改动。
+
+```sh
+python3 tool/check_git_dependency.py
+python3 tool/check_git_dependency.py --url git@github.com:vonhezhou/stream_audio.git --ref main
+```
+
+脚本检查主包、四个实现包、平台接口与桌面共享包位于同一 Git 检出目录，并核对五端插件清单。
+本轮提交前还用独立 Git 副本验证了以下内容。
+
+- 更新主包后，应用锁文件中的 7 个包一起切换至同一提交，无需逐个指定来源。
+- 使用主包创建和释放播放器的应用通过静态分析、Android Debug APK、iOS 模拟器及 macOS Debug 构建。
+- Windows 和 Linux 检查生成的 Dart 注册代码和 CMake FFI 清单，未在本轮构建或运行原生产物。
+
 ## 旧版 Android 与 Apple 接入
 
 2026-12-19，[测试日志摘录](../tool/m6/results/2026-12-19/compatibility.txt)保留修复前后的断言和终态。

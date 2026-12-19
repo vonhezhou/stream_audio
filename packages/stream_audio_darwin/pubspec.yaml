@@ -9,7 +9,8 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
-  stream_audio_platform_interface: ^0.0.1
+  stream_audio_platform_interface:
+    path: ../stream_audio_platform_interface
 flutter:
   plugin:
     implements: stream_audio

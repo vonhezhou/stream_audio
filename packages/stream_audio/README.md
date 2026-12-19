@@ -1,5 +1,7 @@
 # stream_audio
 
+[通过 Git 接入](../../README.md#通过-git-接入)只需声明主包，五个平台实现随主包解析。
+
 应用入口：`StreamAudioPlayer.create()`、`start()` 和按流隔离的 `AudioStream`。
 Dart 层保证返回 Future 前完成输入复制（默认委托 FFI 连接同步复制到原生内存）、单写入背压入口、取消与互斥终态。
 

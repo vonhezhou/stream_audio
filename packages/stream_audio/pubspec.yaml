@@ -9,11 +9,16 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
-  stream_audio_platform_interface: ^0.0.1
-  stream_audio_darwin: ^0.0.1
-  stream_audio_android: ^0.0.1
-  stream_audio_linux: ^0.0.1
-  stream_audio_windows: ^0.0.1
+  stream_audio_platform_interface:
+    path: ../stream_audio_platform_interface
+  stream_audio_darwin:
+    path: ../stream_audio_darwin
+  stream_audio_android:
+    path: ../stream_audio_android
+  stream_audio_linux:
+    path: ../stream_audio_linux
+  stream_audio_windows:
+    path: ../stream_audio_windows
 flutter:
   plugin:
     platforms:

@@ -12,6 +12,27 @@ Apple 各42项、Android真机43项回归及有限Profile对照已通过，M8按
 首期目标：iOS、macOS、Android；raw PCM、MP3、AAC/ADTS、裸 AAC-LC + ASC。
 Windows 和 Linux 已接入 PCM、MP3、AAC-ADTS、裸 AAC、Ogg Opus 和裸 Opus 包。独立于 tts_flow、网络协议和具体 TTS Provider。
 
+## 通过 Git 接入
+
+在应用的 `pubspec.yaml` 中添加一个依赖，构建机需要能通过 SSH 读取本仓库。
+
+```yaml
+dependencies:
+  stream_audio:
+    git:
+      url: git@github.com:vonhezhou/stream_audio.git
+      ref: main
+      path: packages/stream_audio
+```
+
+执行 `flutter pub get` 后即可 `import 'package:stream_audio/stream_audio.dart';`。
+Flutter 自动选择 Android、iOS、macOS、Windows 和 Linux 的实现。仓库内 7 个包来自同一提交，
+无需逐个添加子包。若过去为这些包配置过 `dependency_overrides`，请移除对应覆盖。
+
+`main` 首次解析后会锁定到应用的 `pubspec.lock`。要更新到分支最新提交，执行
+`flutter pub upgrade stream_audio`。也可将 `ref` 换成包含此改动的完整提交号来固定版本。
+各端仍需满足下文的 SDK 和系统音频依赖，Linux 安装命令见下方使用说明。
+
 ## 工程结构
 
 | 目录 | 职责 |
@@ -55,7 +76,7 @@ M1–M5 已通过当前功能矩阵；M7 已扩展格式兼容，压缩格式边
 
 ## 发布状态
 
-所有包暂设 publish_to: none。尚未选择本项目许可证、注册包名或配置远端。
+所有包暂设 publish_to: none。当前通过 Git 分发，尚未选择本项目许可证或注册 pub.dev 包名。
 复用第三方代码前记录版本、许可证和修改范围，并保留相应许可与署名。
 
 ## 使用入口

@@ -10,7 +10,8 @@ dependencies:
   ffi: ^2.1.4
   flutter:
     sdk: flutter
-  stream_audio_platform_interface: ^0.0.1
+  stream_audio_platform_interface:
+    path: ../stream_audio_platform_interface
 dev_dependencies:
   flutter_test:
     sdk: flutter
