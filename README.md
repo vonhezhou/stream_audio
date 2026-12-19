@@ -83,6 +83,21 @@ try {
 
 契约测试：`flutter test packages/stream_audio/test packages/stream_audio_platform_interface/test`。
 
+桌面端每次写入都需要工作 isolate 确认。如果上游一次交付了很多很小的字节片段，可用
+[示例函数 readyByteBatches](example/lib/ready_bytes.dart) 合并当前已有的片段，减少往返。
+它按写入上限分批，默认每批最多 16 片。每次调用都会交出末尾余量，不等待新数据。
+如果上游每次只提供一片，直接写入即可。批次越大，单次写入可能等待更久。
+
+```dart
+// fragments 是已到达的 List<Uint8List>，遍历完成前保持内容不变。
+for (final bytes in readyByteBatches(
+  fragments,
+  maxWriteBytes: stream.config.buffers.maxWriteBytes,
+)) {
+  await stream.write(bytes);
+}
+```
+
 裸 AAC 使用独立的完整 packet 入口，ASC 在开流时固定：
 
 ```dart

@@ -52,9 +52,11 @@ final class Playback implements Session {
 
   @override
   int? delay(int now, {bool refill = false}) {
-    // PulseAudio 插值时钟每次都可能归还几帧。设备仍有余量时合并补充，
-    // 最多等一个 20 ms 输出块，且不超过已提交时长的 1/4。
-    if (Platform.isLinux && !paused && scheduled > 0) {
+    // 设备仍有余量时最多等一个输出块，不超过已提交时长的 1/4。
+    // Windows 仅对压缩流合并检查，解码工作量达到单轮上限时仍快速继续。
+    final paced =
+        Platform.isLinux || (Platform.isWindows && _storage != null && !refill);
+    if (paced && !paused && scheduled > 0) {
       final queuedMs =
           scheduled ~/ input.bytesPerFrame * 1000 ~/ input.sampleRate;
       if (queuedMs >= 20) return min(20, queuedMs ~/ 4);

@@ -18,6 +18,9 @@
   原始 PCM 环形队列和已提交字节合计受输入容量加解码容量约束（解码容量至少一帧），另有一个待接收批次。
   环形队列预分配总容量，设备另持有不超过解码容量的原生块。每块至多约 20 ms，
   通过 WHDR_DONE 回收并计入位置。进度反映驱动归还的内容，不计设备下游延迟。
+  Windows 压缩流一旦建立 PCM 输出，每轮先回收、再解码和提交。设备余量至少 20 ms 时，
+  检查间隔取余量整毫秒数的 1/4 向下取整，最长 20 ms。解码单轮工作量触顶后仍等 1 ms
+  继续。Windows 原始 PCM 保持 5 ms 检查，Linux 的回收顺序按前述背压条件处理。
   暂停及欠载不持续轮询，EOF 后非暂停状态连续 10 秒无进度报 outputStalled。
 - Windows 每流通过独立的 `stream_audio_route.dll` 在 MTA 线程注册 IMMNotificationClient
   和默认播放端点的进程会话 IAudioSessionEvents，不改变系统设置。监听 eRender/eConsole，

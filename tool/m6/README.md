@@ -249,6 +249,30 @@ xvfb-run -a python3 tool/m6/linux_polling.py ~/tuning/opt/stream_audio_example ~
 主动上下文切换增量。区间统计用结束与起始点的 CPU 时间差除以墙钟差，切换次数从起点
 下一行累加至终点再除以秒数。线程重建可能低估切换，切换次数也不能直接等同于定时器触发次数。
 
+### Linux 小块写入归因
+
+沿用上面的独立 PipeWire 环境。从根目录执行，使用新的输出目录。两个测试串行运行。
+
+```sh
+(cd example && flutter build linux --profile --target=tool/linux_admission.dart)
+app="$PWD/example/build/linux/x64/profile/bundle/stream_audio_example"
+out=build/validation/m6/linux-admission
+mkdir -p "$out" && (cd "$out" && xvfb-run -a "$app")
+(cd example && PERF_RESULT_FILE=linux-ready xvfb-run -a flutter drive --profile -d linux \
+  --dart-define=PERF_CASE=adts:groups --driver=test_driver/performance_driver.dart \
+  --target=integration_test/performance_test.dart)
+```
+
+第一组输出 `admission.jsonl`，按正反顺序各两次，每次 5440 个片段。
+frame 只分帧，echo 只传长度并确认，transfer 传实际载荷并确认，connection 和 public
+分别经平台连接、公共 API 写入已暂停且容量足够的流。统计调用期间进程 CPU 毫秒和墙钟微秒。
+不对这些独立实验做逐项相减。注意 /proc 的计时粒度，短任务读数可能为零。
+
+第二组使用真实有声播放，每个 2882 字节 ADTS 批次切为 17 字节片段，
+同批已备齐的片段再按 1、8、16 片合并。合并时间计入写入延迟，单片沿用原路径。
+查看 `linux-ready.json` 的 `cases`，按 `group` 分组，每组 3 轮。
+这一专项不属于 `performance_report.py` 的四种标准输入矩阵。
+
 ## Windows 长播和性能对照
 
 使用 Windows x64，确认默认播放端点是预期的虚拟声卡。以下命令从 `example`

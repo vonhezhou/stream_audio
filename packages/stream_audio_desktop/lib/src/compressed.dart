@@ -164,10 +164,11 @@ final class Compressed implements Session {
 
   @override
   bool pump(int now) {
-    // 背压时先回收再解码，让本轮写入重试立即用上新腾出的空间。
-    // 未阻塞的长播沿用原节奏，不为小块写入提高全局轮询频率。
+    // waveOut 按块归还，先回收再解码，避免每归还一块就另起 1 ms 定时器。
+    // PulseAudio 插值时钟会频繁归还少量帧，仅在写入阻塞时提前回收。
     final active = pcm;
-    if (_waitingForInputSpace && Platform.isLinux && active != null) {
+    if (active != null &&
+        (Platform.isWindows || (Platform.isLinux && _waitingForInputSpace))) {
       return active.pump(now, afterCollect: _fill);
     }
     _fill(now);

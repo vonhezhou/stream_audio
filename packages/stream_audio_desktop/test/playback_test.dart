@@ -24,6 +24,28 @@ final class _Device implements PcmOutput {
 }
 
 void main() {
+  test('raw PCM retains its device cadence and polls promptly near EOF', () {
+    final input = PcmInput(sampleRate: 24000, channels: 1);
+    final device = _Device();
+    final playback = Playback(
+      1,
+      input,
+      AudioStreamConfig(input: input),
+      device,
+      (_) {},
+    );
+    addTearDown(playback.close);
+    playback.accept(Uint8List(4800));
+    playback.pump(0);
+    expect(playback.delay(0), Platform.isLinux ? 20 : 5);
+    playback.end(1);
+    device.returned = 4800 - input.bytesPerFrame;
+    expect(playback.pump(99), isFalse);
+    expect(playback.delay(99), 5);
+    device.returned = input.bytesPerFrame;
+    expect(playback.pump(100), isTrue);
+  });
+
   test('a blocked decoder can refill returned frames in the same pump', () {
     final input = PcmInput(sampleRate: 24000, channels: 1);
     final device = _Device();
@@ -71,12 +93,14 @@ void main() {
     playback.pump(1);
     expect(playback.free, input.bytesPerFrame);
     expect(playback.delay(1, refill: true), Platform.isLinux ? 20 : 1);
-    expect(playback.delay(1), Platform.isLinux ? 20 : 5);
+    final paced = Platform.isLinux || Platform.isWindows;
+    expect(playback.delay(1), paced ? 20 : 5);
 
     // 仅计算设备持有的余量。剩余 40 ms 时必须提前唤醒。
     device.returned = playback.scheduled - 960 * input.bytesPerFrame;
     playback.pump(460);
     expect(playback.delay(460, refill: true), Platform.isLinux ? 10 : 1);
+    expect(playback.delay(460), paced ? 10 : 5);
     playback.pause(true, 461);
     playback.pump(461);
     expect(playback.delay(461), isNull);

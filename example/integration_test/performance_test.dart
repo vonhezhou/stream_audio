@@ -9,6 +9,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
 import 'package:stream_audio/stream_audio.dart';
+import 'package:stream_audio_example/ready_bytes.dart';
 
 import 'aac_packets_test.dart' show splitAdts;
 import 'support/windows_performance.dart';
@@ -36,10 +37,11 @@ Future<Map<String, dynamic>> _readResources() async {
 }
 
 class _Run {
-  _Run(this.kind, this.chunk, this.round);
+  _Run(this.kind, this.chunk, this.round, {this.group = 1});
   final String kind;
   final int chunk;
   final int round;
+  final int group;
   final ready = Completer<void>();
   final start = Completer<void>();
   final finished = Completer<Map<String, Object?>>();
@@ -121,6 +123,23 @@ Future<Map<String, Object?>> _measure(
     });
     firstWriteClock.start();
     for (var batch = 0; batch < batches; batch++) {
+      if (run.group > 1) {
+        // 合并和复制也计入写入耗时，每批结束立即冲出余量。
+        final ready = readyByteBatches(
+          chunks,
+          maxWriteBytes: stream.config.buffers.maxWriteBytes,
+          maxFragments: run.group,
+        ).iterator;
+        while (true) {
+          final watch = Stopwatch()..start();
+          if (!ready.moveNext()) break;
+          await stream
+              .write(ready.current)
+              .timeout(const Duration(seconds: 10));
+          latencies.add(watch.elapsedMicroseconds);
+        }
+        continue;
+      }
       final count = run.kind == 'adts' ? chunks.length : groups.length;
       for (var i = 0; i < count; i++) {
         final watch = Stopwatch()..start();
@@ -158,6 +177,7 @@ Future<Map<String, Object?>> _measure(
   return {
     'kind': run.kind,
     'chunk': run.chunk,
+    if (_caseFilter == 'adts:groups') 'group': run.group,
     'round': run.round,
     'batches': batches,
     'audioUs': stream.snapshot.position.inMicroseconds,
@@ -204,7 +224,12 @@ void main() {
               _Run('adts', 17, round),
             ]),
   ];
-  if (_caseFilter.isNotEmpty) {
+  if (_caseFilter == 'adts:groups') {
+    runs.clear();
+    for (final size in [1, 8, 16, 1, 16, 8, 8, 16, 1]) {
+      runs.add(_Run('adts', 17, runs.length, group: size));
+    }
+  } else if (_caseFilter.isNotEmpty) {
     runs.removeWhere((run) => '${run.kind}:${run.chunk}' != _caseFilter);
   }
   registerExtension('ext.stream_audio.performance', (_, parameters) async {

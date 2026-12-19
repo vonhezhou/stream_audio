@@ -1,5 +1,7 @@
 # 开发状态
 
+2026-12-19：[桌面 CPU 专项](VALIDATION.md#桌面-cpu-专项)完成。Windows 压缩流改为先回收再解码，按设备余量调度，Release AAC 小时级长播单核 CPU 7.774%，零欠载。Linux 小块主要成本来自逐次确认，提供可选的已到达片段合并示例，保留原传输和背压契约。
+
 2026-12-19：[NUC 桌面稳定性回归](VALIDATION.md#nuc-桌面稳定性回归)完成。Windows 共享模块 AAC 长播 61 分 26.4 秒，20 项单测、70 项集成检查、六种输入回录通过。Linux 完成 300 次开关流，MP3、Ogg Opus、裸 Opus 各 20 分钟，73 项集成检查含两套音频服务重启恢复。两端长播均零欠载。修复 Windows PowerShell 长播脚本编码问题。
 
 2026-12-18：NUC Linux PipeWire [背压优化](VALIDATION.md#linux-背压写入优化)将 17 字节写入 p99 从约 43 ms 降至 23 ms。71 项集成检查通过，61 分 26.4 秒长播零欠载，稳态单核 CPU 从最初 32.523% 经合并轮询后的 8.766% 到本次 8.999%。[内存复测](VALIDATION.md#linux-长播内存归因)未复现此前约 19 MiB 的增长，大页合并可产生相近增量，原轮缺少归因数据。[此前 Windows 共享模块回归](VALIDATION.md#windows-桌面共享模块回归)通过。

@@ -46,6 +46,7 @@ M0–M5 已通过当前功能矩阵，M6 已阶段收尾，M7、M8 已按当前�
 
 - [ ] 补充更多格式的分配归因。
 - [x] iOS、Android、Windows、macOS 已完成 AAC 小时级 Release 采样。保留 Android Debug 长播和 Profile 归因，不扩大为全平台无泄漏保证。
+- [x] 桌面端完成[小块写入归因和 Windows 轮询优化](VALIDATION.md#桌面-cpu-专项)。Linux 仅在上游已持有多片时建议合并，未改变逐片确认。
 - [ ] 仅在端到端热点证据支持时进一步优化批处理或传输，并完成对应压力验收。
   M8 FFI 音频载荷迁移及限定对照已经完成，不重复列为待办，不预设零拷贝或整体 CPU 收益。
 - [ ] Windows：补充物理设备播放、拔插及音频会话断开的真实接入验证。默认输出已用两个 VB-CABLE 端点验证，见 [Windows 记录](VALIDATION.md#windows-parity)。
