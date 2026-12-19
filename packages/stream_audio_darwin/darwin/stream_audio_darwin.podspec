@@ -8,7 +8,7 @@ Pod::Spec.new do |s|
   s.summary          = 'Native streaming audio playback for iOS and macOS.'
   s.homepage         = 'https://github.com/vonhezhou/stream_audio'
   s.author           = 'fenghezhou'
-  # Flutter 通过本地路径接入，发布前另行确定许可证和版本标签。
+  s.license          = { :type => 'MIT' }
   s.source           = { :git => 'https://github.com/vonhezhou/stream_audio.git' }
   s.source_files = 'stream_audio_darwin/Sources/stream_audio_darwin/**/*', 'stream_audio_darwin/Sources/StreamAudioOpus/**/*.{c,h}'
   s.public_header_files = 'stream_audio_darwin/Sources/StreamAudioOpus/include/*.h'

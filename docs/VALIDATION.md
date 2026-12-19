@@ -2184,3 +2184,14 @@ M9已完成；M10明确标记未完成，保留已有macOS真实切换结果，�
 
 验证：`git diff --check` 通过；六份变更文档的本地 Markdown 链接目标均存在；
 PLAN 无已完成复选项，P1 / P2 / P3 顺序检查通过。本次仅修改文档，未运行代码或硬件测试。
+
+## 七包发布预演
+
+Flutter 3.47.5、Dart 3.13.4 下，`dart run tool/publish.dart --dry-run` 依次检查
+platform_interface、darwin、android、desktop、linux、windows 和主包（均为 0.0.1）。
+七次 Pub 预演均为零警告。归档清单包含各包 LICENSE、平台构建文件和随源码分发的第三方许可。
+仓库中七个包的 pubspec.yaml 保持不变。
+
+`flutter test --no-pub test/publish_test.dart` 五项通过，涵盖临时副本、依赖转换、
+参数和工作区保护、循环依赖、模拟续发和失败中止。`flutter analyze --no-pub` 通过。
+未向 pub.dev 上传，首发依赖通过临时 workspace 解析。线上包名、账号权限和服务端检查未验证。

@@ -42,8 +42,8 @@ SHA-256：`6ffcb593207be92584df15b32466ed64bbec99109f007c82205f0194572411a1`。
 上游源文件未修改，每平台vendor-manifest.json记录hash；不复制测试、命令行工具、汇编或神经网络权重。
 两个独立可分发平台包各保留一份相同源码，避免依赖仓库外相对路径；更新必须用同一脚本同步。
 
-保留COPYING/AUTHORS和各源文件版权头。平台包根LICENSE明确只承载libopus第三方许可，
-供Flutter license收集使用；本项目自有代码许可证仍未选定，不据此开放发布。
+保留COPYING/AUTHORS和各源文件版权头。平台包根 LICENSE 保留 libopus 等第三方许可，
+供 Flutter 收集使用。自有代码采用 [MIT 许可证](../../LICENSE)。
 CocoaPods配置同时更新，但实际构建验证以SPM为准，不能宣称Pods已验收。
 Android固定已有NDK28.2，需在后续包体／Release记录中保留新增原生库的影响。
 

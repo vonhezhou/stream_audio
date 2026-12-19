@@ -59,7 +59,7 @@ opusfile SHA256 `118d8601c12dd6a44f52423e68ca9083cc9f2bfe72da7a8c1acb22a80ae3550
 `tool/m7/vendor_ogg.py`同时核对archive与选中文件，生成两个可独立分发平台包的相同源文件，
 保留COPYING/AUTHORS，并写manifest。上游源码不修改；config_types.h按支持的C99 ABI生成。
 自有bridge规范源在tool/m7/native，不单独修改平台复制件。两库BSD式第三方notice加入平台LICENSE，
-不改变本项目自有代码尚未选定许可的状态。SPM/CMake/Pods均更新，Pods实测状态单独记录。
+自有代码采用 [MIT 许可证](../../LICENSE)。SPM/CMake/Pods均更新，Pods实测状态单独记录。
 
 `tool/m7/check_ogg_stream.py`使用生产portable源码、ASan/UBSan，检查切块、损坏、
 跨页metadata/超大packet及反复取消。`ogg_repack.c`用libogg生成跨页fixture，不手写lacing/CRC。
