@@ -1,4 +1,4 @@
-# 在 example 目录内构建专用入口后运行。另存一份二进制，避免与后续构建争用文件。
+﻿# 在 example 目录内构建专用入口后运行。另存一份二进制，避免与后续构建争用文件。
 param([string]$ResultDirectory = '..\build\validation\m6\windows-soak')
 $ErrorActionPreference = 'Stop'
 if (Test-Path $ResultDirectory) { throw "Use a fresh output directory: $ResultDirectory" }

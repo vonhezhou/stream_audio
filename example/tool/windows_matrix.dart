@@ -15,6 +15,11 @@ void _log(String phase, Map<String, Object> fields) {
     'pid': pid,
     'elapsedMs': _clock.elapsedMilliseconds,
     'phase': phase,
+    if (Platform.isLinux && phase == 'cycles') ...{
+      'fds': Directory('/proc/self/fd').listSync().length,
+      'threads': Directory('/proc/self/task').listSync().length,
+      'rssBytes': ProcessInfo.currentRss,
+    },
     ...fields,
   });
   File('playback.jsonl')
@@ -152,8 +157,8 @@ Future<void> _cycles() async {
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   try {
-    if (!kReleaseMode || !Platform.isWindows) {
-      throw StateError('Requires Windows Release');
+    if (!kReleaseMode || !(Platform.isWindows || Platform.isLinux)) {
+      throw StateError('Requires Windows or Linux Release');
     }
     final raw = (await rootBundle.load('assets/audio/opus_mono.packets')).buffer
         .asUint8List();

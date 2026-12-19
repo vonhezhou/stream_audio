@@ -310,6 +310,33 @@ MP3 样本应有 50002 个 MPEG-2 帧。检查播放位置时容许 MFT 起始�
 报告的每段前后各去掉 60 秒。资源数组依次为前 10 点中位数、后 10 点中位数、最小值、最大值。
 归档路径为 `tool/m6/results/2026-12-18/win-matrix`。
 
+### Linux 多格式长播与服务中断
+
+复用上面的两个连续文件及 Linux PipeWire 虚拟输出。保持虚拟声卡运行，从根目录执行。
+不要在同一台测试机上并行启动其他性能测试来比较单次 CPU 数值。
+
+```sh
+(cd example && flutter build linux --release --target=tool/windows_matrix.dart)
+xvfb-run -a python3 tool/m6/linux_soak.py build/validation/m6/linux-matrix
+python3 -B tool/m6/stream_matrix_report.py build/validation/m6/linux-matrix
+```
+
+Linux 每 50 次释放后在应用内读取一次文件描述符和线程数，包括列目录时临时打开的描述符。
+外部采样器单独读取 RSS、PSS、线程和文件描述符。核对各流的 `gaps`，正常应为零。
+
+服务中断是单独的测试，需要同时安装 PulseAudio 和 PipeWire。下面的子 shell 隔离服务套接字
+和会话总线。测试只终止自己启动的 pulseaudio 和 pipewire-pulse，后者复用测试的 PipeWire
+核心进程。验证播放和暂停满队列两种状态、停服时探测与开流、重启后原播放器重新开流。
+
+```sh
+(
+  cd example || exit 1
+  runtime=$(mktemp -d) || exit 1
+  export XDG_RUNTIME_DIR="$runtime" PULSE_SERVER="unix:$runtime/pulse/native"
+  dbus-run-session -- xvfb-run -a flutter test -d linux integration_test/linux_service_test.dart -r expanded
+)
+```
+
 ## WinMM 事件实验
 
 生产代码保留原策略。仅在独立实验副本应用

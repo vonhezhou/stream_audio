@@ -1,4 +1,4 @@
-"""Validate Windows cancellation cycles and continuous playback of three codecs."""
+"""Validate desktop cancellation cycles and continuous playback of three codecs."""
 import json
 import sys
 from pathlib import Path
@@ -15,6 +15,10 @@ def summarize(events, resources):
     require(resources and resources[0]['elapsedMs'] < 30000 and
             all(0 < b['elapsedMs'] - a['elapsedMs'] < 60000 for a, b in zip(resources, resources[1:])),
             'Missing resource samples')
+    require(all(a['cpuMs'] <= b['cpuMs'] for a, b in zip(resources, resources[1:])),
+            'Process CPU clock moved backwards')
+    metrics = (['rssBytes', 'pssBytes', 'threads', 'fds'] if 'rssBytes' in resources[0]
+               else ['privateBytes', 'workingSetBytes', 'threads', 'handles'])
     result = {}
     for kind in ['mp3', 'ogg', 'packets']:
         rows = [e for e in events if e.get('kind') == kind]
@@ -28,6 +32,7 @@ def summarize(events, resources):
         require(all(a['positionUs'] <= b['positionUs'] and a['writes'] <= b['writes']
                     for a, b in zip(rows, rows[1:-1])), 'Nonmonotonic playback')
         require(max(r['maxBufferedUs'] for r in rows[:-1]) <= 500000, 'Buffer overflow')
+        require(end['gaps'] == 0, f'Unexpected {kind} underrun')
         # 两个时钟独立起算，去掉每段开头和结尾各一分钟，避开相邻流的资源。
         active = [r for r in resources if rows[0]['elapsedMs'] + 60000 <= r['elapsedMs'] <
                   end['elapsedMs'] - 60000]
@@ -35,7 +40,8 @@ def summarize(events, resources):
         cpu = (active[-1]['cpuMs'] - active[0]['cpuMs']) / (active[-1]['elapsedMs'] - active[0]['elapsedMs'])
         stats = dict(positionUs=target, gaps=end['gaps'], samples=len(active),
                      cpuPercentOfOneCore=round(cpu*100, 2))
-        for key, scale in [('privateBytes', 2**20), ('workingSetBytes', 2**20), ('threads', 1), ('handles', 1)]:
+        for key in metrics:
+            scale = 2**20 if key.endswith('Bytes') else 1
             values = [r[key]/scale for r in active]
             stats[key.replace('Bytes', 'MiB')] = [round(v, 3) for v in
                 (median(values[:10]), median(values[-10:]), min(values), max(values))]

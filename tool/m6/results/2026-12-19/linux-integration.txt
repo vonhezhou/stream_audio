@@ -1,0 +1,17 @@
+MONITOR PcmInput [2000, 17, 2000, 17]
+MONITOR Mp3Input [3113, 26, 27, 3113]
+MONITOR AdtsInput [3305, 44, 54, 3339]
+MONITOR AacPacketInput [3297, 47, 51, 3353]
+MONITOR OggOpusInput [4094, 29, 4094, 29]
+MONITOR OpusPacketInput [2997, 32, 2997, 32]
+00:03 +1: All tests passed!
+LINUX_SWITCH_READY
+00:00 +1: All tests passed!
+M7_CAPABILITIES {"platform":"linux","osVersion":"Linux 6.12.113+deb13-amd64 #1 SMP PREEMPT_DYNAMIC Debian 6.12.113-1 (2026-10-15)","inputs":["pcm","mp3","adts","aacPackets","oggOpus","opusPackets"],"systemDecoders":["mp3","aac","opus"]}
+mimo/long_continuous: positionUs=49920000, feedUs=43969486, peakBufferedUs=5938208, underruns=0, recoveries=0
+gemini/long_continuous: positionUs=48400000, feedUs=42439254, peakBufferedUs=5957916, underruns=0, recoveries=0
+AAC drain iteration=59 passed
+04:29 +69: All tests passed!
+00:00 +0: pulseaudio disconnect fails active streams and allows reuse
+00:07 +1: pipewire-pulse disconnect fails active streams and allows reuse
+00:08 +2: All tests passed!
