@@ -1,10 +1,12 @@
 package dev.streamaudio.stream_audio_android
 
+import android.os.Build
 import io.flutter.embedding.engine.plugins.FlutterPlugin
 import io.flutter.plugin.common.BinaryMessenger
 import io.flutter.plugin.common.EventChannel
 import io.flutter.plugin.common.MethodCall
 import io.flutter.plugin.common.MethodChannel
+import io.flutter.plugin.common.StandardMethodCodec
 
 /** Per-engine handles with generation-scoped PCM output. */
 class StreamAudioAndroidPlugin : FlutterPlugin, MethodChannel.MethodCallHandler {
@@ -15,8 +17,29 @@ class StreamAudioAndroidPlugin : FlutterPlugin, MethodChannel.MethodCallHandler 
 
     override fun onAttachedToEngine(binding: FlutterPlugin.FlutterPluginBinding) {
         messenger = binding.binaryMessenger
-        control = MethodChannel(binding.binaryMessenger, "dev.streamaudio/control").also {
-            it.setMethodCallHandler(this)
+        // API 24–27 的 Flutter 平台队列会等待绘制屏障。仅让串行后台队列
+        // 接收并解包控制消息，播放器、恢复窗口和事件通道仍只在主线程访问。
+        val queue = if (Build.VERSION.SDK_INT < 28) binding.binaryMessenger.makeBackgroundTaskQueue() else null
+        val channel = MethodChannel(binding.binaryMessenger, "dev.streamaudio/control", StandardMethodCodec.INSTANCE, queue)
+        control = channel
+        if (queue == null) {
+            channel.setMethodCallHandler(this)
+        } else {
+            val main = AudioCallbacks()
+            channel.setMethodCallHandler { call, result ->
+                main.post {
+                    if (control !== channel) {
+                        result.error("disposed", "Engine detached", null)
+                        return@post
+                    }
+                    // 异步转发后已离开 MethodChannel 的异常捕获范围。
+                    try {
+                        onMethodCall(call, result)
+                    } catch (e: RuntimeException) {
+                        result.error("error", e.message, null)
+                    }
+                }
+            }
         }
     }
 
@@ -49,7 +72,17 @@ class StreamAudioAndroidPlugin : FlutterPlugin, MethodChannel.MethodCallHandler 
             if (args["nativeData"] == true && owner == 0L) {
                 result.error("nativeFailure", "Native data owner allocation failed", null); return
             }
-            players[id] = PlayerEvents(id, currentMessenger, owner)
+            val slot = if (args["reuseDecoderEvents"] == true) {
+                val used = players.values.mapNotNull { it.decoderSlot }.toSet()
+                (0..used.size).first { it !in used }
+            } else null
+            players[id] = PlayerEvents(id, currentMessenger, owner, slot)
+            if (slot != null) {
+                val response = mutableMapOf<String, Any>("playerId" to id, "decoderSlot" to slot)
+                if (owner > 0) response["dataOwner"] = owner
+                result.success(response)
+                return
+            }
             result.success(if (owner > 0) mapOf("playerId" to id, "dataOwner" to owner) else id)
             return
         }
@@ -90,7 +123,16 @@ class StreamAudioAndroidPlugin : FlutterPlugin, MethodChannel.MethodCallHandler 
             if (generation != player.generation || player.output == null) {
                 result.error("inputClosed", "No matching stream", null); return
             }
-            if (call.method == "writeNative") {
+            if (call.method == "writeDecoded") {
+                val source = (args["source"] as? Number)?.toLong()
+                val offset = (args["offset"] as? Number)?.toLong() ?: -1L
+                val length = (args["length"] as? Number)?.toInt() ?: 0
+                val data = (players[source]?.output as? CompressedOutput)?.readDecoded(offset, length)
+                if (data == null || player.output !is PcmOutput) {
+                    result.error("invalidInput", "Invalid decoder window", null); return
+                }
+                player.output!!.call("writeDecoded", data, result)
+            } else if (call.method == "writeNative") {
                 val token = (args["token"] as? Number)?.toLong() ?: 0L
                 val raw = args["lengths"]
                 if (raw != null && (raw !is List<*> || raw.size !in 1..1024 || raw.any { it !is Int || it <= 0 || it > 1048576 })) {
@@ -109,19 +151,23 @@ class StreamAudioAndroidPlugin : FlutterPlugin, MethodChannel.MethodCallHandler 
         }
     }
 
-    private class PlayerEvents(id: Long, messenger: BinaryMessenger, val dataOwner: Long) : EventChannel.StreamHandler {
+    private class PlayerEvents(id: Long, messenger: BinaryMessenger, val dataOwner: Long, val decoderSlot: Int?) : EventChannel.StreamHandler {
         var output: NativeOutput? = null
         var generation = 0L
         fun emit(data: Map<String, Any>) {
             if (data["generation"] == generation) sink?.success(data + ("playerId" to playerId))
         }
         private val playerId = id
-        private val channel = EventChannel(messenger, "dev.streamaudio/events/$id")
+        private val path = decoderSlot?.let { "decoder/$it" } ?: "events/$id"
+        private val channel = EventChannel(messenger, "dev.streamaudio/$path")
         private var sink: EventChannel.EventSink? = null
         init { channel.setStreamHandler(this) }
         override fun onListen(arguments: Any?, events: EventChannel.EventSink) {
             sink = events
-            events.success(mapOf("type" to "ready", "playerId" to playerId))
+            events.success(mapOf(
+                "type" to "ready", "playerId" to playerId, "pcmMarkers" to true, "sequenceDecoder" to true,
+                "maxPendingPcmBoundaries" to PcmOutput.MAX_PENDING_PCM_BOUNDARIES,
+            ))
         }
         override fun onCancel(arguments: Any?) { sink = null }
         fun close(done: (() -> Unit)? = null) {

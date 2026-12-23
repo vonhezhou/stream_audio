@@ -2,6 +2,14 @@
 
 [通过 Git 接入](../../README.md#通过-git-接入)只需声明主包，五个平台实现随主包解析。
 
+## 选择播放入口
+
+单个音频流使用 `StreamAudioPlayer.create()` 和 `start()`。按顺序播放多个独立文件或请求时使用 [AudioSequence](../../README.md#有序播放多个独立字节流)。每个逻辑输入只调用一次 `openStream`，依次等待各块 `write` 和最后的 `endInput`。可在上一段 `done` 之前提交下一段。用每段的 `done` 区分完成、停止和失败，结束时等待 `sequence.dispose()`。
+
+默认接纳当前段和一个后继段。解码容量 500 ms，起播水位 60 ms，恢复水位 120 ms。兼容格式可共享 PCM 输出。MP3、ADTS 和 Ogg Opus 分段独立解码，单个文件的网络分块始终属于同一输入。序列无需依赖 TTS 框架。若 `needsRecreation` 为真，销毁失效序列并给新请求创建新序列。
+
+## 单流接口
+
 应用入口：`StreamAudioPlayer.create()`、`start()` 和按流隔离的 `AudioStream`。
 Dart 层保证返回 Future 前完成输入复制（默认委托 FFI 连接同步复制到原生内存）、单写入背压入口、取消与互斥终态。
 

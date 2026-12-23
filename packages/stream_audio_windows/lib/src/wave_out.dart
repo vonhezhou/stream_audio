@@ -58,6 +58,11 @@ final _open = _dll
 final _devices = _dll.lookupFunction<Uint32 Function(), int Function()>(
   'waveOutGetNumDevs',
 );
+final _position = _dll
+    .lookupFunction<
+      Uint32 Function(_Handle, Pointer<Uint32>, Uint32),
+      int Function(_Handle, Pointer<Uint32>, int)
+    >('waveOutGetPosition');
 final _prepare = _bufferCall('waveOutPrepareHeader');
 final _write = _bufferCall('waveOutWrite');
 final _release = _bufferCall('waveOutUnprepareHeader');
@@ -83,9 +88,30 @@ void _check(int result, String operation) {
   }
 }
 
-final class WaveOut implements PcmOutput {
+// MMTIME 包含一个 UINT 和 8 字节联合体。只接受 TIME_BYTES，
+// 驱动改用毫秒等其他单位时保留已归还的完整块，不按采样率估算。
+int wavePrefixBytes(
+  int returned,
+  int blockBytes,
+  int Function(Pointer<Uint32>, int) read,
+) {
+  const timeBytes = 4;
+  return using((arena) {
+    final time = arena<Uint32>(3);
+    time[0] = timeBytes;
+    if (read(time, 3 * sizeOf<Uint32>()) != 0 || time[0] != timeBytes) {
+      return 0;
+    }
+    // 以已归还字节为基准计算 DWORD 回绕，只信任首个未归还块内的增量。
+    final prefix = (time[1] - returned).toUnsigned(32);
+    return prefix <= blockBytes ? prefix : 0;
+  });
+}
+
+final class WaveOut implements PcmOutput, PcmFreezeCursor {
   static bool get available => _devices() > 0;
-  WaveOut(PcmInput input) {
+  final void Function() _checkRoute;
+  WaveOut(PcmInput input, this._checkRoute) {
     using((arena) {
       final format = arena<_Format>();
       format.ref
@@ -133,7 +159,23 @@ final class WaveOut implements PcmOutput {
       bytes += header.ref.length;
       calloc.free(_buffers.removeFirst());
     }
+    // 驱动归还缓冲不保证已播放。失效通知可能仍在排队，不能据此跨过段末或完成。
+    if (bytes > 0) _checkRoute();
     return bytes;
+  }
+
+  @override
+  int frozenPrefixBytes(int returnedBytes) {
+    final prefix = _buffers.isEmpty
+        ? 0
+        : wavePrefixBytes(
+            returnedBytes,
+            _buffers.first.ref.length,
+            (time, size) => _position(_handle, time, size),
+          );
+    // 设备通知可能仍在 isolate 队列中，预排但尚未写入驱动时也要检查。
+    _checkRoute();
+    return prefix;
   }
 
   @override

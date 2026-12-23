@@ -158,7 +158,13 @@ build/validation/m7/apple-stream-parser-check .
 ```
 
 4 fixtures × 4 variants × 14 chunk sizes × 2 ring capacities = 448 cases；
-另检验空流、无有效包输入、所有权、重复清理。截断/尾垃圾/异格式拼接按系统行为记录，
+另检验空流、无有效包输入、所有权、重复清理。独立的 Xing 回归将 16 种写入大小与整块输入比较，要求包数、内容哈希和格式一致。原始测试信号由 FFmpeg 9.1 合成，生成命令如下。
+
+```sh
+ffmpeg -f lavfi -i 'sine=frequency=741:sample_rate=24000:duration=0.413' -c:a libmp3lame -q:a 4 -id3v2_version 0 tool/m7/tone_xing.mp3
+```
+
+截断/尾垃圾/异格式拼接按系统行为记录，
 不再断言所有损坏都失败。归档 apple-stream-parser.json；设备播放另见 VALIDATION。
 历史 M3/M6 Swift 手写分帧测试应在对应旧提交运行；不对新实现继续做旧分帧微基准。
 
@@ -179,7 +185,7 @@ python3 tool/m7/vendor_media3.py build/validation/m7/sources
 
 ## Ogg职责复核（0013）
 
-`check_ogg_stream.py`当前验证70组 × 每组30轮取消（2100轮），以最新ogg-resource-core.json为准。
+`check_ogg_stream.py` 当前验证 80 组，每组 30 轮取消，共 2400 轮。新增单声道和双声道慢消费对照，覆盖禁用、960、4800、5760 和越界 5761 帧。[原始结果](../m6/results/2026-12-22/ogg-batch/core.json)保留首块、最大块、块数与全段校验值。
 保留分配前资源检查，损坏恢复交给libogg/opusfile；不再断言所有CRC/截断都报错。
 新增noEos、tailJunk和mapping1用例。mapping1 fixture用已构建的ogg-repack从原夹具重建：
 

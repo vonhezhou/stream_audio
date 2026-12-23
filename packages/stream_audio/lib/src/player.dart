@@ -3,6 +3,9 @@ import 'dart:typed_data';
 
 import 'package:stream_audio_platform_interface/stream_audio_platform_interface.dart';
 
+part 'sequence.dart';
+part 'pcm_run.dart';
+
 /// One native player, with at most one active stream. Always await dispose.
 final class StreamAudioPlayer {
   StreamAudioPlayer._(this._connection) {
@@ -12,16 +15,23 @@ final class StreamAudioPlayer {
         if (stream != null && event.generation == stream._generation) {
           stream._event(event);
         }
+        // 先保存本代最后游标，再同步唤醒等待名额的请求。
+        if (event.connectionLost) {
+          _disconnect(
+            event.error ??
+                const AudioException(
+                  'backendDisconnected',
+                  'Output disconnected',
+                ),
+          );
+        }
       },
       onError: (Object error) {
-        _broken = true;
-        _active?._finish(AudioOutcome.failed, _asAudioError(error));
+        _disconnect(_asAudioError(error));
       },
       onDone: () {
         if (!_disposed) {
-          _broken = true;
-          _active?._finish(
-            AudioOutcome.failed,
+          _disconnect(
             const AudioException(
               'backendDisconnected',
               'Platform event stream closed',
@@ -37,8 +47,19 @@ final class StreamAudioPlayer {
   static Future<AudioCapabilities> capabilities() =>
       StreamAudioPlatform.instance.capabilities();
 
-  static Future<StreamAudioPlayer> create() async =>
-      StreamAudioPlayer._(await StreamAudioPlatform.instance.create());
+  static Future<StreamAudioPlayer> create() async {
+    final connection = await StreamAudioPlatform.instance.create();
+    try {
+      return StreamAudioPlayer._(connection);
+    } catch (_) {
+      try {
+        await connection.dispose();
+      } catch (_) {
+        // 订阅失败时还没有可交付的播放器，保留首次错误。
+      }
+      rethrow;
+    }
+  }
 
   final AudioConnection _connection;
   late final StreamSubscription<AudioPlatformEvent> _subscription;
@@ -48,6 +69,15 @@ final class StreamAudioPlayer {
   bool _disposed = false;
   bool _broken = false;
   Future<void>? _disposing;
+
+  void Function(AudioException)? _onDisconnect;
+
+  void _disconnect(AudioException error) {
+    if (_disposed || _broken) return;
+    _broken = true;
+    _active?._finish(AudioOutcome.failed, error);
+    _onDisconnect?.call(error);
+  }
 
   void _check() {
     if (_disposed) {
@@ -61,7 +91,13 @@ final class StreamAudioPlayer {
     }
   }
 
-  Future<AudioStream> start(AudioStreamConfig config) async {
+  Future<AudioStream> start(AudioStreamConfig config) => _start(config);
+
+  Future<AudioStream> _start(
+    AudioStreamConfig config, {
+    void Function(AudioStream)? onOpening,
+    (int, int, bool)? resumePcm,
+  }) async {
     _check();
     if (_starting || (_active != null && !_active!._terminal)) {
       throw const AudioException('busy', 'A stream is already active');
@@ -74,8 +110,17 @@ final class StreamAudioPlayer {
       final stream = AudioStream._(this, ++_generation, config);
       _active = stream;
       try {
+        onOpening?.call(stream);
         await stream._untilTerminal(
-          _connection.open(stream._generation, config),
+          resumePcm != null && _connection is PcmResumeConnection
+              ? (_connection as PcmResumeConnection).openResumed(
+                  stream._generation,
+                  config,
+                  resumePcm.$1,
+                  resumePcm.$2,
+                  continueItem: resumePcm.$3,
+                )
+              : _connection.open(stream._generation, config),
         );
         _check();
         if (stream._terminal) {
@@ -121,6 +166,7 @@ final class AudioStream {
   final _done = Completer<AudioResult>();
   final _waiters = <Completer<void>, bool>{};
   AudioSnapshot _snapshot;
+  int? _pcmInputNeededAtBytes;
   bool _terminal = false;
   bool _closed = false;
   bool _paused;
@@ -250,11 +296,15 @@ final class AudioStream {
 
   Future<void> pause() => _control(true);
   Future<void> resume() => _control(false);
-  Future<void> _control(bool paused) async {
+  void _checkControl() {
     _checkActive();
     if (_controlling) {
       throw const AudioException('busy', 'Await the previous pause/resume');
     }
+  }
+
+  Future<void> _control(bool paused) async {
+    _checkControl();
     if (_paused == paused) return;
     _controlling = true;
     // Set intent before awaiting native so a queued playing event cannot
@@ -319,7 +369,7 @@ final class AudioStream {
     try {
       await _player._connection.stop(_generation);
     } catch (error) {
-      _player._broken = true;
+      _player._disconnect(_asAudioError(error));
       rethrow;
     }
   }
@@ -327,30 +377,24 @@ final class AudioStream {
   void _event(AudioPlatformEvent event) {
     if (_terminal) return;
     _eventRevision++;
+    _pcmInputNeededAtBytes = event.pcmInputNeededAtBytes;
     switch (event.state) {
       case AudioState.completed:
         if (!_closed) {
-          _player._broken = true;
-          _finish(
-            AudioOutcome.failed,
+          _player._disconnect(
             const AudioException('protocol', 'Completed before endInput'),
           );
         } else {
-          _snapshot = AudioSnapshot(
-            state: _snapshot.state,
-            inputClosed: _closed,
-            position: event.position,
-            buffered: event.buffered,
-          );
-          _finish(AudioOutcome.completed);
+          _finish(AudioOutcome.completed, null, event);
         }
       case AudioState.stopped:
-        _finish(AudioOutcome.stopped);
+        _finish(AudioOutcome.stopped, null, event);
       case AudioState.failed:
         _finish(
           AudioOutcome.failed,
           event.error ??
               const AudioException('nativeFailure', 'Native playback failed'),
+          event,
         );
       default:
         _publish(_paused ? AudioState.paused : event.state, event: event);
@@ -383,15 +427,29 @@ final class AudioStream {
     unawaited(_stopping!.catchError((Object _) {}));
   }
 
-  void _finish(AudioOutcome outcome, [AudioException? error]) {
+  void _finish(
+    AudioOutcome outcome, [
+    AudioException? error,
+    AudioPlatformEvent? event,
+  ]) {
     if (_terminal) return;
     _terminal = true;
     _closed = true;
-    _publish(switch (outcome) {
-      AudioOutcome.completed => AudioState.completed,
-      AudioOutcome.stopped => AudioState.stopped,
-      AudioOutcome.failed => AudioState.failed,
-    }, error: error);
+    // 失败或停止时可能带有比节流进度更新的游标，也可能省略位置并返回零。
+    if (outcome != AudioOutcome.completed &&
+        event != null &&
+        event.position < _snapshot.position) {
+      event = null;
+    }
+    _publish(
+      switch (outcome) {
+        AudioOutcome.completed => AudioState.completed,
+        AudioOutcome.stopped => AudioState.stopped,
+        AudioOutcome.failed => AudioState.failed,
+      },
+      error: error,
+      event: event,
+    );
     for (final entry in _waiters.entries) {
       _settleWaiter(entry.key, entry.value);
     }

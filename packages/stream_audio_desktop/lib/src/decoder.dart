@@ -7,13 +7,24 @@ import 'package:stream_audio_platform_interface/audio_models.dart';
 
 import 'framer.dart';
 
-final _library = DynamicLibrary.open(
-  Platform.isLinux
-      ? 'libstream_audio_linux.so'
-      : File(Platform.resolvedExecutable).parent.uri
-            .resolve('stream_audio_decoder.dll')
-            .toFilePath(),
-);
+// macOS 验证工具用 Linux 的 C 适配器和本机 FFmpeg，设备输出由测试宿主提供。
+DynamicLibrary openCodecLibrary(String windowsName) {
+  if (Platform.isMacOS &&
+      const bool.hasEnvironment('STREAM_AUDIO_DESKTOP_TEST_LIBRARY')) {
+    return DynamicLibrary.open(
+      const String.fromEnvironment('STREAM_AUDIO_DESKTOP_TEST_LIBRARY'),
+    );
+  }
+  return DynamicLibrary.open(
+    Platform.isLinux
+        ? 'libstream_audio_linux.so'
+        : File(Platform.resolvedExecutable).parent.uri
+              .resolve(windowsName)
+              .toFilePath(),
+  );
+}
+
+final _library = openCodecLibrary('stream_audio_decoder.dll');
 final _probe = _library.lookupFunction<Int32 Function(), int Function()>(
   'sa_codecs',
 );
@@ -49,7 +60,7 @@ int codecs() {
 
 void _check(int hr, String operation) {
   if (hr < 0) {
-    if (Platform.isLinux) {
+    if (!Platform.isWindows) {
       throw AudioException(
         hr == -2
             ? 'unsupportedFormat'

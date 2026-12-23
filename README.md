@@ -98,6 +98,31 @@ dart run tool/publish.dart --dry-run
 失败会停止，已发布的版本不会回滚。续发或单独更新时，在 `--publish` 后列出待发布的包名，
 用空格分隔。脚本仍会预演全部包，按依赖顺序仅发布选中的包。请先确认未选中的依赖版本已在 pub.dev 可用。
 
+## 有序播放多个独立字节流
+
+使用 `AudioSequence.create()` 创建独占播放器的序列。每次 `await sequence.openStream(input)` 返回一个 SequenceStream。
+依次等待 write 和 endInput 后即可开下一流，不必先等待上一流的 done。每流独立解码和报告终态。
+序列 pause 和 resume 控制当前及后续播放，单流 stop 可移除等待项，关闭时 await sequence.dispose()。
+只有一个生产者可以等待开流，可用 cancelPendingOpen 取消等待。等待范围包括解码器创建和打开。取消后 openStream 报 cancelled，已经返回的流不受影响。
+创建中和释放中的解码器也占用两个解码名额。名额用满时，下一份压缩输入等待释放确认。
+并发 dispose 调用等待同一次清理，包括取消后迟到的解码器。
+
+默认保留一个当前流和一个后续流。可用 `AudioSequence.create(prefetchThirdPcm: true)` 允许第三个同格式裸 PCM 流提前写入。仅在后端声明支持三个边界且前两段已经共享同一输出时生效。目前 Linux、Windows 和新版 Android、iOS、macOS 输出支持。旧插件未声明容量时仍限两段。见 [Android 验证](docs/VALIDATION.md#android-第三段裸-pcm-预写)和 [Apple 验证](docs/VALIDATION.md#apple-第三段裸-pcm-预写)。第四个输入仍等待名额。
+`prefetchDecoderAfterPcm: true` 独立于 `prefetchThirdPcm`，默认关闭。前两条必须都是已封口、共用同一可接续输出的裸 PCM，且后端支持三个边界和独立解码。此时可提前接收一条压缩输入。首块格式匹配才共用输出，格式不同则等前两条完成后另开输出。空文件按顺序完成。第四条仍等待，解码器上限不变。
+
+PCM、MP3、AAC-LC ADTS 和 Ogg Opus 可以混排。
+每份压缩文件独立开流，解码为同采样率、同声道的 s16le 后共用原生输出，跨编码也可衔接。
+前一流 endInput 返回后应立即提交下一流，保证设备播放到边界前已有后续 PCM。
+封装头、解码器状态和 Ogg 首尾裁剪均按文件隔离。保留解码器输出的源静音及 MP3/AAC 编码延迟和填充。
+
+每流独立计算进度。共享输出受 decodedCapacity 限制，压缩输入各有一个有界解析缓冲和一个待确认解码块。
+
+在 `AudioSequence.create(buffers: ...)` 中传入 `AudioBufferLimits` 可独立设置起播水位、恢复水位和解码容量。默认分别为 60、120 和 500 ms。起播水位控制开始播放前的积累量，容量还包含已经交给设备但尚未播放的 PCM。需要较早起播时，可以先调低起播水位，保留应对调度停顿的空间。水位不能超过容量。见 [Linux 短队列与水位对照](docs/VALIDATION.md#linux-短队列与水位对照)。
+
+取消已提交段时用固定大小的恢复窗口重建设备。输出格式变化、数据迟到、旧插件或已开始最终排空时可能有间隙。
+平台限制与回采范围见 [0015](docs/decisions/0015-audio-sequence.md)。
+裸包输入继续使用单流接口。
+
 ## 使用入口
 
 ```dart
@@ -243,7 +268,7 @@ M10 已通过 Android、iOS、macOS 原生 PCM 四状态注入，部分系统通
 | malformedInput / truncatedInput | 结构非法或 EOF 残缺，修正源数据后重新开流 |
 | inputClosed / cancelled / disposed | 流或实例已关闭，旧句柄不再可用 |
 | routeChanged / audioInterrupted / mediaServicesReset | 输出环境失效，恢复会话后重新开流 |
-| decoderStalled / outputStalled | EOF 后未暂停但10秒无进度，失败释放资源，保留日志诊断 |
+| decoderStalled / outputStalled | 未暂停且排空或输出背压持续 10 秒无进度时失败并释放等待。Linux 控制回执另有 250 ms 期限，见[失效处理](docs/decisions/0006-lifecycle-reliability.md) |
 | nativeFailure / protocol | 原生输出或宿主协议异常，检查平台日志和版本 |
 
 原生写入错误可能同时终结流；处理异常后应检查 `done`，不要对失败的流继续重试。

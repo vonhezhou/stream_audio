@@ -15,3 +15,6 @@ build/
 .idea/
 .vscode/
 **/.cxx/
+
+# Python validation tool caches
+__pycache__/

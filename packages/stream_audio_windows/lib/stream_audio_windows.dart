@@ -7,8 +7,15 @@ import 'package:stream_audio_platform_interface/stream_audio_platform_interface.
 import 'src/route.dart';
 import 'src/wave_out.dart';
 
-void _entry(SendPort port) =>
-    runWorker(port, WaveOut.new, Platform.isWindows ? watchOutput : null);
+void _entry(SendPort port) {
+  final session = WindowsSession();
+  runWorker(
+    port,
+    session.open,
+    Platform.isWindows ? session.watch : null,
+    checkRoute: Platform.isWindows ? session.checkRoute : null,
+  );
+}
 
 final class StreamAudioWindows extends DesktopAudio {
   StreamAudioWindows() : super('windows', _entry, () => WaveOut.available);

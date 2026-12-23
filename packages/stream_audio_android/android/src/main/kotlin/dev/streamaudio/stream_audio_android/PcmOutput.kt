@@ -6,13 +6,12 @@ import android.media.AudioRouting
 import android.media.AudioTrack
 import android.os.Handler
 import android.os.HandlerThread
-import android.os.Looper
 import io.flutter.plugin.common.MethodChannel
 
 /** All queue and AudioTrack operations run on one non-realtime worker. */
 internal class PcmOutput(private val generation: Long, config: Map<*, *>,
                          private val event: (Map<String, Any>) -> Unit) : NativeOutput {
-    private val main = Handler(Looper.getMainLooper())
+    private val main = AudioCallbacks()
     private val thread = HandlerThread("stream-audio-$generation").apply { start() }
     private val worker = Handler(thread.looper)
     private val input = config["input"] as Map<*, *>
@@ -20,6 +19,7 @@ internal class PcmOutput(private val generation: Long, config: Map<*, *>,
     private val rate = (input["sampleRate"] as Number).toInt()
     private val channels = (input["channels"] as Number).toInt()
     private val frame = channels * 2
+    private var decodedWrite = false
     private val boundedDecodedInput = config["boundedDecodedInput"] == true
     private val maxWrite = (limits["maxWriteBytes"] as Number).toInt()
     private val capacity = (limits["inputCapacityBytes"] as Number).toInt()
@@ -33,25 +33,43 @@ internal class PcmOutput(private val generation: Long, config: Map<*, *>,
     private var pendingOffset = 0
     private var pending: Pair<ByteArray, MethodChannel.Result>? = null
     private var track: AudioTrack? = null
-    private var routeId: Int? = null
+    private val route = OutputRoute(rate)
     private val routing = AudioRouting.OnRoutingChangedListener { source ->
-        if (!closed) {
-            val current = source.routedDevice?.id
-            if (routeId != null && current != routeId) fail("routeChanged", "Audio output route changed; open a new stream")
-            else if (current != null) routeId = current
+        if (!closed) checkRoute(source, notified = true)
+    }
+
+    private fun checkRoute(source: AudioRouting, notified: Boolean, command: MethodChannel.Result? = null) {
+        fun invalidate(code: String, message: String) {
+            fail(code, message)
+            if (command != null) error(command, code, message)
+        }
+        val current = try {
+            source.routedDevice?.id
+        } catch (e: RuntimeException) {
+            invalidate("nativeFailure", "Cannot read audio route: $e")
+            return
+        }
+        if (route.changed(current, notified)) {
+            invalidate("routeChanged", "Audio output route changed; open a new stream")
         }
     }
+
     private val progress = OutputGuard()
     private var paused = config["startPaused"] == true
+    private val boundaries = java.util.ArrayDeque<Long>()
     private var ended = false
     private var closed = false
     private var running = false
     private var started = false
     private var written = 0L
     private var played = 0L
+    // 工作线程取样后到主线程回复前，路由通知仍可能使本代输出失效。
+    @Volatile private var failure: Pair<String, String>? = null
+    private var freeze: Pair<FreezeCursor, MethodChannel.Result>? = null
     private var wraps = 0L
     private var lastHead = 0L
     private var tailPadding = 0L
+    private var minimumStartFrames = 1
     private var totalBytes = 0L
     private var lastState = ""
     private var lastEvent = 0L
@@ -69,8 +87,15 @@ internal class PcmOutput(private val generation: Long, config: Map<*, *>,
                 .setTransferMode(AudioTrack.MODE_STREAM).setBufferSizeInBytes(maxOf(minimum, frame * decoded)).build()
             check(track!!.state == AudioTrack.STATE_INITIALIZED)
             // API 31+: permit short EOF tails without filling a device's startup threshold.
-            if (android.os.Build.VERSION.SDK_INT >= 31) track!!.setStartThresholdInFrames(1)
-            routeId = track!!.routedDevice?.id
+            if (android.os.Build.VERSION.SDK_INT >= 31) {
+                track!!.setStartThresholdInFrames(1)
+            } else {
+                // 暂停时使用完整预填容量。它通常远大于设备实际允许的最小起播缓冲。
+                val output = track!!
+                minimumStartFrames = output.setBufferSizeInFrames(1)
+                check(minimumStartFrames > 0) { "Cannot query AudioTrack minimum buffer" }
+                check(output.setBufferSizeInFrames(decoded) > 0) { "Cannot restore AudioTrack buffer" }
+            }
             track!!.addOnRoutingChangedListener(routing, worker)
             reply(result)
             tick.run()
@@ -78,31 +103,63 @@ internal class PcmOutput(private val generation: Long, config: Map<*, *>,
     } }
 
     override fun call(method: String, bytes: ByteArray?, incoming: MethodChannel.Result) {
-        if (method == "write") {
-            if (bytes == null || bytes.size > maxWrite) { incoming.error(if (bytes == null) "invalidInput" else "inputTooLarge", "Invalid PCM write", null); return }
+        val writing = method == "write" || method == "writeDecoded"
+        val limit = if (method == "writeDecoded") 65536 else maxWrite
+        if (writing) {
+            if (bytes == null || bytes.size > limit) { incoming.error(if (bytes == null) "invalidInput" else "inputTooLarge", "Invalid PCM write", null); return }
             if (writeInFlight) { incoming.error("busy", "Write pending", null); return }
             writeInFlight = true
         }
         val result = object : MethodChannel.Result {
             private var delivered = false
-            override fun success(value: Any?) { if (delivered) return; delivered = true; if (method == "write") writeInFlight = false; incoming.success(value) }
-            override fun error(code: String, message: String?, details: Any?) { if (delivered) return; delivered = true; if (method == "write") writeInFlight = false; incoming.error(code, message, details) }
-            override fun notImplemented() { if (delivered) return; delivered = true; if (method == "write") writeInFlight = false; incoming.notImplemented() }
+            override fun success(value: Any?) { if (delivered) return; delivered = true; if (writing) writeInFlight = false; incoming.success(value) }
+            override fun error(code: String, message: String?, details: Any?) { if (delivered) return; delivered = true; if (writing) writeInFlight = false; incoming.error(code, message, details) }
+            override fun notImplemented() { if (delivered) return; delivered = true; if (writing) writeInFlight = false; incoming.notImplemented() }
         }
         worker.post {
         if (closed) { error(result, "inputClosed", "Stream ended"); return@post }
         try {
             when (method) {
-                "write" -> {
+                "write", "writeDecoded" -> {
+                    decodedWrite = method == "writeDecoded"
                     if (ended) { error(result, "inputClosed", "EOF accepted"); return@post }
                     if (bytes == null) { error(result, "invalidInput", "Expected PCM bytes"); return@post }
-                    if (bytes.size > maxWrite) { error(result, "inputTooLarge", "Write exceeds limit"); return@post }
+                    if (bytes.size > limit) { error(result, "inputTooLarge", "Write exceeds limit"); return@post }
                     if (pending != null) { error(result, "busy", "Write pending"); return@post }
                     pending = bytes to result
                     admit()
                 }
-                "pause" -> { paused = true; track?.let { pauseForRefill(it) }; reply(result) }
-                "resume" -> { paused = false; reply(result) }
+                "resume" -> { if (freeze == null) paused = false; reply(result) }
+                "pause", "freezePcm" -> {
+                    val freezing = method == "freezePcm"
+                    if (freezing && freeze != null) { error(result, "busy", "Freeze pending"); return@post }
+                    // 暂停后可能读不到设备。先复核运行中的路由，避免暂停后撤销时交付旧游标。
+                    if (running) {
+                        track?.let { checkRoute(it, notified = false, command = result) }
+                        if (closed) return@post
+                    }
+                    paused = true
+                    track?.let { pauseForRefill(it) }
+                    if (freezing) {
+                        freeze = FreezeCursor(android.os.SystemClock.uptimeMillis(), played) to result
+                    } else {
+                        reply(result)
+                    }
+                }
+                "markPcm" -> {
+                    if (ended || pending != null || totalBytes % frame != 0L || boundaries.size >= MAX_PENDING_PCM_BOUNDARIES) {
+                        error(result, "invalidInput", "Invalid PCM boundary"); return@post
+                    }
+                    // API 24–30 极短音频可能达不到设备实际起播门槛，保留旧 EOF 补齐路径。
+                    val available = written - played + size / frame
+                    if (android.os.Build.VERSION.SDK_INT < 31 && !running &&
+                        available in 1L until minimumStartFrames.toLong()) {
+                        main.post { result.success(false) }
+                        return@post
+                    }
+                    boundaries.addLast(totalBytes / frame)
+                    reply(result)
+                }
                 "endInput" -> {
                     if (pending != null) { error(result, "busy", "Write pending"); return@post }
                     ended = true
@@ -120,7 +177,7 @@ internal class PcmOutput(private val generation: Long, config: Map<*, *>,
 
     private fun admit() {
         val p = pending ?: return
-        val free = if (boundedDecodedInput) minOf(capacity - size, (decoded - (written - played)).toInt() * frame - size).coerceAtLeast(0) else capacity - size
+        val free = if (boundedDecodedInput || decodedWrite) minOf(capacity - size, (decoded - (written - played)).toInt() * frame - size).coerceAtLeast(0) else capacity - size
         val count = minOf(p.first.size - pendingOffset, free)
         for (i in pendingOffset until pendingOffset + count) { ring[(head + size) % capacity] = p.first[i]; size++ }
         totalBytes += count; pendingOffset += count
@@ -153,8 +210,34 @@ internal class PcmOutput(private val generation: Long, config: Map<*, *>,
         val t = track ?: return
         val raw = t.playbackHeadPosition.toLong() and 0xffffffffL
         if (raw < lastHead) wraps += 1L shl 32
+        val cursor = wraps + raw
+        val consumed = minOf(written, cursor)
+        // 暂停 AudioTrack 后可能读不到路由。先核对，再归还段末进度或报告排空。
+        if (running) {
+            // 未封口也会因断供停轨，剩余半帧不能续播。迟到的 EOF 不能确认旧设备进度。
+            val depleted = consumed == written && size < frame
+            val atBoundary = boundaries.isNotEmpty() && consumed >= boundaries.first
+            if (route.needsCheck(cursor, consumed > 0 && (atBoundary || depleted))) {
+                checkRoute(t, notified = false)
+                if (closed) return
+            }
+        }
         lastHead = raw
-        played = minOf(written, wraps + raw)
+        played = consumed
+        // 撤销旧代时只采样播放头，不再把下一批送进 AudioTrack。
+        freeze?.let { (cursor, result) ->
+            if (!started || cursor.ready(android.os.SystemClock.uptimeMillis(), played, written)) {
+                freeze = null
+                val frames = played
+                main.post {
+                    val reason = failure
+                    // 失败事件已入队。命令错误排在事件之后，不能交付旧游标。
+                    if (reason == null) result.success(frames)
+                    else error(result, reason.first, reason.second)
+                }
+            }
+            return
+        }
         admit()
         var outstanding = written - played
         if (running && outstanding == 0L && size < frame) pauseForRefill(t)
@@ -179,22 +262,33 @@ internal class PcmOutput(private val generation: Long, config: Map<*, *>,
                 tailPadding += accepted / frame
             }
         }
+        while (boundaries.isNotEmpty() && played >= boundaries.first) {
+            boundaries.removeFirst()
+            lastState = ""
+        }
         val available = outstanding + size / frame
         val watermark = if (started) resume else startup
-        if (!paused && !running && available > 0 && (ended || available >= watermark)) {
+        if (!paused && !running && available > 0 && (ended || boundaries.isNotEmpty() || available >= watermark)) {
             // API 24–30 默认需填满 AudioTrack 才播放，按本次起播或续播水位限制门槛。
             if (android.os.Build.VERSION.SDK_INT < 31) {
-                val target = watermark.coerceAtLeast(1).toInt()
+                // 有边界时短段无需等到正常水位，但也不能把有效缓冲设得比可用帧多。
+                val target = if (boundaries.isEmpty()) watermark.coerceAtLeast(1).toInt()
+                    else minOf(watermark.coerceAtLeast(1).toInt(), available.toInt())
                 check(t.setBufferSizeInFrames(target) > 0) { "Cannot set AudioTrack start buffer" }
             }
             t.play(); running = true; started = true
+            route.onPlay(cursor)
+            checkRoute(t, notified = false)
+            if (closed) return
         }
         if (ended && size == 0 && outstanding == 0L) {
             emit("completed"); shutdown(); return
         }
         val now = android.os.SystemClock.uptimeMillis()
-        if (progress.stalled(now, played, ended, paused)) {
-            fail("outputStalled", "No playback progress for 10 seconds after EOF"); return
+        // 未封口时只在起播后有写入等待容量时计时，预填和网络断供不算停滞。
+        val blocked = running && pending != null
+        if (progress.stalled(now, played, ended || boundaries.isNotEmpty(), paused, blocked)) {
+            fail("outputStalled", "No playback progress for 10 seconds"); return
         }
         emit(if (paused) "paused" else if (ended) "draining" else if (running) "playing" else "buffering")
     }
@@ -208,13 +302,18 @@ internal class PcmOutput(private val generation: Long, config: Map<*, *>,
         if (code != null) { data["errorCode"] = code; data["errorMessage"] = message ?: code }
         main.post { event(data) }
     }
-    private fun fail(code: String, message: String) { emit("failed", code, message); shutdown() }
+    private fun fail(code: String, message: String) {
+        emit("failed", code, message)
+        failure = code to message
+        shutdown()
+    }
     private fun reply(r: MethodChannel.Result) { main.post { r.success(null) } }
     private fun error(r: MethodChannel.Result, code: String, message: String) { main.post { r.error(code, message, null) } }
     private fun shutdown() {
         if (closed) return
         closed = true
         worker.removeCallbacks(tick)
+        freeze?.let { error(it.second, "cancelled", "Stream stopped") }; freeze = null
         pending?.let { error(it.second, "cancelled", "Stream stopped") }; pending = null
         track?.let { it.removeOnRoutingChangedListener(routing); try { it.pause(); it.flush() } catch (_: IllegalStateException) { /* Already invalidated by the audio service. */ } finally { it.release() } }; track = null
         size = 0; ring = ByteArray(0)
@@ -223,6 +322,8 @@ internal class PcmOutput(private val generation: Long, config: Map<*, *>,
     override fun dispose(done: (() -> Unit)?) { worker.post { shutdown(); thread.quitSafely(); if (done != null) main.post(done) } }
 
     companion object {
+        const val MAX_PENDING_PCM_BOUNDARIES = 3
+
         internal fun framesForMicros(micros: Long, rate: Int): Int = (micros * rate / 1_000_000L).toInt()
         fun validate(config: Map<*, *>): String? {
             if (config["audioSessionPolicy"] != null && config["audioSessionPolicy"] != "external") return "unsupportedFormat"

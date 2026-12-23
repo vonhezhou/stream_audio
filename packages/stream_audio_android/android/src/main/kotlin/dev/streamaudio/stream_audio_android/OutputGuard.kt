@@ -7,9 +7,13 @@ internal class OutputGuard {
     // 恢复解码时重新计时，不能把下游接管 PCM 的等待算作解码停滞。
     fun reset() { since = null }
 
-    fun stalled(now: Long, position: Long, eof: Boolean, paused: Boolean): Boolean {
-        if (!eof || paused || position != this.position || since == null) since = now
+    fun stalled(now: Long, position: Long, eof: Boolean, paused: Boolean, blocked: Boolean = false): Boolean {
+        if (paused || !(eof || blocked)) {
+            reset()
+            return false
+        }
+        if (position != this.position || since == null) since = now
         this.position = position
-        return eof && !paused && now - since!! >= 10000
+        return now - since!! >= 10000
     }
 }

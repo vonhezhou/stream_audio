@@ -21,7 +21,9 @@ class Events final : public RuntimeClass<RuntimeClassFlags<ClassicCom>,
  public:
   HANDLE changed = CreateEventW(nullptr, TRUE, FALSE, nullptr);
   LPWSTR endpoint = nullptr;
-  std::atomic<int> reason{0};
+  // 枚举器异常时回调可能比 Monitor 活得更久。只共享首个原因，不反向引用监听器。
+  const std::shared_ptr<std::atomic<int>> reason;
+  explicit Events(const std::shared_ptr<std::atomic<int>>& state) : reason(state) {}
 
   ~Events() {
     if (changed) CloseHandle(changed);
@@ -31,7 +33,7 @@ class Events final : public RuntimeClass<RuntimeClassFlags<ClassicCom>,
   // COM 回调不得等待、注销或直接访问 Dart。首个失效原因属于当前流。
   HRESULT signal(Reason cause) {
     int empty = 0;
-    if (reason.compare_exchange_strong(empty, cause)) SetEvent(changed);
+    if (reason->compare_exchange_strong(empty, cause)) SetEvent(changed);
     return S_OK;
   }
   HRESULT STDMETHODCALLTYPE OnDefaultDeviceChanged(EDataFlow flow, ERole role,
@@ -66,6 +68,7 @@ class Events final : public RuntimeClass<RuntimeClassFlags<ClassicCom>,
 };
 
 struct Monitor {
+  const std::shared_ptr<std::atomic<int>> reason = std::make_shared<std::atomic<int>>(0);
   HANDLE stop = CreateEventW(nullptr, TRUE, FALSE, nullptr);
   std::thread worker;
   ~Monitor() {
@@ -77,7 +80,7 @@ struct Monitor {
   }
 
   void listen(Notify notify, std::promise<HRESULT>& ready) {
-    auto events = Make<Events>();
+    auto events = Make<Events>(reason);
     ComPtr<IMMDeviceEnumerator> devices;
     ComPtr<IMMDevice> device;
     ComPtr<IAudioSessionManager> manager;
@@ -106,7 +109,7 @@ struct Monitor {
     if (SUCCEEDED(hr)) {
       HANDLE handles[] = {stop, events->changed};
       if (WaitForMultipleObjects(2, handles, FALSE, INFINITE) == WAIT_OBJECT_0 + 1)
-        notify(events->reason.load());
+        notify(reason->load());
       session->UnregisterAudioSessionNotification(events.Get());
     }
     // 枚举器不持有回调引用；注销异常时也不能留下悬空指针。
@@ -136,6 +139,10 @@ extern "C" __declspec(dllexport) HRESULT sa_watch(Notify notify, Monitor** out) 
   } catch (...) {
     return E_FAIL;
   }
+}
+
+extern "C" __declspec(dllexport) int sa_route_reason(Monitor* monitor) {
+  return monitor->reason->load();
 }
 
 extern "C" __declspec(dllexport) void sa_unwatch(Monitor* monitor) {

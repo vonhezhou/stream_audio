@@ -42,6 +42,9 @@ public class StreamAudioDarwinPlugin: NSObject, FlutterPlugin {
       return
     }
     if call.method == "create" {
+      #if SEQUENCE_OPEN_TIMING
+      let createdUs = PlayerEvents.epochUs
+      #endif
       guard (args["protocol"] as? NSNumber)?.intValue == 1, let messenger = messenger else {
         result(FlutterError(code: "protocol", message: "Unsupported protocol or detached engine", details: nil))
         return
@@ -52,8 +55,21 @@ public class StreamAudioDarwinPlugin: NSObject, FlutterPlugin {
       if (args["nativeData"] as? Bool) == true && owner == 0 {
         result(FlutterError(code: "nativeFailure", message: "Native data owner allocation failed", details: nil)); return
       }
-      players[id] = PlayerEvents(id: id, messenger: messenger, dataOwner: owner)
-      if owner > 0 { result(["playerId": id, "dataOwner": owner]) } else { result(id) }
+      var slot: Int?
+      if (args["reuseDecoderEvents"] as? Bool) == true {
+        let used = Set(players.values.compactMap { $0.decoderSlot })
+        slot = (0...used.count).first { !used.contains($0) }
+      }
+      players[id] = PlayerEvents(id: id, messenger: messenger, dataOwner: owner, decoderSlot: slot)
+      if let slot = slot {
+        var response: [String: Any] = ["playerId": id, "decoderSlot": slot]
+        if owner > 0 { response["dataOwner"] = owner }
+        #if SEQUENCE_OPEN_TIMING
+        players[id]?.createdUs = createdUs
+        players[id]?.replyUs = PlayerEvents.epochUs
+        #endif
+        result(response)
+      } else if owner > 0 { result(["playerId": id, "dataOwner": owner]) } else { result(id) }
       return
     }
     guard let id = (args["playerId"] as? NSNumber)?.int64Value else {
@@ -73,6 +89,9 @@ public class StreamAudioDarwinPlugin: NSObject, FlutterPlugin {
       result(FlutterError(code: "invalidInput", message: "Missing generation", details: nil)); return
     }
     if call.method == "open" {
+      #if SEQUENCE_OPEN_TIMING
+      let openedUs = PlayerEvents.epochUs
+      #endif
       guard let config = args["config"] as? [String: Any] else {
         result(FlutterError(code: "invalidInput", message: "Missing config", details: nil)); return
       }
@@ -85,6 +104,18 @@ public class StreamAudioDarwinPlugin: NSObject, FlutterPlugin {
       let emit: ([String: Any]) -> Void = { [weak player] data in player?.emit(data) }
       let output: NativeOutput = compressed ? CompressedOutput(generation: generation, config: config, event: emit) : PcmOutput(generation: generation, config: config, event: emit)
       player.output = output
+      #if SEQUENCE_OPEN_TIMING
+      if let slot = player.decoderSlot {
+        (output as? CompressedOutput)?.probeID = id
+        output.open { value in
+          // 这里只确认入队，Ogg 初始化与回执可能并行。先交付回执再输出计时。
+          let reply = PlayerEvents.epochUs
+          result(value)
+          writeSequenceTiming("PCM_OPEN \(id) \(slot) \(player.createdUs) \(player.replyUs) \(player.listenUs) \(player.readyUs) \(openedUs) \(reply)\n")
+        }
+        return
+      }
+      #endif
       output.open(result)
     } else if call.method == "stop" {
       guard generation == player.generation else { result(nil); return }
@@ -94,7 +125,14 @@ public class StreamAudioDarwinPlugin: NSObject, FlutterPlugin {
       guard generation == player.generation, let output = player.output else {
         result(FlutterError(code: "inputClosed", message: "No matching stream", details: nil)); return
       }
-      if call.method == "writeNative" {
+      if call.method == "writeDecoded" {
+        guard let source = args["source"] as? NSNumber, let decoder = players[source.int64Value]?.output as? CompressedOutput,
+              let offset = args["offset"] as? NSNumber, let length = args["length"] as? NSNumber,
+              let data = decoder.readDecoded(offset.int64Value, length.intValue), output is PcmOutput else {
+          result(FlutterError(code: "invalidInput", message: "Invalid decoder window", details: nil)); return
+        }
+        output.call("writeDecoded", bytes: data, result: result)
+      } else if call.method == "writeNative" {
         let token = (args["token"] as? NSNumber)?.int64Value ?? 0
         var size: Int32 = 0
         guard let bytes = sa_data_take(player.dataOwner, token, &size) else {
@@ -149,28 +187,53 @@ public class StreamAudioDarwinPlugin: NSObject, FlutterPlugin {
 }
 
 private final class PlayerEvents: NSObject, FlutterStreamHandler {
+  #if SEQUENCE_OPEN_TIMING
+  static var epochUs: Int64 { Int64(Date().timeIntervalSince1970 * 1000000) }
+  var createdUs: Int64 = 0, replyUs: Int64 = 0, listenUs: Int64 = 0, readyUs: Int64 = 0
+  #endif
   let dataOwner: Int64
   var output: NativeOutput?
   var generation: Int64 = 0
   func emit(_ data: [String: Any]) {
     guard (data["generation"] as? Int64) == generation else { return }
-    var data = data; data["playerId"] = id; sink?(data)
+    var data = data; data["playerId"] = id
+    #if SEQUENCE_DELIVERY_TIMING
+    if decoderSlot == nil, let state = data["state"] as? String, let position = data["positionUs"] as? Int64 {
+      let start = Int64(Date().timeIntervalSince1970 * 1000000)
+      sink?(data)
+      let end = Int64(Date().timeIntervalSince1970 * 1000000)
+      let line = "PCM_SEND \(state) \(position) \(start) \(end)\n"
+      writeSequenceTiming(line)
+      return
+    }
+    #endif
+    sink?(data)
   }
   private let id: Int64
   private let channel: FlutterEventChannel
   private var sink: FlutterEventSink?
 
-  init(id: Int64, messenger: FlutterBinaryMessenger, dataOwner: Int64) {
+  let decoderSlot: Int?
+  init(id: Int64, messenger: FlutterBinaryMessenger, dataOwner: Int64, decoderSlot: Int?) {
+    self.decoderSlot = decoderSlot
     self.id = id
     self.dataOwner = dataOwner
-    channel = FlutterEventChannel(name: "dev.streamaudio/events/\(id)", binaryMessenger: messenger)
+    let path = decoderSlot.map { "decoder/\($0)" } ?? "events/\(id)"
+    channel = FlutterEventChannel(name: "dev.streamaudio/\(path)", binaryMessenger: messenger)
     super.init()
     channel.setStreamHandler(self)
   }
 
   func onListen(withArguments arguments: Any?, eventSink events: @escaping FlutterEventSink) -> FlutterError? {
+    #if SEQUENCE_OPEN_TIMING
+    listenUs = Self.epochUs
+    #endif
     sink = events
-    events(["type": "ready", "playerId": id])
+    #if SEQUENCE_OPEN_TIMING
+    readyUs = Self.epochUs
+    #endif
+    events(["type": "ready", "playerId": id, "pcmMarkers": true, "sequenceDecoder": true,
+            "maxPendingPcmBoundaries": PcmOutput.maxPendingPcmBoundaries])
     return nil
   }
   func onCancel(withArguments arguments: Any?) -> FlutterError? {

@@ -15,9 +15,16 @@ enum { SA_OGG_WAIT = 0, SA_OGG_DONE = -1, SA_OGG_MALFORMED = -2,
        SA_OGG_UNSUPPORTED = -3, SA_OGG_LIMIT = -4, SA_OGG_CANCELLED = -5,
        SA_OGG_NATIVE = -6 };
 sa_ogg *sa_ogg_create(int capacity);
+/* Worker signals each PCM block and terminal status outside the mutex.
+ * Only schedule asynchronous work here. Context must live until destroy returns. */
+typedef void (*sa_ogg_notify)(void *context);
+sa_ogg *sa_ogg_create_notifying(int capacity, sa_ogg_notify notify, void *context);
 /* Returns accepted bytes, 0 for backpressure, or a negative terminal status. */
 int sa_ogg_feed(sa_ogg *, const uint8_t *, int count);
 void sa_ogg_end(sa_ogg *);
+/* Like end, but allow combining unread PCM after the first poll. Values
+ * outside 1..5760 disable merging. Individual packets are never split. */
+void sa_ogg_end_batched(sa_ogg *, int max_frames);
 /* Positive frames/channel, 0 waiting, or negative terminal status. */
 int sa_ogg_poll(sa_ogg *, int16_t *pcm, int *channels);
 void sa_ogg_cancel(sa_ogg *);

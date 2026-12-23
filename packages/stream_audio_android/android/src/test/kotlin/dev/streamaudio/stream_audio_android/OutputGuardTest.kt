@@ -23,6 +23,17 @@ class OutputGuardTest {
         assertTrue(guard.stalled(40000, 1, true, false))
     }
 
+    @Test fun blockedWriteBeforeEofExcludesIdleAndPause() {
+        val guard = OutputGuard()
+        assertFalse(guard.stalled(0, 0, false, false))
+        assertFalse(guard.stalled(30000, 0, false, false, blocked = true))
+        assertFalse(guard.stalled(39000, 0, false, true, blocked = true))
+        assertFalse(guard.stalled(60000, 0, false, false, blocked = true))
+        assertFalse(guard.stalled(69999, 1, false, false, blocked = true))
+        assertFalse(guard.stalled(79998, 1, false, false, blocked = true))
+        assertTrue(guard.stalled(79999, 1, false, false, blocked = true))
+    }
+
     @Test fun zeroIsAValidMonotonicOrigin() {
         val guard = OutputGuard()
         assertFalse(guard.stalled(0, 0, true, false))

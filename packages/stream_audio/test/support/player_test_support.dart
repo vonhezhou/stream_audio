@@ -23,7 +23,13 @@ class FakeConnection extends AudioConnection {
   Completer<void>? openGate, writeGate, stopGate, endGate, controlGate;
   Object? openError;
   @override
-  Stream<AudioPlatformEvent> get events => controller.stream;
+  Stream<AudioPlatformEvent> get events {
+    if (eventError case final error?) throw error;
+    return controller.stream;
+  }
+
+  Object? eventError;
+
   @override
   Future<void> open(int generation, AudioStreamConfig config) async {
     opened.add(generation);

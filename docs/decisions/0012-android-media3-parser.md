@@ -40,6 +40,8 @@ AdtsReader 对非 LC 声明有假定 LC 的上游行为，更多 AAC profile 不
 未上报的变化/损坏不再由插件平行解析保证识别。不支持拼接独立流、seek、MP3 gapless 裁剪。
 此决定替代0004的Android严格同步、ID3及残尾保证；API所有权/取消/终态保持不变。
 
+[同源格式变更对照](../VALIDATION.md#api-24-与-macos-同源格式变更)在 API 24 复现 MP3 解码输出格式变化报错。相同条件下 ADTS 单声道接双声道可能仍按前段参数完成。已知格式不同的文件分别开流，不能依赖发生错误后再寻找边界。
+
 ## 验证入口
 
 Media3StreamParserTest 覆盖任意切块、ring环绕、消费后修改源数据、空/坏/残缺输入、

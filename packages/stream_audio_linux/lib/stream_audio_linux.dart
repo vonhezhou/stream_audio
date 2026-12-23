@@ -7,7 +7,7 @@ import 'src/pulse_output.dart';
 
 void _entry(SendPort port) {
   final session = PulseSession();
-  runWorker(port, session.open, session.watch);
+  runConfiguredWorker(port, session.openConfigured, session.watch);
 }
 
 final class StreamAudioLinux extends DesktopAudio {

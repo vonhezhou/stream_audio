@@ -1,8 +1,11 @@
+import 'dart:ffi';
 import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:stream_audio_desktop/stream_audio_desktop.dart';
 import 'package:stream_audio_platform_interface/stream_audio_platform_interface.dart';
+import 'package:stream_audio_windows/src/route.dart';
+import 'package:stream_audio_windows/src/wave_out.dart';
 import 'package:stream_audio_windows/stream_audio_windows.dart';
 
 class Device implements PcmOutput {
@@ -56,6 +59,56 @@ void main() {
     worker = Worker(messages.add, (_) => device);
   });
   tearDown(() => worker.close());
+
+  test('paused byte cursor accepts only a position in the first outstanding block', () {
+    int prefix(int returned, int reported, {int type = 4, int result = 0}) =>
+        wavePrefixBytes(returned, 1920, (time, size) {
+          expect(size, 12);
+          expect(time[0], 4);
+          time[0] = type;
+          time[1] = reported;
+          return result;
+        });
+
+    expect(prefix(1920, 2402), 482);
+    expect(prefix(1920, 3840), 1920);
+    expect(prefix(0xffffff00, 226), 482);
+    expect(prefix(0x200000100, 738), 482);
+    expect(prefix(1920, 1918), 0);
+    expect(prefix(1920, 3842), 0);
+    expect(prefix(0, 482, type: 1), 0);
+    expect(prefix(0, 482, result: 5), 0);
+  });
+
+  for (final (hr, code) in [
+    (0x88890004, 'routeChanged'),
+    (0x88890010, 'mediaServicesReset'),
+    (0x80004005, 'nativeFailure'),
+  ]) {
+    test('monitor registration reports $code and allows a new output', () {
+      var attempts = 0;
+      var opens = 0;
+      worker = Worker(
+        messages.add,
+        (_) {
+          opens++;
+          return device;
+        },
+        watch: (_) {
+          if (++attempts == 1) throw monitorFailure(hr.toSigned(32));
+          return () {};
+        },
+      );
+      worker.handle((1, 'open', 1, config()));
+      final failure = messages.whereType<Reply>().single.$2!;
+      expect(failure.code, code);
+      expect(failure.message, contains('0x${hr.toRadixString(16)}'));
+      expect(opens, 0);
+      worker.handle((2, 'open', 2, config()));
+      expect(messages.whereType<Reply>().last, (2, null));
+      expect(opens, 1);
+    });
+  }
 
   for (final state in [
     AudioState.playing,

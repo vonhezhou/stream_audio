@@ -35,3 +35,50 @@ abstract class AudioConnection {
   Future<void> stop(int generation);
   Future<void> dispose();
 }
+
+/// Optional byte-stream extension. A boundary flushes a short PCM tail without
+/// closing the device. Freeze returns the consumed frame cursor for cancellation.
+abstract interface class PcmSequenceConnection {
+  /// False requests a normal EOF, e.g. for a short legacy AudioTrack tail.
+  Future<bool> markPcm(int generation);
+
+  /// Consumed frames in this generation after freezing the output.
+  /// Must not precede its reported position or exceed submitted frames.
+  Future<int> freezePcm(int generation);
+}
+
+/// Restart after withdrawal. Check the route for every retained item.
+/// Reuse the conversion phase only for uninterrupted audio at the frozen
+/// cursor. This includes a boundary after a normally completed predecessor,
+/// but excludes starting a successor after withdrawing its predecessor.
+abstract interface class PcmResumeConnection implements PcmSequenceConnection {
+  Future<void> openResumed(
+    int generation,
+    AudioStreamConfig config,
+    int previousGeneration,
+    int frozenFrames, {
+    bool continueItem = true,
+  });
+}
+
+/// Optional capacity for shared PCM outputs that support extra boundaries.
+/// Connections without this extension retain the two-stream contract.
+abstract interface class PcmBoundaryCapacity implements PcmSequenceConnection {
+  int get maxPendingPcmBoundaries;
+}
+
+/// One outstanding decoded block per decoder. Only metadata crosses to the
+/// application isolate. Acknowledge after the shared output accepts the block.
+typedef DecodedBlock = Future<void> Function(PcmInput format, int byteCount);
+
+abstract interface class SequenceDecoderFactory
+    implements PcmSequenceConnection {
+  bool get supportsDecoding;
+  Future<SequenceDecoder> createDecoder(DecodedBlock receive);
+}
+
+abstract interface class SequenceDecoder implements AudioConnection {
+  /// Copy a range from this decoder's bounded native window to its owner's
+  /// physical output. Offsets are relative to this independent file.
+  Future<void> submit(int outputGeneration, int offset, int length);
+}

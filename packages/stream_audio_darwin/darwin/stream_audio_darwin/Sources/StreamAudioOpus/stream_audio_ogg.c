@@ -13,9 +13,11 @@ struct sa_ogg {
   pthread_mutex_t mutex;
   pthread_cond_t changed;
   pthread_t worker;
+  sa_ogg_notify notify;
+  void *context;
   uint8_t *ring;
   int capacity, head, count, ended, cancelled, status;
-  int frames, channels;
+  int frames, channels, delivered, batch_frames;
   int16_t output[5760 * 2];
   /* Only the decoder thread touches fields below. */
   ogg_sync_state sync;
@@ -138,12 +140,18 @@ static void *decode_worker(void *opaque) {
       int channels = op_channel_count(file, -1);
       if (channels < 1 || channels > 2) { status = SA_OGG_UNSUPPORTED; break; }
       pthread_mutex_lock(&s->mutex);
-      while (s->frames && !s->cancelled) pthread_cond_wait(&s->changed, &s->mutex);
+      /* Never wait to fill a batch. Only append to unread output after the
+       * first poll and EOF, within the existing fixed-size PCM slot. */
+      while (s->frames && !s->cancelled &&
+             !(s->delivered && s->channels == channels && s->frames + frames <= s->batch_frames))
+        pthread_cond_wait(&s->changed, &s->mutex);
       if (s->cancelled) { pthread_mutex_unlock(&s->mutex); break; }
-      memcpy(s->output, pcm, (size_t)frames * channels * sizeof(*pcm));
-      s->frames = frames;
+      int notify = !s->frames;
+      memcpy(s->output + s->frames * channels, pcm, (size_t)frames * channels * sizeof(*pcm));
+      s->frames += frames;
       s->channels = channels;
       pthread_mutex_unlock(&s->mutex);
+      if (notify && s->notify) s->notify(s->context);
     }
     op_free(file);
   } else if (!s->input_seen && s->input_eof) status = SA_OGG_DONE;
@@ -154,16 +162,23 @@ static void *decode_worker(void *opaque) {
   s->status = s->cancelled ? SA_OGG_CANCELLED : status;
   pthread_cond_broadcast(&s->changed);
   pthread_mutex_unlock(&s->mutex);
+  if (s->notify) s->notify(s->context);
   return NULL;
 }
 
 sa_ogg *sa_ogg_create(int capacity) {
+  return sa_ogg_create_notifying(capacity, NULL, NULL);
+}
+
+sa_ogg *sa_ogg_create_notifying(int capacity, sa_ogg_notify notify, void *context) {
   if (capacity < 1 || capacity > 16 * 1024 * 1024) return NULL;
   sa_ogg *s = calloc(1, sizeof(*s));
   if (!s) return NULL;
   s->ring = malloc((size_t)capacity);
   if (!s->ring) { free(s); return NULL; }
   s->capacity = capacity;
+  s->notify = notify;
+  s->context = context;
   if (pthread_mutex_init(&s->mutex, NULL)) { free(s->ring); free(s); return NULL; }
   if (pthread_cond_init(&s->changed, NULL)) {
     pthread_mutex_destroy(&s->mutex); free(s->ring); free(s); return NULL;
@@ -197,8 +212,14 @@ int sa_ogg_feed(sa_ogg *s, const uint8_t *data, int count) {
 }
 
 void sa_ogg_end(sa_ogg *s) {
+  sa_ogg_end_batched(s, 0);
+}
+
+void sa_ogg_end_batched(sa_ogg *s, int max_frames) {
   if (!s) return;
-  pthread_mutex_lock(&s->mutex); s->ended = 1;
+  pthread_mutex_lock(&s->mutex);
+  s->batch_frames = max_frames > 0 && max_frames <= 5760 ? max_frames : 0;
+  s->ended = 1;
   pthread_cond_broadcast(&s->changed); pthread_mutex_unlock(&s->mutex);
 }
 
@@ -210,6 +231,7 @@ int sa_ogg_poll(sa_ogg *s, int16_t *pcm, int *channels) {
     result = s->frames;
     *channels = s->channels;
     memcpy(pcm, s->output, (size_t)s->frames * s->channels * sizeof(*pcm));
+    s->delivered = 1;
     s->frames = 0;
     pthread_cond_broadcast(&s->changed);
   }

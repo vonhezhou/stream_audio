@@ -4,7 +4,8 @@
 #include <cassert>
 
 int main() {
-  auto source = Make<Events>();
+  Monitor monitor;
+  auto source = Make<Events>(monitor.reason);
   const wchar_t id[] = L"active";
   source->endpoint = static_cast<LPWSTR>(CoTaskMemAlloc(sizeof(id)));
   memcpy(source->endpoint, id, sizeof(id));
@@ -14,14 +15,17 @@ int main() {
   source->OnDeviceRemoved(L"other");
   source->OnDeviceStateChanged(id, DEVICE_STATE_ACTIVE);
   assert(WaitForSingleObject(source->changed, 0) == WAIT_TIMEOUT);
+  assert(sa_route_reason(&monitor) == 0);
   source->OnDeviceRemoved(id);
+  assert(sa_route_reason(&monitor) == route);
   source->OnSessionDisconnected(DisconnectReasonServerShutdown);
   assert(WaitForSingleObject(source->changed, 0) == WAIT_OBJECT_0);
-  assert(source->reason == route);
+  assert(sa_route_reason(&monitor) == route);
 
-  auto disconnected = Make<Events>();
+  Monitor other;
+  auto disconnected = Make<Events>(other.reason);
   disconnected->OnDefaultDeviceChanged(eRender, eConsole, nullptr);
-  assert(disconnected->reason == route);
+  assert(sa_route_reason(&other) == route);
   for (auto [cause, expected] : {
          std::pair{DisconnectReasonDeviceRemoval, route},
          std::pair{DisconnectReasonFormatChanged, route},
@@ -29,9 +33,11 @@ int main() {
          std::pair{DisconnectReasonSessionLogoff, interrupted},
          std::pair{DisconnectReasonSessionDisconnected, interrupted},
          std::pair{DisconnectReasonExclusiveModeOverride, interrupted}}) {
-    auto session = Make<Events>();
+    Monitor next;
+    auto session = Make<Events>(next.reason);
+    assert(sa_route_reason(&next) == 0);
     session->OnSessionDisconnected(cause);
-    assert(session->reason == expected);
+    assert(sa_route_reason(&next) == expected);
     assert(WaitForSingleObject(session->changed, 0) == WAIT_OBJECT_0);
   }
 }

@@ -7,6 +7,7 @@ import subprocess
 
 root = Path(__file__).resolve().parents[2]
 work = root / 'build/validation/m7'
+work.mkdir(parents=True, exist_ok=True)
 base = root / 'packages/stream_audio_android/android/src/main/cpp'
 manifest = json.loads((base / 'vendor-manifest.json').read_text())
 includes = ['include', 'vendor/include', 'vendor', 'vendor/celt', 'vendor/silk',
@@ -46,6 +47,19 @@ for name in ['mono', 'stereo']:
                 if reference is None: reference = signature
                 assert signature == reference
             rows.append(dict(name=name, variant=variant, chunk=chunk, **result))
+    for limit in (0, 960, 4800, 5760, 5761):
+        result = json.loads(subprocess.check_output(
+            [str(work / 'ogg-stream-check'), str(source), '8192', str(limit)], text=True))
+        assert result['status'] == -1
+        assert (result['frames'], result['channels'], result['hash']) == reference
+        if not limit:
+            single = result
+        assert result['first'] == single['first']
+        if limit in (4800, 5760):
+            assert result['blocks'] < single['blocks'] and result['peak'] <= limit
+        else:
+            assert result == single
+        rows.append(dict(name=name, variant='batch', limit=limit, chunk=8192, **result))
 source = root / 'example/assets/audio/opus_mono.ogg'
 for mode, expected in [('tags200000', -1), ('tags300000', -4), ('largeAudio', -4)]:
     path = work / f'ogg-core-{mode}.ogg'

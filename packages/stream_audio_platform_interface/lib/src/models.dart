@@ -206,7 +206,16 @@ final class AudioPlatformEvent {
     this.position = Duration.zero,
     this.buffered = Duration.zero,
     this.error,
+    this.connectionLost = false,
+    this.pcmInputNeededAtBytes,
   });
+
+  /// A terminal failure can invalidate the connection and report its last cursor together.
+  final bool connectionLost;
+
+  /// Absolute source byte boundary waiting for more PCM or final EOF.
+  /// This is not a playback acknowledgement. Null for ordinary outputs.
+  final int? pcmInputNeededAtBytes;
   final int generation;
   final AudioState state;
   final Duration position;

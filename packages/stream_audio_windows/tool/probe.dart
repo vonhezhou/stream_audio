@@ -15,7 +15,15 @@ Future<void> main() async {
   final inbox = ReceivePort();
   final messages = StreamIterator(inbox);
   final worker = await Isolate.spawn(
-    (SendPort port) => runWorker(port, WaveOut.new, watchOutput),
+    (SendPort port) {
+      final session = WindowsSession();
+      runWorker(
+        port,
+        session.open,
+        session.watch,
+        checkRoute: session.checkRoute,
+      );
+    },
     inbox.sendPort,
     onExit: inbox.sendPort,
   );

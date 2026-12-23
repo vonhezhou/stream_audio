@@ -14,6 +14,9 @@ final class AppleStreamParser {
   private var queuedIndex = 0
   private var queuedBytes = 0
   private var stream: AudioFileStreamID?
+  #if MP3_EXPORT_PROBE
+  var probeStream: AudioFileStreamID? { stream }
+  #endif
   private var failure: StreamFailure?
   private var finished = false
   private var received = false
@@ -126,10 +129,11 @@ final class AppleStreamParser {
         return packet
       }
       if finished { return nil }
-      // Never feed tiny non-final slices: macOS 27 AudioFileStream loses MP3
-      // packets on repeated one-byte calls. Retain 32 bytes for the next call
-      // (or explicit EOF). This batching knows nothing about frame boundaries.
-      if !eof && buffered < 64 { return nil }
+      // MP3 首次解析的字节数会影响 AudioFileStream 对 Xing 帧的处理，
+      // 甚至使同一文件被误判为不支持。固定送入批量，仅在 EOF 提交余数。
+      // ADTS 保留原有的小块合并策略。
+      let batch = min(512, capacity)
+      if !eof && buffered < (kind == "mp3" ? batch : 64) { return nil }
       try open()
       if buffered == 0 {
         if !eof { return nil }
@@ -140,7 +144,7 @@ final class AppleStreamParser {
         if received && !produced { throw StreamFailure(code: "malformedInput", message: "No decodable packets") }
         continue
       }
-      let count = min(512, eof ? buffered : buffered - 32)
+      let count = min(batch, eof || kind == "mp3" ? buffered : buffered - 32)
       var data = [UInt8](repeating: 0, count: count)
       let first = min(count, capacity - head)
       data.withUnsafeMutableBytes { target in

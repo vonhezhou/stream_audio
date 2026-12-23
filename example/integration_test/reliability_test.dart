@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
@@ -8,6 +10,44 @@ import 'compressed_test.dart' show decode;
 
 void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();
+  if (Platform.isAndroid) {
+    testWidgets('paused AAC drains without polling an exhausted codec', (
+      _,
+    ) async {
+      final player = await StreamAudioPlayer.create();
+      addTearDown(player.dispose);
+      final stream = await player.start(
+        AudioStreamConfig(
+          input: AacPacketInput(
+            audioSpecificConfig: Uint8List.fromList([0x13, 0x08]),
+          ),
+          startPaused: true,
+        ),
+      );
+      final packets = splitAdts(
+        (await rootBundle.load('assets/audio/tone.aac')).buffer.asUint8List(),
+      );
+      for (var i = 0; i < packets.length; i += 3) {
+        await stream.writePackets(
+          packets.sublist(i, (i + 3).clamp(0, packets.length)),
+        );
+      }
+      await stream.endInput();
+      const harness = MethodChannel('dev.streamaudio/example-reliability');
+      final timer = Stopwatch()..start();
+      while (await harness.invokeMethod<bool>('retireDrainedAac') != true) {
+        if (timer.elapsed > const Duration(seconds: 5)) {
+          fail('AAC did not drain while paused');
+        }
+        await Future<void>.delayed(const Duration(milliseconds: 10));
+      }
+      expect(stream.snapshot.position, Duration.zero);
+      await stream.resume();
+      final result = await stream.done.timeout(const Duration(seconds: 15));
+      expect(result.outcome, AudioOutcome.completed, reason: '${result.error}');
+      expect(stream.snapshot.position, const Duration(milliseconds: 384));
+    });
+  }
   testWidgets('60 sequential AAC streams drain exact content', (_) async {
     final data = (await rootBundle.load('assets/audio/tone.aac')).buffer
         .asUint8List();

@@ -66,6 +66,14 @@ struct AppleStreamParserCheck {
       do { _ = try parse(Data(repeating: 0, count: 12), kind: kind, chunk: 1); fatalError("Junk accepted") }
       catch let error as StreamFailure { precondition(error.code == "malformedInput") }
     }
+    // Xing 首帧的处理必须独立于调用者切块，不能只验证不带 Xing 的短音频。
+    let xing = try Data(contentsOf: URL(fileURLWithPath: "\(root)/tool/m7/tone_xing.mp3"))
+    let whole = try parse(xing, kind: "mp3", chunk: xing.count)
+    precondition(whole.0 > 0 && whole.2?.rate == 24000 && whole.2?.channels == 1)
+    for chunk in [1, 17, 64, 191, 192, 193, 223, 224, 225, 389, 511, 512, 513, 543, 544, 545] {
+      let split = try parse(xing, kind: "mp3", chunk: chunk)
+      precondition(split == whole, "Xing packet mismatch for chunk \(chunk)")
+    }
     print(String(decoding: try JSONSerialization.data(withJSONObject: ["os": ProcessInfo.processInfo.operatingSystemVersionString,
       "scope": "Production AudioFileStream adapter: packets, ownership, wraparound, EOF semantics; no playback", "cases": rows], options: [.prettyPrinted, .sortedKeys]), as: UTF8.self))
   }

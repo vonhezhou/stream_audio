@@ -149,6 +149,24 @@ void main() {
     await stream.endInput();
   });
 
+  test('terminal without cursor does not erase prior progress', () async {
+    final stream = await player.start(pcm());
+    await stream.write(Uint8List(480));
+    connection.controller.add(
+      const AudioPlatformEvent(
+        generation: 1,
+        state: AudioState.playing,
+        position: Duration(milliseconds: 5),
+      ),
+    );
+    connection.emit(
+      AudioState.failed,
+      error: const AudioException('routeChanged', 'lost'),
+    );
+    expect((await stream.done).outcome, AudioOutcome.failed);
+    expect(stream.snapshot.position, const Duration(milliseconds: 5));
+  });
+
   test('empty stream may complete before EOF acknowledgement', () async {
     final stream = await player.start(pcm(paused: true));
     connection.endGate = Completer<void>();

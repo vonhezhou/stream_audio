@@ -88,16 +88,19 @@ completed/stopped/failed。snapshot 保存最新状态，snapshots 是不回放�
 - dispose 幂等；开流期间 dispose 也使 start 结束，不交回活动 handle。
 
 内容 position 不计暂停、欠载或补静音；buffered 是未播放内容，终态置零。
+正常完成采用设备报告的结束位置。失败或停止通知可携带最后的有效位置，若未提供或早于已报告进度，则保留最近位置。
 精度取决于 native 输出 API，设备/路由延迟将在实际播放验证中说明。
 
 ## 平台协议（内部）
 
-控制通道：`dev.streamaudio/control`；每实例事件通道：`dev.streamaudio/events/<id>`。
+创建回复含正整数 playerId 时，Dart 负责释放该实例。后续 dataOwner 或 decoderSlot 协商校验失败，在订阅事件前按返回的 ID 调用 dispose。解码子实例创建失败只清理子实例。缺少可用 ID 时拒绝回复，不猜测待释放的实例。
+
+控制通道：`dev.streamaudio/control`；普通实例使用 `dev.streamaudio/events/<id>`。Android 和 Darwin 的独立解码器在 create 时可选传入 `reuseDecoderEvents: true`。支持时原生返回 `playerId` 和非负的 `decoderSlot`，事件通道为 `dev.streamaudio/decoder/<decoderSlot>`。使用原生数据通路时还包含 `dataOwner`。旧插件未返回槽号时仍按 playerId 订阅。
 生产平台包共用 interface 包的通道适配器；API 与 native 实现的替换不要求改变应用入口。
 
 | 控制请求 | 参数 | 成功应答 |
 | --- | --- | --- |
-| create | protocol=1 | 正整数 playerId |
+| create | protocol=1，可选 nativeData、reuseDecoderEvents | 正整数 playerId 或包含 playerId 及协商字段的映射 |
 | open | playerId, generation, config | null，事务式初始化成功 |
 | write | playerId, generation, bytes | null，接管本次输入 |
 | writePackets | playerId, generation, packets | null，保留 access unit 边界 |

@@ -1,11 +1,26 @@
 import Cocoa
 import FlutterMacOS
-#if DEBUG
+#if DEBUG || SEQUENCE_FINE_TIMING
 import AVFoundation
 import CoreAudio
 #endif
 
 class MainFlutterWindow: NSWindow {
+  #if SHORT_SEQUENCE_TIMING || SEQUENCE_DELIVERY_TIMING
+  // 仅记录主窗口同步编码的区间，不读取状态内容，也不改变 AppKit 的保存流程。
+  override func encodeRestorableState(with coder: NSCoder) {
+    let start = Int64(Date().timeIntervalSince1970 * 1000000)
+    super.encodeRestorableState(with: coder)
+    let end = Int64(Date().timeIntervalSince1970 * 1000000)
+    // 在后续主队列任务中统一输出，避免同步日志写入延长编码回调。
+    DispatchQueue.main.async {
+      let resumed = Int64(Date().timeIntervalSince1970 * 1000000)
+      let line = "WINDOW_ENCODE \(start) \(end) \(resumed)\n"
+      FileHandle.standardError.write(Data(line.utf8))
+    }
+  }
+  #endif
+
   override func awakeFromNib() {
     let flutterViewController = FlutterViewController()
     let windowFrame = self.frame
@@ -13,6 +28,17 @@ class MainFlutterWindow: NSWindow {
     self.setFrame(windowFrame, display: true)
 
     RegisterGeneratedPlugins(registry: flutterViewController)
+
+    #if SEQUENCE_FINE_TIMING
+    // 仅在静音诊断构建中提前查询输出节点，不启动引擎或排入音频。
+    let probe = FlutterMethodChannel(name: "dev.streamaudio/output-probe",
+      binaryMessenger: flutterViewController.engine.binaryMessenger)
+    probe.setMethodCallHandler { call, result in
+      guard call.method == "outputFormat" else { result(FlutterMethodNotImplemented); return }
+      let engine = AVAudioEngine()
+      result(engine.outputNode.outputFormat(forBus: 0).sampleRate)
+    }
+    #endif
 
     #if DEBUG || PERF_HARNESS
     // Example diagnostics only; omitted from ordinary Release builds.
@@ -64,8 +90,13 @@ class MainFlutterWindow: NSWindow {
           Mirror(reflecting: object).children.first { $0.label == name }?.value
         }
         guard let plugin = flutterViewController?.valuePublished(byPlugin: "StreamAudioDarwinPlugin"),
-          let players = field(plugin, "players") as? [Int64: NSObject], players.count == 1,
-          let player = players.values.first, let output = field(player, "output") as? AnyObject,
+          let players = field(plugin, "players") as? [Int64: NSObject] else {
+          result(FlutterError(code: "routeCapture", message: "Missing players", details: nil)); return
+        }
+        // 解码连接不持有设备引擎，不能用总连接数判断物理输出数。
+        let outputs = players.values.compactMap { field($0, "output") as? AnyObject }
+          .filter { field($0, "engine") != nil }
+        guard outputs.count == 1, let output = outputs.first,
           let queue = field(output, "queue") as? DispatchQueue else {
           result(FlutterError(code: "routeCapture", message: "Expected a single PCM output", details: nil)); return
         }
@@ -126,5 +157,18 @@ class MainFlutterWindow: NSWindow {
     #endif
 
     super.awakeFromNib()
+    #if SHORT_SEQUENCE_TIMING
+    // 仅对诊断进程的主窗口做对照，不改用户默认值。
+    if let mode = ProcessInfo.processInfo.environment["SEQUENCE_WINDOW"] {
+      switch mode {
+      case "default": break
+      case "noSnapshot": disableSnapshotRestoration()
+      case "noRestore": isRestorable = false
+      default: fatalError("Unknown SEQUENCE_WINDOW")
+      }
+      let line = "WINDOW_MODE \(mode) \(isRestorable)\n"
+      FileHandle.standardError.write(Data(line.utf8))
+    }
+    #endif
   }
 }

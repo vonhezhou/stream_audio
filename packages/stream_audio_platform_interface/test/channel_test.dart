@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:stream_audio_platform_interface/stream_audio_platform_interface.dart';
@@ -40,6 +42,287 @@ void main() {
     messenger.setMockMethodCallHandler(events, null);
   });
 
+  test(
+    'old native ready falls back to EOF without unknown method calls',
+    () async {
+      final connection = await MethodChannelStreamAudioPlatform().create();
+      addTearDown(connection.dispose);
+      expect(await (connection as PcmSequenceConnection).markPcm(1), isFalse);
+      expect(calls, ['create', 'listen']);
+    },
+  );
+
+  test(
+    'creation rejects invalid metadata and releases only allocated IDs',
+    () async {
+      final replies = [
+        {'playerId': 0, 'dataOwner': 0},
+        {'playerId': 8, 'dataOwner': 0},
+        {'playerId': 9, 'decoderSlot': 0},
+      ];
+      final released = <int>[];
+      messenger.setMockMethodCallHandler(control, (call) async {
+        if (call.method == 'create') return replies.removeAt(0);
+        if (call.method == 'dispose') {
+          released.add(call.arguments['playerId'] as int);
+        }
+        return null;
+      });
+      for (var remaining = replies.length; remaining > 0; remaining--) {
+        await expectLater(
+          MethodChannelStreamAudioPlatform().create(),
+          throwsA(
+            isA<AudioException>().having((e) => e.code, 'code', 'protocol'),
+          ),
+        );
+      }
+      expect(released, [8, 9]);
+      expect(calls, isEmpty);
+    },
+  );
+
+  test(
+    'invalid decoder slot releases the child without closing its parent',
+    () async {
+      final parent = await MethodChannelStreamAudioPlatform(
+        useNativeData: false,
+      ).create();
+      addTearDown(parent.dispose);
+      final released = <int>[];
+      messenger.setMockMethodCallHandler(control, (call) async {
+        if (call.method == 'create') return {'playerId': 8, 'decoderSlot': -1};
+        if (call.method == 'dispose') {
+          released.add(call.arguments['playerId'] as int);
+        }
+        return null;
+      });
+      await expectLater(
+        (parent as SequenceDecoderFactory).createDecoder((_, _) async {}),
+        throwsA(
+          isA<AudioException>().having((e) => e.code, 'code', 'protocol'),
+        ),
+      );
+      expect(released, [8]);
+      await parent.dispose();
+      expect(released, [8, 7]);
+    },
+  );
+
+  group('decoded block acknowledgements', () {
+    const slot = MethodChannel('dev.streamaudio/decoder/0');
+    late SequenceDecoderFactory factory;
+    late int id;
+    late List<int> accepted;
+    Future<void> send(Map<String, Object> value) =>
+        messenger.handlePlatformMessage(
+          slot.name,
+          codec.encodeSuccessEnvelope(value),
+          (_) {},
+        );
+    Future<void> block(int generation, int length, {int? player}) => send({
+      'type': 'decoded',
+      'playerId': player ?? id,
+      'generation': generation,
+      'rate': 24000,
+      'channels': 1,
+      'length': length,
+    });
+    final config = AudioStreamConfig(input: const Mp3Input());
+    setUp(() async {
+      final parent = await MethodChannelStreamAudioPlatform(
+        useNativeData: false,
+      ).create();
+      addTearDown(parent.dispose);
+      factory = parent as SequenceDecoderFactory;
+      id = 7;
+      accepted = [];
+      messenger.setMockMethodCallHandler(control, (call) async {
+        if (call.method == 'acceptDecoded') {
+          accepted.add(call.arguments['generation'] as int);
+        }
+        if (call.method != 'create') return null;
+        expect(call.arguments['reuseDecoderEvents'], true);
+        return {'playerId': ++id, 'decoderSlot': 0};
+      });
+      messenger.setMockMethodCallHandler(slot, (call) async {
+        if (call.method == 'listen') {
+          await send({'type': 'ready', 'playerId': id});
+        }
+        return null;
+      });
+      addTearDown(() => messenger.setMockMethodCallHandler(slot, null));
+    });
+
+    test('a recycled decoder channel ignores the previous player', () async {
+      final lengths = <int>[];
+      Future<void> receive(PcmInput format, int length) async =>
+          lengths.add(length);
+      final first = await factory.createDecoder(receive);
+      await first.dispose();
+      final second = await factory.createDecoder(receive);
+      addTearDown(second.dispose);
+      await second.open(1, config);
+      await block(1, 4, player: 8);
+      await block(1, 8);
+      await Future<void>.delayed(Duration.zero);
+      expect(lengths, [8]);
+      expect(accepted, [1]);
+    });
+
+    test(
+      'stop invalidates pending acceptance and old generation events',
+      () async {
+        final gate = Completer<void>();
+        final lengths = <int>[];
+        final decoder = await factory.createDecoder((_, length) async {
+          lengths.add(length);
+          if (length == 4) await gate.future;
+        });
+        addTearDown(decoder.dispose);
+        await decoder.open(1, config);
+        await block(1, 4);
+        await decoder.stop(1);
+        await decoder.open(2, config);
+        await block(1, 6);
+        await block(2, 8);
+        gate.complete();
+        await Future<void>.delayed(Duration.zero);
+        expect(lengths, [4, 8]);
+        expect(accepted, [2]);
+      },
+    );
+
+    test('next block may arrive before acceptDecoded returns', () async {
+      final lengths = <int>[];
+      final decoder = await factory.createDecoder((_, length) async {
+        lengths.add(length);
+      });
+      addTearDown(decoder.dispose);
+      await decoder.open(1, config);
+      messenger.setMockMethodCallHandler(control, (call) async {
+        if (call.method == 'acceptDecoded') {
+          accepted.add(call.arguments['generation'] as int);
+          if (accepted.length == 1) await block(1, 8);
+        }
+        return null;
+      });
+      await block(1, 4);
+      await Future<void>.delayed(Duration.zero);
+      expect(lengths, [4, 8]);
+      expect(accepted, [1, 1]);
+    });
+
+    test('terminal invalidates an outstanding block before disposal', () async {
+      final gate = Completer<void>();
+      final lengths = <int>[];
+      final decoder = await factory.createDecoder((_, length) async {
+        lengths.add(length);
+        await gate.future;
+      });
+      addTearDown(decoder.dispose);
+      await decoder.open(1, config);
+      final terminal = decoder.events.first;
+      await block(1, 4);
+      await send({
+        'type': 'snapshot',
+        'playerId': id,
+        'generation': 1,
+        'state': 'failed',
+        'errorCode': 'malformedInput',
+        'errorMessage': 'bad tail',
+        'positionUs': 0,
+        'bufferedUs': 0,
+      });
+      await block(1, 8);
+      gate.complete();
+      expect((await terminal).error?.code, 'malformedInput');
+      await Future<void>.delayed(Duration.zero);
+      expect(lengths, [4]);
+      expect(accepted, isEmpty);
+    });
+
+    test('overlapping blocks fail before a second output write', () async {
+      final gate = Completer<void>();
+      final lengths = <int>[];
+      final decoder = await factory.createDecoder((_, length) async {
+        lengths.add(length);
+        await gate.future;
+      });
+      addTearDown(decoder.dispose);
+      final errors = <Object>[];
+      final sub = decoder.events.listen((_) {}, onError: errors.add);
+      addTearDown(sub.cancel);
+      await decoder.open(1, config);
+      await block(1, 4);
+      await block(1, 8);
+      gate.complete();
+      await Future<void>.delayed(Duration.zero);
+      expect(lengths, [4]);
+      expect(
+        errors.single,
+        isA<AudioException>().having((e) => e.code, 'code', 'protocol'),
+      );
+      expect(accepted, isEmpty);
+    });
+  });
+
+  test(
+    'third PCM slot needs markers and an explicit integer capacity',
+    () async {
+      sendReady = false;
+      for (final (markers, capacity, enabled) in [
+        (false, 3, false),
+        (true, null, false),
+        (true, 3.0, false),
+        (true, 2, false),
+        (true, 3, true),
+      ]) {
+        final pending = MethodChannelStreamAudioPlatform().create();
+        await Future<void>.delayed(Duration.zero);
+        await emit({
+          'type': 'ready',
+          'playerId': 7,
+          'pcmMarkers': markers,
+          'maxPendingPcmBoundaries': ?capacity,
+        });
+        final connection = await pending;
+        try {
+          // 迟到的重复握手不能改变已经生效的准入限制。
+          await emit({
+            'type': 'ready',
+            'playerId': 7,
+            'pcmMarkers': true,
+            'maxPendingPcmBoundaries': enabled ? 2 : 3,
+          });
+          expect(
+            connection is PcmBoundaryCapacity &&
+                (connection as PcmBoundaryCapacity).maxPendingPcmBoundaries >=
+                    3,
+            enabled,
+          );
+        } finally {
+          await connection.dispose();
+        }
+      }
+    },
+  );
+
+  test('PCM markers and a frozen cursor use the selected generation', () async {
+    sendReady = false;
+    final pending = MethodChannelStreamAudioPlatform().create();
+    await Future<void>.delayed(Duration.zero);
+    await emit({'type': 'ready', 'playerId': 7, 'pcmMarkers': true});
+    final connection = await pending;
+    addTearDown(connection.dispose);
+    final pcm = connection as PcmSequenceConnection;
+    messenger.setMockMethodCallHandler(control, (call) async {
+      if (call.method == 'dispose') return null;
+      expect(call.arguments, {'playerId': 7, 'generation': 3});
+      return call.method == 'freezePcm' ? 12345 : false;
+    });
+    expect(await pcm.markPcm(3), isFalse);
+    expect(await pcm.freezePcm(3), 12345);
+  });
   test(
     'create waits for event readiness and cancel precedes native disposal',
     () async {

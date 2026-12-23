@@ -1,5 +1,4 @@
 import 'dart:ffi';
-import 'dart:io';
 import 'dart:math';
 import 'dart:typed_data';
 
@@ -8,13 +7,7 @@ import 'package:stream_audio_platform_interface/audio_models.dart';
 
 import 'decoder.dart';
 
-final _library = DynamicLibrary.open(
-  Platform.isLinux
-      ? 'libstream_audio_linux.so'
-      : File(Platform.resolvedExecutable).parent.uri
-            .resolve('stream_audio_opus.dll')
-            .toFilePath(),
-);
+final _library = openCodecLibrary('stream_audio_opus.dll');
 typedef _Create = Pointer<Void> Function(Int32);
 typedef _Destroy = Void Function(Pointer<Void>);
 final _create = _library.lookupFunction<_Create, Pointer<Void> Function(int)>(

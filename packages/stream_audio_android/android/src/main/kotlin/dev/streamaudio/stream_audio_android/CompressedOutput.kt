@@ -4,14 +4,13 @@ import android.media.MediaCodec
 import android.media.MediaFormat
 import android.os.Handler
 import android.os.HandlerThread
-import android.os.Looper
 import io.flutter.plugin.common.MethodChannel
 import java.nio.ByteBuffer
 
 /** Incremental decoder, with one PCM transfer outstanding and bounded compressed input. */
 internal class CompressedOutput(private val generation: Long, private val config: Map<*, *>,
                                 private val event: (Map<String, Any>) -> Unit) : NativeOutput {
-    private val main = Handler(Looper.getMainLooper())
+    private val main = AudioCallbacks()
     private val thread = HandlerThread("stream-audio-codec-$generation").apply { start() }
     private val worker = Handler(thread.looper)
     private val kind = (config["input"] as Map<*, *>)["kind"] as String
@@ -50,6 +49,27 @@ internal class CompressedOutput(private val generation: Long, private val config
     private var pcmReady = false
     private var pcmOpening = false
     private var transferring = false
+    private val decodeOnly = config["decodeOnly"] == true
+    // 主线程持有窗口。解码器只有收到上一块的确认后才继续。
+    private var window = ByteArray(0)
+    private var produced = 0L
+
+    fun readDecoded(offset: Long, length: Int): ByteArray? {
+        if (length !in 1..65536 || offset < 0 || offset < produced - window.size || offset > produced - length) return null
+        val start = (offset % window.size).toInt()
+        val first = minOf(length, window.size - start)
+        val data = ByteArray(length)
+        window.copyInto(data, 0, start, start + first)
+        window.copyInto(data, first, 0, length - first)
+        return data
+    }
+
+    private fun finishDecode() {
+        eofForwarded = true
+        if (decodeOnly) { snapshot("completed"); shutdown(); return }
+        main.post { pcm?.call("endInput", null, completion {}) }
+    }
+
     private var pcm: PcmOutput? = null // main thread
     private val progress = OutputGuard()
     private var eofForwarded = false
@@ -62,7 +82,6 @@ internal class CompressedOutput(private val generation: Long, private val config
     private val closeWaiters = mutableListOf<() -> Unit>()
 
     override fun open(result: MethodChannel.Result) {
-        result.success(null)
         worker.post {
             if (kind == "oggOpus") {
                 oggHandle = NativeOgg.create(capacity)
@@ -70,6 +89,7 @@ internal class CompressedOutput(private val generation: Long, private val config
             }
             snapshot(if (paused) "paused" else "buffering"); tick.run()
         }
+        result.success(null)
     }
     override fun call(method: String, bytes: ByteArray?, incoming: MethodChannel.Result) {
         if (method == "write") {
@@ -89,6 +109,15 @@ internal class CompressedOutput(private val generation: Long, private val config
                 "write" -> {
                     if (ended) { reject(result, "inputClosed", "EOF accepted"); return@post }
                     pending = bytes!! to result; admit()
+                }
+                "acceptDecoded" -> {
+                    if (!decodeOnly || !transferring) { reject(result, "invalidInput", "No decoded block"); return@post }
+                    transferring = false
+                    reply(result)
+                    worker.removeCallbacks(tick)
+                    progress.reset()
+                    tick.run()
+                    return@post
                 }
                 "endInput" -> {
                     if (pending != null || pendingPackets != null) { reject(result, "busy", "Write pending"); return@post }
@@ -153,7 +182,9 @@ internal class CompressedOutput(private val generation: Long, private val config
         catch (e: Exception) { fail("malformedInput", "Decoder failure: $e") }
     }
     private fun pump() {
-        if (closed || transferring) return
+        if (closed || transferring || eofForwarded) return
+        // 末块 PCM 可能同时携带 EOS。等写入确认后只封口，不再向解码器取数据。
+        if (eosReceived) { finishDecode(); return }
         if (kind == "oggOpus") { pumpOgg(); return }
         if (packet == null && !eosSent) { packet = if (rawFormat != null) packets.poll()?.let { EncodedPacket(it, rawFormat) } else parser.next(ended && pending == null); admit() }
         val f = rawFormat ?: parser.format
@@ -226,10 +257,7 @@ internal class CompressedOutput(private val generation: Long, private val config
                 transfer(data, f)
                 return
             }
-        }
-        if (eosReceived && !eofForwarded) {
-            eofForwarded = true
-            main.post { pcm?.call("endInput", null, completion {}) }
+            if (eosReceived) finishDecode()
         }
     }
     private fun oggError(status: Int): String = when (status) {
@@ -256,10 +284,27 @@ internal class CompressedOutput(private val generation: Long, private val config
             oggPending = oggSamples.copyOf(frames * oggChannels[0] * 2) to EncodedFormat(48000, oggChannels[0], 0)
         } else if (frames == -1) {
             if (!pcmOpening) { snapshot("completed"); shutdown() }
-            else { eofForwarded = true; main.post { pcm?.call("endInput", null, completion {}) } }
+            else { finishDecode() }
         } else if (frames < 0) throw StreamFailure(oggError(frames), "Invalid or unsupported Ogg Opus stream")
     }
     private fun transfer(data: ByteArray, f: EncodedFormat) {
+        if (decodeOnly) {
+            transferring = true
+            main.post {
+                if (closed) return@post
+                if (window.isEmpty()) {
+                    val us = (limits["decodedCapacityUs"] as Number).toLong()
+                    window = ByteArray(65536 + (us * f.rate / 1000000).toInt() * f.channels * 2)
+                }
+                val start = (produced % window.size).toInt()
+                val first = minOf(data.size, window.size - start)
+                data.copyInto(window, start, 0, first)
+                data.copyInto(window, 0, first)
+                produced += data.size
+                forward(mapOf("type" to "decoded", "generation" to generation, "rate" to f.rate, "channels" to f.channels, "length" to data.size))
+            }
+            return
+        }
         decodedFrames += data.size / (f.channels * 2)
         for (b in data) hash = ((hash xor (b.toLong() and 255)) * 16777619L) and 0xffffffffL
         for (i in data.indices step 2) {
@@ -296,6 +341,7 @@ internal class CompressedOutput(private val generation: Long, private val config
             }
             codec = MediaCodec.createDecoderByType(mime).also { it.configure(media, null, null, 0); it.start() }
         }
+        if (decodeOnly) { pcmReady = true; return }
         val pcmLimits = limits.entries.associate { it.key as String to it.value }.toMutableMap()
         pcmLimits["maxWriteBytes"] = 65536; pcmLimits["inputCapacityBytes"] = 65536
         val pcmConfig = mapOf("input" to mapOf("kind" to "pcm", "sampleRate" to f.rate, "channels" to f.channels, "sampleFormat" to "s16le", "layout" to "interleaved"),
