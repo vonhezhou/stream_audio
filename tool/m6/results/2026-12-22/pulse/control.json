@@ -1,0 +1,22 @@
+{
+  "pause": {
+    "status": 0,
+    "resumed": true,
+    "elapsedMs": 63.63
+  },
+  "pausedBytes": 32,
+  "lateBytes": 0,
+  "resume": {
+    "status": 0,
+    "resumed": true,
+    "elapsedMs": 66.13
+  },
+  "totalBytes": 48000,
+  "stalled": {
+    "status": -3,
+    "resumed": false,
+    "elapsedMs": 250.75
+  },
+  "route": -2,
+  "reopened": 0
+}

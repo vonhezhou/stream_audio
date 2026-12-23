@@ -1,0 +1,13 @@
+TAIL bytes=3 peak=121 queued=121 scheduled=1153 rendered=1151
+TAIL bytes=3 peak=122 queued=121 scheduled=1144 rendered=115560
+TAIL bytes=3 peak=122 queued=121 scheduled=1144 rendered=229960
+TAIL bytes=3 peak=122 queued=121 scheduled=1144 rendered=344360
+TAIL bytes=3 peak=122 queued=121 scheduled=1144 rendered=458760
+TAIL bytes=3 peak=122 queued=121 scheduled=1144 rendered=573160
+TAIL bytes=3 peak=122 queued=121 scheduled=1144 rendered=687560
+TAIL bytes=3 peak=122 queued=121 scheduled=1144 rendered=801960
+TAIL bytes=3 peak=122 queued=121 scheduled=1144 rendered=916360
+TAIL bytes=3 peak=122 queued=121 scheduled=1144 rendered=1030760
+TAIL bytes=3 peak=122 queued=121 scheduled=1144 rendered=1145160
+TAIL bytes=3 peak=122 queued=121 scheduled=1144 rendered=1259560
+PASS offline cancel=false chunk=3 rate=48000 timing=queue lead=1 pull=256 rounds=1 cycles=1200 frames=1374984 split=1151 channels=2 truncatedInput silentFrames=1 refill=true hold=none start=411190917476916 end=411194081474083

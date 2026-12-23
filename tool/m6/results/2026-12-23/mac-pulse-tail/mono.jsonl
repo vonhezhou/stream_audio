@@ -1,0 +1,2 @@
+{"files": "mono-tail.pcm", "rate": 44100, "source": 160, "target": 147, "exact": true, "trailing": 16678}
+{"files": "mono-a.pcm,mono-b.pcm,mono-tail.pcm", "rate": 44100, "source": 3616, "target": 3323, "exact": true, "trailing": 17035}

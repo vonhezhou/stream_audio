@@ -1,0 +1,4 @@
+{"rate": 48000, "stallMs": 45, "frames": 4800, "credit": 0, "beforeDrain": 1920, "cursor": 1920, "captured": 1920, "exact": true, "freezeUs": 1580, "status": 0, "passed": true, "callbackMs": 350, "received": false, "delivered": false}
+{"rate": 48000, "stallMs": 160, "frames": 4800, "credit": 0, "beforeDrain": 0, "cursor": null, "captured": 4800, "exact": true, "freezeUs": 251073, "status": -3, "passed": true, "callbackMs": 350, "received": true, "delivered": false}
+{"rate": 44100, "stallMs": 45, "frames": 4410, "credit": 0, "beforeDrain": 2205, "cursor": 2205, "captured": 2205, "exact": true, "freezeUs": 1094, "status": 0, "passed": true, "callbackMs": 350, "received": false, "delivered": false}
+{"rate": 44100, "stallMs": 160, "frames": 4410, "credit": 0, "beforeDrain": 0, "cursor": null, "captured": 4410, "exact": true, "freezeUs": 250940, "status": -3, "passed": true, "callbackMs": 350, "received": true, "delivered": false}

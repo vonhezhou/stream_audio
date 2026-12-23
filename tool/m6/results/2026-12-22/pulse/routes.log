@@ -1,0 +1,16 @@
+00:00 +0: PCM sequence adjacent PCM splits maintain exact segment clocks
+00:01 +1: PCM sequence sub-batch PCM tail reports starvation and recovers
+00:03 +2: PCM sequence short tail below startup drains after pause and resume
+00:05 +3: PCM sequence incomplete successor frame leaves paused head intact
+00:07 +4: PCM sequence cancel a submitted successor during pause
+00:09 +5: PCM sequence successor sees the same paused PCM capacity and can be withdrawn
+00:11 +6: PulseAudio output withdraw a submitted Ogg successor during playback
+00:20 +7: PulseAudio output desktop submits exact PCM across frame 11999
+00:22 +8: PulseAudio output desktop submits independent PCM for tone.mp3 + tone.mp3
+00:28 +9: PulseAudio output desktop submits independent PCM for tone.aac + tone.aac
+00:35 +10: PulseAudio output desktop submits independent PCM for opus_mono.ogg + opus_mono.ogg
+00:42 +11: PulseAudio output desktop submits independent PCM for tone.mp3 + tone.aac
+00:48 +12: PulseAudio output desktop submits independent PCM for opus_independent_first.ogg + opus_independent_second.ogg
+00:59 +13: real active stream move during two Ogg decoders
+01:02 +14: real paused default sink change during two Ogg decoders
+01:05 +15: All tests passed!

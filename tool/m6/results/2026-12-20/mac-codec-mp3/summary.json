@@ -1,0 +1,60 @@
+{
+  "mode": "mp3",
+  "batches": 9600,
+  "playbackPassed": true,
+  "disposalObserved": true,
+  "pid": 41781,
+  "samples": 124,
+  "steadySamples": 110,
+  "completed": 9600,
+  "decoders": 9600,
+  "opens": 1,
+  "marks": 9600,
+  "wallSeconds": 3686.742,
+  "mediaSeconds": 3686.4,
+  "lastDevicePositionUs": 3686400000,
+  "backwards": false,
+  "gaps": 0,
+  "maxBufferedUs": 500000,
+  "rssMiB": {
+    "steadyMin": 85.922,
+    "steadyMax": 114.828,
+    "fiveMinuteMediansFromMinute5": [
+      111.891,
+      111.945,
+      112.258,
+      112.461,
+      107.195,
+      103.68,
+      100.227,
+      100.75,
+      87.727,
+      86.469,
+      86.625
+    ],
+    "lastMinusFirstMedian": -25.266,
+    "linearSlopePerHour": -35.388,
+    "atDrain": 87.078,
+    "after35s": 87.359
+  },
+  "footprintMiB": {
+    "steadyMin": 40.735,
+    "steadyMax": 45.298,
+    "fiveMinuteMediansFromMinute5": [
+      40.735,
+      40.79,
+      41.04,
+      41.243,
+      43.642,
+      43.845,
+      44.04,
+      44.564,
+      44.564,
+      44.814,
+      45.212
+    ],
+    "lastMinusFirstMedian": 4.477,
+    "linearSlopePerHour": 6.189
+  },
+  "peakLoad1m": 8.2
+}

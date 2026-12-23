@@ -1,0 +1,38 @@
+{
+  "batches": 225,
+  "stallMs": 0,
+  "gaps": 0,
+  "details": [],
+  "playbackFailed": false,
+  "windowEncodeUs": [
+    [
+      1797833795217461,
+      1797833795242354
+    ]
+  ],
+  "windowDeliveryUs": [
+    [
+      1797833795242354,
+      1797833795257781
+    ]
+  ],
+  "admissions": {
+    "count": 223,
+    "outsideInterval": 0,
+    "byMillisecond": {
+      "1": 8,
+      "2": 5,
+      "3": 13,
+      "4": 37,
+      "5": 127,
+      "6": 30,
+      "7": 2,
+      "15": 1
+    }
+  },
+  "scheduler": {
+    "observer": 0,
+    "pcm": 0,
+    "main": 1
+  }
+}

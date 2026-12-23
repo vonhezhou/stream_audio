@@ -1,0 +1,8 @@
+{"converted": true, "played": 3456, "peak": 1920, "remaining": -1, "ms": 101, "capacity": 1920, "mode": "direct", "target": 3176, "captured": 3416, "firstDiff": 1748, "exact": false, "trailing": 11466}
+{"converted": true, "played": 3456, "peak": 1920, "remaining": 18, "ms": 124, "capacity": 1920, "mode": "sequence", "target": 3176, "captured": 4501, "firstDiff": 1748, "exact": false, "trailing": 11466}
+{"converted": true, "played": 3456, "peak": 3456, "remaining": -1, "ms": 95, "capacity": 5760, "mode": "direct", "target": 3176, "captured": 3176, "firstDiff": null, "exact": true, "trailing": 11275}
+{"converted": true, "played": 3456, "peak": 3456, "remaining": 18, "ms": 110, "capacity": 5760, "mode": "sequence", "target": 3176, "captured": 3685, "firstDiff": 3159, "exact": false, "trailing": 11466}
+{"converted": true, "played": 1, "peak": 1, "remaining": -1, "ms": 27, "capacity": 1920, "mode": "direct", "target": 1, "captured": 1, "firstDiff": null, "exact": true, "trailing": 10584}
+{"converted": true, "played": 1, "peak": 1, "remaining": 1, "ms": 27, "capacity": 1920, "mode": "sequence", "target": 1, "captured": 1, "firstDiff": null, "exact": true, "trailing": 11465}
+{"converted": false, "played": 48, "peak": 36, "remaining": -1, "ms": 38, "capacity": 36, "mode": "direct", "target": 45, "captured": 915, "firstDiff": 0, "exact": false, "trailing": 11455}
+{"converted": false, "played": 48, "peak": 36, "remaining": 0, "ms": 22, "capacity": 36, "mode": "sequence", "target": 45, "captured": 452, "firstDiff": 0, "exact": false, "trailing": 10136}

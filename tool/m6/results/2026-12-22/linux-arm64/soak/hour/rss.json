@@ -1,0 +1,12 @@
+{
+  "elapsedMs": 3687807,
+  "completed": 9600,
+  "outputs": 1,
+  "marks": 9600,
+  "decoders": 9600,
+  "samples": 320,
+  "peakSampleMiB": 176.84,
+  "finalMiB": 175.398,
+  "minAfter60MiB": 175.168,
+  "maxAfter60MiB": 176.84
+}

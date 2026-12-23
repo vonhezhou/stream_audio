@@ -1,0 +1,83 @@
+Linux (none) 6.12.115-0-virt #1-Alpine SMP PREEMPT_DYNAMIC 2026-11-01 10:34:06 aarch64 Linux
+3.22.8
+2
+3
+00:00 +0: route change before Ogg headers complete
+before pactl [set-default-sink, sequence]
+after pactl [set-default-sink, sequence] status=0
+before pactl [list, short, sink-inputs]
+after pactl [list, short, sink-inputs] status=0
+before pactl [set-default-sink, mono]
+after pactl [set-default-sink, mono] status=0
+before pactl [list, short, sink-inputs]
+after pactl [list, short, sink-inputs] status=0
+before pactl [list, short, sinks]
+after pactl [list, short, sinks] status=0
+before pactl [list, short, sink-inputs]
+after pactl [list, short, sink-inputs] status=0
+before pactl [set-default-sink, sequence]
+after pactl [set-default-sink, sequence] status=0
+00:04 +1: suspended Ogg output isolates attached streams (outputStalled, shared=false)
+before pactl [suspend-sink, sequence, 1]
+after pactl [suspend-sink, sequence, 1] status=0
+before pactl [suspend-sink, sequence, 0]
+after pactl [suspend-sink, sequence, 0] status=0
+before pactl [suspend-sink, sequence, 0]
+after pactl [suspend-sink, sequence, 0] status=0
+00:16 +2: suspended Ogg output isolates attached streams (outputStalled, shared=true)
+before pactl [suspend-sink, sequence, 1]
+after pactl [suspend-sink, sequence, 1] status=0
+before pactl [suspend-sink, sequence, 0]
+after pactl [suspend-sink, sequence, 0] status=0
+before pactl [suspend-sink, sequence, 0]
+after pactl [suspend-sink, sequence, 0] status=0
+00:28 +3: suspended Ogg output isolates attached streams (routeChanged, shared=false)
+before pactl [list, short, sinks]
+after pactl [list, short, sinks] status=0
+before pactl [list, short, sink-inputs]
+after pactl [list, short, sink-inputs] status=0
+before pactl [suspend-sink, sequence, 1]
+after pactl [suspend-sink, sequence, 1] status=0
+before pactl [list, short, sinks]
+after pactl [list, short, sinks] status=0
+before pactl [set-default-sink, replacement]
+after pactl [set-default-sink, replacement] status=0
+before pactl [suspend-sink, sequence, 0]
+after pactl [suspend-sink, sequence, 0] status=0
+before pactl [list, short, sinks]
+after pactl [list, short, sinks] status=0
+before pactl [list, short, sink-inputs]
+after pactl [list, short, sink-inputs] status=0
+before pactl [suspend-sink, sequence, 0]
+after pactl [suspend-sink, sequence, 0] status=0
+before pactl [set-default-sink, sequence]
+after pactl [set-default-sink, sequence] status=0
+00:30 +4: suspended Ogg output isolates attached streams (routeChanged, shared=true)
+before pactl [list, short, sinks]
+after pactl [list, short, sinks] status=0
+before pactl [list, short, sink-inputs]
+after pactl [list, short, sink-inputs] status=0
+before pactl [suspend-sink, sequence, 1]
+after pactl [suspend-sink, sequence, 1] status=0
+before pactl [list, short, sinks]
+after pactl [list, short, sinks] status=0
+before pactl [set-default-sink, replacement]
+after pactl [set-default-sink, replacement] status=0
+before pactl [suspend-sink, sequence, 0]
+after pactl [suspend-sink, sequence, 0] status=0
+before pactl [list, short, sinks]
+after pactl [list, short, sinks] status=0
+before pactl [list, short, sink-inputs]
+after pactl [list, short, sink-inputs] status=0
+before pactl [suspend-sink, sequence, 0]
+after pactl [suspend-sink, sequence, 0] status=0
+before pactl [set-default-sink, sequence]
+after pactl [set-default-sink, sequence] status=0
+00:33 +5: real active stream move to s16le 2ch 44100Hz during two Ogg decoders
+00:37 +6: real active stream move to s16le 1ch 48000Hz during two Ogg decoders
+00:41 +7: real paused default sink change to s16le 2ch 44100Hz during two Ogg decoders
+00:43 +8: real paused default sink change to s16le 1ch 48000Hz during two Ogg decoders
+00:45 +9: (tearDownAll)
+00:45 +10: All tests passed!
+ exit code 0
+EXIT=0

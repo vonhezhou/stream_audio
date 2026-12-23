@@ -1,0 +1,2849 @@
+{
+  "comparisons": [
+    {
+      "toleranceUs": 1000,
+      "historical": {
+        "runs": {
+          "0": {
+            "pairs": 3200,
+            "totals": {
+              "startup": {
+                "aacFirst": 1
+              },
+              "withGap": {
+                "aacFirst": 5
+              },
+              "withoutGap": {
+                "noticeFirst": 3192,
+                "uncertain": 2
+              }
+            },
+            "exceptions": [
+              {
+                "segment": 1,
+                "group": "startup",
+                "order": "aacFirst",
+                "aacStartUs": 15341,
+                "mp3NoticeUs": 264014,
+                "deltaUs": 248673,
+                "gaps": []
+              },
+              {
+                "segment": 241,
+                "group": "withGap",
+                "order": "aacFirst",
+                "aacStartUs": 92871248,
+                "mp3NoticeUs": 93581839,
+                "deltaUs": 710591,
+                "gaps": [
+                  {
+                    "playedUs": 36979,
+                    "atBoundary": false
+                  }
+                ]
+              },
+              {
+                "segment": 244,
+                "group": "withoutGap",
+                "order": "uncertain",
+                "aacStartUs": 94484207,
+                "mp3NoticeUs": 94485211,
+                "deltaUs": 1004,
+                "gaps": []
+              },
+              {
+                "segment": 265,
+                "group": "withGap",
+                "order": "aacFirst",
+                "aacStartUs": 102664023,
+                "mp3NoticeUs": 103051567,
+                "deltaUs": 387544,
+                "gaps": [
+                  {
+                    "playedUs": 84979,
+                    "atBoundary": false
+                  }
+                ]
+              },
+              {
+                "segment": 268,
+                "group": "withGap",
+                "order": "aacFirst",
+                "aacStartUs": 104315468,
+                "mp3NoticeUs": 104446716,
+                "deltaUs": 131248,
+                "gaps": [
+                  {
+                    "playedUs": 384000,
+                    "atBoundary": true
+                  }
+                ]
+              },
+              {
+                "segment": 730,
+                "group": "withoutGap",
+                "order": "uncertain",
+                "aacStartUs": 282757288,
+                "mp3NoticeUs": 282757321,
+                "deltaUs": 33,
+                "gaps": []
+              },
+              {
+                "segment": 940,
+                "group": "withGap",
+                "order": "aacFirst",
+                "aacStartUs": 363800451,
+                "mp3NoticeUs": 364096431,
+                "deltaUs": 295980,
+                "gaps": [
+                  {
+                    "playedUs": 36979,
+                    "atBoundary": false
+                  }
+                ]
+              },
+              {
+                "segment": 1021,
+                "group": "withGap",
+                "order": "aacFirst",
+                "aacStartUs": 395690632,
+                "mp3NoticeUs": 395733907,
+                "deltaUs": 43275,
+                "gaps": [
+                  {
+                    "playedUs": 300979,
+                    "atBoundary": false
+                  }
+                ]
+              }
+            ]
+          },
+          "200": {
+            "pairs": 3200,
+            "totals": {
+              "startup": {
+                "aacFirst": 1
+              },
+              "withGap": {
+                "aacFirst": 4,
+                "noticeFirst": 1
+              },
+              "withoutGap": {
+                "noticeFirst": 3171,
+                "aacFirst": 15,
+                "uncertain": 8
+              }
+            },
+            "exceptions": [
+              {
+                "segment": 1,
+                "group": "startup",
+                "order": "aacFirst",
+                "aacStartUs": 15335,
+                "mp3NoticeUs": 263700,
+                "deltaUs": 248365,
+                "gaps": []
+              },
+              {
+                "segment": 199,
+                "group": "withoutGap",
+                "order": "aacFirst",
+                "aacStartUs": 76350648,
+                "mp3NoticeUs": 76368779,
+                "deltaUs": 18131,
+                "gaps": []
+              },
+              {
+                "segment": 253,
+                "group": "withoutGap",
+                "order": "aacFirst",
+                "aacStartUs": 97879515,
+                "mp3NoticeUs": 97883082,
+                "deltaUs": 3567,
+                "gaps": []
+              },
+              {
+                "segment": 265,
+                "group": "withoutGap",
+                "order": "aacFirst",
+                "aacStartUs": 102489079,
+                "mp3NoticeUs": 102494938,
+                "deltaUs": 5859,
+                "gaps": []
+              },
+              {
+                "segment": 382,
+                "group": "withGap",
+                "order": "aacFirst",
+                "aacStartUs": 148351564,
+                "mp3NoticeUs": 148470351,
+                "deltaUs": 118787,
+                "gaps": [
+                  {
+                    "playedUs": 36979,
+                    "atBoundary": false
+                  }
+                ]
+              },
+              {
+                "segment": 565,
+                "group": "withGap",
+                "order": "aacFirst",
+                "aacStartUs": 218846784,
+                "mp3NoticeUs": 218953459,
+                "deltaUs": 106675,
+                "gaps": [
+                  {
+                    "playedUs": 372979,
+                    "atBoundary": false
+                  }
+                ]
+              },
+              {
+                "segment": 670,
+                "group": "withGap",
+                "order": "aacFirst",
+                "aacStartUs": 259325954,
+                "mp3NoticeUs": 259476601,
+                "deltaUs": 150647,
+                "gaps": [
+                  {
+                    "playedUs": 180979,
+                    "atBoundary": false
+                  }
+                ]
+              },
+              {
+                "segment": 739,
+                "group": "withoutGap",
+                "order": "aacFirst",
+                "aacStartUs": 285748246,
+                "mp3NoticeUs": 285841816,
+                "deltaUs": 93570,
+                "gaps": []
+              },
+              {
+                "segment": 880,
+                "group": "withoutGap",
+                "order": "aacFirst",
+                "aacStartUs": 340117176,
+                "mp3NoticeUs": 340145236,
+                "deltaUs": 28060,
+                "gaps": []
+              },
+              {
+                "segment": 931,
+                "group": "withoutGap",
+                "order": "aacFirst",
+                "aacStartUs": 359758576,
+                "mp3NoticeUs": 359902671,
+                "deltaUs": 144095,
+                "gaps": []
+              },
+              {
+                "segment": 940,
+                "group": "withGap",
+                "order": "noticeFirst",
+                "aacStartUs": 363525823,
+                "mp3NoticeUs": 363066138,
+                "deltaUs": -459685,
+                "gaps": [
+                  {
+                    "playedUs": 384000,
+                    "atBoundary": true
+                  }
+                ]
+              },
+              {
+                "segment": 1021,
+                "group": "withoutGap",
+                "order": "aacFirst",
+                "aacStartUs": 395057806,
+                "mp3NoticeUs": 395060649,
+                "deltaUs": 2843,
+                "gaps": []
+              },
+              {
+                "segment": 1030,
+                "group": "withoutGap",
+                "order": "aacFirst",
+                "aacStartUs": 398370272,
+                "mp3NoticeUs": 398378543,
+                "deltaUs": 8271,
+                "gaps": []
+              },
+              {
+                "segment": 1087,
+                "group": "withoutGap",
+                "order": "aacFirst",
+                "aacStartUs": 420505288,
+                "mp3NoticeUs": 420509287,
+                "deltaUs": 3999,
+                "gaps": []
+              },
+              {
+                "segment": 1285,
+                "group": "withoutGap",
+                "order": "uncertain",
+                "aacStartUs": 496598950,
+                "mp3NoticeUs": 496599262,
+                "deltaUs": 312,
+                "gaps": []
+              },
+              {
+                "segment": 1315,
+                "group": "withGap",
+                "order": "aacFirst",
+                "aacStartUs": 508640128,
+                "mp3NoticeUs": 508696491,
+                "deltaUs": 56363,
+                "gaps": [
+                  {
+                    "playedUs": 36979,
+                    "atBoundary": false
+                  }
+                ]
+              },
+              {
+                "segment": 1384,
+                "group": "withoutGap",
+                "order": "aacFirst",
+                "aacStartUs": 535191401,
+                "mp3NoticeUs": 535206476,
+                "deltaUs": 15075,
+                "gaps": []
+              },
+              {
+                "segment": 1765,
+                "group": "withoutGap",
+                "order": "uncertain",
+                "aacStartUs": 681513830,
+                "mp3NoticeUs": 681514702,
+                "deltaUs": 872,
+                "gaps": []
+              },
+              {
+                "segment": 2245,
+                "group": "withoutGap",
+                "order": "uncertain",
+                "aacStartUs": 865841112,
+                "mp3NoticeUs": 865842950,
+                "deltaUs": 1838,
+                "gaps": []
+              },
+              {
+                "segment": 2725,
+                "group": "withoutGap",
+                "order": "uncertain",
+                "aacStartUs": 1050166882,
+                "mp3NoticeUs": 1050168764,
+                "deltaUs": 1882,
+                "gaps": []
+              },
+              {
+                "segment": 3205,
+                "group": "withoutGap",
+                "order": "uncertain",
+                "aacStartUs": 1234427233,
+                "mp3NoticeUs": 1234428663,
+                "deltaUs": 1430,
+                "gaps": []
+              },
+              {
+                "segment": 4645,
+                "group": "withoutGap",
+                "order": "aacFirst",
+                "aacStartUs": 1787457750,
+                "mp3NoticeUs": 1787459964,
+                "deltaUs": 2214,
+                "gaps": []
+              },
+              {
+                "segment": 5125,
+                "group": "withoutGap",
+                "order": "aacFirst",
+                "aacStartUs": 1971755042,
+                "mp3NoticeUs": 1971757761,
+                "deltaUs": 2719,
+                "gaps": []
+              },
+              {
+                "segment": 5605,
+                "group": "withoutGap",
+                "order": "aacFirst",
+                "aacStartUs": 2156064022,
+                "mp3NoticeUs": 2156066098,
+                "deltaUs": 2076,
+                "gaps": []
+              },
+              {
+                "segment": 7045,
+                "group": "withoutGap",
+                "order": "uncertain",
+                "aacStartUs": 2709030796,
+                "mp3NoticeUs": 2709031730,
+                "deltaUs": 934,
+                "gaps": []
+              },
+              {
+                "segment": 7525,
+                "group": "withoutGap",
+                "order": "uncertain",
+                "aacStartUs": 2893361709,
+                "mp3NoticeUs": 2893363183,
+                "deltaUs": 1474,
+                "gaps": []
+              },
+              {
+                "segment": 8005,
+                "group": "withoutGap",
+                "order": "uncertain",
+                "aacStartUs": 3077632430,
+                "mp3NoticeUs": 3077634018,
+                "deltaUs": 1588,
+                "gaps": []
+              },
+              {
+                "segment": 8965,
+                "group": "withoutGap",
+                "order": "aacFirst",
+                "aacStartUs": 3446325757,
+                "mp3NoticeUs": 3446328299,
+                "deltaUs": 2542,
+                "gaps": []
+              },
+              {
+                "segment": 9445,
+                "group": "withoutGap",
+                "order": "aacFirst",
+                "aacStartUs": 3630633180,
+                "mp3NoticeUs": 3630635449,
+                "deltaUs": 2269,
+                "gaps": []
+              }
+            ]
+          },
+          "650": {
+            "pairs": 3200,
+            "totals": {
+              "startup": {
+                "aacFirst": 1
+              },
+              "withGap": {
+                "aacFirst": 22,
+                "uncertain": 2
+              },
+              "withoutGap": {
+                "noticeFirst": 3168,
+                "uncertain": 1,
+                "aacFirst": 6
+              }
+            },
+            "exceptions": [
+              {
+                "segment": 1,
+                "group": "startup",
+                "order": "aacFirst",
+                "aacStartUs": 15384,
+                "mp3NoticeUs": 253538,
+                "deltaUs": 238154,
+                "gaps": []
+              },
+              {
+                "segment": 238,
+                "group": "withGap",
+                "order": "aacFirst",
+                "aacStartUs": 91881953,
+                "mp3NoticeUs": 91892911,
+                "deltaUs": 10958,
+                "gaps": [
+                  {
+                    "playedUs": 180979,
+                    "atBoundary": false
+                  }
+                ]
+              },
+              {
+                "segment": 259,
+                "group": "withoutGap",
+                "order": "uncertain",
+                "aacStartUs": 100612492,
+                "mp3NoticeUs": 100612363,
+                "deltaUs": -129,
+                "gaps": []
+              },
+              {
+                "segment": 262,
+                "group": "withoutGap",
+                "order": "aacFirst",
+                "aacStartUs": 101789599,
+                "mp3NoticeUs": 101791775,
+                "deltaUs": 2176,
+                "gaps": []
+              },
+              {
+                "segment": 265,
+                "group": "withoutGap",
+                "order": "aacFirst",
+                "aacStartUs": 103002493,
+                "mp3NoticeUs": 103055874,
+                "deltaUs": 53381,
+                "gaps": []
+              },
+              {
+                "segment": 268,
+                "group": "withGap",
+                "order": "aacFirst",
+                "aacStartUs": 104315217,
+                "mp3NoticeUs": 104444418,
+                "deltaUs": 129201,
+                "gaps": [
+                  {
+                    "playedUs": 384000,
+                    "atBoundary": true
+                  }
+                ]
+              },
+              {
+                "segment": 325,
+                "group": "withGap",
+                "order": "aacFirst",
+                "aacStartUs": 127093249,
+                "mp3NoticeUs": 127102502,
+                "deltaUs": 9253,
+                "gaps": [
+                  {
+                    "playedUs": 228979,
+                    "atBoundary": false
+                  }
+                ]
+              },
+              {
+                "segment": 736,
+                "group": "withoutGap",
+                "order": "aacFirst",
+                "aacStartUs": 285552514,
+                "mp3NoticeUs": 285837239,
+                "deltaUs": 284725,
+                "gaps": []
+              },
+              {
+                "segment": 805,
+                "group": "withGap",
+                "order": "aacFirst",
+                "aacStartUs": 312459054,
+                "mp3NoticeUs": 312468228,
+                "deltaUs": 9174,
+                "gaps": [
+                  {
+                    "playedUs": 228979,
+                    "atBoundary": false
+                  }
+                ]
+              },
+              {
+                "segment": 877,
+                "group": "withoutGap",
+                "order": "aacFirst",
+                "aacStartUs": 340115743,
+                "mp3NoticeUs": 340149713,
+                "deltaUs": 33970,
+                "gaps": []
+              },
+              {
+                "segment": 928,
+                "group": "withoutGap",
+                "order": "aacFirst",
+                "aacStartUs": 359761436,
+                "mp3NoticeUs": 359909398,
+                "deltaUs": 147962,
+                "gaps": []
+              },
+              {
+                "segment": 1018,
+                "group": "withGap",
+                "order": "aacFirst",
+                "aacStartUs": 395198032,
+                "mp3NoticeUs": 395734664,
+                "deltaUs": 536632,
+                "gaps": [
+                  {
+                    "playedUs": 252979,
+                    "atBoundary": false
+                  }
+                ]
+              },
+              {
+                "segment": 1285,
+                "group": "withGap",
+                "order": "aacFirst",
+                "aacStartUs": 498879227,
+                "mp3NoticeUs": 498886606,
+                "deltaUs": 7379,
+                "gaps": [
+                  {
+                    "playedUs": 228979,
+                    "atBoundary": false
+                  }
+                ]
+              },
+              {
+                "segment": 1309,
+                "group": "withGap",
+                "order": "aacFirst",
+                "aacStartUs": 508600794,
+                "mp3NoticeUs": 508689789,
+                "deltaUs": 88995,
+                "gaps": [
+                  {
+                    "playedUs": 228979,
+                    "atBoundary": false
+                  }
+                ]
+              },
+              {
+                "segment": 1378,
+                "group": "withoutGap",
+                "order": "aacFirst",
+                "aacStartUs": 535194372,
+                "mp3NoticeUs": 535200738,
+                "deltaUs": 6366,
+                "gaps": []
+              },
+              {
+                "segment": 1765,
+                "group": "withGap",
+                "order": "aacFirst",
+                "aacStartUs": 684896721,
+                "mp3NoticeUs": 684901032,
+                "deltaUs": 4311,
+                "gaps": [
+                  {
+                    "playedUs": 228979,
+                    "atBoundary": false
+                  }
+                ]
+              },
+              {
+                "segment": 2245,
+                "group": "withGap",
+                "order": "aacFirst",
+                "aacStartUs": 869995143,
+                "mp3NoticeUs": 869998621,
+                "deltaUs": 3478,
+                "gaps": [
+                  {
+                    "playedUs": 228979,
+                    "atBoundary": false
+                  }
+                ]
+              },
+              {
+                "segment": 2725,
+                "group": "withGap",
+                "order": "aacFirst",
+                "aacStartUs": 1055259997,
+                "mp3NoticeUs": 1055266895,
+                "deltaUs": 6898,
+                "gaps": [
+                  {
+                    "playedUs": 228979,
+                    "atBoundary": false
+                  }
+                ]
+              },
+              {
+                "segment": 3205,
+                "group": "withGap",
+                "order": "aacFirst",
+                "aacStartUs": 1240547351,
+                "mp3NoticeUs": 1240556635,
+                "deltaUs": 9284,
+                "gaps": [
+                  {
+                    "playedUs": 228979,
+                    "atBoundary": false
+                  }
+                ]
+              },
+              {
+                "segment": 3685,
+                "group": "withGap",
+                "order": "aacFirst",
+                "aacStartUs": 1425596531,
+                "mp3NoticeUs": 1425601065,
+                "deltaUs": 4534,
+                "gaps": [
+                  {
+                    "playedUs": 228979,
+                    "atBoundary": false
+                  }
+                ]
+              },
+              {
+                "segment": 4165,
+                "group": "withGap",
+                "order": "aacFirst",
+                "aacStartUs": 1610816597,
+                "mp3NoticeUs": 1610826709,
+                "deltaUs": 10112,
+                "gaps": [
+                  {
+                    "playedUs": 228979,
+                    "atBoundary": false
+                  }
+                ]
+              },
+              {
+                "segment": 4645,
+                "group": "withGap",
+                "order": "aacFirst",
+                "aacStartUs": 1795989152,
+                "mp3NoticeUs": 1795999375,
+                "deltaUs": 10223,
+                "gaps": [
+                  {
+                    "playedUs": 228979,
+                    "atBoundary": false
+                  }
+                ]
+              },
+              {
+                "segment": 5125,
+                "group": "withGap",
+                "order": "aacFirst",
+                "aacStartUs": 1981016076,
+                "mp3NoticeUs": 1981022495,
+                "deltaUs": 6419,
+                "gaps": [
+                  {
+                    "playedUs": 228979,
+                    "atBoundary": false
+                  }
+                ]
+              },
+              {
+                "segment": 5605,
+                "group": "withGap",
+                "order": "aacFirst",
+                "aacStartUs": 2166255751,
+                "mp3NoticeUs": 2166258993,
+                "deltaUs": 3242,
+                "gaps": [
+                  {
+                    "playedUs": 228979,
+                    "atBoundary": false
+                  }
+                ]
+              },
+              {
+                "segment": 6085,
+                "group": "withGap",
+                "order": "uncertain",
+                "aacStartUs": 2351163679,
+                "mp3NoticeUs": 2351164799,
+                "deltaUs": 1120,
+                "gaps": [
+                  {
+                    "playedUs": 228979,
+                    "atBoundary": false
+                  }
+                ]
+              },
+              {
+                "segment": 6565,
+                "group": "withGap",
+                "order": "aacFirst",
+                "aacStartUs": 2536227622,
+                "mp3NoticeUs": 2536231013,
+                "deltaUs": 3391,
+                "gaps": [
+                  {
+                    "playedUs": 228979,
+                    "atBoundary": false
+                  }
+                ]
+              },
+              {
+                "segment": 7045,
+                "group": "withGap",
+                "order": "uncertain",
+                "aacStartUs": 2721434313,
+                "mp3NoticeUs": 2721435044,
+                "deltaUs": 731,
+                "gaps": [
+                  {
+                    "playedUs": 228979,
+                    "atBoundary": false
+                  }
+                ]
+              },
+              {
+                "segment": 7525,
+                "group": "withGap",
+                "order": "aacFirst",
+                "aacStartUs": 2906688478,
+                "mp3NoticeUs": 2906693305,
+                "deltaUs": 4827,
+                "gaps": [
+                  {
+                    "playedUs": 228979,
+                    "atBoundary": false
+                  }
+                ]
+              },
+              {
+                "segment": 8005,
+                "group": "withGap",
+                "order": "aacFirst",
+                "aacStartUs": 3091859610,
+                "mp3NoticeUs": 3091865752,
+                "deltaUs": 6142,
+                "gaps": [
+                  {
+                    "playedUs": 228979,
+                    "atBoundary": false
+                  }
+                ]
+              },
+              {
+                "segment": 8485,
+                "group": "withGap",
+                "order": "aacFirst",
+                "aacStartUs": 3277007749,
+                "mp3NoticeUs": 3277017202,
+                "deltaUs": 9453,
+                "gaps": [
+                  {
+                    "playedUs": 228979,
+                    "atBoundary": false
+                  }
+                ]
+              },
+              {
+                "segment": 8965,
+                "group": "withGap",
+                "order": "aacFirst",
+                "aacStartUs": 3462137991,
+                "mp3NoticeUs": 3462146601,
+                "deltaUs": 8610,
+                "gaps": [
+                  {
+                    "playedUs": 228979,
+                    "atBoundary": false
+                  }
+                ]
+              },
+              {
+                "segment": 9445,
+                "group": "withGap",
+                "order": "aacFirst",
+                "aacStartUs": 3647341454,
+                "mp3NoticeUs": 3647352163,
+                "deltaUs": 10709,
+                "gaps": [
+                  {
+                    "playedUs": 228979,
+                    "atBoundary": false
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "coincident": [
+          {
+            "groups": [
+              0,
+              650
+            ],
+            "segments": [
+              265,
+              265
+            ],
+            "gapCounts": [
+              1,
+              0
+            ],
+            "commonUs": 47074
+          },
+          {
+            "groups": [
+              0,
+              650
+            ],
+            "segments": [
+              268,
+              268
+            ],
+            "gapCounts": [
+              1,
+              1
+            ],
+            "commonUs": 126950
+          },
+          {
+            "groups": [
+              0,
+              650
+            ],
+            "segments": [
+              1021,
+              1018
+            ],
+            "gapCounts": [
+              1,
+              1
+            ],
+            "commonUs": 41275
+          },
+          {
+            "groups": [
+              200,
+              650
+            ],
+            "segments": [
+              739,
+              736
+            ],
+            "gapCounts": [
+              0,
+              0
+            ],
+            "commonUs": 86993
+          },
+          {
+            "groups": [
+              200,
+              650
+            ],
+            "segments": [
+              880,
+              877
+            ],
+            "gapCounts": [
+              0,
+              0
+            ],
+            "commonUs": 26060
+          },
+          {
+            "groups": [
+              200,
+              650
+            ],
+            "segments": [
+              931,
+              928
+            ],
+            "gapCounts": [
+              0,
+              0
+            ],
+            "commonUs": 139235
+          },
+          {
+            "groups": [
+              200,
+              650
+            ],
+            "segments": [
+              1315,
+              1309
+            ],
+            "gapCounts": [
+              1,
+              1
+            ],
+            "commonUs": 47661
+          },
+          {
+            "groups": [
+              200,
+              650
+            ],
+            "segments": [
+              1384,
+              1378
+            ],
+            "gapCounts": [
+              0,
+              0
+            ],
+            "commonUs": 4366
+          }
+        ]
+      },
+      "timing": {
+        "runs": {
+          "0": {
+            "pairs": 480,
+            "totals": {
+              "startup": {
+                "aacFirst": 1
+              },
+              "withGap": {},
+              "withoutGap": {
+                "noticeFirst": 479
+              }
+            },
+            "exceptions": [
+              {
+                "segment": 1,
+                "group": "startup",
+                "order": "aacFirst",
+                "aacStartUs": 1797821466796584,
+                "mp3NoticeUs": 1797821466980527,
+                "deltaUs": 183943,
+                "gaps": []
+              }
+            ]
+          },
+          "200": {
+            "pairs": 480,
+            "totals": {
+              "startup": {
+                "aacFirst": 1
+              },
+              "withGap": {},
+              "withoutGap": {
+                "noticeFirst": 478,
+                "aacFirst": 1
+              }
+            },
+            "exceptions": [
+              {
+                "segment": 1,
+                "group": "startup",
+                "order": "aacFirst",
+                "aacStartUs": 1797821466777370,
+                "mp3NoticeUs": 1797821466970025,
+                "deltaUs": 192655,
+                "gaps": []
+              },
+              {
+                "segment": 805,
+                "group": "withoutGap",
+                "order": "aacFirst",
+                "aacStartUs": 1797821775802984,
+                "mp3NoticeUs": 1797821775805333,
+                "deltaUs": 2349,
+                "gaps": []
+              }
+            ]
+          },
+          "650": {
+            "pairs": 480,
+            "totals": {
+              "startup": {
+                "aacFirst": 1
+              },
+              "withGap": {
+                "aacFirst": 3
+              },
+              "withoutGap": {
+                "noticeFirst": 475,
+                "aacFirst": 1
+              }
+            },
+            "exceptions": [
+              {
+                "segment": 1,
+                "group": "startup",
+                "order": "aacFirst",
+                "aacStartUs": 1797821466739312,
+                "mp3NoticeUs": 1797821466970649,
+                "deltaUs": 231337,
+                "gaps": []
+              },
+              {
+                "segment": 325,
+                "group": "withGap",
+                "order": "aacFirst",
+                "aacStartUs": 1797821592154886,
+                "mp3NoticeUs": 1797821592162330,
+                "deltaUs": 7444,
+                "gaps": [
+                  {
+                    "playedUs": 228979,
+                    "atBoundary": false,
+                    "nextStartRelativeToEmptyUs": 141910,
+                    "noticeRelativeToEmptyUs": 149354
+                  }
+                ]
+              },
+              {
+                "segment": 805,
+                "group": "withGap",
+                "order": "aacFirst",
+                "aacStartUs": 1797821777014428,
+                "mp3NoticeUs": 1797821777025029,
+                "deltaUs": 10601,
+                "gaps": [
+                  {
+                    "playedUs": 228979,
+                    "atBoundary": false,
+                    "nextStartRelativeToEmptyUs": 139226,
+                    "noticeRelativeToEmptyUs": 149827
+                  }
+                ]
+              },
+              {
+                "segment": 1285,
+                "group": "withGap",
+                "order": "aacFirst",
+                "aacStartUs": 1797821962028979,
+                "mp3NoticeUs": 1797821962037722,
+                "deltaUs": 8743,
+                "gaps": [
+                  {
+                    "playedUs": 228979,
+                    "atBoundary": false,
+                    "nextStartRelativeToEmptyUs": 216534,
+                    "noticeRelativeToEmptyUs": 225277
+                  }
+                ]
+              },
+              {
+                "segment": 1417,
+                "group": "withoutGap",
+                "order": "aacFirst",
+                "aacStartUs": 1797822012760907,
+                "mp3NoticeUs": 1797822012770738,
+                "deltaUs": 9831,
+                "gaps": []
+              }
+            ]
+          }
+        },
+        "coincident": []
+      },
+      "wake": {
+        "runs": {
+          "0": {
+            "pairs": 1120,
+            "totals": {
+              "startup": {
+                "aacFirst": 1
+              },
+              "withGap": {},
+              "withoutGap": {
+                "noticeFirst": 1119
+              }
+            },
+            "exceptions": [
+              {
+                "segment": 1,
+                "group": "startup",
+                "order": "aacFirst",
+                "aacStartUs": 1797824400428534,
+                "mp3NoticeUs": 1797824400535101,
+                "deltaUs": 106567,
+                "gaps": []
+              }
+            ]
+          },
+          "200": {
+            "pairs": 1120,
+            "totals": {
+              "startup": {
+                "aacFirst": 1
+              },
+              "withGap": {},
+              "withoutGap": {
+                "noticeFirst": 1116,
+                "uncertain": 2,
+                "aacFirst": 1
+              }
+            },
+            "exceptions": [
+              {
+                "segment": 1,
+                "group": "startup",
+                "order": "aacFirst",
+                "aacStartUs": 1797824400402468,
+                "mp3NoticeUs": 1797824400535037,
+                "deltaUs": 132569,
+                "gaps": []
+              },
+              {
+                "segment": 805,
+                "group": "withoutGap",
+                "order": "uncertain",
+                "aacStartUs": 1797824709298856,
+                "mp3NoticeUs": 1797824709299864,
+                "deltaUs": 1008,
+                "gaps": []
+              },
+              {
+                "segment": 1285,
+                "group": "withoutGap",
+                "order": "uncertain",
+                "aacStartUs": 1797824893694727,
+                "mp3NoticeUs": 1797824893695606,
+                "deltaUs": 879,
+                "gaps": []
+              },
+              {
+                "segment": 3205,
+                "group": "withoutGap",
+                "order": "aacFirst",
+                "aacStartUs": 1797825630954139,
+                "mp3NoticeUs": 1797825630956250,
+                "deltaUs": 2111,
+                "gaps": []
+              }
+            ]
+          },
+          "650": {
+            "pairs": 1120,
+            "totals": {
+              "startup": {
+                "aacFirst": 1
+              },
+              "withGap": {
+                "aacFirst": 7
+              },
+              "withoutGap": {
+                "noticeFirst": 1112
+              }
+            },
+            "exceptions": [
+              {
+                "segment": 1,
+                "group": "startup",
+                "order": "aacFirst",
+                "aacStartUs": 1797824400402501,
+                "mp3NoticeUs": 1797824400535085,
+                "deltaUs": 132584,
+                "gaps": []
+              },
+              {
+                "segment": 325,
+                "group": "withGap",
+                "order": "aacFirst",
+                "aacStartUs": 1797824525804910,
+                "mp3NoticeUs": 1797824525813341,
+                "deltaUs": 8431,
+                "gaps": [
+                  {
+                    "playedUs": 228979,
+                    "atBoundary": false,
+                    "nextStartRelativeToEmptyUs": 214617,
+                    "noticeRelativeToEmptyUs": 223048
+                  }
+                ]
+              },
+              {
+                "segment": 805,
+                "group": "withGap",
+                "order": "aacFirst",
+                "aacStartUs": 1797824710869509,
+                "mp3NoticeUs": 1797824710878276,
+                "deltaUs": 8767,
+                "gaps": [
+                  {
+                    "playedUs": 228979,
+                    "atBoundary": false,
+                    "nextStartRelativeToEmptyUs": 213568,
+                    "noticeRelativeToEmptyUs": 222335
+                  }
+                ]
+              },
+              {
+                "segment": 1285,
+                "group": "withGap",
+                "order": "aacFirst",
+                "aacStartUs": 1797824896035284,
+                "mp3NoticeUs": 1797824896040191,
+                "deltaUs": 4907,
+                "gaps": [
+                  {
+                    "playedUs": 228979,
+                    "atBoundary": false,
+                    "nextStartRelativeToEmptyUs": 291468,
+                    "noticeRelativeToEmptyUs": 296375
+                  }
+                ]
+              },
+              {
+                "segment": 1765,
+                "group": "withGap",
+                "order": "aacFirst",
+                "aacStartUs": 1797825081334433,
+                "mp3NoticeUs": 1797825081340855,
+                "deltaUs": 6422,
+                "gaps": [
+                  {
+                    "playedUs": 228979,
+                    "atBoundary": false,
+                    "nextStartRelativeToEmptyUs": 269743,
+                    "noticeRelativeToEmptyUs": 276165
+                  }
+                ]
+              },
+              {
+                "segment": 2245,
+                "group": "withGap",
+                "order": "aacFirst",
+                "aacStartUs": 1797825266483341,
+                "mp3NoticeUs": 1797825266491613,
+                "deltaUs": 8272,
+                "gaps": [
+                  {
+                    "playedUs": 228979,
+                    "atBoundary": false,
+                    "nextStartRelativeToEmptyUs": 214881,
+                    "noticeRelativeToEmptyUs": 223153
+                  }
+                ]
+              },
+              {
+                "segment": 2725,
+                "group": "withGap",
+                "order": "aacFirst",
+                "aacStartUs": 1797825451455223,
+                "mp3NoticeUs": 1797825451461529,
+                "deltaUs": 6306,
+                "gaps": [
+                  {
+                    "playedUs": 228979,
+                    "atBoundary": false,
+                    "nextStartRelativeToEmptyUs": 184748,
+                    "noticeRelativeToEmptyUs": 191054
+                  }
+                ]
+              },
+              {
+                "segment": 3205,
+                "group": "withGap",
+                "order": "aacFirst",
+                "aacStartUs": 1797825636380566,
+                "mp3NoticeUs": 1797825636388599,
+                "deltaUs": 8033,
+                "gaps": [
+                  {
+                    "playedUs": 228979,
+                    "atBoundary": false,
+                    "nextStartRelativeToEmptyUs": 151039,
+                    "noticeRelativeToEmptyUs": 159072
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "coincident": []
+      }
+    },
+    {
+      "toleranceUs": 10000,
+      "historical": {
+        "runs": {
+          "0": {
+            "pairs": 3200,
+            "totals": {
+              "startup": {
+                "aacFirst": 1
+              },
+              "withGap": {
+                "aacFirst": 5
+              },
+              "withoutGap": {
+                "noticeFirst": 3192,
+                "uncertain": 2
+              }
+            },
+            "exceptions": [
+              {
+                "segment": 1,
+                "group": "startup",
+                "order": "aacFirst",
+                "aacStartUs": 15341,
+                "mp3NoticeUs": 264014,
+                "deltaUs": 248673,
+                "gaps": []
+              },
+              {
+                "segment": 241,
+                "group": "withGap",
+                "order": "aacFirst",
+                "aacStartUs": 92871248,
+                "mp3NoticeUs": 93581839,
+                "deltaUs": 710591,
+                "gaps": [
+                  {
+                    "playedUs": 36979,
+                    "atBoundary": false
+                  }
+                ]
+              },
+              {
+                "segment": 244,
+                "group": "withoutGap",
+                "order": "uncertain",
+                "aacStartUs": 94484207,
+                "mp3NoticeUs": 94485211,
+                "deltaUs": 1004,
+                "gaps": []
+              },
+              {
+                "segment": 265,
+                "group": "withGap",
+                "order": "aacFirst",
+                "aacStartUs": 102664023,
+                "mp3NoticeUs": 103051567,
+                "deltaUs": 387544,
+                "gaps": [
+                  {
+                    "playedUs": 84979,
+                    "atBoundary": false
+                  }
+                ]
+              },
+              {
+                "segment": 268,
+                "group": "withGap",
+                "order": "aacFirst",
+                "aacStartUs": 104315468,
+                "mp3NoticeUs": 104446716,
+                "deltaUs": 131248,
+                "gaps": [
+                  {
+                    "playedUs": 384000,
+                    "atBoundary": true
+                  }
+                ]
+              },
+              {
+                "segment": 730,
+                "group": "withoutGap",
+                "order": "uncertain",
+                "aacStartUs": 282757288,
+                "mp3NoticeUs": 282757321,
+                "deltaUs": 33,
+                "gaps": []
+              },
+              {
+                "segment": 940,
+                "group": "withGap",
+                "order": "aacFirst",
+                "aacStartUs": 363800451,
+                "mp3NoticeUs": 364096431,
+                "deltaUs": 295980,
+                "gaps": [
+                  {
+                    "playedUs": 36979,
+                    "atBoundary": false
+                  }
+                ]
+              },
+              {
+                "segment": 1021,
+                "group": "withGap",
+                "order": "aacFirst",
+                "aacStartUs": 395690632,
+                "mp3NoticeUs": 395733907,
+                "deltaUs": 43275,
+                "gaps": [
+                  {
+                    "playedUs": 300979,
+                    "atBoundary": false
+                  }
+                ]
+              }
+            ]
+          },
+          "200": {
+            "pairs": 3200,
+            "totals": {
+              "startup": {
+                "aacFirst": 1
+              },
+              "withGap": {
+                "aacFirst": 4,
+                "noticeFirst": 1
+              },
+              "withoutGap": {
+                "noticeFirst": 3170,
+                "uncertain": 21,
+                "aacFirst": 3
+              }
+            },
+            "exceptions": [
+              {
+                "segment": 1,
+                "group": "startup",
+                "order": "aacFirst",
+                "aacStartUs": 15335,
+                "mp3NoticeUs": 263700,
+                "deltaUs": 248365,
+                "gaps": []
+              },
+              {
+                "segment": 199,
+                "group": "withoutGap",
+                "order": "uncertain",
+                "aacStartUs": 76350648,
+                "mp3NoticeUs": 76368779,
+                "deltaUs": 18131,
+                "gaps": []
+              },
+              {
+                "segment": 253,
+                "group": "withoutGap",
+                "order": "uncertain",
+                "aacStartUs": 97879515,
+                "mp3NoticeUs": 97883082,
+                "deltaUs": 3567,
+                "gaps": []
+              },
+              {
+                "segment": 265,
+                "group": "withoutGap",
+                "order": "uncertain",
+                "aacStartUs": 102489079,
+                "mp3NoticeUs": 102494938,
+                "deltaUs": 5859,
+                "gaps": []
+              },
+              {
+                "segment": 325,
+                "group": "withoutGap",
+                "order": "uncertain",
+                "aacStartUs": 126298289,
+                "mp3NoticeUs": 126283231,
+                "deltaUs": -15058,
+                "gaps": []
+              },
+              {
+                "segment": 382,
+                "group": "withGap",
+                "order": "aacFirst",
+                "aacStartUs": 148351564,
+                "mp3NoticeUs": 148470351,
+                "deltaUs": 118787,
+                "gaps": [
+                  {
+                    "playedUs": 36979,
+                    "atBoundary": false
+                  }
+                ]
+              },
+              {
+                "segment": 565,
+                "group": "withGap",
+                "order": "aacFirst",
+                "aacStartUs": 218846784,
+                "mp3NoticeUs": 218953459,
+                "deltaUs": 106675,
+                "gaps": [
+                  {
+                    "playedUs": 372979,
+                    "atBoundary": false
+                  }
+                ]
+              },
+              {
+                "segment": 670,
+                "group": "withGap",
+                "order": "aacFirst",
+                "aacStartUs": 259325954,
+                "mp3NoticeUs": 259476601,
+                "deltaUs": 150647,
+                "gaps": [
+                  {
+                    "playedUs": 180979,
+                    "atBoundary": false
+                  }
+                ]
+              },
+              {
+                "segment": 739,
+                "group": "withoutGap",
+                "order": "aacFirst",
+                "aacStartUs": 285748246,
+                "mp3NoticeUs": 285841816,
+                "deltaUs": 93570,
+                "gaps": []
+              },
+              {
+                "segment": 880,
+                "group": "withoutGap",
+                "order": "aacFirst",
+                "aacStartUs": 340117176,
+                "mp3NoticeUs": 340145236,
+                "deltaUs": 28060,
+                "gaps": []
+              },
+              {
+                "segment": 931,
+                "group": "withoutGap",
+                "order": "aacFirst",
+                "aacStartUs": 359758576,
+                "mp3NoticeUs": 359902671,
+                "deltaUs": 144095,
+                "gaps": []
+              },
+              {
+                "segment": 940,
+                "group": "withGap",
+                "order": "noticeFirst",
+                "aacStartUs": 363525823,
+                "mp3NoticeUs": 363066138,
+                "deltaUs": -459685,
+                "gaps": [
+                  {
+                    "playedUs": 384000,
+                    "atBoundary": true
+                  }
+                ]
+              },
+              {
+                "segment": 1021,
+                "group": "withoutGap",
+                "order": "uncertain",
+                "aacStartUs": 395057806,
+                "mp3NoticeUs": 395060649,
+                "deltaUs": 2843,
+                "gaps": []
+              },
+              {
+                "segment": 1030,
+                "group": "withoutGap",
+                "order": "uncertain",
+                "aacStartUs": 398370272,
+                "mp3NoticeUs": 398378543,
+                "deltaUs": 8271,
+                "gaps": []
+              },
+              {
+                "segment": 1087,
+                "group": "withoutGap",
+                "order": "uncertain",
+                "aacStartUs": 420505288,
+                "mp3NoticeUs": 420509287,
+                "deltaUs": 3999,
+                "gaps": []
+              },
+              {
+                "segment": 1285,
+                "group": "withoutGap",
+                "order": "uncertain",
+                "aacStartUs": 496598950,
+                "mp3NoticeUs": 496599262,
+                "deltaUs": 312,
+                "gaps": []
+              },
+              {
+                "segment": 1315,
+                "group": "withGap",
+                "order": "aacFirst",
+                "aacStartUs": 508640128,
+                "mp3NoticeUs": 508696491,
+                "deltaUs": 56363,
+                "gaps": [
+                  {
+                    "playedUs": 36979,
+                    "atBoundary": false
+                  }
+                ]
+              },
+              {
+                "segment": 1384,
+                "group": "withoutGap",
+                "order": "uncertain",
+                "aacStartUs": 535191401,
+                "mp3NoticeUs": 535206476,
+                "deltaUs": 15075,
+                "gaps": []
+              },
+              {
+                "segment": 1765,
+                "group": "withoutGap",
+                "order": "uncertain",
+                "aacStartUs": 681513830,
+                "mp3NoticeUs": 681514702,
+                "deltaUs": 872,
+                "gaps": []
+              },
+              {
+                "segment": 2245,
+                "group": "withoutGap",
+                "order": "uncertain",
+                "aacStartUs": 865841112,
+                "mp3NoticeUs": 865842950,
+                "deltaUs": 1838,
+                "gaps": []
+              },
+              {
+                "segment": 2725,
+                "group": "withoutGap",
+                "order": "uncertain",
+                "aacStartUs": 1050166882,
+                "mp3NoticeUs": 1050168764,
+                "deltaUs": 1882,
+                "gaps": []
+              },
+              {
+                "segment": 3205,
+                "group": "withoutGap",
+                "order": "uncertain",
+                "aacStartUs": 1234427233,
+                "mp3NoticeUs": 1234428663,
+                "deltaUs": 1430,
+                "gaps": []
+              },
+              {
+                "segment": 4645,
+                "group": "withoutGap",
+                "order": "uncertain",
+                "aacStartUs": 1787457750,
+                "mp3NoticeUs": 1787459964,
+                "deltaUs": 2214,
+                "gaps": []
+              },
+              {
+                "segment": 5125,
+                "group": "withoutGap",
+                "order": "uncertain",
+                "aacStartUs": 1971755042,
+                "mp3NoticeUs": 1971757761,
+                "deltaUs": 2719,
+                "gaps": []
+              },
+              {
+                "segment": 5605,
+                "group": "withoutGap",
+                "order": "uncertain",
+                "aacStartUs": 2156064022,
+                "mp3NoticeUs": 2156066098,
+                "deltaUs": 2076,
+                "gaps": []
+              },
+              {
+                "segment": 7045,
+                "group": "withoutGap",
+                "order": "uncertain",
+                "aacStartUs": 2709030796,
+                "mp3NoticeUs": 2709031730,
+                "deltaUs": 934,
+                "gaps": []
+              },
+              {
+                "segment": 7525,
+                "group": "withoutGap",
+                "order": "uncertain",
+                "aacStartUs": 2893361709,
+                "mp3NoticeUs": 2893363183,
+                "deltaUs": 1474,
+                "gaps": []
+              },
+              {
+                "segment": 8005,
+                "group": "withoutGap",
+                "order": "uncertain",
+                "aacStartUs": 3077632430,
+                "mp3NoticeUs": 3077634018,
+                "deltaUs": 1588,
+                "gaps": []
+              },
+              {
+                "segment": 8965,
+                "group": "withoutGap",
+                "order": "uncertain",
+                "aacStartUs": 3446325757,
+                "mp3NoticeUs": 3446328299,
+                "deltaUs": 2542,
+                "gaps": []
+              },
+              {
+                "segment": 9445,
+                "group": "withoutGap",
+                "order": "uncertain",
+                "aacStartUs": 3630633180,
+                "mp3NoticeUs": 3630635449,
+                "deltaUs": 2269,
+                "gaps": []
+              }
+            ]
+          },
+          "650": {
+            "pairs": 3200,
+            "totals": {
+              "startup": {
+                "aacFirst": 1
+              },
+              "withGap": {
+                "uncertain": 21,
+                "aacFirst": 3
+              },
+              "withoutGap": {
+                "noticeFirst": 3166,
+                "uncertain": 5,
+                "aacFirst": 4
+              }
+            },
+            "exceptions": [
+              {
+                "segment": 1,
+                "group": "startup",
+                "order": "aacFirst",
+                "aacStartUs": 15384,
+                "mp3NoticeUs": 253538,
+                "deltaUs": 238154,
+                "gaps": []
+              },
+              {
+                "segment": 238,
+                "group": "withGap",
+                "order": "uncertain",
+                "aacStartUs": 91881953,
+                "mp3NoticeUs": 91892911,
+                "deltaUs": 10958,
+                "gaps": [
+                  {
+                    "playedUs": 180979,
+                    "atBoundary": false
+                  }
+                ]
+              },
+              {
+                "segment": 241,
+                "group": "withoutGap",
+                "order": "uncertain",
+                "aacStartUs": 93589373,
+                "mp3NoticeUs": 93582974,
+                "deltaUs": -6399,
+                "gaps": []
+              },
+              {
+                "segment": 259,
+                "group": "withoutGap",
+                "order": "uncertain",
+                "aacStartUs": 100612492,
+                "mp3NoticeUs": 100612363,
+                "deltaUs": -129,
+                "gaps": []
+              },
+              {
+                "segment": 262,
+                "group": "withoutGap",
+                "order": "uncertain",
+                "aacStartUs": 101789599,
+                "mp3NoticeUs": 101791775,
+                "deltaUs": 2176,
+                "gaps": []
+              },
+              {
+                "segment": 265,
+                "group": "withoutGap",
+                "order": "aacFirst",
+                "aacStartUs": 103002493,
+                "mp3NoticeUs": 103055874,
+                "deltaUs": 53381,
+                "gaps": []
+              },
+              {
+                "segment": 268,
+                "group": "withGap",
+                "order": "aacFirst",
+                "aacStartUs": 104315217,
+                "mp3NoticeUs": 104444418,
+                "deltaUs": 129201,
+                "gaps": [
+                  {
+                    "playedUs": 384000,
+                    "atBoundary": true
+                  }
+                ]
+              },
+              {
+                "segment": 325,
+                "group": "withGap",
+                "order": "uncertain",
+                "aacStartUs": 127093249,
+                "mp3NoticeUs": 127102502,
+                "deltaUs": 9253,
+                "gaps": [
+                  {
+                    "playedUs": 228979,
+                    "atBoundary": false
+                  }
+                ]
+              },
+              {
+                "segment": 736,
+                "group": "withoutGap",
+                "order": "aacFirst",
+                "aacStartUs": 285552514,
+                "mp3NoticeUs": 285837239,
+                "deltaUs": 284725,
+                "gaps": []
+              },
+              {
+                "segment": 805,
+                "group": "withGap",
+                "order": "uncertain",
+                "aacStartUs": 312459054,
+                "mp3NoticeUs": 312468228,
+                "deltaUs": 9174,
+                "gaps": [
+                  {
+                    "playedUs": 228979,
+                    "atBoundary": false
+                  }
+                ]
+              },
+              {
+                "segment": 826,
+                "group": "withoutGap",
+                "order": "uncertain",
+                "aacStartUs": 320322373,
+                "mp3NoticeUs": 320313185,
+                "deltaUs": -9188,
+                "gaps": []
+              },
+              {
+                "segment": 877,
+                "group": "withoutGap",
+                "order": "aacFirst",
+                "aacStartUs": 340115743,
+                "mp3NoticeUs": 340149713,
+                "deltaUs": 33970,
+                "gaps": []
+              },
+              {
+                "segment": 928,
+                "group": "withoutGap",
+                "order": "aacFirst",
+                "aacStartUs": 359761436,
+                "mp3NoticeUs": 359909398,
+                "deltaUs": 147962,
+                "gaps": []
+              },
+              {
+                "segment": 1018,
+                "group": "withGap",
+                "order": "aacFirst",
+                "aacStartUs": 395198032,
+                "mp3NoticeUs": 395734664,
+                "deltaUs": 536632,
+                "gaps": [
+                  {
+                    "playedUs": 252979,
+                    "atBoundary": false
+                  }
+                ]
+              },
+              {
+                "segment": 1285,
+                "group": "withGap",
+                "order": "uncertain",
+                "aacStartUs": 498879227,
+                "mp3NoticeUs": 498886606,
+                "deltaUs": 7379,
+                "gaps": [
+                  {
+                    "playedUs": 228979,
+                    "atBoundary": false
+                  }
+                ]
+              },
+              {
+                "segment": 1309,
+                "group": "withGap",
+                "order": "aacFirst",
+                "aacStartUs": 508600794,
+                "mp3NoticeUs": 508689789,
+                "deltaUs": 88995,
+                "gaps": [
+                  {
+                    "playedUs": 228979,
+                    "atBoundary": false
+                  }
+                ]
+              },
+              {
+                "segment": 1378,
+                "group": "withoutGap",
+                "order": "uncertain",
+                "aacStartUs": 535194372,
+                "mp3NoticeUs": 535200738,
+                "deltaUs": 6366,
+                "gaps": []
+              },
+              {
+                "segment": 1765,
+                "group": "withGap",
+                "order": "uncertain",
+                "aacStartUs": 684896721,
+                "mp3NoticeUs": 684901032,
+                "deltaUs": 4311,
+                "gaps": [
+                  {
+                    "playedUs": 228979,
+                    "atBoundary": false
+                  }
+                ]
+              },
+              {
+                "segment": 2245,
+                "group": "withGap",
+                "order": "uncertain",
+                "aacStartUs": 869995143,
+                "mp3NoticeUs": 869998621,
+                "deltaUs": 3478,
+                "gaps": [
+                  {
+                    "playedUs": 228979,
+                    "atBoundary": false
+                  }
+                ]
+              },
+              {
+                "segment": 2725,
+                "group": "withGap",
+                "order": "uncertain",
+                "aacStartUs": 1055259997,
+                "mp3NoticeUs": 1055266895,
+                "deltaUs": 6898,
+                "gaps": [
+                  {
+                    "playedUs": 228979,
+                    "atBoundary": false
+                  }
+                ]
+              },
+              {
+                "segment": 3205,
+                "group": "withGap",
+                "order": "uncertain",
+                "aacStartUs": 1240547351,
+                "mp3NoticeUs": 1240556635,
+                "deltaUs": 9284,
+                "gaps": [
+                  {
+                    "playedUs": 228979,
+                    "atBoundary": false
+                  }
+                ]
+              },
+              {
+                "segment": 3685,
+                "group": "withGap",
+                "order": "uncertain",
+                "aacStartUs": 1425596531,
+                "mp3NoticeUs": 1425601065,
+                "deltaUs": 4534,
+                "gaps": [
+                  {
+                    "playedUs": 228979,
+                    "atBoundary": false
+                  }
+                ]
+              },
+              {
+                "segment": 4165,
+                "group": "withGap",
+                "order": "uncertain",
+                "aacStartUs": 1610816597,
+                "mp3NoticeUs": 1610826709,
+                "deltaUs": 10112,
+                "gaps": [
+                  {
+                    "playedUs": 228979,
+                    "atBoundary": false
+                  }
+                ]
+              },
+              {
+                "segment": 4645,
+                "group": "withGap",
+                "order": "uncertain",
+                "aacStartUs": 1795989152,
+                "mp3NoticeUs": 1795999375,
+                "deltaUs": 10223,
+                "gaps": [
+                  {
+                    "playedUs": 228979,
+                    "atBoundary": false
+                  }
+                ]
+              },
+              {
+                "segment": 5125,
+                "group": "withGap",
+                "order": "uncertain",
+                "aacStartUs": 1981016076,
+                "mp3NoticeUs": 1981022495,
+                "deltaUs": 6419,
+                "gaps": [
+                  {
+                    "playedUs": 228979,
+                    "atBoundary": false
+                  }
+                ]
+              },
+              {
+                "segment": 5605,
+                "group": "withGap",
+                "order": "uncertain",
+                "aacStartUs": 2166255751,
+                "mp3NoticeUs": 2166258993,
+                "deltaUs": 3242,
+                "gaps": [
+                  {
+                    "playedUs": 228979,
+                    "atBoundary": false
+                  }
+                ]
+              },
+              {
+                "segment": 6085,
+                "group": "withGap",
+                "order": "uncertain",
+                "aacStartUs": 2351163679,
+                "mp3NoticeUs": 2351164799,
+                "deltaUs": 1120,
+                "gaps": [
+                  {
+                    "playedUs": 228979,
+                    "atBoundary": false
+                  }
+                ]
+              },
+              {
+                "segment": 6565,
+                "group": "withGap",
+                "order": "uncertain",
+                "aacStartUs": 2536227622,
+                "mp3NoticeUs": 2536231013,
+                "deltaUs": 3391,
+                "gaps": [
+                  {
+                    "playedUs": 228979,
+                    "atBoundary": false
+                  }
+                ]
+              },
+              {
+                "segment": 7045,
+                "group": "withGap",
+                "order": "uncertain",
+                "aacStartUs": 2721434313,
+                "mp3NoticeUs": 2721435044,
+                "deltaUs": 731,
+                "gaps": [
+                  {
+                    "playedUs": 228979,
+                    "atBoundary": false
+                  }
+                ]
+              },
+              {
+                "segment": 7525,
+                "group": "withGap",
+                "order": "uncertain",
+                "aacStartUs": 2906688478,
+                "mp3NoticeUs": 2906693305,
+                "deltaUs": 4827,
+                "gaps": [
+                  {
+                    "playedUs": 228979,
+                    "atBoundary": false
+                  }
+                ]
+              },
+              {
+                "segment": 8005,
+                "group": "withGap",
+                "order": "uncertain",
+                "aacStartUs": 3091859610,
+                "mp3NoticeUs": 3091865752,
+                "deltaUs": 6142,
+                "gaps": [
+                  {
+                    "playedUs": 228979,
+                    "atBoundary": false
+                  }
+                ]
+              },
+              {
+                "segment": 8485,
+                "group": "withGap",
+                "order": "uncertain",
+                "aacStartUs": 3277007749,
+                "mp3NoticeUs": 3277017202,
+                "deltaUs": 9453,
+                "gaps": [
+                  {
+                    "playedUs": 228979,
+                    "atBoundary": false
+                  }
+                ]
+              },
+              {
+                "segment": 8965,
+                "group": "withGap",
+                "order": "uncertain",
+                "aacStartUs": 3462137991,
+                "mp3NoticeUs": 3462146601,
+                "deltaUs": 8610,
+                "gaps": [
+                  {
+                    "playedUs": 228979,
+                    "atBoundary": false
+                  }
+                ]
+              },
+              {
+                "segment": 9445,
+                "group": "withGap",
+                "order": "uncertain",
+                "aacStartUs": 3647341454,
+                "mp3NoticeUs": 3647352163,
+                "deltaUs": 10709,
+                "gaps": [
+                  {
+                    "playedUs": 228979,
+                    "atBoundary": false
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "coincident": [
+          {
+            "groups": [
+              0,
+              650
+            ],
+            "segments": [
+              265,
+              265
+            ],
+            "gapCounts": [
+              1,
+              0
+            ],
+            "commonUs": 29074
+          },
+          {
+            "groups": [
+              0,
+              650
+            ],
+            "segments": [
+              268,
+              268
+            ],
+            "gapCounts": [
+              1,
+              1
+            ],
+            "commonUs": 108950
+          },
+          {
+            "groups": [
+              0,
+              650
+            ],
+            "segments": [
+              1021,
+              1018
+            ],
+            "gapCounts": [
+              1,
+              1
+            ],
+            "commonUs": 23275
+          },
+          {
+            "groups": [
+              200,
+              650
+            ],
+            "segments": [
+              739,
+              736
+            ],
+            "gapCounts": [
+              0,
+              0
+            ],
+            "commonUs": 68993
+          },
+          {
+            "groups": [
+              200,
+              650
+            ],
+            "segments": [
+              880,
+              877
+            ],
+            "gapCounts": [
+              0,
+              0
+            ],
+            "commonUs": 8060
+          },
+          {
+            "groups": [
+              200,
+              650
+            ],
+            "segments": [
+              931,
+              928
+            ],
+            "gapCounts": [
+              0,
+              0
+            ],
+            "commonUs": 121235
+          },
+          {
+            "groups": [
+              200,
+              650
+            ],
+            "segments": [
+              1315,
+              1309
+            ],
+            "gapCounts": [
+              1,
+              1
+            ],
+            "commonUs": 29661
+          }
+        ]
+      },
+      "timing": {
+        "runs": {
+          "0": {
+            "pairs": 480,
+            "totals": {
+              "startup": {
+                "aacFirst": 1
+              },
+              "withGap": {},
+              "withoutGap": {
+                "noticeFirst": 479
+              }
+            },
+            "exceptions": [
+              {
+                "segment": 1,
+                "group": "startup",
+                "order": "aacFirst",
+                "aacStartUs": 1797821466796584,
+                "mp3NoticeUs": 1797821466980527,
+                "deltaUs": 183943,
+                "gaps": []
+              }
+            ]
+          },
+          "200": {
+            "pairs": 480,
+            "totals": {
+              "startup": {
+                "aacFirst": 1
+              },
+              "withGap": {},
+              "withoutGap": {
+                "noticeFirst": 476,
+                "uncertain": 3
+              }
+            },
+            "exceptions": [
+              {
+                "segment": 1,
+                "group": "startup",
+                "order": "aacFirst",
+                "aacStartUs": 1797821466777370,
+                "mp3NoticeUs": 1797821466970025,
+                "deltaUs": 192655,
+                "gaps": []
+              },
+              {
+                "segment": 325,
+                "group": "withoutGap",
+                "order": "uncertain",
+                "aacStartUs": 1797821591405771,
+                "mp3NoticeUs": 1797821591397808,
+                "deltaUs": -7963,
+                "gaps": []
+              },
+              {
+                "segment": 805,
+                "group": "withoutGap",
+                "order": "uncertain",
+                "aacStartUs": 1797821775802984,
+                "mp3NoticeUs": 1797821775805333,
+                "deltaUs": 2349,
+                "gaps": []
+              },
+              {
+                "segment": 1285,
+                "group": "withoutGap",
+                "order": "uncertain",
+                "aacStartUs": 1797821960044156,
+                "mp3NoticeUs": 1797821960034465,
+                "deltaUs": -9691,
+                "gaps": []
+              }
+            ]
+          },
+          "650": {
+            "pairs": 480,
+            "totals": {
+              "startup": {
+                "aacFirst": 1
+              },
+              "withGap": {
+                "uncertain": 3
+              },
+              "withoutGap": {
+                "noticeFirst": 475,
+                "uncertain": 1
+              }
+            },
+            "exceptions": [
+              {
+                "segment": 1,
+                "group": "startup",
+                "order": "aacFirst",
+                "aacStartUs": 1797821466739312,
+                "mp3NoticeUs": 1797821466970649,
+                "deltaUs": 231337,
+                "gaps": []
+              },
+              {
+                "segment": 325,
+                "group": "withGap",
+                "order": "uncertain",
+                "aacStartUs": 1797821592154886,
+                "mp3NoticeUs": 1797821592162330,
+                "deltaUs": 7444,
+                "gaps": [
+                  {
+                    "playedUs": 228979,
+                    "atBoundary": false,
+                    "nextStartRelativeToEmptyUs": 141910,
+                    "noticeRelativeToEmptyUs": 149354
+                  }
+                ]
+              },
+              {
+                "segment": 805,
+                "group": "withGap",
+                "order": "uncertain",
+                "aacStartUs": 1797821777014428,
+                "mp3NoticeUs": 1797821777025029,
+                "deltaUs": 10601,
+                "gaps": [
+                  {
+                    "playedUs": 228979,
+                    "atBoundary": false,
+                    "nextStartRelativeToEmptyUs": 139226,
+                    "noticeRelativeToEmptyUs": 149827
+                  }
+                ]
+              },
+              {
+                "segment": 1285,
+                "group": "withGap",
+                "order": "uncertain",
+                "aacStartUs": 1797821962028979,
+                "mp3NoticeUs": 1797821962037722,
+                "deltaUs": 8743,
+                "gaps": [
+                  {
+                    "playedUs": 228979,
+                    "atBoundary": false,
+                    "nextStartRelativeToEmptyUs": 216534,
+                    "noticeRelativeToEmptyUs": 225277
+                  }
+                ]
+              },
+              {
+                "segment": 1417,
+                "group": "withoutGap",
+                "order": "uncertain",
+                "aacStartUs": 1797822012760907,
+                "mp3NoticeUs": 1797822012770738,
+                "deltaUs": 9831,
+                "gaps": []
+              }
+            ]
+          }
+        },
+        "coincident": []
+      },
+      "wake": {
+        "runs": {
+          "0": {
+            "pairs": 1120,
+            "totals": {
+              "startup": {
+                "aacFirst": 1
+              },
+              "withGap": {},
+              "withoutGap": {
+                "noticeFirst": 1119
+              }
+            },
+            "exceptions": [
+              {
+                "segment": 1,
+                "group": "startup",
+                "order": "aacFirst",
+                "aacStartUs": 1797824400428534,
+                "mp3NoticeUs": 1797824400535101,
+                "deltaUs": 106567,
+                "gaps": []
+              }
+            ]
+          },
+          "200": {
+            "pairs": 1120,
+            "totals": {
+              "startup": {
+                "aacFirst": 1
+              },
+              "withGap": {},
+              "withoutGap": {
+                "noticeFirst": 1115,
+                "uncertain": 4
+              }
+            },
+            "exceptions": [
+              {
+                "segment": 1,
+                "group": "startup",
+                "order": "aacFirst",
+                "aacStartUs": 1797824400402468,
+                "mp3NoticeUs": 1797824400535037,
+                "deltaUs": 132569,
+                "gaps": []
+              },
+              {
+                "segment": 805,
+                "group": "withoutGap",
+                "order": "uncertain",
+                "aacStartUs": 1797824709298856,
+                "mp3NoticeUs": 1797824709299864,
+                "deltaUs": 1008,
+                "gaps": []
+              },
+              {
+                "segment": 1285,
+                "group": "withoutGap",
+                "order": "uncertain",
+                "aacStartUs": 1797824893694727,
+                "mp3NoticeUs": 1797824893695606,
+                "deltaUs": 879,
+                "gaps": []
+              },
+              {
+                "segment": 2725,
+                "group": "withoutGap",
+                "order": "uncertain",
+                "aacStartUs": 1797825446567605,
+                "mp3NoticeUs": 1797825446557041,
+                "deltaUs": -10564,
+                "gaps": []
+              },
+              {
+                "segment": 3205,
+                "group": "withoutGap",
+                "order": "uncertain",
+                "aacStartUs": 1797825630954139,
+                "mp3NoticeUs": 1797825630956250,
+                "deltaUs": 2111,
+                "gaps": []
+              }
+            ]
+          },
+          "650": {
+            "pairs": 1120,
+            "totals": {
+              "startup": {
+                "aacFirst": 1
+              },
+              "withGap": {
+                "uncertain": 7
+              },
+              "withoutGap": {
+                "noticeFirst": 1112
+              }
+            },
+            "exceptions": [
+              {
+                "segment": 1,
+                "group": "startup",
+                "order": "aacFirst",
+                "aacStartUs": 1797824400402501,
+                "mp3NoticeUs": 1797824400535085,
+                "deltaUs": 132584,
+                "gaps": []
+              },
+              {
+                "segment": 325,
+                "group": "withGap",
+                "order": "uncertain",
+                "aacStartUs": 1797824525804910,
+                "mp3NoticeUs": 1797824525813341,
+                "deltaUs": 8431,
+                "gaps": [
+                  {
+                    "playedUs": 228979,
+                    "atBoundary": false,
+                    "nextStartRelativeToEmptyUs": 214617,
+                    "noticeRelativeToEmptyUs": 223048
+                  }
+                ]
+              },
+              {
+                "segment": 805,
+                "group": "withGap",
+                "order": "uncertain",
+                "aacStartUs": 1797824710869509,
+                "mp3NoticeUs": 1797824710878276,
+                "deltaUs": 8767,
+                "gaps": [
+                  {
+                    "playedUs": 228979,
+                    "atBoundary": false,
+                    "nextStartRelativeToEmptyUs": 213568,
+                    "noticeRelativeToEmptyUs": 222335
+                  }
+                ]
+              },
+              {
+                "segment": 1285,
+                "group": "withGap",
+                "order": "uncertain",
+                "aacStartUs": 1797824896035284,
+                "mp3NoticeUs": 1797824896040191,
+                "deltaUs": 4907,
+                "gaps": [
+                  {
+                    "playedUs": 228979,
+                    "atBoundary": false,
+                    "nextStartRelativeToEmptyUs": 291468,
+                    "noticeRelativeToEmptyUs": 296375
+                  }
+                ]
+              },
+              {
+                "segment": 1765,
+                "group": "withGap",
+                "order": "uncertain",
+                "aacStartUs": 1797825081334433,
+                "mp3NoticeUs": 1797825081340855,
+                "deltaUs": 6422,
+                "gaps": [
+                  {
+                    "playedUs": 228979,
+                    "atBoundary": false,
+                    "nextStartRelativeToEmptyUs": 269743,
+                    "noticeRelativeToEmptyUs": 276165
+                  }
+                ]
+              },
+              {
+                "segment": 2245,
+                "group": "withGap",
+                "order": "uncertain",
+                "aacStartUs": 1797825266483341,
+                "mp3NoticeUs": 1797825266491613,
+                "deltaUs": 8272,
+                "gaps": [
+                  {
+                    "playedUs": 228979,
+                    "atBoundary": false,
+                    "nextStartRelativeToEmptyUs": 214881,
+                    "noticeRelativeToEmptyUs": 223153
+                  }
+                ]
+              },
+              {
+                "segment": 2725,
+                "group": "withGap",
+                "order": "uncertain",
+                "aacStartUs": 1797825451455223,
+                "mp3NoticeUs": 1797825451461529,
+                "deltaUs": 6306,
+                "gaps": [
+                  {
+                    "playedUs": 228979,
+                    "atBoundary": false,
+                    "nextStartRelativeToEmptyUs": 184748,
+                    "noticeRelativeToEmptyUs": 191054
+                  }
+                ]
+              },
+              {
+                "segment": 3205,
+                "group": "withGap",
+                "order": "uncertain",
+                "aacStartUs": 1797825636380566,
+                "mp3NoticeUs": 1797825636388599,
+                "deltaUs": 8033,
+                "gaps": [
+                  {
+                    "playedUs": 228979,
+                    "atBoundary": false,
+                    "nextStartRelativeToEmptyUs": 151039,
+                    "noticeRelativeToEmptyUs": 159072
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "coincident": []
+      }
+    }
+  ],
+  "blockControls": {
+    "block-long-1440/0": {
+      "blocks": 26400,
+      "pairs": 480,
+      "aacReadyFirstAfterStartup": [],
+      "mp3Gaps": []
+    },
+    "block-long-1440/200": {
+      "blocks": 26400,
+      "pairs": 480,
+      "aacReadyFirstAfterStartup": [
+        805
+      ],
+      "mp3Gaps": []
+    },
+    "block-long-1440/650": {
+      "blocks": 26400,
+      "pairs": 480,
+      "aacReadyFirstAfterStartup": [
+        325,
+        805,
+        1285
+      ],
+      "mp3Gaps": [
+        {
+          "segment": 325,
+          "playedUs": 228979,
+          "aacReadyAfterEmptyUs": 145524,
+          "mp3ReadyAfterEmptyUs": 149624
+        },
+        {
+          "segment": 805,
+          "playedUs": 228979,
+          "aacReadyAfterEmptyUs": 142907,
+          "mp3ReadyAfterEmptyUs": 149797
+        },
+        {
+          "segment": 1285,
+          "playedUs": 228979,
+          "aacReadyAfterEmptyUs": 293109,
+          "mp3ReadyAfterEmptyUs": 298971
+        }
+      ]
+    },
+    "block-stalls/boundary-320": {
+      "blocks": 605,
+      "pairs": 11,
+      "aacReadyFirstAfterStartup": [],
+      "mp3Gaps": []
+    },
+    "block-stalls/boundary-430": {
+      "blocks": 605,
+      "pairs": 11,
+      "aacReadyFirstAfterStartup": [
+        10,
+        25
+      ],
+      "mp3Gaps": [
+        {
+          "segment": 4,
+          "playedUs": 384000,
+          "aacReadyAfterEmptyUs": 50344,
+          "mp3ReadyAfterEmptyUs": -500713
+        },
+        {
+          "segment": 19,
+          "playedUs": 384000,
+          "aacReadyAfterEmptyUs": 51195,
+          "mp3ReadyAfterEmptyUs": -500787
+        }
+      ]
+    },
+    "block-stalls/boundary-650": {
+      "blocks": 605,
+      "pairs": 11,
+      "aacReadyFirstAfterStartup": [
+        10,
+        25
+      ],
+      "mp3Gaps": [
+        {
+          "segment": 4,
+          "playedUs": 384000,
+          "aacReadyAfterEmptyUs": 270135,
+          "mp3ReadyAfterEmptyUs": -500973
+        },
+        {
+          "segment": 19,
+          "playedUs": 384000,
+          "aacReadyAfterEmptyUs": 272451,
+          "mp3ReadyAfterEmptyUs": -500970
+        }
+      ]
+    },
+    "block-stalls/full-320": {
+      "blocks": 605,
+      "pairs": 11,
+      "aacReadyFirstAfterStartup": [
+        10,
+        25
+      ],
+      "mp3Gaps": []
+    },
+    "block-stalls/full-430": {
+      "blocks": 605,
+      "pairs": 11,
+      "aacReadyFirstAfterStartup": [
+        10,
+        25
+      ],
+      "mp3Gaps": []
+    },
+    "block-stalls/full-650": {
+      "blocks": 605,
+      "pairs": 11,
+      "aacReadyFirstAfterStartup": [
+        10,
+        25
+      ],
+      "mp3Gaps": [
+        {
+          "segment": 10,
+          "playedUs": 228979,
+          "aacReadyAfterEmptyUs": 139578,
+          "mp3ReadyAfterEmptyUs": 149742
+        },
+        {
+          "segment": 25,
+          "playedUs": 228979,
+          "aacReadyAfterEmptyUs": 146770,
+          "mp3ReadyAfterEmptyUs": 150017
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "unrelated": 0,
+  "sinkIndices": [
+    0,
+    2
+  ],
+  "replaced": -2,
+  "replacementInputs": 0,
+  "pause": {
+    "status": 0,
+    "resumed": true,
+    "elapsedMs": 70.7
+  },
+  "pausedBytes": 642,
+  "lateBytes": 0,
+  "resume": {
+    "status": 0,
+    "resumed": true,
+    "elapsedMs": 64.39
+  },
+  "totalBytes": 48000,
+  "stalled": {
+    "status": -3,
+    "resumed": false,
+    "elapsedMs": 251.45
+  },
+  "beforeFirstFrame": -2,
+  "staleInputs": 0,
+  "route": -2,
+  "reopened": 0
+}

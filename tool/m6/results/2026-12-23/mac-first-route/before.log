@@ -1,0 +1,5 @@
+FAIL first play device beforeNotification=false errors=["routeChanged"]
+FAIL first play rate beforeNotification=false errors=["routeChanged"]
+FAIL first play channels beforeNotification=false errors=["routeChanged"]
+FAIL first play read beforeNotification=false errors=["nativeFailure"]
+PASS first play stable beforeNotification=true errors=[]

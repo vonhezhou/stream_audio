@@ -1,0 +1,77 @@
+Linux (none) 6.12.115-0-virt #1-Alpine SMP PREEMPT_DYNAMIC 2026-11-01 10:34:06 aarch64 Linux
+3.22.8
+result --freeze 8 --no-rewinds rc=0
+Linux flutter_tester: 3.13.4 (stable) (Tue Sep 15 01:01:15 2026 -0700) on "linux_arm64"
+00:00 +0: pause and withdraw at an observed playback position
+PULSE_DEVICE round=0 withdraw=false returnedBytes=48000 prefixBytes=0 drainedBytes=0
+PULSE_FREEZE withdraw=false positionUs=160000 frozen=null
+PULSE_DEVICE round=0 withdraw=true returnedBytes=18240 prefixBytes=0 drainedBytes=29760
+PULSE_FREEZE withdraw=true positionUs=180000 frozen=9120
+PULSE_DEVICE round=1 withdraw=false returnedBytes=48000 prefixBytes=0 drainedBytes=0
+PULSE_FREEZE withdraw=false positionUs=180000 frozen=null
+PULSE_DEVICE round=1 withdraw=true returnedBytes=19200 prefixBytes=0 drainedBytes=28800
+PULSE_FREEZE withdraw=true positionUs=180000 frozen=9600
+PULSE_DEVICE round=2 withdraw=false returnedBytes=48000 prefixBytes=0 drainedBytes=0
+PULSE_FREEZE withdraw=false positionUs=180000 frozen=null
+PULSE_DEVICE round=2 withdraw=true returnedBytes=20160 prefixBytes=0 drainedBytes=27840
+PULSE_FREEZE withdraw=true positionUs=180000 frozen=10080
+PULSE_DEVICE round=3 withdraw=false returnedBytes=48000 prefixBytes=0 drainedBytes=0
+PULSE_FREEZE withdraw=false positionUs=180000 frozen=null
+PULSE_DEVICE round=3 withdraw=true returnedBytes=20160 prefixBytes=0 drainedBytes=27840
+PULSE_FREEZE withdraw=true positionUs=180000 frozen=10080
+PULSE_DEVICE round=4 withdraw=false returnedBytes=48000 prefixBytes=0 drainedBytes=0
+PULSE_FREEZE withdraw=false positionUs=180000 frozen=null
+PULSE_DEVICE round=4 withdraw=true returnedBytes=19200 prefixBytes=0 drainedBytes=28800
+PULSE_FREEZE withdraw=true positionUs=180000 frozen=9600
+PULSE_DEVICE round=5 withdraw=false returnedBytes=48000 prefixBytes=0 drainedBytes=0
+PULSE_FREEZE withdraw=false positionUs=180000 frozen=null
+PULSE_DEVICE round=5 withdraw=true returnedBytes=19200 prefixBytes=0 drainedBytes=28800
+PULSE_FREEZE withdraw=true positionUs=180000 frozen=9600
+PULSE_DEVICE round=6 withdraw=false returnedBytes=48000 prefixBytes=0 drainedBytes=0
+PULSE_FREEZE withdraw=false positionUs=170000 frozen=null
+PULSE_DEVICE round=6 withdraw=true returnedBytes=20160 prefixBytes=0 drainedBytes=27840
+PULSE_FREEZE withdraw=true positionUs=150000 frozen=10080
+PULSE_DEVICE round=7 withdraw=false returnedBytes=48000 prefixBytes=0 drainedBytes=0
+PULSE_FREEZE withdraw=false positionUs=180000 frozen=null
+PULSE_DEVICE round=7 withdraw=true returnedBytes=19200 prefixBytes=0 drainedBytes=28800
+PULSE_FREEZE withdraw=true positionUs=180000 frozen=9600
+00:13 +1: (tearDownAll)
+00:13 +2: All tests passed!
+result --freeze 8 rc=1
+Linux flutter_tester: 3.13.4 (stable) (Tue Sep 15 01:01:15 2026 -0700) on "linux_arm64"
+00:00 +0: pause and withdraw at an observed playback position
+PULSE_DEVICE round=0 withdraw=false returnedBytes=48000 prefixBytes=0 drainedBytes=0
+PULSE_FREEZE withdraw=false positionUs=160000 frozen=null
+PULSE_DEVICE round=0 withdraw=true returnedBytes=18610 prefixBytes=0 drainedBytes=29390
+PULSE_FREEZE withdraw=true positionUs=180000 frozen=9305
+PULSE_DEVICE round=1 withdraw=false returnedBytes=48000 prefixBytes=0 drainedBytes=0
+PULSE_FREEZE withdraw=false positionUs=180000 frozen=null
+PULSE_DEVICE round=1 withdraw=true returnedBytes=18902 prefixBytes=0 drainedBytes=29098
+PULSE_FREEZE withdraw=true positionUs=180000 frozen=9451
+PULSE_DEVICE round=2 withdraw=false returnedBytes=48000 prefixBytes=0 drainedBytes=0
+PULSE_FREEZE withdraw=false positionUs=180000 frozen=null
+PULSE_DEVICE round=2 withdraw=true returnedBytes=19326 prefixBytes=0 drainedBytes=28674
+PULSE_FREEZE withdraw=true positionUs=180000 frozen=9663
+PULSE_DEVICE round=3 withdraw=false returnedBytes=48000 prefixBytes=0 drainedBytes=0
+PULSE_FREEZE withdraw=false positionUs=180000 frozen=null
+PULSE_DEVICE round=3 withdraw=true returnedBytes=19404 prefixBytes=0 drainedBytes=28596
+PULSE_FREEZE withdraw=true positionUs=180000 frozen=9702
+PULSE_DEVICE round=4 withdraw=false returnedBytes=48000 prefixBytes=0 drainedBytes=0
+PULSE_FREEZE withdraw=false positionUs=180000 frozen=null
+PULSE_DEVICE round=4 withdraw=true returnedBytes=19702 prefixBytes=0 drainedBytes=28298
+PULSE_FREEZE withdraw=true positionUs=180000 frozen=9851
+PULSE_DEVICE round=5 withdraw=false returnedBytes=48000 prefixBytes=0 drainedBytes=0
+PULSE_FREEZE withdraw=false positionUs=180000 frozen=null
+PULSE_DEVICE round=5 withdraw=true returnedBytes=19148 prefixBytes=0 drainedBytes=28852
+PULSE_FREEZE withdraw=true positionUs=180000 frozen=9574
+PULSE_DEVICE round=6 withdraw=false returnedBytes=48000 prefixBytes=0 drainedBytes=0
+PULSE_FREEZE withdraw=false positionUs=180000 frozen=null
+PULSE_DEVICE round=6 withdraw=true returnedBytes=19424 prefixBytes=0 drainedBytes=28576
+PULSE_FREEZE withdraw=true positionUs=180000 frozen=9712
+PULSE_DEVICE round=7 withdraw=false returnedBytes=48000 prefixBytes=0 drainedBytes=0
+PULSE_FREEZE withdraw=false positionUs=180000 frozen=null
+PULSE_DEVICE round=7 withdraw=true returnedBytes=18740 prefixBytes=0 drainedBytes=29260
+PULSE_FREEZE withdraw=true positionUs=180000 frozen=9370
+00:13 +1: (tearDownAll)
+00:13 +2: All tests passed!
+EXIT=0

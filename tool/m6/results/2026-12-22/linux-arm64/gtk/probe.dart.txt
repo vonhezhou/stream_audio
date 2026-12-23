@@ -1,0 +1,48 @@
+import 'dart:convert';
+import 'dart:io';
+import 'package:flutter/widgets.dart';
+import 'package:stream_audio/stream_audio.dart';
+import 'package:stream_audio_linux/stream_audio_linux.dart';
+import 'package:stream_audio_platform_interface/stream_audio_platform_interface.dart';
+
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  runApp(const SizedBox.shrink());
+  await WidgetsBinding.instance.endOfFrame;
+  final backend = StreamAudioPlatform.instance;
+  stdout.writeln('GTK first frame, backend=${backend.runtimeType}');
+  if (backend is! StreamAudioLinux) exit(42);
+  if (Platform.environment['PULSE_SINK'] != 'sequence') exit(43);
+  final fixtures = jsonDecode(await File('sequence-fixtures.json').readAsString());
+  final sequence = await AudioSequence.create();
+  final pending = <SequenceStream>[];
+  Future<void> collect() async {
+    final stream = pending.removeAt(0);
+    final result = await stream.done.timeout(const Duration(seconds: 5));
+    if (result.outcome != AudioOutcome.completed ||
+        stream.snapshot?.position != const Duration(milliseconds: 384) ||
+        stream.snapshot?.buffered != Duration.zero) {
+      throw StateError('Failed ${stream.input.runtimeType} ${result.error}');
+    }
+    stdout.writeln('PASS ${stream.input.runtimeType} 384ms');
+  }
+  try {
+    for (final (name, input) in [
+      ('MP3', const Mp3Input()),
+      ('ADTS', const AdtsInput()),
+      ('OGG', const OggOpusInput()),
+    ]) {
+      if (pending.length == 2) await collect();
+      final stream = await sequence.openStream(input);
+      pending.add(stream);
+      await stream.write(base64Decode(fixtures['SILENT_$name'] as String));
+      await stream.endInput();
+    }
+    while (pending.isNotEmpty) {
+      await collect();
+    }
+  } finally {
+    await sequence.dispose();
+  }
+  exit(0);
+}

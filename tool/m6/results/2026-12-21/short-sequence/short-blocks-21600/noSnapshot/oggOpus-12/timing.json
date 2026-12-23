@@ -1,0 +1,98 @@
+{
+  "batches": 1800,
+  "stallMs": 0,
+  "gaps": 1,
+  "details": [
+    {
+      "positionUs": 15156000,
+      "previousPlayingPositionUs": 15144000,
+      "previousPlayingMainToEmptyUs": -15996,
+      "epochUs": 1797851966030517,
+      "withinSegmentUs": 0,
+      "duringPlannedStall": false,
+      "lastAdmissionToEmptyUs": 19398,
+      "emptyToMainUs": 16069,
+      "mainToDartUs": 95,
+      "emptyToPlayingUs": 21321,
+      "lastReplyRelativeToEmptyUs": -19269,
+      "lastAckRelativeToEmptyUs": -19216,
+      "lastBlockRelativeToEmptyUs": -19646,
+      "pendingBlocks": 0,
+      "tickAgeUs": 207,
+      "lastDelayUs": 29655,
+      "delayEndRelativeToEmptyUs": 15958,
+      "previousDartToEmptyUs": -16148,
+      "previousBufferedUs": 12000,
+      "previousNativeToEmptyUs": 10474,
+      "previousNativeToMainUs": 26470,
+      "previousMainToDartUs": 152,
+      "waitingAtDelivery": false,
+      "windowAtEmptyUs": [],
+      "windowPendingAtEmptyUs": [
+        [
+          -14414,
+          15972
+        ]
+      ],
+      "nextBlock": {
+        "segment": 1264,
+        "codec": "oggOpus",
+        "offsetBytes": 0,
+        "phase": "beforeReady",
+        "readyUs": 16658,
+        "mainUs": 16671,
+        "readUs": 16744,
+        "admittedUs": 16785
+      },
+      "overlapUs": {
+        "observer": [],
+        "pcm": [],
+        "main": [
+          [
+            -16373,
+            16058
+          ]
+        ]
+      }
+    }
+  ],
+  "playbackFailed": true,
+  "windowEncodeUs": [
+    [
+      1797851966014498,
+      1797851966016103
+    ]
+  ],
+  "windowDeliveryUs": [
+    [
+      1797851966016103,
+      1797851966046489
+    ]
+  ],
+  "blocks": 1800,
+  "maxReadIntervals": {
+    "boundaryUs": 61021,
+    "insideUs": 0,
+    "toReadyUs": 0,
+    "toMainUs": 0,
+    "toReadUs": 0,
+    "readToAdmitUs": 17907
+  },
+  "longReadIntervals": [],
+  "admissions": {
+    "count": 1796,
+    "outsideInterval": 0,
+    "byMillisecond": {
+      "0": 237,
+      "1": 984,
+      "2": 489,
+      "3": 86
+    }
+  },
+  "scheduler": {
+    "observer": 0,
+    "pcm": 0,
+    "main": 1,
+    "mainWithBlockActivity": []
+  }
+}

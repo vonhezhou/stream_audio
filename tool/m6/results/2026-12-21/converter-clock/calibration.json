@@ -1,0 +1,211 @@
+[
+  {
+    "callUnit": "uptimeNs",
+    "noticeUnit": "ticks",
+    "sharedOrigin": false,
+    "terminal": "completed 18 6912000 gaps 0",
+    "pairs": [
+      {
+        "index": 1,
+        "kind": "mp3",
+        "firstDrainFrames": 529,
+        "start": 0,
+        "end": 4959,
+        "notice": 0
+      },
+      {
+        "index": 2,
+        "kind": "adts",
+        "firstDrainFrames": 0,
+        "start": 292708375,
+        "end": 292741917,
+        "notice": 7026274
+      },
+      {
+        "index": 4,
+        "kind": "mp3",
+        "firstDrainFrames": 529,
+        "start": 1050006792,
+        "end": 1050061125,
+        "notice": 25201721
+      },
+      {
+        "index": 5,
+        "kind": "adts",
+        "firstDrainFrames": 0,
+        "start": 1444285292,
+        "end": 1444314334,
+        "notice": 34664105
+      },
+      {
+        "index": 7,
+        "kind": "mp3",
+        "firstDrainFrames": 529,
+        "start": 2201983292,
+        "end": 2202043209,
+        "notice": 52849880
+      },
+      {
+        "index": 8,
+        "kind": "adts",
+        "firstDrainFrames": 0,
+        "start": 2596282959,
+        "end": 2596323625,
+        "notice": 62312740
+      },
+      {
+        "index": 10,
+        "kind": "mp3",
+        "firstDrainFrames": 529,
+        "start": 3353377125,
+        "end": 3353413584,
+        "notice": 80482802
+      },
+      {
+        "index": 11,
+        "kind": "adts",
+        "firstDrainFrames": 0,
+        "start": 3748017042,
+        "end": 3748055584,
+        "notice": 89954581
+      },
+      {
+        "index": 13,
+        "kind": "mp3",
+        "firstDrainFrames": 529,
+        "start": 4505926500,
+        "end": 4505970584,
+        "notice": 108143758
+      },
+      {
+        "index": 14,
+        "kind": "adts",
+        "firstDrainFrames": 0,
+        "start": 4901114875,
+        "end": 4901168500,
+        "notice": 117629200
+      },
+      {
+        "index": 16,
+        "kind": "mp3",
+        "firstDrainFrames": 529,
+        "start": 5657271667,
+        "end": 5657297584,
+        "notice": 135775177
+      },
+      {
+        "index": 17,
+        "kind": "adts",
+        "firstDrainFrames": 0,
+        "start": 6053331125,
+        "end": 6053385959,
+        "notice": 145282795
+      }
+    ]
+  },
+  {
+    "callUnit": "ticks",
+    "noticeUnit": "ticks",
+    "sharedOrigin": true,
+    "ticksPerUs": 24,
+    "terminal": "completed 18 6912000 gaps 0",
+    "pairs": [
+      {
+        "index": 1,
+        "kind": "mp3",
+        "firstDrainFrames": 529,
+        "start": 0,
+        "end": 125,
+        "notice": 141
+      },
+      {
+        "index": 2,
+        "kind": "adts",
+        "firstDrainFrames": 0,
+        "start": 7024663,
+        "end": 7025821,
+        "notice": 7026661
+      },
+      {
+        "index": 4,
+        "kind": "mp3",
+        "firstDrainFrames": 529,
+        "start": 25199280,
+        "end": 25200544,
+        "notice": 25201079
+      },
+      {
+        "index": 5,
+        "kind": "adts",
+        "firstDrainFrames": 0,
+        "start": 34682693,
+        "end": 34683755,
+        "notice": 34684562
+      },
+      {
+        "index": 7,
+        "kind": "mp3",
+        "firstDrainFrames": 529,
+        "start": 52847696,
+        "end": 52849048,
+        "notice": 52850172
+      },
+      {
+        "index": 8,
+        "kind": "adts",
+        "firstDrainFrames": 0,
+        "start": 62293419,
+        "end": 62293796,
+        "notice": 62293919
+      },
+      {
+        "index": 10,
+        "kind": "mp3",
+        "firstDrainFrames": 529,
+        "start": 80494405,
+        "end": 80495835,
+        "notice": 80497033
+      },
+      {
+        "index": 11,
+        "kind": "adts",
+        "firstDrainFrames": 0,
+        "start": 89964014,
+        "end": 89964894,
+        "notice": 89965320
+      },
+      {
+        "index": 13,
+        "kind": "mp3",
+        "firstDrainFrames": 529,
+        "start": 108144244,
+        "end": 108145616,
+        "notice": 108146941
+      },
+      {
+        "index": 14,
+        "kind": "adts",
+        "firstDrainFrames": 0,
+        "start": 117604021,
+        "end": 117604838,
+        "notice": 117605426
+      },
+      {
+        "index": 16,
+        "kind": "mp3",
+        "firstDrainFrames": 529,
+        "start": 135789385,
+        "end": 135790579,
+        "notice": 135791115
+      },
+      {
+        "index": 17,
+        "kind": "adts",
+        "firstDrainFrames": 0,
+        "start": 145270391,
+        "end": 145271256,
+        "notice": 145271906
+      }
+    ]
+  }
+]

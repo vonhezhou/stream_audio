@@ -1,0 +1,45 @@
+--- pulse.c
++++ pulse.c
+@@ -15,6 +15,7 @@
+   pa_sample_spec sink_spec;
+   unsigned server_queries;
+   int error, resume_pending;
++  int64_t last_write;
+   uint64_t written, returned, drained;
+   pa_sample_spec spec;
+ } Output;
+@@ -199,11 +200,14 @@
+   else o->drained = o->written;
+ }
+
++static int64_t monotonic_us(void);
++
+ int sa_write(Output *o, const uint8_t *bytes, int size) {
+   cancel_drain(o);
+   if (pa_stream_write(o->stream, bytes, size, NULL, 0, PA_SEEK_RELATIVE) < 0)
+     return -1;
+   o->written += size;
++  o->last_write = monotonic_us();
+   // write 只把数据交给客户端。立即非阻塞发送，避免等下一次进度轮询。
+   // 播放容量仍由 sa_collect 按服务端时钟和排空回执归还。
+   return sa_check(o);
+@@ -271,11 +275,19 @@
+   }
+   if (o->returned == o->written) return 0;
+   if (!o->drain) {
++    pa_usec_t estimate;
++    const pa_timing_info *snapshot = pa_stream_get_timing_info(o->stream);
++    if (snapshot && snapshot->playing && !snapshot->read_index_corrupt &&
++        monotonic_us() - o->last_write < 20000 &&
++        pa_stream_get_time(o->stream, &estimate) == 0 &&
++        estimate + 5000 < pa_bytes_to_usec(o->written, &o->spec))
++      goto collect_clock;
+     o->drain = pa_stream_drain(o->stream, drained, o);
+     if (!o->drain) return -1;
+   }
+   // 已收到默认设备变化通知时，先等查询结果，避免跨过段末或提前完成。
+   // 保留 drain 请求，下一轮事件循环继续处理，不在此处同步等待。
++collect_clock:
+   if (o->server_queries) return 0;
+   // 插值时钟只回收中间帧，最后一帧必须等服务端 drain 确认。
+   uint64_t played = o->drained;

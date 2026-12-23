@@ -1,0 +1,236 @@
+{
+  "direct": [
+    [
+      {
+        "start": 2880,
+        "complete": true,
+        "maxError": 0,
+        "different": 0,
+        "first": null,
+        "last": null,
+        "passed": true
+      },
+      {
+        "start": 27360,
+        "complete": true,
+        "maxError": 0,
+        "different": 0,
+        "first": null,
+        "last": null,
+        "passed": true
+      }
+    ],
+    [
+      {
+        "start": 2880,
+        "complete": true,
+        "maxError": 0,
+        "different": 0,
+        "first": null,
+        "last": null,
+        "passed": true
+      },
+      {
+        "start": 27360,
+        "complete": true,
+        "maxError": 0,
+        "different": 0,
+        "first": null,
+        "last": null,
+        "passed": true
+      }
+    ]
+  ],
+  "pcm": [
+    [
+      {
+        "start": 17760,
+        "complete": true,
+        "maxError": 0,
+        "different": 0,
+        "first": null,
+        "last": null,
+        "passed": true
+      },
+      {
+        "start": 45120,
+        "complete": true,
+        "maxError": 0,
+        "different": 0,
+        "first": null,
+        "last": null,
+        "passed": true
+      }
+    ],
+    [
+      {
+        "start": 17760,
+        "complete": true,
+        "maxError": 0,
+        "different": 0,
+        "first": null,
+        "last": null,
+        "passed": true
+      },
+      {
+        "start": 45120,
+        "complete": true,
+        "maxError": 0,
+        "different": 0,
+        "first": null,
+        "last": null,
+        "passed": true
+      }
+    ]
+  ],
+  "decoded": [
+    [
+      {
+        "start": 18720,
+        "complete": true,
+        "maxError": 1,
+        "different": 0,
+        "first": null,
+        "last": null,
+        "passed": true
+      },
+      {
+        "start": 32544,
+        "complete": true,
+        "maxError": 1,
+        "different": 0,
+        "first": null,
+        "last": null,
+        "passed": true
+      },
+      {
+        "start": 48921,
+        "complete": true,
+        "maxError": 1,
+        "different": 0,
+        "first": null,
+        "last": null,
+        "passed": true
+      },
+      {
+        "start": 62233,
+        "complete": true,
+        "maxError": 0,
+        "different": 0,
+        "first": null,
+        "last": null,
+        "passed": true
+      },
+      {
+        "start": 78189,
+        "complete": true,
+        "maxError": 1,
+        "different": 0,
+        "first": null,
+        "last": null,
+        "passed": true
+      },
+      {
+        "start": 90477,
+        "complete": true,
+        "maxError": 1,
+        "different": 0,
+        "first": null,
+        "last": null,
+        "passed": true
+      },
+      {
+        "start": 105418,
+        "complete": true,
+        "maxError": 1,
+        "different": 0,
+        "first": null,
+        "last": null,
+        "passed": true
+      },
+      {
+        "start": 119242,
+        "complete": true,
+        "maxError": 0,
+        "different": 0,
+        "first": null,
+        "last": null,
+        "passed": true
+      }
+    ],
+    [
+      {
+        "start": 18720,
+        "complete": true,
+        "maxError": 1,
+        "different": 0,
+        "first": null,
+        "last": null,
+        "passed": true
+      },
+      {
+        "start": 32544,
+        "complete": true,
+        "maxError": 1,
+        "different": 0,
+        "first": null,
+        "last": null,
+        "passed": true
+      },
+      {
+        "start": 48921,
+        "complete": true,
+        "maxError": 1,
+        "different": 0,
+        "first": null,
+        "last": null,
+        "passed": true
+      },
+      {
+        "start": 62233,
+        "complete": true,
+        "maxError": 0,
+        "different": 0,
+        "first": null,
+        "last": null,
+        "passed": true
+      },
+      {
+        "start": 78189,
+        "complete": true,
+        "maxError": 1,
+        "different": 0,
+        "first": null,
+        "last": null,
+        "passed": true
+      },
+      {
+        "start": 90477,
+        "complete": true,
+        "maxError": 1,
+        "different": 0,
+        "first": null,
+        "last": null,
+        "passed": true
+      },
+      {
+        "start": 105418,
+        "complete": true,
+        "maxError": 1,
+        "different": 0,
+        "first": null,
+        "last": null,
+        "passed": true
+      },
+      {
+        "start": 119242,
+        "complete": true,
+        "maxError": 0,
+        "different": 0,
+        "first": null,
+        "last": null,
+        "passed": true
+      }
+    ]
+  ]
+}

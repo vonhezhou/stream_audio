@@ -1,0 +1,14 @@
+[
+  {
+    "mode": "stable",
+    "pending": 0,
+    "result": 9600,
+    "passed": true
+  },
+  {
+    "mode": "default",
+    "pending": 0,
+    "result": -2,
+    "passed": true
+  }
+]

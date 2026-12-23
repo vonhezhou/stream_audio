@@ -1,0 +1,99 @@
+{
+  "batches": 9600,
+  "stallMs": 0,
+  "gaps": 1,
+  "details": [
+    {
+      "positionUs": 15132000,
+      "previousPlayingPositionUs": 15120000,
+      "previousPlayingMainToEmptyUs": -29970,
+      "epochUs": 1797852614115151,
+      "withinSegmentUs": 0,
+      "duringPlannedStall": false,
+      "lastAdmissionToEmptyUs": 20761,
+      "emptyToMainUs": 30046,
+      "mainToDartUs": 83,
+      "emptyToPlayingUs": 31916,
+      "lastReplyRelativeToEmptyUs": -20710,
+      "lastAckRelativeToEmptyUs": null,
+      "lastBlockRelativeToEmptyUs": null,
+      "pendingBlocks": 0,
+      "tickAgeUs": 172,
+      "lastDelayUs": 39083,
+      "delayEndRelativeToEmptyUs": 29958,
+      "previousDartToEmptyUs": -30108,
+      "previousBufferedUs": 12000,
+      "previousNativeToEmptyUs": 10494,
+      "previousNativeToMainUs": 40464,
+      "previousMainToDartUs": 138,
+      "waitingAtDelivery": false,
+      "previousDelivery": {
+        "sinkUs": 36,
+        "sendToReceiveUs": 24,
+        "handlerUs": 5,
+        "toListenerUs": 86,
+        "mainToSendUs": 23,
+        "listenerToObservationUs": 0
+      },
+      "writesAtEmpty": [],
+      "windowAtEmptyUs": [
+        [
+          -11661,
+          15065
+        ]
+      ],
+      "windowPendingAtEmptyUs": [],
+      "overlapUs": {
+        "observer": [],
+        "pcm": [],
+        "main": [
+          [
+            -14993,
+            30038
+          ]
+        ]
+      }
+    }
+  ],
+  "playbackFailed": true,
+  "delivery": {
+    "snapshots": 9605,
+    "maxima": {
+      "sinkUs": 730,
+      "sendToReceiveUs": 709,
+      "handlerUs": 406,
+      "toListenerUs": 1877
+    },
+    "slowWrites": 17,
+    "maxWriteUs": 2739
+  },
+  "windowEncodeUs": [
+    [
+      1797852614103490,
+      1797852614130216
+    ]
+  ],
+  "windowDeliveryUs": [
+    [
+      1797852614130216,
+      1797852614145231
+    ]
+  ],
+  "admissions": {
+    "count": 9596,
+    "outsideInterval": 0,
+    "byMillisecond": {
+      "0": 9191,
+      "1": 384,
+      "2": 12,
+      "3": 6,
+      "4": 1,
+      "5": 2
+    }
+  },
+  "scheduler": {
+    "observer": 0,
+    "pcm": 1012,
+    "main": 1014
+  }
+}

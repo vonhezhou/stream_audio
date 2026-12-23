@@ -1,0 +1,426 @@
+{
+  "batches": 33,
+  "stallMs": 0,
+  "gaps": 0,
+  "details": [],
+  "playbackFailed": false,
+  "delivery": {
+    "snapshots": 136,
+    "maxima": {
+      "sinkUs": 300,
+      "sendToReceiveUs": 231,
+      "handlerUs": 38,
+      "toListenerUs": 431
+    },
+    "boundaries": {
+      "count": 31,
+      "maxima": {
+        "nativeToMainUs": 94,
+        "mainToSendUs": 190,
+        "sinkUs": 174,
+        "sendToReceiveUs": 126,
+        "handlerUs": 17,
+        "toListenerUs": 323,
+        "nativeToListenerUs": 635,
+        "nativeToSubmitUs": 2115,
+        "listenerToRequestUs": 329,
+        "requestToAllocationUs": 419,
+        "allocationToSubmitUs": 1180
+      },
+      "slow": [],
+      "outsideCount": 31,
+      "outsideMaxima": {
+        "nativeToMainUs": 94,
+        "mainToSendUs": 190,
+        "sinkUs": 174,
+        "sendToReceiveUs": 126,
+        "handlerUs": 17,
+        "toListenerUs": 323,
+        "nativeToListenerUs": 635,
+        "nativeToSubmitUs": 2115,
+        "listenerToRequestUs": 329,
+        "requestToAllocationUs": 419,
+        "allocationToSubmitUs": 1180
+      }
+    }
+  },
+  "blocks": 341,
+  "maxReadIntervals": {
+    "boundaryUs": 196470,
+    "insideUs": 137479,
+    "toReadyUs": 137413,
+    "toMainUs": 482,
+    "toReadUs": 864
+  },
+  "longReadIntervals": [
+    {
+      "segment": 2,
+      "codec": "adts",
+      "offsetBytes": 18432,
+      "startUs": 1797905765534505,
+      "durationUs": 137479,
+      "stallOverlapUs": 0,
+      "toReadyUs": 137413,
+      "toMainUs": 4,
+      "toReadUs": 62
+    },
+    {
+      "segment": 3,
+      "codec": "oggOpus",
+      "offsetBytes": 0,
+      "startUs": 1797905765810968,
+      "durationUs": 129259,
+      "stallOverlapUs": 0
+    },
+    {
+      "segment": 4,
+      "codec": "mp3",
+      "offsetBytes": 0,
+      "startUs": 1797905766216745,
+      "durationUs": 109295,
+      "stallOverlapUs": 0
+    },
+    {
+      "segment": 5,
+      "codec": "adts",
+      "offsetBytes": 0,
+      "startUs": 1797905766516603,
+      "durationUs": 193639,
+      "stallOverlapUs": 0
+    },
+    {
+      "segment": 5,
+      "codec": "adts",
+      "offsetBytes": 18432,
+      "startUs": 1797905766712139,
+      "durationUs": 112362,
+      "stallOverlapUs": 0,
+      "toReadyUs": 112077,
+      "toMainUs": 34,
+      "toReadUs": 251
+    },
+    {
+      "segment": 6,
+      "codec": "oggOpus",
+      "offsetBytes": 0,
+      "startUs": 1797905766963684,
+      "durationUs": 128757,
+      "stallOverlapUs": 0
+    },
+    {
+      "segment": 7,
+      "codec": "mp3",
+      "offsetBytes": 0,
+      "startUs": 1797905767358478,
+      "durationUs": 119841,
+      "stallOverlapUs": 0
+    },
+    {
+      "segment": 8,
+      "codec": "adts",
+      "offsetBytes": 0,
+      "startUs": 1797905767667125,
+      "durationUs": 195319,
+      "stallOverlapUs": 0
+    },
+    {
+      "segment": 8,
+      "codec": "adts",
+      "offsetBytes": 18432,
+      "startUs": 1797905767864303,
+      "durationUs": 112970,
+      "stallOverlapUs": 0,
+      "toReadyUs": 112556,
+      "toMainUs": 70,
+      "toReadUs": 344
+    },
+    {
+      "segment": 9,
+      "codec": "oggOpus",
+      "offsetBytes": 0,
+      "startUs": 1797905768115653,
+      "durationUs": 129025,
+      "stallOverlapUs": 0
+    },
+    {
+      "segment": 10,
+      "codec": "mp3",
+      "offsetBytes": 0,
+      "startUs": 1797905768509618,
+      "durationUs": 120788,
+      "stallOverlapUs": 0
+    },
+    {
+      "segment": 11,
+      "codec": "adts",
+      "offsetBytes": 0,
+      "startUs": 1797905768820035,
+      "durationUs": 194725,
+      "stallOverlapUs": 0
+    },
+    {
+      "segment": 11,
+      "codec": "adts",
+      "offsetBytes": 18432,
+      "startUs": 1797905769016224,
+      "durationUs": 112978,
+      "stallOverlapUs": 0,
+      "toReadyUs": 112605,
+      "toMainUs": 67,
+      "toReadUs": 306
+    },
+    {
+      "segment": 12,
+      "codec": "oggOpus",
+      "offsetBytes": 0,
+      "startUs": 1797905769267919,
+      "durationUs": 128153,
+      "stallOverlapUs": 0
+    },
+    {
+      "segment": 13,
+      "codec": "mp3",
+      "offsetBytes": 0,
+      "startUs": 1797905769662305,
+      "durationUs": 119579,
+      "stallOverlapUs": 0
+    },
+    {
+      "segment": 14,
+      "codec": "adts",
+      "offsetBytes": 0,
+      "startUs": 1797905769971581,
+      "durationUs": 195325,
+      "stallOverlapUs": 0
+    },
+    {
+      "segment": 14,
+      "codec": "adts",
+      "offsetBytes": 18432,
+      "startUs": 1797905770168218,
+      "durationUs": 112643,
+      "stallOverlapUs": 0,
+      "toReadyUs": 112337,
+      "toMainUs": 49,
+      "toReadUs": 257
+    },
+    {
+      "segment": 15,
+      "codec": "oggOpus",
+      "offsetBytes": 0,
+      "startUs": 1797905770419520,
+      "durationUs": 127246,
+      "stallOverlapUs": 0
+    },
+    {
+      "segment": 16,
+      "codec": "mp3",
+      "offsetBytes": 0,
+      "startUs": 1797905770814193,
+      "durationUs": 120390,
+      "stallOverlapUs": 0
+    },
+    {
+      "segment": 17,
+      "codec": "adts",
+      "offsetBytes": 0,
+      "startUs": 1797905771122898,
+      "durationUs": 196470,
+      "stallOverlapUs": 0
+    },
+    {
+      "segment": 17,
+      "codec": "adts",
+      "offsetBytes": 18432,
+      "startUs": 1797905771321402,
+      "durationUs": 112348,
+      "stallOverlapUs": 0,
+      "toReadyUs": 111894,
+      "toMainUs": 62,
+      "toReadUs": 392
+    },
+    {
+      "segment": 18,
+      "codec": "oggOpus",
+      "offsetBytes": 0,
+      "startUs": 1797905771571969,
+      "durationUs": 128122,
+      "stallOverlapUs": 0
+    },
+    {
+      "segment": 19,
+      "codec": "mp3",
+      "offsetBytes": 0,
+      "startUs": 1797905771965622,
+      "durationUs": 119828,
+      "stallOverlapUs": 0
+    },
+    {
+      "segment": 20,
+      "codec": "adts",
+      "offsetBytes": 0,
+      "startUs": 1797905772275962,
+      "durationUs": 195574,
+      "stallOverlapUs": 0
+    },
+    {
+      "segment": 20,
+      "codec": "adts",
+      "offsetBytes": 18432,
+      "startUs": 1797905772473284,
+      "durationUs": 122530,
+      "stallOverlapUs": 0,
+      "toReadyUs": 122159,
+      "toMainUs": 58,
+      "toReadUs": 313
+    },
+    {
+      "segment": 21,
+      "codec": "oggOpus",
+      "offsetBytes": 0,
+      "startUs": 1797905772724159,
+      "durationUs": 128494,
+      "stallOverlapUs": 0
+    },
+    {
+      "segment": 22,
+      "codec": "mp3",
+      "offsetBytes": 0,
+      "startUs": 1797905773118197,
+      "durationUs": 120208,
+      "stallOverlapUs": 0
+    },
+    {
+      "segment": 23,
+      "codec": "adts",
+      "offsetBytes": 0,
+      "startUs": 1797905773427112,
+      "durationUs": 194430,
+      "stallOverlapUs": 0
+    },
+    {
+      "segment": 23,
+      "codec": "adts",
+      "offsetBytes": 18432,
+      "startUs": 1797905773623054,
+      "durationUs": 113863,
+      "stallOverlapUs": 0,
+      "toReadyUs": 113502,
+      "toMainUs": 38,
+      "toReadUs": 323
+    },
+    {
+      "segment": 24,
+      "codec": "oggOpus",
+      "offsetBytes": 0,
+      "startUs": 1797905773875321,
+      "durationUs": 128778,
+      "stallOverlapUs": 0
+    },
+    {
+      "segment": 25,
+      "codec": "mp3",
+      "offsetBytes": 0,
+      "startUs": 1797905774269477,
+      "durationUs": 119307,
+      "stallOverlapUs": 0
+    },
+    {
+      "segment": 26,
+      "codec": "adts",
+      "offsetBytes": 0,
+      "startUs": 1797905774579570,
+      "durationUs": 194192,
+      "stallOverlapUs": 0
+    },
+    {
+      "segment": 26,
+      "codec": "adts",
+      "offsetBytes": 18432,
+      "startUs": 1797905774775344,
+      "durationUs": 113563,
+      "stallOverlapUs": 0,
+      "toReadyUs": 113182,
+      "toMainUs": 62,
+      "toReadUs": 319
+    },
+    {
+      "segment": 27,
+      "codec": "oggOpus",
+      "offsetBytes": 0,
+      "startUs": 1797905775027740,
+      "durationUs": 128376,
+      "stallOverlapUs": 0
+    },
+    {
+      "segment": 28,
+      "codec": "mp3",
+      "offsetBytes": 0,
+      "startUs": 1797905775421919,
+      "durationUs": 119101,
+      "stallOverlapUs": 0
+    },
+    {
+      "segment": 29,
+      "codec": "adts",
+      "offsetBytes": 0,
+      "startUs": 1797905775731968,
+      "durationUs": 193999,
+      "stallOverlapUs": 0
+    },
+    {
+      "segment": 29,
+      "codec": "adts",
+      "offsetBytes": 18432,
+      "startUs": 1797905775927420,
+      "durationUs": 113300,
+      "stallOverlapUs": 0,
+      "toReadyUs": 113086,
+      "toMainUs": 53,
+      "toReadUs": 161
+    },
+    {
+      "segment": 30,
+      "codec": "oggOpus",
+      "offsetBytes": 0,
+      "startUs": 1797905776179807,
+      "durationUs": 128351,
+      "stallOverlapUs": 0
+    },
+    {
+      "segment": 31,
+      "codec": "mp3",
+      "offsetBytes": 0,
+      "startUs": 1797905776574044,
+      "durationUs": 119472,
+      "stallOverlapUs": 0
+    },
+    {
+      "segment": 32,
+      "codec": "adts",
+      "offsetBytes": 0,
+      "startUs": 1797905776883621,
+      "durationUs": 194748,
+      "stallOverlapUs": 0
+    },
+    {
+      "segment": 32,
+      "codec": "adts",
+      "offsetBytes": 18432,
+      "startUs": 1797905777080093,
+      "durationUs": 112781,
+      "stallOverlapUs": 0,
+      "toReadyUs": 112419,
+      "toMainUs": 46,
+      "toReadUs": 316
+    },
+    {
+      "segment": 33,
+      "codec": "oggOpus",
+      "offsetBytes": 0,
+      "startUs": 1797905777331758,
+      "durationUs": 128397,
+      "stallOverlapUs": 0
+    }
+  ]
+}

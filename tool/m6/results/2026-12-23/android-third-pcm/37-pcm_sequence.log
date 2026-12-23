@@ -1,0 +1,10 @@
+00:00 +0: loading example/integration_test/pcm_sequence_test.dart
+00:00 +0: third PCM slot retains both sides of a cancelled middle
+00:00 +1: adjacent PCM splits maintain exact segment clocks
+00:01 +2: sub-batch PCM tail reports starvation and recovers
+00:02 +3: short tail below startup drains after pause and resume
+00:02 +4: incomplete successor frame leaves paused head intact
+00:02 +5: cancel a submitted successor during pause
+00:03 +6: successor sees the same paused PCM capacity and can be withdrawn
+00:03 +7: (tearDownAll)
+00:03 +7: All tests passed!

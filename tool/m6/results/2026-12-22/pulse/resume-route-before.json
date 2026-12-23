@@ -1,0 +1,83 @@
+[
+  {
+    "mode": "default",
+    "timing": "after",
+    "resume": 0,
+    "status": -2,
+    "returnedBytes": 0,
+    "markerFrames": 0,
+    "passed": true
+  },
+  {
+    "mode": "move",
+    "timing": "after",
+    "resume": 0,
+    "status": -2,
+    "returnedBytes": 0,
+    "markerFrames": 0,
+    "passed": true
+  },
+  {
+    "mode": "resume",
+    "timing": "after",
+    "resume": 0,
+    "status": 0,
+    "returnedBytes": 9600,
+    "markerFrames": 0,
+    "passed": true
+  },
+  {
+    "mode": "pause",
+    "timing": "after",
+    "resume": 0,
+    "status": 0,
+    "returnedBytes": 9600,
+    "markerFrames": 0,
+    "passed": true
+  },
+  {
+    "mode": "idle",
+    "timing": "after",
+    "resume": 0,
+    "status": 0,
+    "returnedBytes": 9600,
+    "markerFrames": 0,
+    "passed": true
+  },
+  {
+    "mode": "default",
+    "timing": "before",
+    "resume": -2,
+    "status": -2,
+    "returnedBytes": 0,
+    "markerFrames": 4800,
+    "passed": false
+  },
+  {
+    "mode": "move",
+    "timing": "before",
+    "resume": -2,
+    "status": -2,
+    "returnedBytes": 0,
+    "markerFrames": 4800,
+    "passed": false
+  },
+  {
+    "mode": "default",
+    "timing": "during",
+    "resume": -2,
+    "status": -2,
+    "returnedBytes": 0,
+    "markerFrames": 4342,
+    "passed": false
+  },
+  {
+    "mode": "move",
+    "timing": "during",
+    "resume": -2,
+    "status": -2,
+    "returnedBytes": 0,
+    "markerFrames": 4776,
+    "passed": false
+  }
+]

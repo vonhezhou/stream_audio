@@ -1,0 +1,236 @@
+{
+  "direct": [
+    [
+      {
+        "start": 4532,
+        "complete": true,
+        "maxError": 3845,
+        "different": 268,
+        "first": 0,
+        "last": 267,
+        "passed": false
+      },
+      {
+        "start": 32527,
+        "complete": true,
+        "maxError": 3845,
+        "different": 444,
+        "first": 0,
+        "last": 443,
+        "passed": false
+      }
+    ],
+    [
+      {
+        "start": 4532,
+        "complete": true,
+        "maxError": 3845,
+        "different": 268,
+        "first": 0,
+        "last": 267,
+        "passed": false
+      },
+      {
+        "start": 32527,
+        "complete": true,
+        "maxError": 3845,
+        "different": 444,
+        "first": 0,
+        "last": 443,
+        "passed": false
+      }
+    ]
+  ],
+  "pcm": [
+    [
+      {
+        "start": 65870,
+        "complete": true,
+        "maxError": 3845,
+        "different": 370,
+        "first": 0,
+        "last": 369,
+        "passed": false
+      },
+      {
+        "start": 92203,
+        "complete": true,
+        "maxError": 1772,
+        "different": 3,
+        "first": 0,
+        "last": 2,
+        "passed": false
+      }
+    ],
+    [
+      {
+        "start": 65870,
+        "complete": true,
+        "maxError": 3845,
+        "different": 370,
+        "first": 0,
+        "last": 369,
+        "passed": false
+      },
+      {
+        "start": 92203,
+        "complete": true,
+        "maxError": 1772,
+        "different": 3,
+        "first": 0,
+        "last": 2,
+        "passed": false
+      }
+    ]
+  ],
+  "decoded": [
+    [
+      {
+        "start": 191838,
+        "complete": true,
+        "maxError": 2,
+        "different": 2,
+        "first": 158,
+        "last": 159,
+        "passed": false
+      },
+      {
+        "start": 205662,
+        "complete": true,
+        "maxError": 0,
+        "different": 0,
+        "first": null,
+        "last": null,
+        "passed": true
+      },
+      {
+        "start": 222337,
+        "complete": true,
+        "maxError": 322,
+        "different": 453,
+        "first": 5,
+        "last": 472,
+        "passed": false
+      },
+      {
+        "start": 235649,
+        "complete": true,
+        "maxError": 0,
+        "different": 0,
+        "first": null,
+        "last": null,
+        "passed": true
+      },
+      {
+        "start": 252159,
+        "complete": true,
+        "maxError": 4593,
+        "different": 456,
+        "first": 0,
+        "last": 456,
+        "passed": false
+      },
+      {
+        "start": 264447,
+        "complete": true,
+        "maxError": 1,
+        "different": 0,
+        "first": null,
+        "last": null,
+        "passed": true
+      },
+      {
+        "start": 279621,
+        "complete": true,
+        "maxError": 0,
+        "different": 0,
+        "first": null,
+        "last": null,
+        "passed": true
+      },
+      {
+        "start": 293445,
+        "complete": true,
+        "maxError": 0,
+        "different": 0,
+        "first": null,
+        "last": null,
+        "passed": true
+      }
+    ],
+    [
+      {
+        "start": 191838,
+        "complete": true,
+        "maxError": 2,
+        "different": 2,
+        "first": 158,
+        "last": 159,
+        "passed": false
+      },
+      {
+        "start": 205662,
+        "complete": true,
+        "maxError": 0,
+        "different": 0,
+        "first": null,
+        "last": null,
+        "passed": true
+      },
+      {
+        "start": 222337,
+        "complete": true,
+        "maxError": 322,
+        "different": 453,
+        "first": 5,
+        "last": 472,
+        "passed": false
+      },
+      {
+        "start": 235649,
+        "complete": true,
+        "maxError": 0,
+        "different": 0,
+        "first": null,
+        "last": null,
+        "passed": true
+      },
+      {
+        "start": 252159,
+        "complete": true,
+        "maxError": 4593,
+        "different": 456,
+        "first": 0,
+        "last": 456,
+        "passed": false
+      },
+      {
+        "start": 264447,
+        "complete": true,
+        "maxError": 1,
+        "different": 0,
+        "first": null,
+        "last": null,
+        "passed": true
+      },
+      {
+        "start": 279621,
+        "complete": true,
+        "maxError": 0,
+        "different": 0,
+        "first": null,
+        "last": null,
+        "passed": true
+      },
+      {
+        "start": 293445,
+        "complete": true,
+        "maxError": 0,
+        "different": 0,
+        "first": null,
+        "last": null,
+        "passed": true
+      }
+    ]
+  ]
+}

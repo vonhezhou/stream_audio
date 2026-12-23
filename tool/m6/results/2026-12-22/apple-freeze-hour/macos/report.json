@@ -1,0 +1,45 @@
+{
+  "platform": "macos-native",
+  "playbackPassed": true,
+  "gaps": 0,
+  "samples": 246,
+  "lastSampleSec": 3680.835,
+  "rssMiB": {
+    "steadyMin": 23.406,
+    "steadyMax": 23.891,
+    "fiveMinuteMediansFromMinute5": [
+      23.688,
+      23.805,
+      23.844,
+      23.844,
+      23.719,
+      23.734,
+      23.422,
+      23.453,
+      23.453,
+      23.453,
+      23.484
+    ],
+    "lastMinusFirstMedian": -0.204,
+    "linearSlopePerHour": -0.498
+  },
+  "footprintMiB": {
+    "steadyMin": 16.969,
+    "steadyMax": 17.719,
+    "fiveMinuteMediansFromMinute5": [
+      17.032,
+      17.118,
+      17.079,
+      17.079,
+      17.61,
+      17.141,
+      17.11,
+      17.094,
+      17.094,
+      17.094,
+      17.094
+    ],
+    "lastMinusFirstMedian": 0.062,
+    "linearSlopePerHour": -0.048
+  }
+}

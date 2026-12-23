@@ -1,0 +1,775 @@
+{
+  "adts": {
+    "controls": {
+      "both": {
+        "bytes": 3145,
+        "channels": 2,
+        "code": "",
+        "frames": 16384,
+        "pcmSha256": "7b840d642ae6e0c5273c94232e8743ef4ef61354acc22eb8e9e60dbf5ea31ec7",
+        "rate": 48000,
+        "sha256": "a5404632425f78a2530b1f52729d833740efd50f74b144dbf2b2459c2725b237",
+        "state": "completed",
+        "tones": [
+          [
+            0.06,
+            3274.75,
+            0.03
+          ],
+          [
+            0.04,
+            0.07,
+            3268.69
+          ]
+        ]
+      },
+      "channels": {
+        "bytes": 2955,
+        "channels": 2,
+        "code": "",
+        "frames": 9216,
+        "pcmSha256": "8597513c0a6f1b6dbd6b10b2b2981119eee0b1822be6ff45120b4534d7dc3577",
+        "rate": 24000,
+        "sha256": "98bc75836c540cb435e421dbd2306735dc893f466ab47e3da4927e2fe2da68a6",
+        "state": "completed",
+        "tones": [
+          [
+            0.09,
+            3275.77,
+            0.12
+          ],
+          [
+            0.06,
+            0.11,
+            3276.23
+          ]
+        ]
+      },
+      "head": {
+        "bytes": 1717,
+        "channels": 1,
+        "code": "",
+        "frames": 9216,
+        "pcmSha256": "bc60e310210bd32c2e6a73638bc5a7d946b99c646195df9386033e20ff38d91f",
+        "rate": 24000,
+        "sha256": "242cbf9f774d45861ed70f4118ac86aacdc5a21538e6ee07cbb6fc63d32f4c4c",
+        "state": "completed",
+        "tones": [
+          [
+            3273.31,
+            0.09,
+            0.05
+          ]
+        ]
+      },
+      "rate": {
+        "bytes": 1837,
+        "channels": 1,
+        "code": "",
+        "frames": 8192,
+        "pcmSha256": "5de80a94693a5d84ebbf74e69df0bafcb1a8190396207ed3b54556d456553127",
+        "rate": 22050,
+        "sha256": "697759f3815e4e65649076f8a446b091cd2145daa6b18974f0db1bc157a5fd40",
+        "state": "completed",
+        "tones": [
+          [
+            0.17,
+            3267.88,
+            0.1
+          ]
+        ]
+      },
+      "same": {
+        "bytes": 2059,
+        "channels": 1,
+        "code": "",
+        "frames": 9216,
+        "pcmSha256": "1828b558e6cc44030a77e49919d861858d2d637eb2ce3f4cb03a4c244fec4516",
+        "rate": 24000,
+        "sha256": "bca7b2ac78a5474c8b88170b956911fb9ef5cb4471b012a2f74768ec42ad221f",
+        "state": "completed",
+        "tones": [
+          [
+            0.1,
+            3275.78,
+            0.12
+          ]
+        ]
+      },
+      "version": {
+        "bytes": 1835,
+        "channels": 1,
+        "code": "",
+        "frames": 16384,
+        "pcmSha256": "48eaa317c97be8c2e674f6b0cf15a9d50307800385ebb348aa123a8ff5ad7299",
+        "rate": 48000,
+        "sha256": "28fad53ca1c050517596450b76e0aa43865ba9e91dbb13f479dd4b67495d8fb1",
+        "state": "completed",
+        "tones": [
+          [
+            0.08,
+            3280.36,
+            0.12
+          ]
+        ]
+      }
+    },
+    "invalid": {
+      "channels": 0,
+      "code": "malformedInput",
+      "frames": 0,
+      "pcmSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "rate": 0,
+      "state": "failed"
+    },
+    "pairs": {
+      "both+head": {
+        "channels": 2,
+        "chunks": [
+          8192,
+          225,
+          1
+        ],
+        "code": "",
+        "firstOnly": true,
+        "frames": 16384,
+        "pcmSha256": "7b840d642ae6e0c5273c94232e8743ef4ef61354acc22eb8e9e60dbf5ea31ec7",
+        "rate": 48000,
+        "sameAsSeparate": false,
+        "state": "completed",
+        "tones": [
+          [
+            0.06,
+            3274.75,
+            0.03
+          ],
+          [
+            0.04,
+            0.07,
+            3268.69
+          ]
+        ]
+      },
+      "channels+head": {
+        "channels": 2,
+        "chunks": [
+          8192,
+          225,
+          1
+        ],
+        "code": "",
+        "firstOnly": true,
+        "frames": 9216,
+        "pcmSha256": "8597513c0a6f1b6dbd6b10b2b2981119eee0b1822be6ff45120b4534d7dc3577",
+        "rate": 24000,
+        "sameAsSeparate": false,
+        "state": "completed",
+        "tones": [
+          [
+            0.09,
+            3275.77,
+            0.12
+          ],
+          [
+            0.06,
+            0.11,
+            3276.23
+          ]
+        ]
+      },
+      "head+both": {
+        "channels": 1,
+        "chunks": [
+          8192,
+          225,
+          1
+        ],
+        "code": "",
+        "firstOnly": true,
+        "frames": 9216,
+        "pcmSha256": "bc60e310210bd32c2e6a73638bc5a7d946b99c646195df9386033e20ff38d91f",
+        "rate": 24000,
+        "sameAsSeparate": false,
+        "state": "completed",
+        "tones": [
+          [
+            3273.31,
+            0.09,
+            0.05
+          ]
+        ]
+      },
+      "head+channels": {
+        "channels": 1,
+        "chunks": [
+          8192,
+          225,
+          1
+        ],
+        "code": "",
+        "firstOnly": true,
+        "frames": 9216,
+        "pcmSha256": "bc60e310210bd32c2e6a73638bc5a7d946b99c646195df9386033e20ff38d91f",
+        "rate": 24000,
+        "sameAsSeparate": false,
+        "state": "completed",
+        "tones": [
+          [
+            3273.31,
+            0.09,
+            0.05
+          ]
+        ]
+      },
+      "head+rate": {
+        "channels": 1,
+        "chunks": [
+          8192,
+          225,
+          1
+        ],
+        "code": "",
+        "firstOnly": true,
+        "frames": 9216,
+        "pcmSha256": "bc60e310210bd32c2e6a73638bc5a7d946b99c646195df9386033e20ff38d91f",
+        "rate": 24000,
+        "sameAsSeparate": false,
+        "state": "completed",
+        "tones": [
+          [
+            3273.31,
+            0.09,
+            0.05
+          ]
+        ]
+      },
+      "head+same": {
+        "channels": 1,
+        "chunks": [
+          8192,
+          225,
+          1
+        ],
+        "code": "",
+        "firstOnly": false,
+        "frames": 18432,
+        "pcmSha256": "d635f3bee0be7ce2b89837e41814634ebcba6b6208c9a6d106bd4dd39d75fb3d",
+        "rate": 24000,
+        "sameAsSeparate": false,
+        "state": "completed",
+        "tones": [
+          [
+            0.1,
+            3275.78,
+            0.12
+          ]
+        ]
+      },
+      "head+version": {
+        "channels": 1,
+        "chunks": [
+          8192,
+          225,
+          1
+        ],
+        "code": "",
+        "firstOnly": true,
+        "frames": 9216,
+        "pcmSha256": "bc60e310210bd32c2e6a73638bc5a7d946b99c646195df9386033e20ff38d91f",
+        "rate": 24000,
+        "sameAsSeparate": false,
+        "state": "completed",
+        "tones": [
+          [
+            3273.31,
+            0.09,
+            0.05
+          ]
+        ]
+      },
+      "rate+head": {
+        "channels": 1,
+        "chunks": [
+          8192,
+          225,
+          1
+        ],
+        "code": "",
+        "firstOnly": true,
+        "frames": 8192,
+        "pcmSha256": "5de80a94693a5d84ebbf74e69df0bafcb1a8190396207ed3b54556d456553127",
+        "rate": 22050,
+        "sameAsSeparate": false,
+        "state": "completed",
+        "tones": [
+          [
+            0.17,
+            3267.88,
+            0.1
+          ]
+        ]
+      },
+      "same+head": {
+        "channels": 1,
+        "chunks": [
+          8192,
+          225,
+          1
+        ],
+        "code": "",
+        "firstOnly": false,
+        "frames": 18432,
+        "pcmSha256": "618003a96f8c59eff765ed2ed6b491b93fb78f8b4338f09484b2699f6168d651",
+        "rate": 24000,
+        "sameAsSeparate": false,
+        "state": "completed",
+        "tones": [
+          [
+            3273.31,
+            0.09,
+            0.05
+          ]
+        ]
+      },
+      "version+head": {
+        "channels": 1,
+        "chunks": [
+          8192,
+          225,
+          1
+        ],
+        "code": "",
+        "firstOnly": true,
+        "frames": 16384,
+        "pcmSha256": "48eaa317c97be8c2e674f6b0cf15a9d50307800385ebb348aa123a8ff5ad7299",
+        "rate": 48000,
+        "sameAsSeparate": false,
+        "state": "completed",
+        "tones": [
+          [
+            0.08,
+            3280.36,
+            0.12
+          ]
+        ]
+      }
+    }
+  },
+  "mp3": {
+    "controls": {
+      "both": {
+        "bytes": 2688,
+        "channels": 2,
+        "code": "",
+        "frames": 16128,
+        "pcmSha256": "615da958f72fd5fe3dcfd93ebb250940629daacbd66c31c2004d31151b22eda6",
+        "rate": 48000,
+        "sha256": "a8823c978ff06364344a6aa79c1a454971dc73e1b395ab6d814ba350bb1e8168",
+        "state": "completed",
+        "tones": [
+          [
+            0.08,
+            3112.3,
+            0.12
+          ],
+          [
+            0.07,
+            0.2,
+            3113.63
+          ]
+        ]
+      },
+      "channels": {
+        "bytes": 2880,
+        "channels": 2,
+        "code": "",
+        "frames": 8640,
+        "pcmSha256": "d42e5fd37c032d5929874de6464c2ffe699b300f4fbd40770e747189e3e002fa",
+        "rate": 24000,
+        "sha256": "86e94563c2c1dc3e1207d9d783a5f55147999d6df33589d52f3ee7c2e0d3afbf",
+        "state": "completed",
+        "tones": [
+          [
+            0.01,
+            3112.98,
+            0.01
+          ],
+          [
+            0.01,
+            0.01,
+            3112.76
+          ]
+        ]
+      },
+      "head": {
+        "bytes": 2880,
+        "channels": 1,
+        "code": "",
+        "frames": 8640,
+        "pcmSha256": "d2b0e4b145574342b34384906f67de351228ef947e69c7e4afc492bbf6cc53e3",
+        "rate": 24000,
+        "sha256": "978e3d9806b7caa592458af21af20fb22ea3b6363e4ee32d4be72c8e0ded60bc",
+        "state": "completed",
+        "tones": [
+          [
+            3113.13,
+            0.0,
+            0.02
+          ]
+        ]
+      },
+      "rate": {
+        "bytes": 2925,
+        "channels": 1,
+        "code": "",
+        "frames": 8064,
+        "pcmSha256": "cec427589e0fbb262b4e4932321a3cada0f1727c9b0bec13472a341ea32e3852",
+        "rate": 22050,
+        "sha256": "bc1c9cc908b69f76edce4eed37092b73fd61077066e57e2ca897938b27707fe7",
+        "state": "completed",
+        "tones": [
+          [
+            0.02,
+            3113.03,
+            0.01
+          ]
+        ]
+      },
+      "same": {
+        "bytes": 2880,
+        "channels": 1,
+        "code": "",
+        "frames": 8640,
+        "pcmSha256": "1fde972edad7be405c6180543c7ac7c9f868e0bdd0caf32180566981099447c7",
+        "rate": 24000,
+        "sha256": "612160ab3aa3c5005603bd1ec158a233357d61062cfaaa2bb47ccace8e8606dc",
+        "state": "completed",
+        "tones": [
+          [
+            0.01,
+            3113.04,
+            0.01
+          ]
+        ]
+      },
+      "version": {
+        "bytes": 2688,
+        "channels": 1,
+        "code": "",
+        "frames": 16128,
+        "pcmSha256": "c70647495b66329cf63cf26d0dbf62a7a9faff5a3eb2d8399497752a3728a596",
+        "rate": 48000,
+        "sha256": "8ef750be02f7b429f224d74cc495ad69f3422467eae70af8853c106a37e93533",
+        "state": "completed",
+        "tones": [
+          [
+            0.01,
+            3113.1,
+            0.01
+          ]
+        ]
+      },
+      "xing": {
+        "bytes": 3072,
+        "channels": 1,
+        "code": "",
+        "frames": 8640,
+        "pcmSha256": "1fde972edad7be405c6180543c7ac7c9f868e0bdd0caf32180566981099447c7",
+        "rate": 24000,
+        "sha256": "e17f856c7ec7c75ea6508b0d3206cbdaad2e1e7d006b5fce4d64e8e3d9d8e7d1",
+        "state": "completed",
+        "tones": [
+          [
+            0.01,
+            3113.04,
+            0.01
+          ]
+        ]
+      }
+    },
+    "invalid": {
+      "channels": 0,
+      "code": "malformedInput",
+      "frames": 0,
+      "pcmSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "rate": 0,
+      "state": "failed"
+    },
+    "pairs": {
+      "both+head": {
+        "channels": 2,
+        "chunks": [
+          8192,
+          225,
+          1
+        ],
+        "code": "",
+        "firstOnly": true,
+        "frames": 16128,
+        "pcmSha256": "615da958f72fd5fe3dcfd93ebb250940629daacbd66c31c2004d31151b22eda6",
+        "rate": 48000,
+        "sameAsSeparate": false,
+        "state": "completed",
+        "tones": [
+          [
+            0.08,
+            3112.3,
+            0.12
+          ],
+          [
+            0.07,
+            0.2,
+            3113.63
+          ]
+        ]
+      },
+      "channels+head": {
+        "channels": 2,
+        "chunks": [
+          8192,
+          225,
+          1
+        ],
+        "code": "",
+        "firstOnly": false,
+        "frames": 17280,
+        "pcmSha256": "5cfbb1c23876d944f7864e8756c4f9a29a73caeba28521a3e7b69019c8ec2f17",
+        "rate": 24000,
+        "sameAsSeparate": false,
+        "state": "completed",
+        "tones": [
+          [
+            63.98,
+            261.48,
+            47.56
+          ],
+          [
+            66.06,
+            261.1,
+            47.41
+          ]
+        ]
+      },
+      "head+both": {
+        "channels": 1,
+        "chunks": [
+          8192,
+          225,
+          1
+        ],
+        "code": "",
+        "firstOnly": true,
+        "frames": 8640,
+        "pcmSha256": "d2b0e4b145574342b34384906f67de351228ef947e69c7e4afc492bbf6cc53e3",
+        "rate": 24000,
+        "sameAsSeparate": false,
+        "state": "completed",
+        "tones": [
+          [
+            3113.13,
+            0.0,
+            0.02
+          ]
+        ]
+      },
+      "head+channels": {
+        "channels": 1,
+        "chunks": [
+          8192,
+          225,
+          1
+        ],
+        "code": "",
+        "firstOnly": false,
+        "frames": 17280,
+        "pcmSha256": "b59edc46e0688edbc6df282dfb0722259d9016e8e4d1791f616b2b236ff5637b",
+        "rate": 24000,
+        "sameAsSeparate": false,
+        "state": "completed",
+        "tones": [
+          [
+            52.68,
+            29.35,
+            29.15
+          ]
+        ]
+      },
+      "head+rate": {
+        "channels": 1,
+        "chunks": [
+          8192,
+          225,
+          1
+        ],
+        "code": "",
+        "firstOnly": true,
+        "frames": 8640,
+        "pcmSha256": "d2b0e4b145574342b34384906f67de351228ef947e69c7e4afc492bbf6cc53e3",
+        "rate": 24000,
+        "sameAsSeparate": false,
+        "state": "completed",
+        "tones": [
+          [
+            3113.13,
+            0.0,
+            0.02
+          ]
+        ]
+      },
+      "head+same": {
+        "channels": 1,
+        "chunks": [
+          8192,
+          225,
+          1
+        ],
+        "code": "",
+        "firstOnly": false,
+        "frames": 17280,
+        "pcmSha256": "b0c09a47246c18002bc2b6713577f6ac610ee57558d514ce8b3ed866b9050175",
+        "rate": 24000,
+        "sameAsSeparate": false,
+        "state": "completed",
+        "tones": [
+          [
+            0.01,
+            3113.04,
+            0.01
+          ]
+        ]
+      },
+      "head+version": {
+        "channels": 1,
+        "chunks": [
+          8192,
+          225,
+          1
+        ],
+        "code": "",
+        "firstOnly": true,
+        "frames": 8640,
+        "pcmSha256": "d2b0e4b145574342b34384906f67de351228ef947e69c7e4afc492bbf6cc53e3",
+        "rate": 24000,
+        "sameAsSeparate": false,
+        "state": "completed",
+        "tones": [
+          [
+            3113.13,
+            0.0,
+            0.02
+          ]
+        ]
+      },
+      "head+xing": {
+        "channels": 1,
+        "chunks": [
+          8192,
+          225,
+          1
+        ],
+        "code": "",
+        "firstOnly": false,
+        "frames": 17856,
+        "pcmSha256": "634535017abfb89b3662fee9dc58f46518b895fa40964e6aa4f6fbb9a9d94380",
+        "rate": 24000,
+        "sameAsSeparate": false,
+        "state": "completed",
+        "tones": [
+          [
+            0.01,
+            3113.04,
+            0.01
+          ]
+        ]
+      },
+      "rate+head": {
+        "channels": 1,
+        "chunks": [
+          8192,
+          225,
+          1
+        ],
+        "code": "",
+        "firstOnly": true,
+        "frames": 8064,
+        "pcmSha256": "cec427589e0fbb262b4e4932321a3cada0f1727c9b0bec13472a341ea32e3852",
+        "rate": 22050,
+        "sameAsSeparate": false,
+        "state": "completed",
+        "tones": [
+          [
+            0.02,
+            3113.03,
+            0.01
+          ]
+        ]
+      },
+      "same+head": {
+        "channels": 1,
+        "chunks": [
+          8192,
+          225,
+          1
+        ],
+        "code": "",
+        "firstOnly": false,
+        "frames": 17280,
+        "pcmSha256": "b670f45e5603723e0e8577c50f88982e3879c858a86d250df684e3e99d2d3e2b",
+        "rate": 24000,
+        "sameAsSeparate": false,
+        "state": "completed",
+        "tones": [
+          [
+            3113.13,
+            0.0,
+            0.02
+          ]
+        ]
+      },
+      "version+head": {
+        "channels": 1,
+        "chunks": [
+          8192,
+          225,
+          1
+        ],
+        "code": "",
+        "firstOnly": true,
+        "frames": 16128,
+        "pcmSha256": "c70647495b66329cf63cf26d0dbf62a7a9faff5a3eb2d8399497752a3728a596",
+        "rate": 48000,
+        "sameAsSeparate": false,
+        "state": "completed",
+        "tones": [
+          [
+            0.01,
+            3113.1,
+            0.01
+          ]
+        ]
+      },
+      "xing+head": {
+        "channels": 1,
+        "chunks": [
+          8192,
+          225,
+          1
+        ],
+        "code": "",
+        "firstOnly": false,
+        "frames": 17280,
+        "pcmSha256": "b670f45e5603723e0e8577c50f88982e3879c858a86d250df684e3e99d2d3e2b",
+        "rate": 24000,
+        "sameAsSeparate": false,
+        "state": "completed",
+        "tones": [
+          [
+            3113.13,
+            0.0,
+            0.02
+          ]
+        ]
+      }
+    }
+  }
+}

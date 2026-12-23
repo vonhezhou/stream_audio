@@ -1,0 +1,322 @@
+{
+  "timing-1440-{}": {
+    "pids": [
+      66400,
+      66401,
+      66402
+    ],
+    "sampled": [
+      3,
+      12,
+      13
+    ],
+    "nativeGaps": [
+      1,
+      1,
+      10
+    ],
+    "aligned": [
+      {
+        "previousTickEstimateUs": [
+          1797822004320855,
+          1797822004312977,
+          1797822004312994
+        ],
+        "recoveryUs": [
+          1797822004364819,
+          1797822004364184,
+          1797822004364407
+        ],
+        "previousSpreadUs": 7878,
+        "recoverySpreadUs": 635,
+        "commonIntervalUs": [
+          1797822004320855,
+          1797822004364184
+        ],
+        "sincePlayingUs": [
+          537387782,
+          537397812,
+          537397998
+        ],
+        "gaps": []
+      },
+      {
+        "previousTickEstimateUs": [
+          1797822012260789,
+          1797822012252188,
+          1797822012112372
+        ],
+        "recoveryUs": [
+          1797822012756232,
+          1797822012756127,
+          1797822012756069
+        ],
+        "previousSpreadUs": 148417,
+        "recoverySpreadUs": 163,
+        "commonIntervalUs": [
+          1797822012260789,
+          1797822012756069
+        ],
+        "sincePlayingUs": [
+          545779195,
+          545789755,
+          545789660
+        ],
+        "gaps": [
+          {
+            "mode": 0,
+            "emptyUs": 1797822012660634,
+            "planned": false,
+            "sameHeartbeat": true,
+            "previousBoundaryMainUs": 1797822012276062,
+            "mainAfterPreviousTickUs": 15273,
+            "lastAckUs": 1797822012169877
+          },
+          {
+            "mode": 200,
+            "emptyUs": 1797822012649894,
+            "planned": false,
+            "sameHeartbeat": true,
+            "previousBoundaryMainUs": 1797822012265493,
+            "mainAfterPreviousTickUs": 13305,
+            "lastAckUs": 1797822012159279
+          },
+          {
+            "mode": 650,
+            "emptyUs": 1797822012510977,
+            "planned": false,
+            "sameHeartbeat": true,
+            "previousBoundaryMainUs": 1797822012127016,
+            "mainAfterPreviousTickUs": 14644,
+            "lastAckUs": 1797822012021138
+          }
+        ]
+      }
+    ]
+  },
+  "scheduler-1440/{}": {
+    "pids": [
+      74020,
+      74021,
+      74022
+    ],
+    "sampled": [
+      1,
+      9,
+      10
+    ],
+    "nativeGaps": [
+      0,
+      0,
+      9
+    ],
+    "aligned": [
+      {
+        "previousTickEstimateUs": [
+          1797823797354602,
+          1797823797354764,
+          1797823797354750
+        ],
+        "recoveryUs": [
+          1797823797415332,
+          1797823797415329,
+          1797823797415329
+        ],
+        "previousSpreadUs": 162,
+        "recoverySpreadUs": 3,
+        "commonIntervalUs": [
+          1797823797354764,
+          1797823797415329
+        ],
+        "sincePlayingUs": [
+          15161701,
+          15161670,
+          15161700
+        ],
+        "gaps": []
+      }
+    ]
+  },
+  "scheduler-wake-3360/{}": {
+    "pids": [
+      75265,
+      75266,
+      75267
+    ],
+    "sampled": [
+      8,
+      24,
+      29
+    ],
+    "nativeGaps": [
+      0,
+      0,
+      21
+    ],
+    "aligned": [
+      {
+        "previousTickEstimateUs": [
+          1797824415631022,
+          1797824415616599,
+          1797824415610941
+        ],
+        "recoveryUs": [
+          1797824415690487,
+          1797824415690487,
+          1797824415690492
+        ],
+        "previousSpreadUs": 20081,
+        "recoverySpreadUs": 5,
+        "commonIntervalUs": [
+          1797824415631022,
+          1797824415690487
+        ],
+        "sincePlayingUs": [
+          15158080,
+          15158100,
+          15158131
+        ],
+        "gaps": []
+      },
+      {
+        "previousTickEstimateUs": [
+          1797824698354020,
+          1797824698337985,
+          1797824698354021
+        ],
+        "recoveryUs": [
+          1797824698406078,
+          1797824698405965,
+          1797824698405997
+        ],
+        "previousSpreadUs": 16036,
+        "recoverySpreadUs": 113,
+        "commonIntervalUs": [
+          1797824698354021,
+          1797824698405965
+        ],
+        "sincePlayingUs": [
+          297873671,
+          297873578,
+          297873636
+        ],
+        "gaps": []
+      },
+      {
+        "previousTickEstimateUs": [
+          1797825086852713,
+          1797825086856473,
+          1797825086853302
+        ],
+        "recoveryUs": [
+          1797825086911073,
+          1797825086911052,
+          1797825086906504
+        ],
+        "previousSpreadUs": 3760,
+        "recoverySpreadUs": 4569,
+        "commonIntervalUs": [
+          1797825086856473,
+          1797825086906504
+        ],
+        "sincePlayingUs": [
+          686378666,
+          686378665,
+          686374143
+        ],
+        "gaps": []
+      },
+      {
+        "previousTickEstimateUs": [
+          1797825149733692,
+          1797825149738028,
+          1797825149733861
+        ],
+        "recoveryUs": [
+          1797825149771462,
+          1797825149771351,
+          1797825149770229
+        ],
+        "previousSpreadUs": 4336,
+        "recoverySpreadUs": 1233,
+        "commonIntervalUs": [
+          1797825149738028,
+          1797825149770229
+        ],
+        "sincePlayingUs": [
+          749239055,
+          749238964,
+          749237868
+        ],
+        "gaps": []
+      },
+      {
+        "previousTickEstimateUs": [
+          1797825173677891,
+          1797825173678116,
+          1797825173660110
+        ],
+        "recoveryUs": [
+          1797825173722678,
+          1797825173722204,
+          1797825173722217
+        ],
+        "previousSpreadUs": 18006,
+        "recoverySpreadUs": 474,
+        "commonIntervalUs": [
+          1797825173678116,
+          1797825173722204
+        ],
+        "sincePlayingUs": [
+          773190271,
+          773189817,
+          773189856
+        ],
+        "gaps": []
+      }
+    ]
+  },
+  "block-long-1440/{}": {
+    "pids": [
+      34900,
+      34901,
+      34902
+    ],
+    "sampled": [
+      3,
+      11,
+      12
+    ],
+    "nativeGaps": [
+      0,
+      0,
+      9
+    ],
+    "aligned": [
+      {
+        "previousTickEstimateUs": [
+          1797836868425721,
+          1797836868413738,
+          1797836868431765
+        ],
+        "recoveryUs": [
+          1797836868477826,
+          1797836868480152,
+          1797836868472727
+        ],
+        "previousSpreadUs": 18027,
+        "recoverySpreadUs": 7425,
+        "commonIntervalUs": [
+          1797836868431765,
+          1797836868472727
+        ],
+        "sincePlayingUs": [
+          263485313,
+          263348963,
+          263469568
+        ],
+        "gaps": []
+      }
+    ]
+  }
+}

@@ -1,0 +1,710 @@
+{
+  "brief-pause/adjusted278016": {
+    "pid": 52186,
+    "missing": [
+      543,
+      544
+    ],
+    "windows": [
+      {
+        "inside": [
+          543,
+          544
+        ],
+        "outer": [
+          543,
+          544
+        ],
+        "beginUs": 1797882688402071,
+        "endUs": 1797882688420587,
+        "outerUs": [
+          1797882688400518,
+          1797882688422394
+        ]
+      }
+    ],
+    "afterLast": [],
+    "pause": [
+      543,
+      544
+    ]
+  },
+  "brief-pause/adjusted280064": {
+    "pid": 52258,
+    "missing": [
+      547,
+      548
+    ],
+    "windows": [
+      {
+        "inside": [
+          547,
+          548
+        ],
+        "outer": [
+          547,
+          548
+        ],
+        "beginUs": 1797882737201484,
+        "endUs": 1797882737220932,
+        "outerUs": [
+          1797882737199964,
+          1797882737222441
+        ]
+      }
+    ],
+    "afterLast": [],
+    "pause": [
+      547,
+      548
+    ]
+  },
+  "brief-pause/brief1": {
+    "pid": 51767,
+    "missing": [
+      528,
+      529
+    ],
+    "windows": [
+      {
+        "inside": [
+          528
+        ],
+        "outer": [
+          528,
+          529
+        ],
+        "beginUs": 1797882409686756,
+        "endUs": 1797882409703443,
+        "outerUs": [
+          1797882409685184,
+          1797882409705077
+        ]
+      }
+    ],
+    "afterLast": [],
+    "pause": [
+      528
+    ]
+  },
+  "brief-pause/brief2": {
+    "pid": 51835,
+    "missing": [
+      528,
+      529
+    ],
+    "windows": [
+      {
+        "inside": [
+          528
+        ],
+        "outer": [
+          528,
+          529
+        ],
+        "beginUs": 1797882458446991,
+        "endUs": 1797882458464260,
+        "outerUs": [
+          1797882458445431,
+          1797882458465848
+        ]
+      }
+    ],
+    "afterLast": [],
+    "pause": [
+      528
+    ]
+  },
+  "brief-pause/brief3": {
+    "pid": 51912,
+    "missing": [
+      526,
+      527
+    ],
+    "windows": [
+      {
+        "inside": [
+          526,
+          527
+        ],
+        "outer": [
+          526,
+          527,
+          528
+        ],
+        "beginUs": 1797882507190028,
+        "endUs": 1797882507210421,
+        "outerUs": [
+          1797882507188468,
+          1797882507211979
+        ]
+      }
+    ],
+    "afterLast": [],
+    "pause": [
+      526,
+      527
+    ]
+  },
+  "brief-pause/control": {
+    "pid": 51657,
+    "missing": [],
+    "windows": []
+  },
+  "brief-pause/frame278016": {
+    "pid": 52014,
+    "missing": [
+      544,
+      545
+    ],
+    "windows": [
+      {
+        "inside": [
+          544
+        ],
+        "outer": [
+          544,
+          545
+        ],
+        "beginUs": 1797882581333091,
+        "endUs": 1797882581348383,
+        "outerUs": [
+          1797882581331541,
+          1797882581349953
+        ]
+      }
+    ],
+    "afterLast": [],
+    "pause": [
+      544
+    ]
+  },
+  "brief-pause/frame280064": {
+    "pid": 52100,
+    "missing": [
+      548,
+      549
+    ],
+    "windows": [
+      {
+        "inside": [
+          548,
+          549
+        ],
+        "outer": [
+          548,
+          549
+        ],
+        "beginUs": 1797882630060569,
+        "endUs": 1797882630080023,
+        "outerUs": [
+          1797882630059009,
+          1797882630081611
+        ]
+      }
+    ],
+    "afterLast": [],
+    "pause": [
+      548,
+      549
+    ]
+  },
+  "overload/baseline/control-1-0": {
+    "pid": 53512,
+    "missing": [],
+    "windows": []
+  },
+  "overload/inside/brief-0": {
+    "pid": 53600,
+    "missing": [
+      548,
+      549
+    ],
+    "windows": [
+      {
+        "inside": [
+          548,
+          549
+        ],
+        "outer": [
+          547,
+          548,
+          549
+        ],
+        "beginUs": 1797883318128446,
+        "endUs": 1797883318149568,
+        "outerUs": [
+          1797883318126889,
+          1797883318151146
+        ]
+      }
+    ],
+    "afterLast": [],
+    "pause": [
+      548,
+      549
+    ]
+  },
+  "overload/long/pause-0": {
+    "pid": 53679,
+    "missing": [
+      529,
+      530,
+      531,
+      532,
+      533
+    ],
+    "windows": [
+      {
+        "inside": [
+          529,
+          530,
+          531,
+          532
+        ],
+        "outer": [
+          529,
+          530,
+          531,
+          532,
+          533
+        ],
+        "beginUs": 1797883366631756,
+        "endUs": 1797883366682297,
+        "outerUs": [
+          1797883366630177,
+          1797883366683902
+        ]
+      }
+    ],
+    "afterLast": [],
+    "pause": [
+      529,
+      530,
+      531,
+      532
+    ]
+  },
+  "overload/paused/pause-0": {
+    "pid": 53928,
+    "missing": [
+      8,
+      9,
+      10,
+      522,
+      523,
+      524,
+      525,
+      526,
+      527
+    ],
+    "windows": [
+      {
+        "inside": [
+          8,
+          9,
+          10
+        ],
+        "outer": [
+          8,
+          9,
+          10
+        ],
+        "beginUs": 1797883487061638,
+        "endUs": 1797883487096424,
+        "outerUs": [
+          1797883487060111,
+          1797883487097970
+        ]
+      },
+      {
+        "inside": [
+          522,
+          523,
+          524,
+          525,
+          526,
+          527
+        ],
+        "outer": [
+          522,
+          523,
+          524,
+          525,
+          526,
+          527
+        ],
+        "beginUs": 1797883492546642,
+        "endUs": 1797883492603923,
+        "outerUs": [
+          1797883492545386,
+          1797883492605493
+        ]
+      }
+    ],
+    "afterLast": [],
+    "pause": [
+      522,
+      523,
+      524,
+      525,
+      526,
+      527
+    ]
+  },
+  "overload/peer/control-1-0": {
+    "pid": 53771,
+    "missing": [],
+    "windows": []
+  },
+  "overload/reference/control-1-0": {
+    "pid": 53929,
+    "missing": [],
+    "windows": []
+  },
+  "overload/six-a/control-1-0": {
+    "pid": 53854,
+    "missing": [],
+    "windows": []
+  },
+  "overload/six-a/control-2-0": {
+    "pid": 53856,
+    "missing": [],
+    "windows": []
+  },
+  "overload/six-a/control-3-0": {
+    "pid": 53858,
+    "missing": [],
+    "windows": []
+  },
+  "overload/six-b/control-1-0": {
+    "pid": 53853,
+    "missing": [],
+    "windows": []
+  },
+  "overload/six-b/control-2-0": {
+    "pid": 53855,
+    "missing": [],
+    "windows": []
+  },
+  "overload/six-b/control-3-0": {
+    "pid": 53857,
+    "missing": [],
+    "windows": []
+  },
+  "overload/targeted/brief-0": {
+    "pid": 53772,
+    "missing": [],
+    "windows": [
+      {
+        "inside": [
+          548
+        ],
+        "outer": [
+          547,
+          548
+        ],
+        "beginUs": 1797883421475176,
+        "endUs": 1797883421488750,
+        "outerUs": [
+          1797883421473618,
+          1797883421490306
+        ]
+      }
+    ],
+    "afterLast": [],
+    "pause": [
+      547,
+      548
+    ]
+  },
+  "process-activity/format-first/format/control-1-0": {
+    "pid": 27048,
+    "missing": [],
+    "windows": []
+  },
+  "process-activity/format-first/format/control-2-0": {
+    "pid": 27051,
+    "missing": [],
+    "windows": []
+  },
+  "process-activity/format-first/format/control-3-0": {
+    "pid": 27052,
+    "missing": [],
+    "windows": []
+  },
+  "process-activity/format-first/wait/control-1-0": {
+    "pid": 27049,
+    "missing": [],
+    "windows": []
+  },
+  "process-activity/format-first/wait/control-2-0": {
+    "pid": 27050,
+    "missing": [],
+    "windows": []
+  },
+  "process-activity/format-first/wait/control-3-0": {
+    "pid": 27053,
+    "missing": [],
+    "windows": []
+  },
+  "process-activity/late-start/process-pause/pause-0": {
+    "invalid": "Missing playback start"
+  },
+  "process-activity/ready/control-1/control-1-0": {
+    "pid": 25738,
+    "missing": [],
+    "windows": []
+  },
+  "process-activity/ready/control-1/control-2-0": {
+    "pid": 25739,
+    "missing": [],
+    "windows": []
+  },
+  "process-activity/ready/control-1/control-3-0": {
+    "pid": 25740,
+    "missing": [],
+    "windows": []
+  },
+  "process-activity/ready/control-2/control-1-0": {
+    "pid": 25848,
+    "missing": [],
+    "windows": []
+  },
+  "process-activity/ready/control-2/control-2-0": {
+    "pid": 25849,
+    "missing": [],
+    "windows": []
+  },
+  "process-activity/ready/control-2/control-3-0": {
+    "pid": 25850,
+    "missing": [],
+    "windows": []
+  },
+  "process-activity/ready/control-3/control-1-0": {
+    "pid": 25966,
+    "missing": [],
+    "windows": []
+  },
+  "process-activity/ready/control-3/control-2-0": {
+    "pid": 25967,
+    "missing": [],
+    "windows": []
+  },
+  "process-activity/ready/control-3/control-3-0": {
+    "pid": 25968,
+    "missing": [],
+    "windows": []
+  },
+  "process-activity/ready/process-pause/pause-0": {
+    "pid": 25658,
+    "missing": [
+      527,
+      528,
+      529,
+      530,
+      531
+    ],
+    "windows": [
+      {
+        "inside": [
+          527,
+          528,
+          529,
+          530,
+          531
+        ],
+        "outer": [
+          527,
+          528,
+          529,
+          530,
+          531
+        ],
+        "beginUs": 1797873110272206,
+        "endUs": 1797873110326281,
+        "outerUs": [
+          1797873110270665,
+          1797873110327848
+        ]
+      }
+    ],
+    "afterLast": [],
+    "pause": [
+      527,
+      528,
+      529,
+      530,
+      531
+    ]
+  },
+  "process-activity/six/group-a/control-1-0": {
+    "pid": 26146,
+    "missing": [
+      562
+    ],
+    "windows": [
+      {
+        "inside": [
+          561
+        ],
+        "outer": [
+          560,
+          561
+        ],
+        "beginUs": 1797873344138914,
+        "endUs": 1797873344157560,
+        "outerUs": [
+          1797873344137157,
+          1797873344159069
+        ]
+      }
+    ],
+    "afterLast": [
+      {
+        "tick": 562,
+        "medianDelayUs": 631.8,
+        "earliestDelayUs": 402.0
+      }
+    ]
+  },
+  "process-activity/six/group-a/control-2-0": {
+    "pid": 26147,
+    "missing": [],
+    "windows": []
+  },
+  "process-activity/six/group-a/control-3-0": {
+    "pid": 26149,
+    "missing": [
+      541,
+      542
+    ],
+    "windows": [
+      {
+        "inside": [
+          541,
+          542
+        ],
+        "outer": [
+          541,
+          542
+        ],
+        "beginUs": 1797873343943641,
+        "endUs": 1797873343957802,
+        "outerUs": [
+          1797873343942299,
+          1797873343959327
+        ]
+      }
+    ],
+    "afterLast": []
+  },
+  "process-activity/six/group-b/control-1-0": {
+    "pid": 26145,
+    "missing": [
+      538,
+      539
+    ],
+    "windows": [
+      {
+        "inside": [
+          538,
+          539
+        ],
+        "outer": [
+          538,
+          539
+        ],
+        "beginUs": 1797873343907846,
+        "endUs": 1797873343931682,
+        "outerUs": [
+          1797873343906328,
+          1797873343933202
+        ]
+      }
+    ],
+    "afterLast": []
+  },
+  "process-activity/six/group-b/control-2-0": {
+    "pid": 26148,
+    "missing": [
+      547,
+      548
+    ],
+    "windows": [
+      {
+        "inside": [
+          547,
+          548
+        ],
+        "outer": [
+          547,
+          548
+        ],
+        "beginUs": 1797873343992178,
+        "endUs": 1797873344010976,
+        "outerUs": [
+          1797873343990647,
+          1797873344012522
+        ]
+      }
+    ],
+    "afterLast": []
+  },
+  "process-activity/six/group-b/control-3-0": {
+    "pid": 26150,
+    "missing": [
+      543,
+      544
+    ],
+    "windows": [
+      {
+        "inside": [
+          543,
+          544
+        ],
+        "outer": [
+          543,
+          544
+        ],
+        "beginUs": 1797873343966892,
+        "endUs": 1797873343983226,
+        "outerUs": [
+          1797873343965377,
+          1797873343984604
+        ]
+      }
+    ],
+    "afterLast": []
+  },
+  "process-activity/wait-first/format/control-1-0": {
+    "pid": 26874,
+    "missing": [],
+    "windows": []
+  },
+  "process-activity/wait-first/format/control-2-0": {
+    "pid": 26877,
+    "missing": [],
+    "windows": []
+  },
+  "process-activity/wait-first/format/control-3-0": {
+    "pid": 26879,
+    "missing": [],
+    "windows": []
+  },
+  "process-activity/wait-first/wait/control-1-0": {
+    "pid": 26875,
+    "missing": [],
+    "windows": []
+  },
+  "process-activity/wait-first/wait/control-2-0": {
+    "pid": 26876,
+    "missing": [],
+    "windows": []
+  },
+  "process-activity/wait-first/wait/control-3-0": {
+    "pid": 26878,
+    "missing": [],
+    "windows": []
+  }
+}

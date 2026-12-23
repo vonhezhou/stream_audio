@@ -1,0 +1,144 @@
+(   3.609|   0.017) D: [null-sink] protocol-native.c: Requesting rewind due to end of underrun.
+(   3.609|   0.000) D: [null-sink] module-null-sink.c: Rewound 716 bytes.
+(   3.811|   0.201) D: [null-sink] sink-input.c: Requesting rewind due to corking
+(   3.811|   0.000) D: [null-sink] sink-input.c: Have to rewind 796 bytes on implementor.
+(   3.811|   0.000) D: [null-sink] module-null-sink.c: Rewound 1592 bytes.
+(   3.938|   0.000) D: [null-sink] protocol-native.c: Requesting rewind due to end of underrun.
+(   3.939|   0.000) D: [null-sink] sink-input.c: Requesting rewind due to uncorking
+(   3.939|   0.000) D: [null-sink] module-null-sink.c: Rewound 404 bytes.
+(   4.255|   0.000) D: [null-sink] module-null-sink.c: Rewound 336 bytes.
+(   4.454|   0.010) D: [null-sink] protocol-native.c: Requesting rewind due to end of underrun.
+(   4.454|   0.000) D: [null-sink] module-null-sink.c: Rewound 200 bytes.
+(   4.552|   0.097) D: [null-sink] sink-input.c: Requesting rewind due to corking
+(   4.552|   0.000) D: [null-sink] sink-input.c: Have to rewind 198 bytes on implementor.
+(   4.552|   0.000) D: [null-sink] module-null-sink.c: Rewound 396 bytes.
+(   4.563|   0.000) D: [null-sink] module-null-sink.c: Rewound 1808 bytes.
+(   4.694|   0.122) D: [null-sink] protocol-native.c: Requesting rewind due to end of underrun.
+(   4.695|   0.000) D: [null-sink] module-null-sink.c: Rewound 1580 bytes.
+(   5.124|   0.000) D: [null-sink] module-null-sink.c: Rewound 364 bytes.
+(   5.306|   0.010) D: [null-sink] protocol-native.c: Requesting rewind due to end of underrun.
+(   5.306|   0.000) D: [null-sink] module-null-sink.c: Rewound 1624 bytes.
+(   5.404|   0.098) D: [null-sink] sink-input.c: Requesting rewind due to corking
+(   5.405|   0.000) D: [null-sink] sink-input.c: Have to rewind 154 bytes on implementor.
+(   5.405|   0.000) D: [null-sink] module-null-sink.c: Rewound 308 bytes.
+(   5.533|   0.000) D: [null-sink] protocol-native.c: Requesting rewind due to end of underrun.
+(   5.533|   0.000) D: [null-sink] sink-input.c: Requesting rewind due to uncorking
+(   5.533|   0.000) D: [null-sink] module-null-sink.c: Rewound 216 bytes.
+(   5.954|   0.000) D: [null-sink] module-null-sink.c: Rewound 148 bytes.
+(   6.138|   0.013) D: [null-sink] protocol-native.c: Requesting rewind due to end of underrun.
+(   6.139|   0.000) D: [null-sink] module-null-sink.c: Rewound 1000 bytes.
+(   6.244|   0.105) D: [null-sink] sink-input.c: Requesting rewind due to corking
+(   6.245|   0.000) D: [null-sink] sink-input.c: Have to rewind 382 bytes on implementor.
+(   6.245|   0.000) D: [null-sink] module-null-sink.c: Rewound 764 bytes.
+(   6.251|   0.000) D: [null-sink] module-null-sink.c: Rewound 844 bytes.
+(   6.383|   0.121) D: [null-sink] protocol-native.c: Requesting rewind due to end of underrun.
+(   6.383|   0.000) D: [null-sink] module-null-sink.c: Rewound 1392 bytes.
+(   6.803|   0.000) D: [null-sink] module-null-sink.c: Rewound 148 bytes.
+(   6.975|   0.009) D: [null-sink] protocol-native.c: Requesting rewind due to end of underrun.
+(   6.975|   0.000) D: [null-sink] module-null-sink.c: Rewound 1496 bytes.
+(   7.079|   0.104) D: [null-sink] sink-input.c: Requesting rewind due to corking
+(   7.079|   0.000) D: [null-sink] sink-input.c: Have to rewind 514 bytes on implementor.
+(   7.079|   0.000) D: [null-sink] module-null-sink.c: Rewound 1028 bytes.
+(   7.206|   0.000) D: [null-sink] protocol-native.c: Requesting rewind due to end of underrun.
+(   7.206|   0.000) D: [null-sink] sink-input.c: Requesting rewind due to uncorking
+(   7.206|   0.000) D: [null-sink] module-null-sink.c: Rewound 616 bytes.
+(   7.617|   0.000) D: [null-sink] module-null-sink.c: Rewound 1012 bytes.
+(   7.798|   0.014) D: [null-sink] protocol-native.c: Requesting rewind due to end of underrun.
+(   7.798|   0.000) D: [null-sink] module-null-sink.c: Rewound 1600 bytes.
+(   8.009|   0.210) D: [null-sink] sink-input.c: Requesting rewind due to corking
+(   8.009|   0.000) D: [null-sink] sink-input.c: Have to rewind 854 bytes on implementor.
+(   8.009|   0.000) D: [null-sink] module-null-sink.c: Rewound 1708 bytes.
+(   8.015|   0.000) D: [null-sink] module-null-sink.c: Rewound 880 bytes.
+(   8.148|   0.121) D: [null-sink] protocol-native.c: Requesting rewind due to end of underrun.
+(   8.148|   0.000) D: [null-sink] module-null-sink.c: Rewound 1280 bytes.
+(   8.459|   0.000) D: [null-sink] module-null-sink.c: Rewound 176 bytes.
+(   8.642|   0.014) D: [null-sink] protocol-native.c: Requesting rewind due to end of underrun.
+(   8.642|   0.000) D: [null-sink] module-null-sink.c: Rewound 1248 bytes.
+(   8.746|   0.103) D: [null-sink] sink-input.c: Requesting rewind due to corking
+(   8.747|   0.000) D: [null-sink] sink-input.c: Have to rewind 552 bytes on implementor.
+(   8.747|   0.000) D: [null-sink] module-null-sink.c: Rewound 1104 bytes.
+(   8.872|   0.000) D: [null-sink] protocol-native.c: Requesting rewind due to end of underrun.
+(   8.872|   0.000) D: [null-sink] sink-input.c: Requesting rewind due to uncorking
+(   8.872|   0.000) D: [null-sink] module-null-sink.c: Rewound 820 bytes.
+(   9.285|   0.000) D: [null-sink] module-null-sink.c: Rewound 588 bytes.
+(   9.470|   0.013) D: [null-sink] protocol-native.c: Requesting rewind due to end of underrun.
+(   9.470|   0.000) D: [null-sink] module-null-sink.c: Rewound 1000 bytes.
+(   9.680|   0.210) D: [null-sink] sink-input.c: Requesting rewind due to corking
+(   9.680|   0.000) D: [null-sink] sink-input.c: Have to rewind 902 bytes on implementor.
+(   9.680|   0.000) D: [null-sink] module-null-sink.c: Rewound 1804 bytes.
+(   9.684|   0.000) D: [null-sink] module-null-sink.c: Rewound 1232 bytes.
+(   9.815|   0.122) D: [null-sink] protocol-native.c: Requesting rewind due to end of underrun.
+(   9.815|   0.000) D: [null-sink] module-null-sink.c: Rewound 1672 bytes.
+(  10.124|   0.000) D: [null-sink] module-null-sink.c: Rewound 404 bytes.
+(  10.305|   0.010) D: [null-sink] protocol-native.c: Requesting rewind due to end of underrun.
+(  10.305|   0.000) D: [null-sink] module-null-sink.c: Rewound 1676 bytes.
+(  10.410|   0.104) D: [null-sink] sink-input.c: Requesting rewind due to corking
+(  10.411|   0.000) D: [null-sink] sink-input.c: Have to rewind 446 bytes on implementor.
+(  10.411|   0.000) D: [null-sink] module-null-sink.c: Rewound 892 bytes.
+(  10.536|   0.000) D: [null-sink] protocol-native.c: Requesting rewind due to end of underrun.
+(  10.537|   0.000) D: [null-sink] sink-input.c: Requesting rewind due to uncorking
+(  10.537|   0.000) D: [null-sink] module-null-sink.c: Rewound 692 bytes.
+(  10.951|   0.000) D: [null-sink] module-null-sink.c: Rewound 152 bytes.
+(  11.132|   0.012) D: [null-sink] protocol-native.c: Requesting rewind due to end of underrun.
+(  11.133|   0.000) D: [null-sink] module-null-sink.c: Rewound 1540 bytes.
+(  11.231|   0.098) D: [null-sink] sink-input.c: Requesting rewind due to corking
+(  11.231|   0.000) D: [null-sink] sink-input.c: Have to rewind 128 bytes on implementor.
+(  11.231|   0.000) D: [null-sink] module-null-sink.c: Rewound 256 bytes.
+(  11.236|   0.000) D: [null-sink] module-null-sink.c: Rewound 1036 bytes.
+(  11.365|   0.119) D: [null-sink] protocol-native.c: Requesting rewind due to end of underrun.
+(  11.365|   0.000) D: [null-sink] module-null-sink.c: Rewound 164 bytes.
+(  11.780|   0.000) D: [null-sink] module-null-sink.c: Rewound 1260 bytes.
+(  11.967|   0.017) D: [null-sink] protocol-native.c: Requesting rewind due to end of underrun.
+(  11.967|   0.000) D: [null-sink] module-null-sink.c: Rewound 540 bytes.
+(  12.178|   0.211) D: [null-sink] sink-input.c: Requesting rewind due to corking
+(  12.179|   0.000) D: [null-sink] sink-input.c: Have to rewind 814 bytes on implementor.
+(  12.179|   0.000) D: [null-sink] module-null-sink.c: Rewound 1628 bytes.
+(  12.304|   0.000) D: [null-sink] protocol-native.c: Requesting rewind due to end of underrun.
+(  12.304|   0.000) D: [null-sink] sink-input.c: Requesting rewind due to uncorking
+(  12.304|   0.000) D: [null-sink] module-null-sink.c: Rewound 844 bytes.
+(  12.610|   0.000) D: [null-sink] module-null-sink.c: Rewound 520 bytes.
+(  12.792|   0.012) D: [null-sink] protocol-native.c: Requesting rewind due to end of underrun.
+(  12.792|   0.000) D: [null-sink] module-null-sink.c: Rewound 1480 bytes.
+(  12.998|   0.205) D: [null-sink] sink-input.c: Requesting rewind due to corking
+(  12.999|   0.000) D: [null-sink] sink-input.c: Have to rewind 348 bytes on implementor.
+(  12.999|   0.000) D: [null-sink] module-null-sink.c: Rewound 696 bytes.
+(  13.005|   0.000) D: [null-sink] module-null-sink.c: Rewound 724 bytes.
+(  13.136|   0.119) D: [null-sink] protocol-native.c: Requesting rewind due to end of underrun.
+(  13.136|   0.000) D: [null-sink] module-null-sink.c: Rewound 1696 bytes.
+(  13.455|   0.000) D: [null-sink] module-null-sink.c: Rewound 252 bytes.
+(  13.627|   0.009) D: [null-sink] protocol-native.c: Requesting rewind due to end of underrun.
+(  13.627|   0.000) D: [null-sink] module-null-sink.c: Rewound 1436 bytes.
+(  13.738|   0.110) D: [null-sink] sink-input.c: Requesting rewind due to corking
+(  13.738|   0.000) D: [null-sink] sink-input.c: Have to rewind 876 bytes on implementor.
+(  13.738|   0.000) D: [null-sink] module-null-sink.c: Rewound 1752 bytes.
+(  13.866|   0.000) D: [null-sink] protocol-native.c: Requesting rewind due to end of underrun.
+(  13.868|   0.001) D: [null-sink] sink-input.c: Requesting rewind due to uncorking
+(  13.868|   0.000) D: [null-sink] module-null-sink.c: Rewound 32 bytes.
+(  14.272|   0.000) D: [null-sink] module-null-sink.c: Rewound 944 bytes.
+(  14.458|   0.015) D: [null-sink] protocol-native.c: Requesting rewind due to end of underrun.
+(  14.458|   0.000) D: [null-sink] module-null-sink.c: Rewound 728 bytes.
+(  14.666|   0.207) D: [null-sink] sink-input.c: Requesting rewind due to corking
+(  14.666|   0.000) D: [null-sink] sink-input.c: Have to rewind 196 bytes on implementor.
+(  14.667|   0.000) D: [null-sink] module-null-sink.c: Rewound 392 bytes.
+(  14.671|   0.000) D: [null-sink] module-null-sink.c: Rewound 1068 bytes.
+(  14.802|   0.119) D: [null-sink] protocol-native.c: Requesting rewind due to end of underrun.
+(  14.802|   0.000) D: [null-sink] module-null-sink.c: Rewound 1668 bytes.
+(  15.119|   0.000) D: [null-sink] module-null-sink.c: Rewound 516 bytes.
+(  15.299|   0.011) D: [null-sink] protocol-native.c: Requesting rewind due to end of underrun.
+(  15.300|   0.000) D: [null-sink] module-null-sink.c: Rewound 1888 bytes.
+(  15.496|   0.196) D: [null-sink] sink-input.c: Requesting rewind due to corking
+(  15.496|   0.000) D: [null-sink] sink-input.c: Have to rewind 322 bytes on implementor.
+(  15.496|   0.000) D: [null-sink] module-null-sink.c: Rewound 644 bytes.
+(  15.623|   0.000) D: [null-sink] protocol-native.c: Requesting rewind due to end of underrun.
+(  15.623|   0.000) D: [null-sink] sink-input.c: Requesting rewind due to uncorking
+(  15.623|   0.000) D: [null-sink] module-null-sink.c: Rewound 604 bytes.
+(  15.941|   0.000) D: [null-sink] module-null-sink.c: Rewound 1152 bytes.
+(  16.125|   0.015) D: [null-sink] protocol-native.c: Requesting rewind due to end of underrun.
+(  16.125|   0.000) D: [null-sink] module-null-sink.c: Rewound 1048 bytes.
+(  16.237|   0.112) D: [null-sink] sink-input.c: Requesting rewind due to corking
+(  16.237|   0.000) D: [null-sink] sink-input.c: Have to rewind 730 bytes on implementor.
+(  16.237|   0.000) D: [null-sink] module-null-sink.c: Rewound 1460 bytes.
+(  16.240|   0.000) D: [null-sink] module-null-sink.c: Rewound 1404 bytes.
+(  16.371|   0.122) D: [null-sink] protocol-native.c: Requesting rewind due to end of underrun.
+(  16.371|   0.000) D: [null-sink] module-null-sink.c: Rewound 1656 bytes.
+(  16.782|   0.000) D: [null-sink] module-null-sink.c: Rewound 468 bytes.

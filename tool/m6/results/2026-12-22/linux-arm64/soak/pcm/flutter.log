@@ -1,0 +1,23 @@
+Linux flutter_tester: 3.13.4 (stable) (Tue Sep 15 01:01:15 2026 -0700) on "linux_arm64"
+00:00 +0: desktop PCM sequence control
+{"completed":30,"pid":720,"pcm":true,"elapsedMs":13301,"rssBytes":165048320,"outputs":1,"marks":31,"decoders":0}
+{"completed":60,"pid":720,"pcm":true,"elapsedMs":24790,"rssBytes":167194624,"outputs":1,"marks":61,"decoders":0}
+{"completed":90,"pid":720,"pcm":true,"elapsedMs":36325,"rssBytes":169721856,"outputs":1,"marks":91,"decoders":0}
+{"completed":120,"pid":720,"pcm":true,"elapsedMs":47825,"rssBytes":169652224,"outputs":1,"marks":121,"decoders":0}
+{"completed":150,"pid":720,"pcm":true,"elapsedMs":59371,"rssBytes":169750528,"outputs":1,"marks":151,"decoders":0}
+{"completed":180,"pid":720,"pcm":true,"elapsedMs":70857,"rssBytes":169095168,"outputs":1,"marks":181,"decoders":0}
+{"completed":210,"pid":720,"pcm":true,"elapsedMs":82375,"rssBytes":168554496,"outputs":1,"marks":211,"decoders":0}
+{"completed":240,"pid":720,"pcm":true,"elapsedMs":93912,"rssBytes":170741760,"outputs":1,"marks":241,"decoders":0}
+{"completed":270,"pid":720,"pcm":true,"elapsedMs":105445,"rssBytes":170131456,"outputs":1,"marks":271,"decoders":0}
+{"completed":300,"pid":720,"pcm":true,"elapsedMs":116936,"rssBytes":171253760,"outputs":1,"marks":301,"decoders":0}
+{"completed":330,"pid":720,"pcm":true,"elapsedMs":128481,"rssBytes":171118592,"outputs":1,"marks":331,"decoders":0}
+{"completed":360,"pid":720,"pcm":true,"elapsedMs":139995,"rssBytes":169394176,"outputs":1,"marks":361,"decoders":0}
+{"completed":390,"pid":720,"pcm":true,"elapsedMs":151531,"rssBytes":170524672,"outputs":1,"marks":391,"decoders":0}
+{"completed":420,"pid":720,"pcm":true,"elapsedMs":163034,"rssBytes":169861120,"outputs":1,"marks":421,"decoders":0}
+{"completed":450,"pid":720,"pcm":true,"elapsedMs":174548,"rssBytes":170246144,"outputs":1,"marks":451,"decoders":0}
+{"completed":480,"pid":720,"pcm":true,"elapsedMs":186056,"rssBytes":171356160,"outputs":1,"marks":481,"decoders":0}
+{"completed":510,"pid":720,"pcm":true,"elapsedMs":197584,"rssBytes":170708992,"outputs":1,"marks":511,"decoders":0}
+{"completed":540,"pid":720,"pcm":true,"elapsedMs":209101,"rssBytes":170237952,"outputs":1,"marks":541,"decoders":0}
+{"completed":570,"pid":720,"pcm":true,"elapsedMs":220620,"rssBytes":170143744,"outputs":1,"marks":571,"decoders":0}
+{"completed":600,"pid":720,"pcm":true,"elapsedMs":232152,"rssBytes":170786816,"outputs":1,"marks":600,"decoders":0}
+03:52 +1: All tests passed!

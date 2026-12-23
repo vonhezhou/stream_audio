@@ -1,0 +1,181 @@
+{
+  "batches": 9600,
+  "stallMs": 0,
+  "gaps": 2,
+  "details": [
+    {
+      "positionUs": 15120000,
+      "previousPlayingPositionUs": 15108000,
+      "previousPlayingMainToEmptyUs": -28210,
+      "epochUs": 1797853071173497,
+      "withinSegmentUs": 0,
+      "duringPlannedStall": false,
+      "lastAdmissionToEmptyUs": 20813,
+      "emptyToMainUs": 28260,
+      "mainToDartUs": 59,
+      "emptyToPlayingUs": 31897,
+      "lastReplyRelativeToEmptyUs": -20775,
+      "lastAckRelativeToEmptyUs": null,
+      "lastBlockRelativeToEmptyUs": null,
+      "pendingBlocks": 0,
+      "tickAgeUs": 119,
+      "lastDelayUs": 31792,
+      "delayEndRelativeToEmptyUs": 28200,
+      "previousDartToEmptyUs": -28303,
+      "previousBufferedUs": 12000,
+      "previousNativeToEmptyUs": 10513,
+      "previousNativeToMainUs": 38723,
+      "previousMainToDartUs": 93,
+      "waitingAtDelivery": false,
+      "render": {
+        "callbackToQueueUs": 17,
+        "queueToEmptyUs": 52,
+        "duringPump": true,
+        "scheduledToCallbackUs": 20684,
+        "callbackSpacingUs": 10490,
+        "queueSpacingUs": 10462,
+        "previousCallbackToQueueUs": 45,
+        "previousQueueToBoundaryUs": 1,
+        "previousDuringPump": true,
+        "scheduledBeforePreviousCallbackUs": 10194
+      },
+      "previousDelivery": {
+        "sinkUs": 32,
+        "sendToReceiveUs": 21,
+        "handlerUs": 5,
+        "toListenerUs": 58,
+        "mainToSendUs": 9,
+        "listenerToObservationUs": 0
+      },
+      "writesAtEmpty": [],
+      "windowAtEmptyUs": [
+        [
+          -13989,
+          12650
+        ]
+      ],
+      "windowPendingAtEmptyUs": [],
+      "overlapUs": {
+        "observer": [],
+        "pcm": [],
+        "main": [
+          [
+            -14452,
+            28256
+          ]
+        ]
+      }
+    },
+    {
+      "positionUs": 113520000,
+      "previousPlayingPositionUs": 113508000,
+      "previousPlayingMainToEmptyUs": -239,
+      "epochUs": 1797853169631129,
+      "withinSegmentUs": 0,
+      "duringPlannedStall": false,
+      "lastAdmissionToEmptyUs": 24719,
+      "emptyToMainUs": 401,
+      "mainToDartUs": 165,
+      "emptyToPlayingUs": 5892,
+      "lastReplyRelativeToEmptyUs": -24466,
+      "lastAckRelativeToEmptyUs": null,
+      "lastBlockRelativeToEmptyUs": null,
+      "pendingBlocks": 0,
+      "tickAgeUs": 378,
+      "lastDelayUs": 21350,
+      "delayEndRelativeToEmptyUs": 190,
+      "previousDartToEmptyUs": -503,
+      "previousBufferedUs": 12000,
+      "previousNativeToEmptyUs": 65,
+      "previousNativeToMainUs": 304,
+      "previousMainToDartUs": 264,
+      "waitingAtDelivery": false,
+      "render": {
+        "callbackToQueueUs": 175,
+        "queueToEmptyUs": 25,
+        "duringPump": true,
+        "scheduledToCallbackUs": 24472,
+        "callbackSpacingUs": 66,
+        "queueSpacingUs": 99,
+        "previousCallbackToQueueUs": 142,
+        "previousQueueToBoundaryUs": 59,
+        "previousDuringPump": true,
+        "scheduledBeforePreviousCallbackUs": 24406
+      },
+      "previousDelivery": {
+        "sinkUs": 136,
+        "sendToReceiveUs": 108,
+        "handlerUs": 12,
+        "toListenerUs": 135,
+        "mainToSendUs": 8,
+        "listenerToObservationUs": 1
+      },
+      "writesAtEmpty": [],
+      "windowAtEmptyUs": [],
+      "windowPendingAtEmptyUs": [],
+      "overlapUs": {
+        "observer": [],
+        "pcm": [
+          [
+            -170,
+            56283
+          ]
+        ],
+        "main": [
+          [
+            -47536,
+            227
+          ]
+        ]
+      }
+    }
+  ],
+  "playbackFailed": true,
+  "render": {
+    "buffers": 9600,
+    "adjacentPairs": 9599,
+    "callbacksUnder1ms": 1,
+    "dequeuesUnder1ms": 1,
+    "maxCallbackToQueueUs": 946,
+    "maxPumpUs": 1422
+  },
+  "delivery": {
+    "snapshots": 9606,
+    "maxima": {
+      "sinkUs": 1532,
+      "sendToReceiveUs": 1088,
+      "handlerUs": 385,
+      "toListenerUs": 1466
+    },
+    "slowWrites": 2,
+    "maxWriteUs": 3983
+  },
+  "windowEncodeUs": [
+    [
+      1797853071159508,
+      1797853071186147
+    ]
+  ],
+  "windowDeliveryUs": [
+    [
+      1797853071186147,
+      1797853071201779
+    ]
+  ],
+  "admissions": {
+    "count": 9594,
+    "outsideInterval": 0,
+    "byMillisecond": {
+      "0": 9448,
+      "1": 137,
+      "2": 6,
+      "3": 2,
+      "5": 1
+    }
+  },
+  "scheduler": {
+    "observer": 1,
+    "pcm": 974,
+    "main": 975
+  }
+}

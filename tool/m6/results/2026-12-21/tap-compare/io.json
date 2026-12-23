@@ -1,0 +1,91 @@
+[
+  {
+    "local": "2026-12-21 23:01:21.835",
+    "reporterID": 410457139576833,
+    "explicitOverload": true,
+    "frame": 512,
+    "lateness": 16,
+    "ioPageFaultsDuration": 1867744,
+    "multiCycleIoPageFaults": 0
+  },
+  {
+    "local": "2026-12-21 23:01:21.835",
+    "reporterID": 410452844609537,
+    "explicitOverload": false,
+    "frame": 512,
+    "lateness": 17,
+    "multiCycleIoPageFaults": 0
+  },
+  {
+    "local": "2026-12-21 23:01:29.345",
+    "reporterID": 410452844609537,
+    "explicitOverload": true,
+    "frame": 360448,
+    "lateness": 1,
+    "ioPageFaultsDuration": 0,
+    "multiCycleIoPageFaults": 0
+  },
+  {
+    "local": "2026-12-21 23:01:29.377",
+    "reporterID": 410452844609537,
+    "explicitOverload": true,
+    "frame": 361984,
+    "lateness": 1536,
+    "ioPageFaultsDuration": 0,
+    "multiCycleIoPageFaults": 0
+  },
+  {
+    "local": "2026-12-21 23:01:29.418",
+    "reporterID": 410448549642241,
+    "explicitOverload": true,
+    "frame": 364544,
+    "lateness": 1,
+    "ioPageFaultsDuration": 0,
+    "multiCycleIoPageFaults": 0
+  },
+  {
+    "local": "2026-12-21 23:01:29.451",
+    "reporterID": 410448549642241,
+    "explicitOverload": true,
+    "frame": 366080,
+    "lateness": 1536,
+    "ioPageFaultsDuration": 0,
+    "multiCycleIoPageFaults": 0
+  },
+  {
+    "local": "2026-12-21 23:03:54.203",
+    "reporterID": 411861593882625,
+    "explicitOverload": true,
+    "frame": 334848,
+    "lateness": 1,
+    "ioPageFaultsDuration": 0,
+    "multiCycleIoPageFaults": 0
+  },
+  {
+    "local": "2026-12-21 23:03:54.236",
+    "reporterID": 411861593882625,
+    "explicitOverload": true,
+    "frame": 336384,
+    "lateness": 1536,
+    "ioPageFaultsDuration": 0,
+    "multiCycleIoPageFaults": 0
+  },
+  {
+    "local": "2026-12-21 23:03:54.279",
+    "reporterID": 411865888849921,
+    "explicitOverload": true,
+    "frame": 337920,
+    "lateness": 1,
+    "ioPageFaultsDuration": 0,
+    "multiCycleIoPageFaults": 0
+  },
+  {
+    "local": "2026-12-21 23:03:54.321",
+    "reporterID": 411865888849921,
+    "explicitOverload": true,
+    "frame": 339968,
+    "lateness": 2048,
+    "ioPageFaultsDuration": 0,
+    "multiCycleIoPageFaults": 0
+  }
+]

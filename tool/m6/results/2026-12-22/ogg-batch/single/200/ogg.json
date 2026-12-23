@@ -1,0 +1,27 @@
+{
+  "requests": 30,
+  "blocks": 600,
+  "bytes": 1105920,
+  "last": {
+    "segment": 90,
+    "blocks": 20,
+    "firstBytes": 1296,
+    "bytes": 36864,
+    "toReadyUs": 262139,
+    "toMainUs": 1025,
+    "toReadUs": 3272,
+    "spanUs": 266436,
+    "maxIntervalUs": 53462
+  },
+  "slowest": {
+    "segment": 3,
+    "blocks": 20,
+    "firstBytes": 1296,
+    "bytes": 36864,
+    "toReadyUs": 277038,
+    "toMainUs": 252,
+    "toReadUs": 1018,
+    "spanUs": 278308,
+    "maxIntervalUs": 53330
+  }
+}

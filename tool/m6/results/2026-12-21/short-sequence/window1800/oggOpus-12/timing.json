@@ -1,0 +1,67 @@
+{
+  "batches": 1800,
+  "stallMs": 0,
+  "gaps": 1,
+  "details": [
+    {
+      "positionUs": 15156000,
+      "previousPlayingPositionUs": 15144000,
+      "previousPlayingMainToEmptyUs": -1763,
+      "epochUs": 1797833614042078,
+      "withinSegmentUs": 0,
+      "duringPlannedStall": false,
+      "lastAdmissionToEmptyUs": 20261,
+      "emptyToMainUs": 1796,
+      "mainToDartUs": 39,
+      "emptyToPlayingUs": 10631,
+      "lastReplyRelativeToEmptyUs": -20245,
+      "lastAckRelativeToEmptyUs": -20221,
+      "lastBlockRelativeToEmptyUs": -20336,
+      "pendingBlocks": 0,
+      "tickAgeUs": 108,
+      "lastDelayUs": 19776,
+      "delayEndRelativeToEmptyUs": 1728,
+      "previousDartToEmptyUs": -1823,
+      "previousBufferedUs": 12000,
+      "previousNativeToEmptyUs": 10636,
+      "previousNativeToMainUs": 12399,
+      "previousMainToDartUs": 60,
+      "waitingAtDelivery": false,
+      "windowAtEmptyUs": [],
+      "overlapUs": {
+        "observer": [],
+        "pcm": [],
+        "main": [
+          [
+            -27284,
+            1741
+          ]
+        ]
+      }
+    }
+  ],
+  "playbackFailed": true,
+  "windowEncodeUs": [
+    [
+      1797833614022682,
+      1797833614034234
+    ]
+  ],
+  "admissions": {
+    "count": 1796,
+    "outsideInterval": 0,
+    "byMillisecond": {
+      "0": 235,
+      "1": 997,
+      "2": 522,
+      "3": 39,
+      "4": 2,
+      "5": 1
+    }
+  },
+  "scheduler": {
+    "observer": 0,
+    "pcm": 0,
+    "main": 1
+  }
+}

@@ -1,0 +1,146 @@
+[
+  {
+    "name": "oggOpus-24",
+    "recovery": {
+      "mode": 0,
+      "warm": 0,
+      "expired": null
+    },
+    "seams": 4799,
+    "atOrAfterCallback": 3,
+    "scheduleReturns": false,
+    "silentAtOrAfter": 3,
+    "silentBefore": 0,
+    "latestContinuousUs": -413,
+    "callbackWindowsUnder1ms": 3,
+    "minCallbackWindowUs": 3,
+    "silent": [
+      {
+        "frame": 3255552,
+        "relativeUs": 2463,
+        "zeros": 2304,
+        "reported": true,
+        "callbackToQueueUs": 80,
+        "callbackWindowUs": 3,
+        "previousCallbackToSubmitUs": 2466
+      },
+      {
+        "frame": 3257856,
+        "relativeUs": 18061,
+        "zeros": 5888,
+        "reported": true,
+        "callbackToQueueUs": 361,
+        "callbackWindowUs": 868,
+        "previousCallbackToSubmitUs": 18929
+      },
+      {
+        "frame": 3318912,
+        "relativeUs": 5217,
+        "zeros": 2432,
+        "reported": true,
+        "callbackToQueueUs": 551,
+        "callbackWindowUs": 5,
+        "previousCallbackToSubmitUs": 5222
+      }
+    ]
+  },
+  {
+    "name": "oggOpus-24-peer",
+    "recovery": {
+      "mode": 0,
+      "warm": 0,
+      "expired": null
+    },
+    "seams": 4799,
+    "atOrAfterCallback": 4,
+    "scheduleReturns": false,
+    "silentAtOrAfter": 4,
+    "silentBefore": 0,
+    "latestContinuousUs": -377,
+    "callbackWindowsUnder1ms": 3,
+    "minCallbackWindowUs": 4,
+    "silent": [
+      {
+        "frame": 728064,
+        "relativeUs": 17729,
+        "zeros": 2048,
+        "reported": true,
+        "callbackToQueueUs": 15,
+        "callbackWindowUs": 21240,
+        "previousCallbackToSubmitUs": 38969
+      },
+      {
+        "frame": 3108096,
+        "relativeUs": 2308,
+        "zeros": 2304,
+        "reported": true,
+        "callbackToQueueUs": 60,
+        "callbackWindowUs": 4,
+        "previousCallbackToSubmitUs": 2312
+      },
+      {
+        "frame": 3110400,
+        "relativeUs": 20805,
+        "zeros": 5888,
+        "reported": true,
+        "callbackToQueueUs": 1196,
+        "callbackWindowUs": 6,
+        "previousCallbackToSubmitUs": 20811
+      },
+      {
+        "frame": 3171456,
+        "relativeUs": 5562,
+        "zeros": 2432,
+        "reported": true,
+        "callbackToQueueUs": 142,
+        "callbackWindowUs": 6,
+        "previousCallbackToSubmitUs": 5568
+      }
+    ]
+  },
+  {
+    "name": "pcm-24",
+    "recovery": {
+      "mode": 0,
+      "warm": 0,
+      "expired": null
+    },
+    "seams": 4799,
+    "atOrAfterCallback": 3,
+    "scheduleReturns": false,
+    "silentAtOrAfter": 3,
+    "silentBefore": 0,
+    "latestContinuousUs": -5871,
+    "callbackWindowsUnder1ms": 3,
+    "minCallbackWindowUs": 10,
+    "silent": [
+      {
+        "frame": 3400704,
+        "relativeUs": 2141,
+        "zeros": 2560,
+        "reported": true,
+        "callbackToQueueUs": 43,
+        "callbackWindowUs": 45,
+        "previousCallbackToSubmitUs": 2186
+      },
+      {
+        "frame": 3403008,
+        "relativeUs": 18723,
+        "zeros": 5888,
+        "reported": true,
+        "callbackToQueueUs": 164,
+        "callbackWindowUs": 10,
+        "previousCallbackToSubmitUs": 18733
+      },
+      {
+        "frame": 3464064,
+        "relativeUs": 5171,
+        "zeros": 2432,
+        "reported": true,
+        "callbackToQueueUs": 438,
+        "callbackWindowUs": 133,
+        "previousCallbackToSubmitUs": 5304
+      }
+    ]
+  }
+]

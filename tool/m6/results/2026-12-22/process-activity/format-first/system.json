@@ -1,0 +1,44 @@
+[
+  {
+    "pid": 27048,
+    "recordUs": 1797873760811482,
+    "reportUs": 1797873760705000,
+    "cmio": true,
+    "voiceIO": true
+  },
+  {
+    "pid": 27051,
+    "recordUs": 1797873760844233,
+    "reportUs": 1797873760809000,
+    "cmio": true,
+    "voiceIO": true
+  },
+  {
+    "pid": 27052,
+    "recordUs": 1797873760901090,
+    "reportUs": 1797873760842000,
+    "cmio": true,
+    "voiceIO": true
+  },
+  {
+    "pid": 27053,
+    "recordUs": 1797873770750827,
+    "reportUs": 1797873770701000,
+    "cmio": true,
+    "voiceIO": true
+  },
+  {
+    "pid": 27050,
+    "recordUs": 1797873770783361,
+    "reportUs": 1797873770748000,
+    "cmio": true,
+    "voiceIO": true
+  },
+  {
+    "pid": 27049,
+    "recordUs": 1797873770812686,
+    "reportUs": 1797873770782000,
+    "cmio": true,
+    "voiceIO": true
+  }
+]

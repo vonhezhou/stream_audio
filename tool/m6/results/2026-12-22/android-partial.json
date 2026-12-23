@@ -1,0 +1,372 @@
+{
+  "wav": {
+    "counts": {
+      "full_away": 21,
+      "full_other": 14,
+      "full_outside": 1,
+      "partial_match": 11,
+      "steady_away": 106,
+      "steady_other": 15
+    },
+    "unresolved": [],
+    "exceptions": []
+  },
+  "repeat": {
+    "counts": {
+      "full_away": 45,
+      "full_other": 7,
+      "partial_away": 1,
+      "partial_match": 9,
+      "steady_away": 91,
+      "steady_other": 15
+    },
+    "unresolved": [],
+    "exceptions": [
+      {
+        "name": "repeat-2",
+        "block": 38016,
+        "delta": 21,
+        "before": [
+          68,
+          536,
+          557
+        ],
+        "after": [
+          69,
+          0,
+          557
+        ],
+        "state": "away"
+      }
+    ]
+  },
+  "silent": {
+    "counts": {
+      "partial_outside": 2,
+      "steady_away": 1,
+      "steady_outside": 165
+    },
+    "unresolved": [],
+    "exceptions": [
+      {
+        "name": "silent-1",
+        "block": 11616,
+        "delta": 20,
+        "before": [
+          22,
+          95,
+          586
+        ],
+        "after": [
+          22,
+          115,
+          586
+        ],
+        "state": "outside"
+      },
+      {
+        "name": "silent-3",
+        "block": 21120,
+        "delta": 47,
+        "before": [
+          37,
+          15,
+          488
+        ],
+        "after": [
+          37,
+          62,
+          488
+        ],
+        "state": "outside"
+      }
+    ]
+  },
+  "back": {
+    "counts": {
+      "full_outside": 3,
+      "partial_outside": 7,
+      "steady_outside": 158
+    },
+    "unresolved": [],
+    "exceptions": [
+      {
+        "name": "back-1",
+        "block": 8448,
+        "delta": 49,
+        "before": [
+          19,
+          137,
+          486
+        ],
+        "after": [
+          19,
+          186,
+          486
+        ],
+        "state": "outside"
+      },
+      {
+        "name": "back-1",
+        "block": 14784,
+        "delta": 60,
+        "before": [
+          32,
+          126,
+          525
+        ],
+        "after": [
+          32,
+          186,
+          525
+        ],
+        "state": "outside"
+      },
+      {
+        "name": "back-1",
+        "block": 27456,
+        "delta": 32,
+        "before": [
+          55,
+          568,
+          599
+        ],
+        "after": [
+          56,
+          1,
+          586
+        ],
+        "state": "outside"
+      },
+      {
+        "name": "back-2",
+        "block": 8448,
+        "delta": 50,
+        "before": [
+          19,
+          145,
+          482
+        ],
+        "after": [
+          19,
+          195,
+          482
+        ],
+        "state": "outside"
+      },
+      {
+        "name": "back-2",
+        "block": 20064,
+        "delta": 9,
+        "before": [
+          43,
+          208,
+          480
+        ],
+        "after": [
+          43,
+          217,
+          480
+        ],
+        "state": "outside"
+      },
+      {
+        "name": "back-2",
+        "block": 50688,
+        "delta": 54,
+        "before": [
+          105,
+          56,
+          527
+        ],
+        "after": [
+          105,
+          110,
+          527
+        ],
+        "state": "outside"
+      },
+      {
+        "name": "back-3",
+        "block": 6336,
+        "delta": 63,
+        "before": [
+          13,
+          541,
+          545
+        ],
+        "after": [
+          14,
+          59,
+          488
+        ],
+        "state": "outside"
+      }
+    ]
+  },
+  "alsa-trace": {
+    "counts": {
+      "full_away": 30,
+      "full_other": 8,
+      "partial_match": 12,
+      "steady_away": 65,
+      "steady_other": 11
+    },
+    "unresolved": [
+      "alsa-trace-3"
+    ],
+    "exceptions": []
+  },
+  "alsa-wav": {
+    "counts": {
+      "full_away": 33,
+      "full_other": 10,
+      "full_outside": 1,
+      "partial_ambiguous": 1,
+      "partial_match": 15,
+      "steady_away": 93,
+      "steady_other": 15
+    },
+    "unresolved": [],
+    "exceptions": [
+      {
+        "name": "alsa-wav-2",
+        "block": 39072,
+        "delta": 35,
+        "before": [
+          67,
+          588,
+          1115
+        ],
+        "after": [
+          67,
+          623,
+          1115
+        ],
+        "state": "ambiguous"
+      }
+    ]
+  },
+  "alsa-silent": {
+    "counts": {
+      "full_outside": 4,
+      "partial_outside": 7,
+      "steady_outside": 157
+    },
+    "unresolved": [],
+    "exceptions": [
+      {
+        "name": "alsa-silent-2",
+        "block": 7392,
+        "delta": 58,
+        "before": [
+          17,
+          154,
+          481
+        ],
+        "after": [
+          17,
+          212,
+          481
+        ],
+        "state": "outside"
+      },
+      {
+        "name": "alsa-silent-2",
+        "block": 26400,
+        "delta": 1,
+        "before": [
+          53,
+          123,
+          485
+        ],
+        "after": [
+          53,
+          124,
+          485
+        ],
+        "state": "outside"
+      },
+      {
+        "name": "alsa-silent-2",
+        "block": 27456,
+        "delta": 1,
+        "before": [
+          55,
+          131,
+          480
+        ],
+        "after": [
+          55,
+          132,
+          480
+        ],
+        "state": "outside"
+      },
+      {
+        "name": "alsa-silent-2",
+        "block": 38016,
+        "delta": 56,
+        "before": [
+          76,
+          107,
+          507
+        ],
+        "after": [
+          76,
+          163,
+          507
+        ],
+        "state": "outside"
+      },
+      {
+        "name": "alsa-silent-3",
+        "block": 6336,
+        "delta": 52,
+        "before": [
+          12,
+          568,
+          619
+        ],
+        "after": [
+          13,
+          1,
+          504
+        ],
+        "state": "outside"
+      },
+      {
+        "name": "alsa-silent-4",
+        "block": 9504,
+        "delta": 3,
+        "before": [
+          19,
+          116,
+          505
+        ],
+        "after": [
+          19,
+          119,
+          505
+        ],
+        "state": "outside"
+      },
+      {
+        "name": "alsa-silent-4",
+        "block": 10560,
+        "delta": 6,
+        "before": [
+          20,
+          670,
+          675
+        ],
+        "after": [
+          21,
+          1,
+          522
+        ],
+        "state": "outside"
+      }
+    ]
+  }
+}

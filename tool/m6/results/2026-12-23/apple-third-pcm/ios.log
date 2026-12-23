@@ -1,0 +1,6 @@
+00:00 +0: loading example/integration_test/pcm_sequence_test.dart
+Running Xcode build...
+Xcode build done.                                           13.9s
+00:00 +0: Apple third PCM slot retains both sides of a cancelled middle
+00:00 +1: (tearDownAll)
+00:01 +1: All tests passed!

@@ -1,0 +1,361 @@
+{
+  "historical": {
+    "intervals": 38226,
+    "controlCount": 34609,
+    "controlMaxUs": 430931,
+    "maxUs": 855774,
+    "longestControls": {
+      "0": {
+        "startUs": 95899657,
+        "spanUs": 733882,
+        "before": "aacNotice",
+        "after": "mp3"
+      },
+      "200": {
+        "startUs": 284828715,
+        "spanUs": 686615,
+        "before": "aacNotice",
+        "after": "mp3"
+      },
+      "650": {
+        "startUs": 319443054,
+        "spanUs": 631846,
+        "before": "aacNotice",
+        "after": "mp3"
+      }
+    },
+    "alignedControlUs": 631846,
+    "overCapacity": [
+      {
+        "startUs": 90496423,
+        "endUs": 91147571,
+        "spanUs": 651148,
+        "lowerUs": 631148,
+        "excessOverAlignedUs": -20698,
+        "runs": {
+          "0": {
+            "before": "aacNotice",
+            "after": "mp3",
+            "enclosingUs": 685531,
+            "controlCount": 2848,
+            "controlMaxUs": 733882,
+            "nearbyReports": [
+              [
+                608931,
+                640129
+              ]
+            ]
+          },
+          "200": {
+            "before": "aacNotice",
+            "after": "mp3",
+            "enclosingUs": 741179,
+            "controlCount": 2848,
+            "controlMaxUs": 686615,
+            "nearbyReports": [
+              [
+                713818,
+                742984
+              ]
+            ]
+          },
+          "650": {
+            "before": "aac",
+            "after": "aacNotice",
+            "enclosingUs": 652825,
+            "controlCount": 2884,
+            "controlMaxUs": 548315,
+            "nearbyReports": [
+              [
+                695231,
+                742465
+              ]
+            ]
+          }
+        }
+      },
+      {
+        "startUs": 91318527,
+        "endUs": 91881953,
+        "spanUs": 563426,
+        "lowerUs": 543426,
+        "excessOverAlignedUs": -108420,
+        "runs": {
+          "0": {
+            "before": "aac",
+            "after": "aacNotice",
+            "enclosingUs": 566133,
+            "controlCount": 2876,
+            "controlMaxUs": 644737,
+            "nearbyReports": [
+              [
+                -125451,
+                -94253
+              ],
+              [
+                536570,
+                567768
+              ],
+              [
+                1026311,
+                1057509
+              ]
+            ]
+          },
+          "200": {
+            "before": "aac",
+            "after": "aacNotice",
+            "enclosingUs": 1045421,
+            "controlCount": 2873,
+            "controlMaxUs": 508626,
+            "nearbyReports": [
+              [
+                -20564,
+                8602
+              ],
+              [
+                470838,
+                500004
+              ]
+            ]
+          },
+          "650": {
+            "before": "mp3",
+            "after": "aac",
+            "enclosingUs": 617501,
+            "controlCount": 4,
+            "controlMaxUs": 542019,
+            "nearbyReports": [
+              [
+                -39151,
+                8083
+              ],
+              [
+                448335,
+                495569
+              ]
+            ]
+          }
+        }
+      },
+      {
+        "startUs": 103729942,
+        "endUs": 104315217,
+        "spanUs": 585275,
+        "lowerUs": 565275,
+        "excessOverAlignedUs": -86571,
+        "runs": {
+          "0": {
+            "before": "mp3",
+            "after": "aac",
+            "enclosingUs": 585975,
+            "controlCount": 2,
+            "controlMaxUs": 471928,
+            "nearbyReports": [
+              [
+                -1670735,
+                -1639537
+              ],
+              [
+                272470,
+                303668
+              ]
+            ]
+          },
+          "200": {
+            "before": "aac",
+            "after": "aacNotice",
+            "enclosingUs": 905293,
+            "controlCount": 2873,
+            "controlMaxUs": 508626,
+            "nearbyReports": [
+              [
+                112669,
+                141835
+              ],
+              [
+                607061,
+                636227
+              ]
+            ]
+          },
+          "650": {
+            "before": "mp3",
+            "after": "aac",
+            "enclosingUs": 585275,
+            "controlCount": 4,
+            "controlMaxUs": 542019,
+            "nearbyReports": [
+              [
+                177712,
+                224946
+              ]
+            ]
+          }
+        }
+      },
+      {
+        "startUs": 507745020,
+        "endUs": 508600794,
+        "spanUs": 855774,
+        "lowerUs": 835774,
+        "excessOverAlignedUs": 183928,
+        "runs": {
+          "0": {
+            "before": "aac",
+            "after": "aacNotice",
+            "enclosingUs": 1187088,
+            "controlCount": 2876,
+            "controlMaxUs": 644737,
+            "nearbyReports": [
+              [
+                -8470,
+                22728
+              ]
+            ]
+          },
+          "200": {
+            "before": "mp3",
+            "after": "aac",
+            "enclosingUs": 895108,
+            "controlCount": 7,
+            "controlMaxUs": 411599,
+            "nearbyReports": [
+              [
+                -60006,
+                -30840
+              ]
+            ]
+          },
+          "650": {
+            "before": "mp3",
+            "after": "aac",
+            "enclosingUs": 1095542,
+            "controlCount": 4,
+            "controlMaxUs": 542019,
+            "nearbyReports": [
+              [
+                -289858,
+                -242624
+              ]
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "timing": {
+    "intervals": 5726,
+    "controlCount": 5359,
+    "controlMaxUs": 419289,
+    "maxUs": 587901,
+    "longestControls": {
+      "0": {
+        "startUs": 1797822014602444,
+        "spanUs": 495675,
+        "before": "aacNotice",
+        "after": "mp3"
+      },
+      "200": {
+        "startUs": 1797821870465169,
+        "spanUs": 498399,
+        "before": "aacNotice",
+        "after": "mp3"
+      },
+      "650": {
+        "startUs": 1797822007029445,
+        "spanUs": 514975,
+        "before": "aacNotice",
+        "after": "mp3"
+      }
+    },
+    "alignedControlUs": 495675,
+    "overCapacity": [
+      {
+        "startUs": 1797822012170861,
+        "endUs": 1797822012758762,
+        "spanUs": 587901,
+        "lowerUs": 567901,
+        "excessOverAlignedUs": 52226,
+        "runs": {
+          "0": {
+            "before": "aacNotice",
+            "after": "mp3",
+            "enclosingUs": 589200,
+            "controlCount": 446,
+            "controlMaxUs": 495675,
+            "nearbyReports": [
+              [
+                -53181,
+                11299
+              ]
+            ],
+            "emptyAfterStartUs": [
+              489773
+            ]
+          },
+          "200": {
+            "before": "aacNotice",
+            "after": "mp3",
+            "enclosingUs": 599708,
+            "controlCount": 446,
+            "controlMaxUs": 498399,
+            "nearbyReports": [
+              [
+                -36759,
+                11307
+              ]
+            ],
+            "emptyAfterStartUs": [
+              479033
+            ]
+          },
+          "650": {
+            "before": "aacNotice",
+            "after": "mp3",
+            "enclosingUs": 1121422,
+            "controlCount": 446,
+            "controlMaxUs": 514975,
+            "nearbyReports": [
+              [
+                -50899,
+                12145
+              ]
+            ],
+            "emptyAfterStartUs": [
+              340116
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "wake": {
+    "intervals": 11967,
+    "controlCount": 10997,
+    "controlMaxUs": 473245,
+    "maxUs": 494020,
+    "longestControls": {
+      "0": {
+        "startUs": 1797825429562570,
+        "spanUs": 504840,
+        "before": "aacNotice",
+        "after": "mp3"
+      },
+      "200": {
+        "startUs": 1797825429562564,
+        "spanUs": 504846,
+        "before": "aacNotice",
+        "after": "mp3"
+      },
+      "650": {
+        "startUs": 1797824538549111,
+        "spanUs": 509656,
+        "before": "aacNotice",
+        "after": "mp3"
+      }
+    },
+    "alignedControlUs": 504840,
+    "overCapacity": []
+  }
+}

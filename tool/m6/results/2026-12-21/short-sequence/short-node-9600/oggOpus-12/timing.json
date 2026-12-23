@@ -1,0 +1,232 @@
+{
+  "batches": 9600,
+  "stallMs": 0,
+  "gaps": 3,
+  "details": [
+    {
+      "positionUs": 15168000,
+      "previousPlayingPositionUs": 15156000,
+      "previousPlayingMainToEmptyUs": -19716,
+      "epochUs": 1797854181188915,
+      "withinSegmentUs": 0,
+      "duringPlannedStall": false,
+      "lastAdmissionToEmptyUs": 19728,
+      "emptyToMainUs": 19763,
+      "mainToDartUs": 47,
+      "emptyToPlayingUs": 21229,
+      "lastReplyRelativeToEmptyUs": -19707,
+      "lastAckRelativeToEmptyUs": 19657,
+      "lastBlockRelativeToEmptyUs": -19851,
+      "pendingBlocks": 0,
+      "tickAgeUs": 137,
+      "lastDelayUs": 35953,
+      "delayEndRelativeToEmptyUs": 19673,
+      "previousDartToEmptyUs": -19799,
+      "previousBufferedUs": 12000,
+      "previousNativeToEmptyUs": 10739,
+      "previousNativeToMainUs": 30455,
+      "previousMainToDartUs": 83,
+      "waitingAtDelivery": false,
+      "render": {
+        "callbackToQueueUs": 12,
+        "queueToEmptyUs": 27,
+        "duringPump": true,
+        "scheduledToCallbackUs": 19666,
+        "callbackSpacingUs": 10717,
+        "queueSpacingUs": 10713,
+        "previousCallbackToQueueUs": 16,
+        "previousQueueToBoundaryUs": 1,
+        "previousDuringPump": true,
+        "scheduledBeforePreviousCallbackUs": 8949
+      },
+      "node": {
+        "endSample": 729599,
+        "nextSample": 731648,
+        "zeros": 2048,
+        "unobserved": 0,
+        "boundarySpacingFrames": 576
+      },
+      "windowAtEmptyUs": [
+        [
+          -19287,
+          3298
+        ]
+      ],
+      "windowPendingAtEmptyUs": [],
+      "overlapUs": {
+        "observer": [],
+        "pcm": [],
+        "main": [
+          [
+            -19698,
+            19758
+          ]
+        ]
+      }
+    },
+    {
+      "positionUs": 26544000,
+      "previousPlayingPositionUs": 26532000,
+      "previousPlayingMainToEmptyUs": -4376,
+      "epochUs": 1797854192612762,
+      "withinSegmentUs": 0,
+      "duringPlannedStall": false,
+      "lastAdmissionToEmptyUs": 19586,
+      "emptyToMainUs": 4411,
+      "mainToDartUs": 83,
+      "emptyToPlayingUs": 11540,
+      "lastReplyRelativeToEmptyUs": -19567,
+      "lastAckRelativeToEmptyUs": -19536,
+      "lastBlockRelativeToEmptyUs": -19698,
+      "pendingBlocks": 0,
+      "tickAgeUs": 20,
+      "lastDelayUs": 35953,
+      "delayEndRelativeToEmptyUs": -11404174,
+      "previousDartToEmptyUs": -4483,
+      "previousBufferedUs": 12000,
+      "previousNativeToEmptyUs": 10585,
+      "previousNativeToMainUs": 14961,
+      "previousMainToDartUs": 107,
+      "waitingAtDelivery": false,
+      "render": {
+        "callbackToQueueUs": 9,
+        "queueToEmptyUs": 12,
+        "duringPump": true,
+        "scheduledToCallbackUs": 19532,
+        "callbackSpacingUs": 10624,
+        "queueSpacingUs": 10574,
+        "previousCallbackToQueueUs": 59,
+        "previousQueueToBoundaryUs": 1,
+        "previousDuringPump": true,
+        "scheduledBeforePreviousCallbackUs": 8908
+      },
+      "node": {
+        "endSample": 1277695,
+        "nextSample": 1279232,
+        "zeros": 1536,
+        "unobserved": 0,
+        "boundarySpacingFrames": 576
+      },
+      "windowAtEmptyUs": [],
+      "windowPendingAtEmptyUs": [],
+      "overlapUs": {
+        "observer": [],
+        "pcm": [],
+        "main": [
+          [
+            -22307,
+            4369
+          ]
+        ]
+      }
+    },
+    {
+      "positionUs": 29088000,
+      "previousPlayingPositionUs": 29076000,
+      "previousPlayingMainToEmptyUs": 11487,
+      "epochUs": 1797854195184836,
+      "withinSegmentUs": 0,
+      "duringPlannedStall": false,
+      "lastAdmissionToEmptyUs": 21979,
+      "emptyToMainUs": 11,
+      "mainToDartUs": 372,
+      "emptyToPlayingUs": 20000,
+      "lastReplyRelativeToEmptyUs": -21976,
+      "lastAckRelativeToEmptyUs": -21959,
+      "lastBlockRelativeToEmptyUs": -22025,
+      "pendingBlocks": 0,
+      "tickAgeUs": 32082,
+      "lastDelayUs": 35953,
+      "delayEndRelativeToEmptyUs": -13976248,
+      "previousDartToEmptyUs": 11025,
+      "previousBufferedUs": 12000,
+      "previousNativeToEmptyUs": 11518,
+      "previousNativeToMainUs": 31,
+      "previousMainToDartUs": 462,
+      "waitingAtDelivery": false,
+      "render": {
+        "callbackToQueueUs": 436,
+        "queueToEmptyUs": 79,
+        "duringPump": true,
+        "scheduledToCallbackUs": 21456,
+        "callbackSpacingUs": 11028,
+        "queueSpacingUs": 11445,
+        "previousCallbackToQueueUs": 19,
+        "previousQueueToBoundaryUs": 6,
+        "previousDuringPump": true,
+        "scheduledBeforePreviousCallbackUs": 10428
+      },
+      "node": {
+        "endSample": 1401343,
+        "nextSample": 1403392,
+        "zeros": 2048,
+        "unobserved": 0,
+        "boundarySpacingFrames": 576
+      },
+      "windowAtEmptyUs": [],
+      "windowPendingAtEmptyUs": [],
+      "overlapUs": {
+        "observer": [
+          [
+            -26626,
+            6446
+          ]
+        ],
+        "pcm": [],
+        "main": []
+      }
+    }
+  ],
+  "playbackFailed": true,
+  "render": {
+    "buffers": 9600,
+    "adjacentPairs": 9599,
+    "callbacksUnder1ms": 0,
+    "dequeuesUnder1ms": 0,
+    "maxCallbackToQueueUs": 751,
+    "maxPumpUs": 2172
+  },
+  "node": {
+    "buffers": 1156,
+    "missingHost": 0,
+    "frames": 5529600,
+    "zeroFrames": 5632,
+    "unobservedFrames": 0,
+    "changes": 3,
+    "outsideGaps": [],
+    "continuous": false
+  },
+  "windowEncodeUs": [
+    [
+      1797854181169628,
+      1797854181192213
+    ]
+  ],
+  "windowDeliveryUs": [
+    [
+      1797854181192213,
+      1797854181208695
+    ]
+  ],
+  "repeatedBuffering": 1,
+  "admissions": {
+    "count": 9592,
+    "outsideInterval": 0,
+    "byMillisecond": {
+      "0": 1951,
+      "1": 5910,
+      "2": 1577,
+      "3": 130,
+      "4": 16,
+      "5": 2,
+      "6": 3,
+      "7": 2,
+      "9": 1
+    }
+  },
+  "scheduler": {
+    "observer": 4,
+    "pcm": 287,
+    "main": 285
+  }
+}

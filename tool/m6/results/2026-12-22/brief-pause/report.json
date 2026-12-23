@@ -1,0 +1,304 @@
+[
+  {
+    "trial": "adjusted278016",
+    "pid": 52186,
+    "callbacks": 560,
+    "late": [],
+    "maxDeviationUs": 171.0,
+    "missing": [
+      {
+        "first": 278016,
+        "frames": 1024,
+        "callbackEnds": 0,
+        "lateEnds": 0
+      }
+    ],
+    "gaps": 0,
+    "fineDelays": {
+      "main": [
+        [
+          1797882688400872,
+          1797882688422148
+        ]
+      ],
+      "pcm": [
+        [
+          1797882688400853,
+          1797882688422429
+        ]
+      ]
+    },
+    "longestUser": [
+      1797882688402071,
+      1797882688420587
+    ],
+    "pauseUs": 21212,
+    "startOffsetUs": -2754,
+    "span": [
+      1797882688402071,
+      1797882688420587
+    ]
+  },
+  {
+    "trial": "adjusted280064",
+    "pid": 52258,
+    "callbacks": 560,
+    "late": [],
+    "maxDeviationUs": 152.7,
+    "missing": [
+      {
+        "first": 280064,
+        "frames": 1024,
+        "callbackEnds": 0,
+        "lateEnds": 0
+      }
+    ],
+    "gaps": 0,
+    "fineDelays": {
+      "main": [
+        [
+          1797882737200382,
+          1797882737220999
+        ]
+      ],
+      "pcm": [
+        [
+          1797882737200376,
+          1797882737220999
+        ]
+      ]
+    },
+    "longestUser": [
+      1797882737201484,
+      1797882737220932
+    ],
+    "pauseUs": 19699,
+    "startOffsetUs": -4154,
+    "span": [
+      1797882737201484,
+      1797882737220932
+    ]
+  },
+  {
+    "trial": "brief1",
+    "pid": 51767,
+    "callbacks": 560,
+    "late": [
+      271175
+    ],
+    "maxDeviationUs": 10685.0,
+    "missing": [
+      {
+        "first": 270336,
+        "frames": 1024,
+        "callbackEnds": 1,
+        "lateEnds": 1
+      }
+    ],
+    "gaps": 0,
+    "fineDelays": {
+      "main": [
+        [
+          1797882409681294,
+          1797882409705080
+        ]
+      ],
+      "pcm": [
+        [
+          1797882409681278,
+          1797882409705021
+        ]
+      ]
+    },
+    "longestUser": [
+      1797882409686756,
+      1797882409703443
+    ],
+    "pauseUs": 17846,
+    "span": [
+      1797882409687069,
+      1797882409703443
+    ]
+  },
+  {
+    "trial": "brief2",
+    "pid": 51835,
+    "callbacks": 560,
+    "late": [
+      271175
+    ],
+    "maxDeviationUs": 10725.3,
+    "missing": [
+      {
+        "first": 270336,
+        "frames": 1024,
+        "callbackEnds": 1,
+        "lateEnds": 1
+      }
+    ],
+    "gaps": 0,
+    "fineDelays": {
+      "main": [
+        [
+          1797882458441166,
+          1797882458464438
+        ]
+      ],
+      "pcm": [
+        [
+          1797882458441156,
+          1797882458464436
+        ]
+      ]
+    },
+    "longestUser": [
+      1797882458446991,
+      1797882458464260
+    ],
+    "pauseUs": 14815,
+    "span": [
+      1797882458449525,
+      1797882458464260
+    ]
+  },
+  {
+    "trial": "brief3",
+    "pid": 51912,
+    "callbacks": 560,
+    "late": [
+      269806
+    ],
+    "maxDeviationUs": 21283.7,
+    "missing": [
+      {
+        "first": 269312,
+        "frames": 1024,
+        "callbackEnds": 1,
+        "lateEnds": 1
+      }
+    ],
+    "gaps": 0,
+    "fineDelays": {
+      "main": [
+        [
+          1797882507188511,
+          1797882507210795
+        ]
+      ],
+      "pcm": [
+        [
+          1797882507188508,
+          1797882507210665
+        ]
+      ]
+    },
+    "longestUser": [
+      1797882507190028,
+      1797882507210421
+    ],
+    "pauseUs": 20536,
+    "span": [
+      1797882507190028,
+      1797882507210421
+    ]
+  },
+  {
+    "trial": "control",
+    "pid": 51657,
+    "callbacks": 560,
+    "late": [],
+    "maxDeviationUs": 495.3,
+    "missing": [],
+    "gaps": 0,
+    "fineDelays": {
+      "main": [],
+      "pcm": []
+    },
+    "longestUser": [
+      1797882361083602,
+      1797882361093126
+    ]
+  },
+  {
+    "trial": "frame278016",
+    "pid": 52014,
+    "callbacks": 560,
+    "late": [
+      279502
+    ],
+    "maxDeviationUs": 11016.7,
+    "missing": [
+      {
+        "first": 278528,
+        "frames": 1024,
+        "callbackEnds": 1,
+        "lateEnds": 1
+      }
+    ],
+    "gaps": 0,
+    "fineDelays": {
+      "main": [
+        [
+          1797882581325635,
+          1797882581350000
+        ]
+      ],
+      "pcm": [
+        [
+          1797882581325625,
+          1797882581350000
+        ]
+      ]
+    },
+    "longestUser": [
+      1797882581333091,
+      1797882581348383
+    ],
+    "pauseUs": 17172,
+    "startOffsetUs": 4114,
+    "span": [
+      1797882581333091,
+      1797882581348383
+    ]
+  },
+  {
+    "trial": "frame280064",
+    "pid": 52100,
+    "callbacks": 560,
+    "late": [],
+    "maxDeviationUs": 171.0,
+    "missing": [
+      {
+        "first": 280576,
+        "frames": 1024,
+        "callbackEnds": 0,
+        "lateEnds": 0
+      }
+    ],
+    "gaps": 0,
+    "fineDelays": {
+      "main": [
+        [
+          1797882630051098,
+          1797882630080253
+        ]
+      ],
+      "pcm": [
+        [
+          1797882630051008,
+          1797882630080255
+        ]
+      ]
+    },
+    "longestUser": [
+      1797882630060569,
+      1797882630080023
+    ],
+    "pauseUs": 19411,
+    "startOffsetUs": 4144,
+    "span": [
+      1797882630060743,
+      1797882630080023
+    ]
+  }
+]

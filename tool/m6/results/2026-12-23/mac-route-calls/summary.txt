@@ -1,0 +1,30 @@
+file status checkUs mainUs submitUs totalUs slowestBoundary startNs
+calls-fake.log PASS 1.6/2.4/6.8 37.0/55.9/98.9 80.9/106.8/165.8 122.4/168.6/221.3 16 411936785438375
+calls-long-system1.log PASS 788.9/1149.5/2974.8 44.4/63.5/253.8 78.6/106.8/2740.9 915.5/1292.7/3669.8 864 411962875100291
+  deviceUs 158.1/238.5/2289.8 atPeakNs 209292
+  rateUs 459.8/755.2/2139.5 atPeakNs 461084
+  sizeUs 10.6/12.9/186.5 atPeakNs 10667
+  layoutUs 140.8/207.8/1622.0 atPeakNs 186292
+  otherUs 7.7/9.0/144.9
+  checksAbove2msByLongestPart {'device': 1, 'rate': 2, 'layout': 1}
+calls-long-system2.log PASS 783.3/1144.3/3930.6 44.1/62.2/558.3 78.5/107.4/615.6 909.8/1286.8/4040.5 7771 412045754018791
+  deviceUs 154.8/238.4/757.2 atPeakNs 216750
+  rateUs 455.5/754.2/3525.6 atPeakNs 3525625
+  sizeUs 10.6/13.0/135.0 atPeakNs 13417
+  layoutUs 140.8/204.1/871.8 atPeakNs 168834
+  otherUs 7.5/8.7/205.4
+  checksAbove2msByLongestPart {'rate': 3}
+calls-long-system3.log PASS 814.2/1081.7/2848.2 51.0/78.2/779.0 86.3/143.2/628.2 963.4/1241.2/3838.4 7771 412045753949875
+  deviceUs 169.3/229.2/1920.7 atPeakNs 168959
+  rateUs 447.3/653.1/2020.5 atPeakNs 518166
+  sizeUs 11.2/22.2/211.2 atPeakNs 11667
+  layoutUs 167.8/232.8/2140.7 atPeakNs 2140667
+  otherUs 7.9/9.8/229.5
+  checksAbove2msByLongestPart {'device': 2, 'rate': 2, 'layout': 2}
+calls-short.log PASS 822.1/986.8/1105.2 49.1/69.7/109.8 77.9/92.2/153.4 948.5/1134.3/1279.3 101 411941777407291
+  deviceUs 171.1/221.9/256.4 atPeakNs 240250
+  rateUs 473.7/560.3/640.8 atPeakNs 640792
+  sizeUs 10.3/13.0/32.9 atPeakNs 15416
+  layoutUs 148.4/208.7/258.8 atPeakNs 184916
+  otherUs 7.1/8.5/23.8
+  checksAbove2msByLongestPart {}

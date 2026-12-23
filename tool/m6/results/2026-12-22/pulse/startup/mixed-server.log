@@ -1,0 +1,51 @@
+(   0.021|   0.000) D: [] sink.c: sequence: state: INIT -> IDLE
+(   4.084|   0.000) I: [] protocol-native.c: Final latency 40.00 ms = 10.00 ms + 2*10.00 ms + 10.00 ms
+(   4.084|   0.000) D: [] sink.c: sequence: state: IDLE -> RUNNING
+(   4.091|   0.000) D: [null-sink] module-null-sink.c: Rewound 1920 bytes.
+(   4.091|   0.000) D: [null-sink] module-null-sink.c: Rewound 1920 bytes.
+(   4.091|   0.000) D: [null-sink] module-null-sink.c: Rewound 1920 bytes.
+(   4.091|   0.000) D: [null-sink] module-null-sink.c: Rewound 1920 bytes.
+(   4.091|   0.000) D: [null-sink] module-null-sink.c: Rewound 1920 bytes.
+(   4.091|   0.000) D: [null-sink] module-null-sink.c: Rewound 1920 bytes.
+(   4.091|   0.000) D: [null-sink] module-null-sink.c: Rewound 1920 bytes.
+(   4.091|   0.000) D: [null-sink] module-null-sink.c: Rewound 1920 bytes.
+(   4.092|   0.000) D: [null-sink] module-null-sink.c: Rewound 1920 bytes.
+(   4.092|   0.000) D: [null-sink] module-null-sink.c: Rewound 1920 bytes.
+(   4.092|   0.000) D: [null-sink] module-null-sink.c: Rewound 1920 bytes.
+(   4.092|   0.000) D: [null-sink] module-null-sink.c: Rewound 1920 bytes.
+(   4.092|   0.000) D: [null-sink] module-null-sink.c: Rewound 1920 bytes.
+(   4.092|   0.000) D: [null-sink] module-null-sink.c: Rewound 1920 bytes.
+(   4.092|   0.000) D: [null-sink] module-null-sink.c: Rewound 1920 bytes.
+(   4.092|   0.000) D: [null-sink] module-null-sink.c: Rewound 1920 bytes.
+(   4.093|   0.000) D: [null-sink] module-null-sink.c: Rewound 1920 bytes.
+(   4.093|   0.000) D: [null-sink] module-null-sink.c: Rewound 1920 bytes.
+(   4.093|   0.000) D: [null-sink] module-null-sink.c: Rewound 1920 bytes.
+(   4.093|   0.000) D: [null-sink] module-null-sink.c: Rewound 1920 bytes.
+(   4.093|   0.000) D: [null-sink] module-null-sink.c: Rewound 1920 bytes.
+(   4.093|   0.000) D: [null-sink] module-null-sink.c: Rewound 1920 bytes.
+(   4.093|   0.000) D: [null-sink] module-null-sink.c: Rewound 1920 bytes.
+(   4.093|   0.000) D: [null-sink] module-null-sink.c: Rewound 1920 bytes.
+(   4.093|   0.000) D: [null-sink] module-null-sink.c: Rewound 1920 bytes.
+(   4.094|   0.000) D: [null-sink] module-null-sink.c: Rewound 1920 bytes.
+(   4.094|   0.000) D: [null-sink] module-null-sink.c: Rewound 1920 bytes.
+(   4.094|   0.000) D: [null-sink] module-null-sink.c: Rewound 1920 bytes.
+(   4.094|   0.000) D: [null-sink] module-null-sink.c: Rewound 1920 bytes.
+(   4.094|   0.000) D: [null-sink] module-null-sink.c: Rewound 1920 bytes.
+(   4.095|   0.000) D: [null-sink] module-null-sink.c: Rewound 1920 bytes.
+(   4.095|   0.000) D: [null-sink] module-null-sink.c: Rewound 1920 bytes.
+(   4.095|   0.000) D: [null-sink] module-null-sink.c: Rewound 1920 bytes.
+(   4.095|   0.000) D: [null-sink] module-null-sink.c: Rewound 1920 bytes.
+(   4.095|   0.000) D: [null-sink] module-null-sink.c: Rewound 1920 bytes.
+(   4.095|   0.000) D: [null-sink] module-null-sink.c: Rewound 1920 bytes.
+(   4.095|   0.000) D: [null-sink] module-null-sink.c: Rewound 1920 bytes.
+(   4.096|   0.000) D: [null-sink] module-null-sink.c: Rewound 1920 bytes.
+(   4.096|   0.000) D: [null-sink] module-null-sink.c: Rewound 1920 bytes.
+(   4.096|   0.000) D: [null-sink] module-null-sink.c: Rewound 1920 bytes.
+(   4.096|   0.000) D: [null-sink] module-null-sink.c: Rewound 1920 bytes.
+(   4.096|   0.000) D: [null-sink] module-null-sink.c: Rewound 1920 bytes.
+(   4.096|   0.000) D: [null-sink] module-null-sink.c: Rewound 1920 bytes.
+(   4.104|   0.000) D: [null-sink] module-null-sink.c: Rewound 1920 bytes.
+(   7.892|   3.788) D: [null-sink] protocol-native.c: Implicit drain of 'Playback'
+(   7.921|   0.000) D: [null-sink] module-null-sink.c: Rewound 312 bytes.
+(   7.921|   0.000) D: [] sink.c: sequence: state: RUNNING -> IDLE
+(   8.119|   0.000) D: [] sink.c: sequence: state: IDLE -> UNLINKED

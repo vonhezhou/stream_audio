@@ -1,0 +1,459 @@
+{
+  "inputs": {
+    "tone.mp3": "d4ae463914ae2d0d315a388250226cb4007d9416613efab1e37b695a0dbbea32",
+    "tone_stereo24.mp3": "86e94563c2c1dc3e1207d9d783a5f55147999d6df33589d52f3ee7c2e0d3afbf",
+    "tone_stereo.mp3": "453ab5b5f5c12db2427ac798bdbf3f49c037a70e4c6fc2694683a6ae7aca8504",
+    "tone.aac": "5083ea10cac98278ca79cdc0285948f8aa93d574c9e4722761a45883f661ed92",
+    "tone_stereo.aac": "7c07e35c5e870a00e406df8bac19226e54ba5cab7eb8e5e9c214743142be3bf9"
+  },
+  "android24": [
+    {
+      "input": "tone.mp3",
+      "state": "completed",
+      "code": null,
+      "message": null,
+      "rate": 24000,
+      "channels": 1,
+      "frames": 8640
+    },
+    {
+      "input": "tone_stereo24.mp3",
+      "state": "completed",
+      "code": null,
+      "message": null,
+      "rate": 24000,
+      "channels": 2,
+      "frames": 8640
+    },
+    {
+      "input": "tone_stereo.mp3",
+      "state": "completed",
+      "code": null,
+      "message": null,
+      "rate": 48000,
+      "channels": 2,
+      "frames": 16128
+    },
+    {
+      "input": "mp3:mono+stereo24",
+      "chunk": 8192,
+      "state": "failed",
+      "code": "unsupportedFormat",
+      "message": "Decoder changed PCM format",
+      "rate": 24000,
+      "channels": 1,
+      "frames": 8111
+    },
+    {
+      "input": "mp3:mono+stereo24",
+      "chunk": 225,
+      "state": "failed",
+      "code": "unsupportedFormat",
+      "message": "Decoder changed PCM format",
+      "rate": 24000,
+      "channels": 1,
+      "frames": 8111
+    },
+    {
+      "input": "mp3:mono+stereo48",
+      "chunk": 8192,
+      "state": "failed",
+      "code": "unsupportedFormat",
+      "message": "Decoder changed PCM format",
+      "rate": 24000,
+      "channels": 1,
+      "frames": 8111
+    },
+    {
+      "input": "mp3:mono+stereo48",
+      "chunk": 225,
+      "state": "failed",
+      "code": "unsupportedFormat",
+      "message": "Decoder changed PCM format",
+      "rate": 24000,
+      "channels": 1,
+      "frames": 8111
+    },
+    {
+      "input": "mp3:stereo24+mono",
+      "chunk": 8192,
+      "state": "failed",
+      "code": "unsupportedFormat",
+      "message": "Decoder changed PCM format",
+      "rate": 24000,
+      "channels": 2,
+      "frames": 8111
+    },
+    {
+      "input": "mp3:stereo24+mono",
+      "chunk": 225,
+      "state": "failed",
+      "code": "unsupportedFormat",
+      "message": "Decoder changed PCM format",
+      "rate": 24000,
+      "channels": 2,
+      "frames": 8111
+    },
+    {
+      "input": "mp3:stereo24+stereo48",
+      "chunk": 8192,
+      "state": "failed",
+      "code": "unsupportedFormat",
+      "message": "Decoder changed PCM format",
+      "rate": 24000,
+      "channels": 2,
+      "frames": 8111
+    },
+    {
+      "input": "mp3:stereo24+stereo48",
+      "chunk": 225,
+      "state": "failed",
+      "code": "unsupportedFormat",
+      "message": "Decoder changed PCM format",
+      "rate": 24000,
+      "channels": 2,
+      "frames": 8111
+    },
+    {
+      "input": "mp3:stereo48+mono",
+      "chunk": 8192,
+      "state": "failed",
+      "code": "unsupportedFormat",
+      "message": "Decoder changed PCM format",
+      "rate": 48000,
+      "channels": 2,
+      "frames": 15599
+    },
+    {
+      "input": "mp3:stereo48+mono",
+      "chunk": 225,
+      "state": "failed",
+      "code": "unsupportedFormat",
+      "message": "Decoder changed PCM format",
+      "rate": 48000,
+      "channels": 2,
+      "frames": 15599
+    },
+    {
+      "input": "mp3:stereo48+stereo24",
+      "chunk": 8192,
+      "state": "failed",
+      "code": "unsupportedFormat",
+      "message": "Decoder changed PCM format",
+      "rate": 48000,
+      "channels": 2,
+      "frames": 15599
+    },
+    {
+      "input": "mp3:stereo48+stereo24",
+      "chunk": 225,
+      "state": "failed",
+      "code": "unsupportedFormat",
+      "message": "Decoder changed PCM format",
+      "rate": 48000,
+      "channels": 2,
+      "frames": 15599
+    },
+    {
+      "input": "mp3:recovery",
+      "state": "completed",
+      "code": null,
+      "message": null,
+      "rate": 24000,
+      "channels": 1,
+      "frames": 8640
+    },
+    {
+      "input": "tone.aac",
+      "state": "completed",
+      "code": null,
+      "message": null,
+      "rate": 24000,
+      "channels": 1,
+      "frames": 9216
+    },
+    {
+      "input": "tone_stereo.aac",
+      "state": "completed",
+      "code": null,
+      "message": null,
+      "rate": 48000,
+      "channels": 2,
+      "frames": 16384
+    },
+    {
+      "input": "aac:mono+stereo48",
+      "chunk": 8192,
+      "state": "completed",
+      "code": null,
+      "message": null,
+      "rate": 24000,
+      "channels": 1,
+      "frames": 25600
+    },
+    {
+      "input": "aac:mono+stereo48",
+      "chunk": 225,
+      "state": "completed",
+      "code": null,
+      "message": null,
+      "rate": 24000,
+      "channels": 1,
+      "frames": 25600
+    },
+    {
+      "input": "aac:stereo48+mono",
+      "chunk": 8192,
+      "state": "failed",
+      "code": "unsupportedFormat",
+      "message": "Decoder changed PCM format",
+      "rate": 48000,
+      "channels": 2,
+      "frames": 22528
+    },
+    {
+      "input": "aac:stereo48+mono",
+      "chunk": 225,
+      "state": "failed",
+      "code": "unsupportedFormat",
+      "message": "Decoder changed PCM format",
+      "rate": 48000,
+      "channels": 2,
+      "frames": 22528
+    },
+    {
+      "input": "aac:recovery",
+      "state": "completed",
+      "code": null,
+      "message": null,
+      "rate": 24000,
+      "channels": 1,
+      "frames": 9216
+    }
+  ],
+  "macos": [
+    {
+      "input": "tone.mp3",
+      "state": "completed",
+      "code": null,
+      "message": null,
+      "rate": 24000,
+      "channels": 1,
+      "frames": 8640
+    },
+    {
+      "input": "tone_stereo24.mp3",
+      "state": "completed",
+      "code": null,
+      "message": null,
+      "rate": 24000,
+      "channels": 2,
+      "frames": 8640
+    },
+    {
+      "input": "tone_stereo.mp3",
+      "state": "completed",
+      "code": null,
+      "message": null,
+      "rate": 48000,
+      "channels": 2,
+      "frames": 16128
+    },
+    {
+      "input": "mp3:mono+stereo24",
+      "chunk": 8192,
+      "state": "completed",
+      "code": null,
+      "message": null,
+      "rate": 24000,
+      "channels": 1,
+      "frames": 17280
+    },
+    {
+      "input": "mp3:mono+stereo24",
+      "chunk": 225,
+      "state": "completed",
+      "code": null,
+      "message": null,
+      "rate": 24000,
+      "channels": 1,
+      "frames": 17280
+    },
+    {
+      "input": "mp3:mono+stereo48",
+      "chunk": 8192,
+      "state": "completed",
+      "code": null,
+      "message": null,
+      "rate": 24000,
+      "channels": 1,
+      "frames": 8640
+    },
+    {
+      "input": "mp3:mono+stereo48",
+      "chunk": 225,
+      "state": "completed",
+      "code": null,
+      "message": null,
+      "rate": 24000,
+      "channels": 1,
+      "frames": 8640
+    },
+    {
+      "input": "mp3:stereo24+mono",
+      "chunk": 8192,
+      "state": "completed",
+      "code": null,
+      "message": null,
+      "rate": 24000,
+      "channels": 2,
+      "frames": 17280
+    },
+    {
+      "input": "mp3:stereo24+mono",
+      "chunk": 225,
+      "state": "completed",
+      "code": null,
+      "message": null,
+      "rate": 24000,
+      "channels": 2,
+      "frames": 17280
+    },
+    {
+      "input": "mp3:stereo24+stereo48",
+      "chunk": 8192,
+      "state": "completed",
+      "code": null,
+      "message": null,
+      "rate": 24000,
+      "channels": 2,
+      "frames": 8640
+    },
+    {
+      "input": "mp3:stereo24+stereo48",
+      "chunk": 225,
+      "state": "completed",
+      "code": null,
+      "message": null,
+      "rate": 24000,
+      "channels": 2,
+      "frames": 8640
+    },
+    {
+      "input": "mp3:stereo48+mono",
+      "chunk": 8192,
+      "state": "completed",
+      "code": null,
+      "message": null,
+      "rate": 48000,
+      "channels": 2,
+      "frames": 16128
+    },
+    {
+      "input": "mp3:stereo48+mono",
+      "chunk": 225,
+      "state": "completed",
+      "code": null,
+      "message": null,
+      "rate": 48000,
+      "channels": 2,
+      "frames": 16128
+    },
+    {
+      "input": "mp3:stereo48+stereo24",
+      "chunk": 8192,
+      "state": "completed",
+      "code": null,
+      "message": null,
+      "rate": 48000,
+      "channels": 2,
+      "frames": 16128
+    },
+    {
+      "input": "mp3:stereo48+stereo24",
+      "chunk": 225,
+      "state": "completed",
+      "code": null,
+      "message": null,
+      "rate": 48000,
+      "channels": 2,
+      "frames": 16128
+    },
+    {
+      "input": "mp3:recovery",
+      "state": "completed",
+      "code": null,
+      "message": null,
+      "rate": 24000,
+      "channels": 1,
+      "frames": 8640
+    },
+    {
+      "input": "tone.aac",
+      "state": "completed",
+      "code": null,
+      "message": null,
+      "rate": 24000,
+      "channels": 1,
+      "frames": 9216
+    },
+    {
+      "input": "tone_stereo.aac",
+      "state": "completed",
+      "code": null,
+      "message": null,
+      "rate": 48000,
+      "channels": 2,
+      "frames": 16384
+    },
+    {
+      "input": "aac:mono+stereo48",
+      "chunk": 8192,
+      "state": "completed",
+      "code": null,
+      "message": null,
+      "rate": 24000,
+      "channels": 1,
+      "frames": 9216
+    },
+    {
+      "input": "aac:mono+stereo48",
+      "chunk": 225,
+      "state": "completed",
+      "code": null,
+      "message": null,
+      "rate": 24000,
+      "channels": 1,
+      "frames": 9216
+    },
+    {
+      "input": "aac:stereo48+mono",
+      "chunk": 8192,
+      "state": "completed",
+      "code": null,
+      "message": null,
+      "rate": 48000,
+      "channels": 2,
+      "frames": 16384
+    },
+    {
+      "input": "aac:stereo48+mono",
+      "chunk": 225,
+      "state": "completed",
+      "code": null,
+      "message": null,
+      "rate": 48000,
+      "channels": 2,
+      "frames": 16384
+    },
+    {
+      "input": "aac:recovery",
+      "state": "completed",
+      "code": null,
+      "message": null,
+      "rate": 24000,
+      "channels": 1,
+      "frames": 9216
+    }
+  ]
+}

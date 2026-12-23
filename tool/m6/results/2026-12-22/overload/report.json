@@ -1,0 +1,319 @@
+[
+  {
+    "trial": "baseline/control-1-0",
+    "pid": 53512,
+    "callbacks": 560,
+    "late": [],
+    "maxDeviationUs": 190.3,
+    "missing": [],
+    "gaps": 0,
+    "contentSpanUs": [
+      317335033968,
+      317347705914
+    ],
+    "lossSpansUs": [],
+    "overloadHostUs": [],
+    "longestUser": [
+      1797883268891852,
+      1797883268901198
+    ]
+  },
+  {
+    "trial": "inside/brief-0",
+    "pid": 53600,
+    "callbacks": 560,
+    "late": [],
+    "maxDeviationUs": 151.0,
+    "missing": [
+      {
+        "first": 280576,
+        "frames": 1024,
+        "callbackEnds": 0,
+        "lateEnds": 0
+      }
+    ],
+    "gaps": 0,
+    "contentSpanUs": [
+      317383704011,
+      317396375958
+    ],
+    "lossSpansUs": [
+      [
+        317389549320,
+        317389570654
+      ]
+    ],
+    "overloadHostUs": [
+      317389549862,
+      317389558569
+    ],
+    "longestUser": [
+      1797883318128446,
+      1797883318149568
+    ],
+    "pauseUs": 21263
+  },
+  {
+    "trial": "long/pause-0",
+    "pid": 53679,
+    "callbacks": 560,
+    "late": [
+      271175,
+      272135,
+      272831
+    ],
+    "maxDeviationUs": 53461.3,
+    "missing": [
+      {
+        "first": 270848,
+        "frames": 2560,
+        "callbackEnds": 3,
+        "lateEnds": 3
+      }
+    ],
+    "gaps": 0,
+    "contentSpanUs": [
+      317432409546,
+      317445081493
+    ],
+    "lossSpansUs": [
+      [
+        317438052190,
+        317438105522
+      ]
+    ],
+    "overloadHostUs": [
+      317438082448,
+      317438093456
+    ],
+    "longestUser": [
+      1797883366631756,
+      1797883366682297
+    ],
+    "pauseUs": 50541
+  },
+  {
+    "trial": "paused/pause-0",
+    "pid": 53928,
+    "callbacks": 560,
+    "late": [
+      5230,
+      268295,
+      269255,
+      269806
+    ],
+    "maxDeviationUs": 42729.0,
+    "missing": [
+      {
+        "first": 4096,
+        "frames": 1536,
+        "callbackEnds": 1,
+        "lateEnds": 1
+      },
+      {
+        "first": 267264,
+        "frames": 3072,
+        "callbackEnds": 3,
+        "lateEnds": 3
+      }
+    ],
+    "gaps": 0,
+    "contentSpanUs": [
+      317558394144,
+      317571066090
+    ],
+    "lossSpansUs": [
+      [
+        317558479477,
+        317558511477
+      ],
+      [
+        317563962120,
+        317564026120
+      ]
+    ],
+    "overloadHostUs": [
+      317558497409,
+      317558499267,
+      317564004527,
+      317564014025
+    ],
+    "longestUser": [
+      1797883492546642,
+      1797883492603923
+    ],
+    "pauseUs": 58823
+  },
+  {
+    "trial": "peer/control-1-0",
+    "pid": 53771,
+    "callbacks": 560,
+    "late": [],
+    "maxDeviationUs": 211.7,
+    "missing": [],
+    "gaps": 0,
+    "contentSpanUs": [
+      317487051576,
+      317499723523
+    ],
+    "lossSpansUs": [],
+    "overloadHostUs": [],
+    "longestUser": [
+      1797883419010799,
+      1797883419020100
+    ]
+  },
+  {
+    "trial": "reference/control-1-0",
+    "pid": 53929,
+    "callbacks": 560,
+    "late": [],
+    "maxDeviationUs": 737.3,
+    "missing": [],
+    "gaps": 0,
+    "contentSpanUs": [
+      317558394227,
+      317571066174
+    ],
+    "lossSpansUs": [],
+    "overloadHostUs": [],
+    "longestUser": [
+      1797883489233362,
+      1797883489242642
+    ]
+  },
+  {
+    "trial": "six-a/control-1-0",
+    "pid": 53854,
+    "callbacks": 560,
+    "late": [],
+    "maxDeviationUs": 1138.7,
+    "missing": [],
+    "gaps": 0,
+    "contentSpanUs": [
+      317536076754,
+      317548748701
+    ],
+    "lossSpansUs": [],
+    "overloadHostUs": [],
+    "longestUser": [
+      1797883464964437,
+      1797883464973722
+    ]
+  },
+  {
+    "trial": "six-a/control-2-0",
+    "pid": 53856,
+    "callbacks": 560,
+    "late": [],
+    "maxDeviationUs": 1981.3,
+    "missing": [],
+    "gaps": 0,
+    "contentSpanUs": [
+      317536076754,
+      317548748701
+    ],
+    "lossSpansUs": [],
+    "overloadHostUs": [],
+    "longestUser": [
+      1797883467674272,
+      1797883467683551
+    ]
+  },
+  {
+    "trial": "six-a/control-3-0",
+    "pid": 53858,
+    "callbacks": 560,
+    "late": [],
+    "maxDeviationUs": 268.7,
+    "missing": [],
+    "gaps": 0,
+    "contentSpanUs": [
+      317536065504,
+      317548737451
+    ],
+    "lossSpansUs": [],
+    "overloadHostUs": [],
+    "longestUser": [
+      1797883471074622,
+      1797883471085005
+    ]
+  },
+  {
+    "trial": "six-b/control-1-0",
+    "pid": 53853,
+    "callbacks": 560,
+    "late": [],
+    "maxDeviationUs": 2303.3,
+    "missing": [],
+    "gaps": 0,
+    "contentSpanUs": [
+      317536076754,
+      317548748701
+    ],
+    "lossSpansUs": [],
+    "overloadHostUs": [],
+    "longestUser": [
+      1797883466926392,
+      1797883466935721
+    ]
+  },
+  {
+    "trial": "six-b/control-2-0",
+    "pid": 53855,
+    "callbacks": 560,
+    "late": [],
+    "maxDeviationUs": 826.7,
+    "missing": [],
+    "gaps": 0,
+    "contentSpanUs": [
+      317536066087,
+      317548738034
+    ],
+    "lossSpansUs": [],
+    "overloadHostUs": [],
+    "longestUser": [
+      1797883471534570,
+      1797883471543855
+    ]
+  },
+  {
+    "trial": "six-b/control-3-0",
+    "pid": 53857,
+    "callbacks": 560,
+    "late": [],
+    "maxDeviationUs": 917.3,
+    "missing": [],
+    "gaps": 0,
+    "contentSpanUs": [
+      317536076754,
+      317548748701
+    ],
+    "lossSpansUs": [],
+    "overloadHostUs": [],
+    "longestUser": [
+      1797883466926421,
+      1797883466935714
+    ]
+  },
+  {
+    "trial": "targeted/brief-0",
+    "pid": 53772,
+    "callbacks": 560,
+    "late": [],
+    "maxDeviationUs": 644.3,
+    "missing": [],
+    "gaps": 0,
+    "contentSpanUs": [
+      317487051659,
+      317499723606
+    ],
+    "lossSpansUs": [],
+    "overloadHostUs": [],
+    "longestUser": [
+      1797883421475176,
+      1797883421488750
+    ],
+    "pauseUs": 14763
+  }
+]

@@ -1,0 +1,1556 @@
+{
+  "calibration": "noaudio-split",
+  "centersPerChannel": 12000,
+  "recordings": {
+    "android-order/forward": {
+      "single": {
+        "start": [
+          1716,
+          1716
+        ],
+        "periods": 23,
+        "ambiguous": [],
+        "seam": [
+          {
+            "frame": 13859,
+            "monotone": true,
+            "stereoEqual": true,
+            "samples": [
+              -60,
+              -59,
+              -59,
+              -45,
+              -44,
+              -44
+            ]
+          }
+        ],
+        "definite": [
+          [
+            1056,
+            66,
+            66
+          ],
+          [
+            2112,
+            12,
+            12
+          ],
+          [
+            7392,
+            66,
+            66
+          ]
+        ],
+        "reportedChanges": 3
+      },
+      "split": {
+        "start": [
+          33540,
+          33540
+        ],
+        "periods": 23,
+        "ambiguous": [],
+        "seam": [
+          {
+            "frame": 45539,
+            "monotone": true,
+            "stereoEqual": true,
+            "samples": [
+              -60,
+              -59,
+              -59,
+              -45,
+              -44,
+              -44
+            ]
+          }
+        ],
+        "definite": [],
+        "reportedChanges": 0
+      }
+    },
+    "android-order/reverse": {
+      "split": {
+        "start": [
+          924,
+          924
+        ],
+        "periods": 23,
+        "ambiguous": [],
+        "seam": [
+          {
+            "frame": 13235,
+            "monotone": true,
+            "stereoEqual": true,
+            "samples": [
+              -60,
+              -60,
+              -56,
+              -48,
+              -44,
+              -44
+            ]
+          }
+        ],
+        "definite": [
+          [
+            1056,
+            132,
+            132
+          ],
+          [
+            2112,
+            66,
+            66
+          ],
+          [
+            3168,
+            45,
+            45
+          ],
+          [
+            7392,
+            66,
+            66
+          ],
+          [
+            8448,
+            3,
+            3
+          ]
+        ],
+        "reportedChanges": 5
+      },
+      "single": {
+        "start": [
+          32916,
+          32916
+        ],
+        "periods": 23,
+        "ambiguous": [],
+        "seam": [
+          {
+            "frame": 44915,
+            "monotone": true,
+            "stereoEqual": true,
+            "samples": [
+              -60,
+              -60,
+              -56,
+              -48,
+              -44,
+              -44
+            ]
+          }
+        ],
+        "definite": [],
+        "reportedChanges": 0
+      }
+    },
+    "android-order/warm-forward": {
+      "single": {
+        "start": [
+          63693,
+          63693
+        ],
+        "periods": 23,
+        "ambiguous": [],
+        "seam": [
+          {
+            "frame": 75692,
+            "monotone": true,
+            "stereoEqual": true,
+            "samples": [
+              -60,
+              -60,
+              -59,
+              -44,
+              -44,
+              -44
+            ]
+          }
+        ],
+        "definite": [],
+        "reportedChanges": 0
+      },
+      "split": {
+        "start": [
+          95373,
+          95373
+        ],
+        "periods": 23,
+        "ambiguous": [],
+        "seam": [
+          {
+            "frame": 107372,
+            "monotone": true,
+            "stereoEqual": true,
+            "samples": [
+              -60,
+              -60,
+              -59,
+              -44,
+              -44,
+              -44
+            ]
+          }
+        ],
+        "definite": [],
+        "reportedChanges": 0
+      }
+    },
+    "android-order/warm-reverse": {
+      "split": {
+        "start": [
+          65873,
+          65873
+        ],
+        "periods": 23,
+        "ambiguous": [],
+        "seam": [
+          {
+            "frame": 77872,
+            "monotone": true,
+            "stereoEqual": true,
+            "samples": [
+              -60,
+              -60,
+              -58,
+              -46,
+              -44,
+              -44
+            ]
+          }
+        ],
+        "definite": [],
+        "reportedChanges": 0
+      },
+      "single": {
+        "start": [
+          95441,
+          95441
+        ],
+        "periods": 23,
+        "ambiguous": [],
+        "seam": [
+          {
+            "frame": 107440,
+            "monotone": true,
+            "stereoEqual": true,
+            "samples": [
+              -60,
+              -60,
+              -55,
+              -48,
+              -44,
+              -44
+            ]
+          }
+        ],
+        "definite": [],
+        "reportedChanges": 0
+      }
+    },
+    "android-frame/default-forward": {
+      "single": {
+        "start": [
+          132,
+          132
+        ],
+        "periods": 23,
+        "ambiguous": [],
+        "seam": [
+          {
+            "frame": 12463,
+            "monotone": true,
+            "stereoEqual": true,
+            "samples": [
+              -60,
+              -60,
+              -55,
+              -47,
+              -44,
+              -44
+            ]
+          }
+        ],
+        "definite": [
+          [
+            1056,
+            66,
+            66
+          ],
+          [
+            2112,
+            2,
+            2
+          ],
+          [
+            6336,
+            66,
+            66
+          ],
+          [
+            7392,
+            66,
+            66
+          ],
+          [
+            8448,
+            66,
+            66
+          ],
+          [
+            10560,
+            66,
+            66
+          ],
+          [
+            20064,
+            32,
+            32
+          ]
+        ],
+        "reportedChanges": 7
+      },
+      "split": {
+        "start": [
+          29008,
+          29008
+        ],
+        "periods": 23,
+        "ambiguous": [],
+        "seam": [
+          {
+            "frame": 41007,
+            "monotone": true,
+            "stereoEqual": true,
+            "samples": [
+              -60,
+              -60,
+              -57,
+              -45,
+              -44,
+              -44
+            ]
+          }
+        ],
+        "definite": [],
+        "reportedChanges": 0
+      }
+    },
+    "android-frame/default-idle-forward": {
+      "single": {
+        "start": [
+          792,
+          792
+        ],
+        "periods": 23,
+        "ambiguous": [],
+        "seam": [
+          {
+            "frame": 12879,
+            "monotone": true,
+            "stereoEqual": true,
+            "samples": [
+              -60,
+              -60,
+              -55,
+              -48,
+              -44,
+              -44
+            ]
+          }
+        ],
+        "definite": [
+          [
+            1056,
+            66,
+            66
+          ],
+          [
+            3168,
+            22,
+            22
+          ]
+        ],
+        "reportedChanges": 2
+      },
+      "split": {
+        "start": [
+          30448,
+          30448
+        ],
+        "periods": 23,
+        "ambiguous": [],
+        "seam": [
+          {
+            "frame": 42447,
+            "monotone": true,
+            "stereoEqual": true,
+            "samples": [
+              -60,
+              -60,
+              -57,
+              -45,
+              -44,
+              -44
+            ]
+          }
+        ],
+        "definite": [],
+        "reportedChanges": 0
+      }
+    },
+    "android-frame/default-idle-reverse": {
+      "split": {
+        "start": [
+          858,
+          858
+        ],
+        "periods": 23,
+        "ambiguous": [],
+        "seam": [
+          {
+            "frame": 12857,
+            "monotone": true,
+            "stereoEqual": true,
+            "samples": [
+              -60,
+              -60,
+              -55,
+              -47,
+              -44,
+              -44
+            ]
+          }
+        ],
+        "definite": [],
+        "reportedChanges": 0
+      },
+      "single": {
+        "start": [
+          31482,
+          31482
+        ],
+        "periods": 23,
+        "ambiguous": [],
+        "seam": [
+          {
+            "frame": 43481,
+            "monotone": true,
+            "stereoEqual": true,
+            "samples": [
+              -60,
+              -60,
+              -57,
+              -45,
+              -44,
+              -44
+            ]
+          }
+        ],
+        "definite": [],
+        "reportedChanges": 0
+      }
+    },
+    "android-frame/default-reverse": {
+      "split": {
+        "start": [
+          726,
+          726
+        ],
+        "periods": 23,
+        "ambiguous": [],
+        "seam": [
+          {
+            "frame": 12989,
+            "monotone": true,
+            "stereoEqual": true,
+            "samples": [
+              -60,
+              -60,
+              -56,
+              -48,
+              -44,
+              -44
+            ]
+          }
+        ],
+        "definite": [
+          [
+            1056,
+            66,
+            66
+          ],
+          [
+            2112,
+            66,
+            66
+          ],
+          [
+            3168,
+            66,
+            66
+          ],
+          [
+            11616,
+            66,
+            66
+          ]
+        ],
+        "reportedChanges": 4
+      },
+      "single": {
+        "start": [
+          30558,
+          30558
+        ],
+        "periods": 23,
+        "ambiguous": [],
+        "seam": [
+          {
+            "frame": 42557,
+            "monotone": true,
+            "stereoEqual": true,
+            "samples": [
+              -60,
+              -60,
+              -56,
+              -46,
+              -44,
+              -44
+            ]
+          }
+        ],
+        "definite": [],
+        "reportedChanges": 0
+      }
+    },
+    "android-frame/deferred-idle-forward": {
+      "single": {
+        "start": [
+          726,
+          726
+        ],
+        "periods": 23,
+        "ambiguous": [],
+        "seam": [
+          {
+            "frame": 12791,
+            "monotone": true,
+            "stereoEqual": true,
+            "samples": [
+              -60,
+              -60,
+              -56,
+              -47,
+              -44,
+              -44
+            ]
+          }
+        ],
+        "definite": [
+          [
+            1056,
+            66,
+            66
+          ],
+          [
+            14784,
+            66,
+            66
+          ],
+          [
+            21120,
+            10,
+            10
+          ]
+        ],
+        "reportedChanges": 3
+      },
+      "split": {
+        "start": [
+          30436,
+          30436
+        ],
+        "periods": 23,
+        "ambiguous": [],
+        "seam": [
+          {
+            "frame": 42435,
+            "monotone": true,
+            "stereoEqual": true,
+            "samples": [
+              -60,
+              -60,
+              -57,
+              -45,
+              -44,
+              -44
+            ]
+          }
+        ],
+        "definite": [],
+        "reportedChanges": 0
+      }
+    },
+    "android-frame/deferred-idle-reverse": {
+      "split": {
+        "start": [
+          594,
+          594
+        ],
+        "periods": 23,
+        "ambiguous": [],
+        "seam": [
+          {
+            "frame": 12659,
+            "monotone": true,
+            "stereoEqual": true,
+            "samples": [
+              -60,
+              -60,
+              -55,
+              -48,
+              -44,
+              -44
+            ]
+          }
+        ],
+        "definite": [
+          [
+            1056,
+            66,
+            66
+          ],
+          [
+            14784,
+            66,
+            66
+          ]
+        ],
+        "reportedChanges": 2
+      },
+      "single": {
+        "start": [
+          31350,
+          31350
+        ],
+        "periods": 23,
+        "ambiguous": [],
+        "seam": [
+          {
+            "frame": 43349,
+            "monotone": true,
+            "stereoEqual": true,
+            "samples": [
+              -60,
+              -60,
+              -58,
+              -46,
+              -44,
+              -44
+            ]
+          }
+        ],
+        "definite": [],
+        "reportedChanges": 0
+      }
+    },
+    "android-frame/drawn-forward": {
+      "single": {
+        "start": [
+          924,
+          924
+        ],
+        "periods": 23,
+        "ambiguous": [],
+        "seam": [
+          {
+            "frame": 13253,
+            "monotone": true,
+            "stereoEqual": true,
+            "samples": [
+              -60,
+              -60,
+              -57,
+              -45,
+              -44,
+              -44
+            ]
+          }
+        ],
+        "definite": [
+          [
+            1056,
+            66,
+            66
+          ],
+          [
+            2112,
+            66,
+            66
+          ],
+          [
+            3168,
+            66,
+            66
+          ],
+          [
+            4224,
+            66,
+            66
+          ],
+          [
+            5280,
+            66,
+            66
+          ],
+          [
+            16896,
+            63,
+            63
+          ]
+        ],
+        "reportedChanges": 6
+      },
+      "split": {
+        "start": [
+          29829,
+          29829
+        ],
+        "periods": 23,
+        "ambiguous": [],
+        "seam": [
+          {
+            "frame": 41828,
+            "monotone": true,
+            "stereoEqual": true,
+            "samples": [
+              -60,
+              -60,
+              -55,
+              -48,
+              -44,
+              -44
+            ]
+          }
+        ],
+        "definite": [],
+        "reportedChanges": 0
+      }
+    },
+    "android-frame/drawn-idle-forward": {
+      "single": {
+        "start": [
+          726,
+          726
+        ],
+        "periods": 23,
+        "ambiguous": [],
+        "seam": [
+          {
+            "frame": 12857,
+            "monotone": true,
+            "stereoEqual": true,
+            "samples": [
+              -60,
+              -60,
+              -55,
+              -47,
+              -44,
+              -44
+            ]
+          }
+        ],
+        "definite": [
+          [
+            1056,
+            66,
+            66
+          ],
+          [
+            4224,
+            66,
+            66
+          ]
+        ],
+        "reportedChanges": 2
+      },
+      "split": {
+        "start": [
+          31482,
+          31482
+        ],
+        "periods": 23,
+        "ambiguous": [],
+        "seam": [
+          {
+            "frame": 43481,
+            "monotone": true,
+            "stereoEqual": true,
+            "samples": [
+              -60,
+              -60,
+              -57,
+              -45,
+              -44,
+              -44
+            ]
+          }
+        ],
+        "definite": [],
+        "reportedChanges": 0
+      }
+    },
+    "android-frame/drawn-idle-reverse": {
+      "split": {
+        "start": [
+          594,
+          594
+        ],
+        "periods": 23,
+        "ambiguous": [],
+        "seam": [
+          {
+            "frame": 12976,
+            "monotone": true,
+            "stereoEqual": true,
+            "samples": [
+              -60,
+              -60,
+              -56,
+              -48,
+              -44,
+              -44
+            ]
+          }
+        ],
+        "definite": [
+          [
+            1056,
+            66,
+            66
+          ],
+          [
+            2112,
+            45,
+            45
+          ],
+          [
+            3168,
+            63,
+            63
+          ],
+          [
+            4224,
+            21,
+            21
+          ],
+          [
+            5280,
+            42,
+            42
+          ],
+          [
+            6336,
+            66,
+            66
+          ],
+          [
+            7392,
+            14,
+            14
+          ],
+          [
+            8448,
+            66,
+            66
+          ]
+        ],
+        "reportedChanges": 8
+      },
+      "single": {
+        "start": [
+          32657,
+          32657
+        ],
+        "periods": 23,
+        "ambiguous": [],
+        "seam": [
+          {
+            "frame": 44656,
+            "monotone": true,
+            "stereoEqual": true,
+            "samples": [
+              -60,
+              -60,
+              -56,
+              -48,
+              -44,
+              -44
+            ]
+          }
+        ],
+        "definite": [],
+        "reportedChanges": 0
+      }
+    },
+    "android-frame/drawn-reverse": {
+      "split": {
+        "start": [
+          726,
+          726
+        ],
+        "periods": 23,
+        "ambiguous": [],
+        "seam": [
+          {
+            "frame": 13140,
+            "monotone": true,
+            "stereoEqual": true,
+            "samples": [
+              -60,
+              -60,
+              -55,
+              -47,
+              -44,
+              -44
+            ]
+          }
+        ],
+        "definite": [
+          [
+            1056,
+            66,
+            66
+          ],
+          [
+            2112,
+            66,
+            66
+          ],
+          [
+            3168,
+            66,
+            66
+          ],
+          [
+            4224,
+            7,
+            7
+          ],
+          [
+            5280,
+            7,
+            7
+          ],
+          [
+            6336,
+            4,
+            4
+          ],
+          [
+            7392,
+            23,
+            23
+          ],
+          [
+            8448,
+            66,
+            66
+          ],
+          [
+            9504,
+            9,
+            9
+          ],
+          [
+            10560,
+            66,
+            66
+          ],
+          [
+            11616,
+            35,
+            35
+          ],
+          [
+            21120,
+            26,
+            26
+          ]
+        ],
+        "reportedChanges": 12
+      },
+      "single": {
+        "start": [
+          31791,
+          31791
+        ],
+        "periods": 23,
+        "ambiguous": [],
+        "seam": [
+          {
+            "frame": 43790,
+            "monotone": true,
+            "stereoEqual": true,
+            "samples": [
+              -60,
+              -60,
+              -59,
+              -44,
+              -44,
+              -44
+            ]
+          }
+        ],
+        "definite": [],
+        "reportedChanges": 0
+      }
+    },
+    "android-frame/immediate-forward": {
+      "single": {
+        "start": [
+          858,
+          858
+        ],
+        "periods": 23,
+        "ambiguous": [],
+        "seam": [
+          {
+            "frame": 12934,
+            "monotone": true,
+            "stereoEqual": true,
+            "samples": [
+              -60,
+              -60,
+              -58,
+              -44,
+              -44,
+              -44
+            ]
+          }
+        ],
+        "definite": [
+          [
+            1056,
+            66,
+            66
+          ],
+          [
+            5280,
+            11,
+            11
+          ],
+          [
+            20064,
+            16,
+            16
+          ]
+        ],
+        "reportedChanges": 3
+      },
+      "split": {
+        "start": [
+          29463,
+          29463
+        ],
+        "periods": 23,
+        "ambiguous": [],
+        "seam": [
+          {
+            "frame": 41462,
+            "monotone": true,
+            "stereoEqual": true,
+            "samples": [
+              -60,
+              -60,
+              -57,
+              -45,
+              -44,
+              -44
+            ]
+          }
+        ],
+        "definite": [],
+        "reportedChanges": 0
+      }
+    },
+    "android-frame/immediate-reverse": {
+      "split": {
+        "start": [
+          924,
+          924
+        ],
+        "periods": 23,
+        "ambiguous": [],
+        "seam": [
+          {
+            "frame": 12923,
+            "monotone": true,
+            "stereoEqual": true,
+            "samples": [
+              -60,
+              -60,
+              -59,
+              -45,
+              -44,
+              -44
+            ]
+          }
+        ],
+        "definite": [],
+        "reportedChanges": 0
+      },
+      "single": {
+        "start": [
+          30492,
+          30492
+        ],
+        "periods": 23,
+        "ambiguous": [],
+        "seam": [
+          {
+            "frame": 42491,
+            "monotone": true,
+            "stereoEqual": true,
+            "samples": [
+              -60,
+              -60,
+              -55,
+              -48,
+              -44,
+              -44
+            ]
+          }
+        ],
+        "definite": [],
+        "reportedChanges": 0
+      }
+    },
+    "android-standby/adjacent-forward": {
+      "single": {
+        "start": [
+          726,
+          726
+        ],
+        "periods": 23,
+        "ambiguous": [],
+        "seam": [
+          {
+            "frame": 12857,
+            "monotone": true,
+            "stereoEqual": true,
+            "samples": [
+              -60,
+              -60,
+              -55,
+              -47,
+              -44,
+              -44
+            ]
+          }
+        ],
+        "definite": [
+          [
+            1056,
+            66,
+            66
+          ],
+          [
+            2112,
+            66,
+            66
+          ]
+        ],
+        "reportedChanges": 2
+      },
+      "split": {
+        "start": [
+          31482,
+          31482
+        ],
+        "periods": 23,
+        "ambiguous": [],
+        "seam": [
+          {
+            "frame": 43481,
+            "monotone": true,
+            "stereoEqual": true,
+            "samples": [
+              -60,
+              -60,
+              -57,
+              -45,
+              -44,
+              -44
+            ]
+          }
+        ],
+        "definite": [],
+        "reportedChanges": 0
+      }
+    },
+    "android-standby/adjacent-reverse": {
+      "split": {
+        "start": [
+          726,
+          726
+        ],
+        "periods": 23,
+        "ambiguous": [],
+        "seam": [
+          {
+            "frame": 12791,
+            "monotone": true,
+            "stereoEqual": true,
+            "samples": [
+              -60,
+              -60,
+              -56,
+              -47,
+              -44,
+              -44
+            ]
+          }
+        ],
+        "definite": [
+          [
+            1056,
+            66,
+            66
+          ]
+        ],
+        "reportedChanges": 1
+      },
+      "single": {
+        "start": [
+          31416,
+          31416
+        ],
+        "periods": 23,
+        "ambiguous": [],
+        "seam": [
+          {
+            "frame": 43415,
+            "monotone": true,
+            "stereoEqual": true,
+            "samples": [
+              -60,
+              -60,
+              -55,
+              -48,
+              -44,
+              -44
+            ]
+          }
+        ],
+        "definite": [],
+        "reportedChanges": 0
+      }
+    },
+    "android-standby/idle8-forward": {
+      "single": {
+        "start": [
+          132,
+          132
+        ],
+        "periods": 23,
+        "ambiguous": [],
+        "seam": [
+          {
+            "frame": 12197,
+            "monotone": true,
+            "stereoEqual": true,
+            "samples": [
+              -60,
+              -59,
+              -59,
+              -45,
+              -44,
+              -44
+            ]
+          }
+        ],
+        "definite": [
+          [
+            1056,
+            66,
+            66
+          ],
+          [
+            12672,
+            66,
+            66
+          ]
+        ],
+        "reportedChanges": 2
+      },
+      "split": {
+        "start": [
+          168421,
+          168422
+        ],
+        "periods": 23,
+        "ambiguous": [
+          [
+            0,
+            168421,
+            168422
+          ],
+          [
+            1056,
+            169477,
+            169478
+          ],
+          [
+            2112,
+            170533,
+            170534
+          ],
+          [
+            3168,
+            171589,
+            171590
+          ],
+          [
+            4224,
+            172645,
+            172646
+          ],
+          [
+            5280,
+            173701,
+            173702
+          ],
+          [
+            6336,
+            174757,
+            174758
+          ],
+          [
+            7392,
+            175879,
+            175880
+          ],
+          [
+            8448,
+            176935,
+            176936
+          ],
+          [
+            9504,
+            177991,
+            177992
+          ],
+          [
+            10560,
+            179047,
+            179048
+          ],
+          [
+            11616,
+            180103,
+            180104
+          ],
+          [
+            12672,
+            181159,
+            181160
+          ],
+          [
+            13728,
+            182215,
+            182216
+          ],
+          [
+            14784,
+            183271,
+            183272
+          ],
+          [
+            15840,
+            184327,
+            184328
+          ],
+          [
+            16896,
+            185383,
+            185384
+          ],
+          [
+            17952,
+            186439,
+            186440
+          ],
+          [
+            19008,
+            187495,
+            187496
+          ],
+          [
+            20064,
+            188551,
+            188552
+          ],
+          [
+            21120,
+            189607,
+            189608
+          ],
+          [
+            22176,
+            190663,
+            190664
+          ],
+          [
+            23232,
+            191719,
+            191720
+          ]
+        ],
+        "seam": [
+          {
+            "frame": 180486,
+            "monotone": true,
+            "stereoEqual": true,
+            "samples": [
+              -60,
+              -60,
+              -58,
+              -51,
+              -44,
+              -44
+            ]
+          },
+          {
+            "frame": 180487,
+            "monotone": true,
+            "stereoEqual": true,
+            "samples": [
+              -60,
+              -58,
+              -51,
+              -44,
+              -44,
+              -44
+            ]
+          }
+        ],
+        "definite": [
+          [
+            7392,
+            65,
+            67
+          ]
+        ],
+        "reportedChanges": 1
+      }
+    },
+    "android-standby/idle8-reverse": {
+      "split": {
+        "start": [
+          726,
+          726
+        ],
+        "periods": 23,
+        "ambiguous": [],
+        "seam": [
+          {
+            "frame": 12979,
+            "monotone": true,
+            "stereoEqual": true,
+            "samples": [
+              -60,
+              -60,
+              -55,
+              -48,
+              -44,
+              -44
+            ]
+          }
+        ],
+        "definite": [
+          [
+            1056,
+            66,
+            66
+          ],
+          [
+            2112,
+            56,
+            56
+          ],
+          [
+            3168,
+            66,
+            66
+          ],
+          [
+            4224,
+            66,
+            66
+          ]
+        ],
+        "reportedChanges": 4
+      },
+      "single": {
+        "start": [
+          169033,
+          169033
+        ],
+        "periods": 23,
+        "ambiguous": [],
+        "seam": [
+          {
+            "frame": 181032,
+            "monotone": true,
+            "stereoEqual": true,
+            "samples": [
+              -60,
+              -60,
+              -57,
+              -44,
+              -44,
+              -44
+            ]
+          }
+        ],
+        "definite": [],
+        "reportedChanges": 0
+      }
+    }
+  },
+  "checkedExceptions": [
+    [
+      0,
+      [
+        [
+          31713,
+          31713
+        ]
+      ]
+    ],
+    [
+      1056,
+      [
+        [
+          32769,
+          32769
+        ]
+      ]
+    ],
+    [
+      2112,
+      [
+        [
+          33825,
+          33825
+        ]
+      ]
+    ]
+  ]
+}

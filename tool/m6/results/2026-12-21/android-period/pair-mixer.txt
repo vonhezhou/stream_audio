@@ -1,0 +1,16 @@
+Standby Time mSec: 3000
+  Standby: no
+  Threadloop write latency stats: ave=76.5624 std=11.6076 min=32.8337 max=87.6659
+  Delayed writes: 0
+  Standby delay ns=3000000000
+  Normal mixer raw underrun counters: partial=0 empty=0
+  Standby: yes
+  Delayed writes: 0
+  Standby delay ns=3000000000
+  Normal mixer raw underrun counters: partial=0 empty=0
+-   Standby: no
+-   Standby: no
+-   Standby: no
+-   Standby: no
+standby n=2 ave=0.0136655 std=0.00642265 min=0.009124 max=0.018207
+standby n=2 ave=0.0852275 std=0.111045 min=0.006707 max=0.163748

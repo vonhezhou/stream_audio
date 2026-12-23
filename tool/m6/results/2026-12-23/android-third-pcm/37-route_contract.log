@@ -1,0 +1,5 @@
+00:00 +0: loading example/integration_test/route_contract_test.dart
+00:00 +0: Android checks the route before shared boundary progress (2 slots)
+00:01 +1: Android checks the route before shared boundary progress (3 slots)
+00:01 +2: (tearDownAll)
+00:02 +2: All tests passed!

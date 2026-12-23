@@ -1,0 +1,32 @@
+Shell: PULSE_CLOCK read=9600 written=48000 corrupt=0 playing=0 sink=6245 time=92491 returned=8708 total=48000 since=0
+PULSE_FREEZE withdraw=false positionUs=90708 frozen=null
+Shell: PULSE_CLOCK read=19200 written=52800 corrupt=0 playing=0 sink=4679 time=193545 returned=18434 total=52800 since=0
+PULSE_FREEZE withdraw=true positionUs=192020 frozen=9600
+Shell: PULSE_CLOCK read=9600 written=48000 corrupt=0 playing=0 sink=1007 time=97918 returned=9372 total=48000 since=0
+PULSE_FREEZE withdraw=false positionUs=90687 frozen=null
+Shell: PULSE_CLOCK read=20160 written=52800 corrupt=0 playing=0 sink=8047 time=193954 returned=18580 total=52800 since=0
+PULSE_FREEZE withdraw=true positionUs=187375 frozen=10080
+Shell: PULSE_CLOCK read=10560 written=48000 corrupt=0 playing=0 sink=6162 time=101754 returned=9708 total=48000 since=0
+PULSE_FREEZE withdraw=false positionUs=93770 frozen=null
+Shell: PULSE_CLOCK read=10560 written=52800 corrupt=0 playing=0 sink=4867 time=103806 returned=9954 total=52800 since=0
+PULSE_FREEZE withdraw=true positionUs=95791 frozen=5280
+Shell: PULSE_CLOCK read=10560 written=48000 corrupt=0 playing=0 sink=4894 time=102856 returned=9478 total=48000 since=0
+PULSE_FREEZE withdraw=false positionUs=91625 frozen=null
+Shell: PULSE_CLOCK read=11520 written=52800 corrupt=0 playing=0 sink=8283 time=117878 returned=10754 total=52800 since=0
+PULSE_FREEZE withdraw=true positionUs=104375 frozen=5760
+Shell: PULSE_CLOCK read=10560 written=48000 corrupt=0 playing=0 sink=8465 time=107768 returned=9850 total=48000 since=0
+PULSE_FREEZE withdraw=false positionUs=102604 frozen=null
+Shell: PULSE_CLOCK read=20160 written=52800 corrupt=0 playing=0 sink=8651 time=192491 returned=17948 total=52800 since=0
+PULSE_FREEZE withdraw=true positionUs=186958 frozen=10080
+Shell: PULSE_CLOCK read=19200 written=48000 corrupt=0 playing=0 sink=9784 time=191100 returned=18306 total=48000 since=960
+PULSE_FREEZE withdraw=false positionUs=183166 frozen=null
+Shell: PULSE_CLOCK read=9600 written=52800 corrupt=0 playing=0 sink=656 time=105356 returned=10070 total=52800 since=0
+PULSE_FREEZE withdraw=true positionUs=97562 frozen=5057
+Shell: PULSE_CLOCK read=10560 written=48000 corrupt=0 playing=0 sink=4256 time=103514 returned=9624 total=48000 since=0
+PULSE_FREEZE withdraw=false positionUs=93104 frozen=null
+Shell: PULSE_CLOCK read=9600 written=52800 corrupt=0 playing=0 sink=8709 time=107363 returned=10258 total=52800 since=960
+PULSE_FREEZE withdraw=true positionUs=93958 frozen=5153
+Shell: PULSE_CLOCK read=19200 written=48000 corrupt=0 playing=0 sink=2866 time=189748 returned=17748 total=48000 since=0
+PULSE_FREEZE withdraw=false positionUs=184875 frozen=null
+Shell: PULSE_CLOCK read=20160 written=52800 corrupt=0 playing=0 sink=1363 time=200636 returned=18862 total=52800 since=0
+PULSE_FREEZE withdraw=true positionUs=196479 frozen=10080

@@ -1,0 +1,8 @@
+PASS single block 1152 bytes
+PASS tone.mp3 17280 bytes 16 -> 5
+PASS tone.aac 18432 bytes 9 -> 5
+PASS tone_stereo.mp3 64512 bytes 15 -> 5
+PASS tone_stereo.aac 65536 bytes 16 -> 5
+PASS tone_mpeg25.mp3 13824 bytes 13 -> 13
+PASS opus_mono.ogg 28800 bytes 16 -> 4
+PASS opus_stereo.ogg 57600 bytes 16 -> 4

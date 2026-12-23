@@ -1,0 +1,87 @@
+Linux (none) 6.12.115-0-virt #1-Alpine SMP PREEMPT_DYNAMIC 2026-11-01 10:34:06 aarch64 Linux
+3.22.8
+MemTotal:        2983140 kB
+MemFree:         1699044 kB
+MemAvailable:    1632780 kB
+Buffers:               0 kB
+2
+3
+Linux flutter_tester: linux 3.13.4 (stable) (Tue Sep 15 01:01:15 2026 -0700) on "linux_arm64"
+00:00 +0: PCM sequence adjacent PCM splits maintain exact segment clocks
+resources VmSize:	  180944 kB VmRSS:	  141348 kB Threads:	6 MemAvailable:    1570144 kB
+00:02 +1: PCM sequence sub-batch PCM tail reports starvation and recovers
+resources VmSize:	  298236 kB VmRSS:	  187116 kB Threads:	8 MemAvailable:    1537608 kB
+00:05 +2: PCM sequence short tail below startup drains after pause and resume
+resources VmSize:	  301388 kB VmRSS:	  188000 kB Threads:	9 MemAvailable:    1537608 kB
+00:07 +3: PCM sequence incomplete successor frame leaves paused head intact
+resources VmSize:	  303672 kB VmRSS:	  189552 kB Threads:	10 MemAvailable:    1532396 kB
+00:09 +4: PCM sequence cancel a submitted successor during pause
+resources VmSize:	  302576 kB VmRSS:	  190900 kB Threads:	8 MemAvailable:    1531640 kB
+00:11 +5: PCM sequence successor sees the same paused PCM capacity and can be withdrawn
+resources VmSize:	  302096 kB VmRSS:	  191708 kB Threads:	7 MemAvailable:    1530632 kB
+00:13 +6: Decoded sequence mp3 independent decoders preserve both clocks on one output
+resources VmSize:	  300576 kB VmRSS:	  189420 kB Threads:	8 MemAvailable:    1532164 kB
+00:18 +7: Decoded sequence adts independent decoders preserve both clocks on one output
+resources VmSize:	  302612 kB VmRSS:	  194788 kB Threads:	8 MemAvailable:    1520380 kB
+00:23 +8: Decoded sequence oggOpus independent decoders preserve both clocks on one output
+resources VmSize:	  302752 kB VmRSS:	  198336 kB Threads:	7 MemAvailable:    1516004 kB
+00:28 +9: Decoded sequence same-rate MP3 channel changes reopen PCM in both directions
+resources VmSize:	  301640 kB VmRSS:	  199612 kB Threads:	7 MemAvailable:    1530124 kB
+00:39 +10: Decoded sequence cancel an unsealed short request after boundary starvation
+resources VmSize:	  305020 kB VmRSS:	  203328 kB Threads:	8 MemAvailable:    1524208 kB
+00:43 +11: Decoded sequence independent Ogg headers, pre-skip and final granules
+resources VmSize:	  303696 kB VmRSS:	  201348 kB Threads:	8 MemAvailable:    1514472 kB
+00:47 +12: Decoded sequence MP3 to ADTS shares matching PCM, Ogg rate change drains
+resources VmSize:	  304760 kB VmRSS:	  203660 kB Threads:	8 MemAvailable:    1511980 kB
+00:52 +13: Decoded sequence cancel decoder creation and reuse its slot without losing the head
+resources VmSize:	  301684 kB VmRSS:	  202116 kB Threads:	7 MemAvailable:    1518448 kB
+00:54 +14: Decoded sequence withdraw submitted decoder, stopFirst=true
+resources VmSize:	  304700 kB VmRSS:	  203496 kB Threads:	8 MemAvailable:    1518448 kB
+00:56 +15: Decoded sequence withdraw submitted decoder, stopFirst=false
+resources VmSize:	  301836 kB VmRSS:	  201092 kB Threads:	8 MemAvailable:    1518928 kB
+00:58 +16: Decoded sequence repeated withdrawal replays a sealed multi-block Ogg window
+resources VmSize:	  315932 kB VmRSS:	  213912 kB Threads:	8 MemAvailable:    1516404 kB
+01:02 +17: Decoded sequence stop before output open reply lets queued audio start
+resources VmSize:	  303516 kB VmRSS:	  201504 kB Threads:	9 MemAvailable:    1518520 kB
+01:04 +18: Decoded sequence withdraw MP3 while sealed PCM successor is being submitted
+resources VmSize:	  301816 kB VmRSS:	  202504 kB Threads:	6 MemAvailable:    1520388 kB
+01:06 +19: Decoded sequence malformed successor leaves first stream playable
+resources VmSize:	  312492 kB VmRSS:	  209436 kB Threads:	9 MemAvailable:    1513332 kB
+01:09 +20: PulseAudio output withdraw a submitted Ogg successor during playback
+resources VmSize:	  304416 kB VmRSS:	  202952 kB Threads:	9 MemAvailable:    1513488 kB
+01:17 +21: PulseAudio output desktop submits exact PCM across frame 11999
+resources VmSize:	  307716 kB VmRSS:	  206880 kB Threads:	8 MemAvailable:    1512980 kB
+01:19 +22: PulseAudio output desktop submits independent PCM for tone.mp3 + tone.mp3
+resources VmSize:	  308544 kB VmRSS:	  206388 kB Threads:	9 MemAvailable:    1510004 kB
+01:26 +23: PulseAudio output desktop submits independent PCM for tone.aac + tone.aac
+resources VmSize:	  305948 kB VmRSS:	  205652 kB Threads:	8 MemAvailable:    1494256 kB
+01:33 +24: PulseAudio output desktop submits independent PCM for opus_mono.ogg + opus_mono.ogg
+resources VmSize:	  307276 kB VmRSS:	  205500 kB Threads:	9 MemAvailable:    1507824 kB
+01:40 +25: PulseAudio output desktop submits independent PCM for tone.mp3 + tone.aac
+resources VmSize:	  311044 kB VmRSS:	  210080 kB Threads:	9 MemAvailable:    1507516 kB
+01:47 +26: PulseAudio output desktop submits independent PCM for opus_independent_first.ogg + opus_independent_second.ogg
+resources VmSize:	  302484 kB VmRSS:	  202240 kB Threads:	7 MemAvailable:    1501608 kB
+01:57 +27: route change before Ogg headers complete
+resources VmSize:	  311480 kB VmRSS:	  212460 kB Threads:	7 MemAvailable:    1504128 kB
+02:00 +28: suspended Ogg output isolates attached streams (outputStalled, shared=false)
+resources VmSize:	  309480 kB VmRSS:	  208064 kB Threads:	9 MemAvailable:    1502992 kB
+02:12 +29: suspended Ogg output isolates attached streams (outputStalled, shared=true)
+resources VmSize:	  304888 kB VmRSS:	  205120 kB Threads:	8 MemAvailable:    1504080 kB
+02:24 +30: suspended Ogg output isolates attached streams (routeChanged, shared=false)
+resources VmSize:	  306020 kB VmRSS:	  206832 kB Threads:	7 MemAvailable:    1503336 kB
+02:27 +31: suspended Ogg output isolates attached streams (routeChanged, shared=true)
+resources VmSize:	  310672 kB VmRSS:	  209052 kB Threads:	9 MemAvailable:    1500388 kB
+02:29 +32: real active stream move to s16le 2ch 44100Hz during two Ogg decoders
+resources VmSize:	  306064 kB VmRSS:	  204572 kB Threads:	9 MemAvailable:    1500692 kB
+02:33 +33: real active stream move to s16le 1ch 48000Hz during two Ogg decoders
+resources VmSize:	  306528 kB VmRSS:	  206052 kB Threads:	8 MemAvailable:    1499600 kB
+02:37 +34: real paused default sink change to s16le 2ch 44100Hz during two Ogg decoders
+resources VmSize:	  309576 kB VmRSS:	  208552 kB Threads:	8 MemAvailable:    1496824 kB
+02:39 +35: real paused default sink change to s16le 1ch 48000Hz during two Ogg decoders
+resources VmSize:	  307576 kB VmRSS:	  203472 kB Threads:	11 MemAvailable:    1496032 kB
+02:41 +36: (tearDownAll)
+resources VmSize:	  308556 kB VmRSS:	  205484 kB Threads:	11 MemAvailable:    1494276 kB
+02:41 +37: All tests passed!
+resources VmSize:	  308544 kB VmRSS:	  205492 kB Threads:	11 MemAvailable:    1494276 kB
+exit code 0
+EXIT=0

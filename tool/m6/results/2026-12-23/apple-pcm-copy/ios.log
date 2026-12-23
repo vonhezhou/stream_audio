@@ -1,0 +1,18 @@
+ring-ios---freeze ring.log
+PCM_COPY 65533 9
+PCM_COPY 2 0
+RING wrapped and resumed
+ring-ios---replay.log
+PASS player node: 82562 exact samples, split=32769, leading frames=2048
+PASS replay offset=0 bytes=165120 generations=3
+PASS player node: 82562 exact samples, split=32769, leading frames=2048
+PASS replay offset=602880 bytes=165120 generations=3
+ring-ios---stalled-write.log
+outputStalled after 10013 ms
+PASS unsealed write released after outputStalled
+ring-ios-.log
+PASS player node: 12000 exact samples, split=14513, leading frames=768
+PASS player node: 12000 exact samples, split=8640, leading frames=2048
+PASS player node: 12000 exact samples, split=9216, leading frames=1280
+PASS player node: 12000 exact samples, split=14400, leading frames=1536
+PASS player node: 12000 exact samples, split=8640, leading frames=768

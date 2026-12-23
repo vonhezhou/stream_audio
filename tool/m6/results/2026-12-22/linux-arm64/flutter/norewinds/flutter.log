@@ -1,0 +1,36 @@
+Linux flutter_tester: linux 3.13.4 (stable) (Tue Sep 15 01:01:15 2026 -0700) on "linux_arm64"
+00:00 +0: pause and withdraw at an observed playback position
+PULSE_DEVICE round=0 withdraw=false returnedBytes=48000 prefixBytes=0 drainedBytes=0
+PULSE_FREEZE withdraw=false positionUs=160000 frozen=null
+PULSE_DEVICE round=0 withdraw=true returnedBytes=19200 prefixBytes=0 drainedBytes=28800
+PULSE_FREEZE withdraw=true positionUs=150000 frozen=9600
+PULSE_DEVICE round=1 withdraw=false returnedBytes=48000 prefixBytes=0 drainedBytes=0
+PULSE_FREEZE withdraw=false positionUs=170000 frozen=null
+PULSE_DEVICE round=1 withdraw=true returnedBytes=19200 prefixBytes=0 drainedBytes=28800
+PULSE_FREEZE withdraw=true positionUs=180000 frozen=9600
+PULSE_DEVICE round=2 withdraw=false returnedBytes=48000 prefixBytes=0 drainedBytes=0
+PULSE_FREEZE withdraw=false positionUs=150000 frozen=null
+PULSE_DEVICE round=2 withdraw=true returnedBytes=19200 prefixBytes=0 drainedBytes=28800
+PULSE_FREEZE withdraw=true positionUs=170000 frozen=9600
+PULSE_DEVICE round=3 withdraw=false returnedBytes=48000 prefixBytes=0 drainedBytes=0
+PULSE_FREEZE withdraw=false positionUs=170000 frozen=null
+PULSE_DEVICE round=3 withdraw=true returnedBytes=20160 prefixBytes=0 drainedBytes=27840
+PULSE_FREEZE withdraw=true positionUs=180000 frozen=10080
+PULSE_DEVICE round=4 withdraw=false returnedBytes=48000 prefixBytes=0 drainedBytes=0
+PULSE_FREEZE withdraw=false positionUs=180000 frozen=null
+PULSE_DEVICE round=4 withdraw=true returnedBytes=19200 prefixBytes=0 drainedBytes=28800
+PULSE_FREEZE withdraw=true positionUs=160000 frozen=9600
+PULSE_DEVICE round=5 withdraw=false returnedBytes=48000 prefixBytes=0 drainedBytes=0
+PULSE_FREEZE withdraw=false positionUs=180000 frozen=null
+PULSE_DEVICE round=5 withdraw=true returnedBytes=20160 prefixBytes=0 drainedBytes=27840
+PULSE_FREEZE withdraw=true positionUs=180000 frozen=10080
+PULSE_DEVICE round=6 withdraw=false returnedBytes=48000 prefixBytes=0 drainedBytes=0
+PULSE_FREEZE withdraw=false positionUs=160000 frozen=null
+PULSE_DEVICE round=6 withdraw=true returnedBytes=19200 prefixBytes=0 drainedBytes=28800
+PULSE_FREEZE withdraw=true positionUs=150000 frozen=9600
+PULSE_DEVICE round=7 withdraw=false returnedBytes=48000 prefixBytes=0 drainedBytes=0
+PULSE_FREEZE withdraw=false positionUs=170000 frozen=null
+PULSE_DEVICE round=7 withdraw=true returnedBytes=19200 prefixBytes=0 drainedBytes=28800
+PULSE_FREEZE withdraw=true positionUs=180000 frozen=9600
+00:13 +1: (tearDownAll)
+00:13 +2: All tests passed!

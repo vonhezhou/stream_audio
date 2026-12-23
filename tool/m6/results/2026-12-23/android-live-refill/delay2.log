@@ -1,0 +1,13 @@
+00:00 +0: loading example/integration_test/sequence_wave_test.dart
+00:00 +0: single and split waveform controls
+WAVE_TRACK requests=1 head=18432 underruns=0
+WAVE_REFILL slots=2 before=[6144, 12575, 0]
+WAVE_SUPPLY openedUs=137116 delayUs=41020
+WAVE_REFILL slots=2 sealedUs=186906 after=[13599, 16479, 2]
+WAVE_TRACK requests=3 head=18719 underruns=2
+Expected: <0>
+  Actual: <2>
+AudioTrack underrun before final tail
+00:01 +0 -1: single and split waveform controls [E]
+00:01 +0 -1: (tearDownAll)
+00:01 +0 -1: Some tests failed.

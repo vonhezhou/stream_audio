@@ -1,0 +1,30 @@
+Linux (none) 6.12.115-0-virt #1-Alpine SMP PREEMPT_DYNAMIC 2026-11-01 10:34:06 aarch64 Linux
+Filesystem                Size      Used Available Use% Mounted on
+devtmpfs                  1.2G         0      1.2G   0% /dev
+tmpfs                     1.4G         0      1.4G   0% /dev/shm
+Filesystem                Size      Used Available Use% Mounted on
+devtmpfs                  1.2G         0      1.2G   0% /dev
+tmpfs                     1.4G         0      1.4G   0% /dev/shm
+3.22.8
+*
+* If you need ICU with non-English locales and legacy charset support, install
+* package icu-data-full.
+*
+_XSERVTransmkdir: ERROR: euid != 0,directory /tmp/.X11-unix will not be created.
+
+(dev.streamaudio.example:516): Atk-CRITICAL **: 08:10:25.293: atk_socket_embed: assertion 'plug_id != NULL' failed
+[IMPORTANT:flutter/shell/platform/embedder/embedder_surface_gl_impeller.cc(126)] Using the Impeller rendering backend (OpenGLESSDF).
+
+** (dev.streamaudio.example:516): CRITICAL **: 08:10:25.588: void fl_gnome_settings_set_interface_settings(FlGnomeSettings *, GSettings *): assertion 'G_IS_SETTINGS(settings)' failed
+GTK first frame, backend=MethodChannelStreamAudioPlatform
+negative exit 42
+
+(dev.streamaudio.example:546): Atk-CRITICAL **: 08:10:25.729: atk_socket_embed: assertion 'plug_id != NULL' failed
+[IMPORTANT:flutter/shell/platform/embedder/embedder_surface_gl_impeller.cc(126)] Using the Impeller rendering backend (OpenGLESSDF).
+
+** (dev.streamaudio.example:546): CRITICAL **: 08:10:25.825: void fl_gnome_settings_set_interface_settings(FlGnomeSettings *, GSettings *): assertion 'G_IS_SETTINGS(settings)' failed
+GTK first frame, backend=StreamAudioLinux
+PASS Mp3Input 384ms
+PASS AdtsInput 384ms
+PASS OggOpusInput 384ms
+positive exit 0

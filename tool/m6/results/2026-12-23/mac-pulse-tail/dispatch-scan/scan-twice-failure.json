@@ -1,0 +1,30 @@
+{
+  "case": [
+    1000,
+    [
+      48000,
+      4800,
+      2400
+    ],
+    "twice",
+    260
+  ],
+  "error": "AudioException(nativeFailure): Cannot connect to PulseAudio",
+  "report": "pulseaudio-2026-12-23-082751.ips",
+  "signal": "SIGABRT",
+  "launch": "2026-12-23 08:27:42.6998 +0800",
+  "capture": "2026-12-23 08:27:50.6690 +0800",
+  "stack": [
+    "__pthread_kill",
+    "pthread_kill",
+    "abort",
+    "memblock_replace_import.cold.7",
+    "memblock_replace_import",
+    "pa_memimport_free",
+    "pa_pstream_unlink",
+    "native_connection_unlink",
+    "pstream_die_callback",
+    "do_pstream_read_write",
+    "pa_mainloop_dispatch"
+  ]
+}

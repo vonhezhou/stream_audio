@@ -1,0 +1,166 @@
+{
+  "files": {
+    "commonPlaybackUs": 553033509,
+    "streamBytes": {
+      "0/stderr.log": 1654884,
+      "0/playback.jsonl": 1048473,
+      "200/stderr.log": 1655072,
+      "200/playback.jsonl": 1057868,
+      "650/stderr.log": 1659238,
+      "650/playback.jsonl": 1067816
+    },
+    "reports": {
+      "0": {
+        "pid": 10408,
+        "exitCode": 0,
+        "gaps": 0,
+        "injectedGaps": 0,
+        "blocks": 14880,
+        "snapshots": 5764,
+        "writesAtLeast1ms": 15,
+        "maxTimedWriteUs": 88562,
+        "writesAtLeast20ms": [
+          {
+            "beginUs": 1797906047922530,
+            "endUs": 1797906048011092,
+            "durationUs": 88562,
+            "source": "PCM_SEND",
+            "witnessedAdmissionsUs": [
+              1797906047989684
+            ],
+            "positionUs": 13627333,
+            "handlerReturnMinusBeginUs": -14,
+            "listenerMinusEndUs": 8984,
+            "handlerToListenerUs": 97560
+          },
+          {
+            "beginUs": 1797906055499260,
+            "endUs": 1797906055520059,
+            "durationUs": 20799,
+            "source": "PCM_SEND",
+            "witnessedAdmissionsUs": [],
+            "positionUs": 21226666,
+            "handlerReturnMinusBeginUs": -28,
+            "listenerMinusEndUs": 226,
+            "handlerToListenerUs": 21053
+          }
+        ],
+        "maxListenerWaitUs": 97560,
+        "outsideCount": 1438,
+        "maxOutsideHandoffUs": 3532
+      },
+      "200": {
+        "pid": 10409,
+        "exitCode": 0,
+        "gaps": 0,
+        "injectedGaps": 0,
+        "blocks": 14880,
+        "snapshots": 5764,
+        "writesAtLeast1ms": 12,
+        "maxTimedWriteUs": 98544,
+        "writesAtLeast20ms": [
+          {
+            "beginUs": 1797906047912552,
+            "endUs": 1797906048011096,
+            "durationUs": 98544,
+            "source": "PCM_SEND",
+            "witnessedAdmissionsUs": [
+              1797906047979004
+            ],
+            "positionUs": 13627333,
+            "handlerReturnMinusBeginUs": -17,
+            "listenerMinusEndUs": 8980,
+            "handlerToListenerUs": 107541
+          },
+          {
+            "beginUs": 1797906055489716,
+            "endUs": 1797906055520060,
+            "durationUs": 30344,
+            "source": "PCM_BLOCK",
+            "witnessedAdmissionsUs": []
+          }
+        ],
+        "maxListenerWaitUs": 107541,
+        "outsideCount": 1430,
+        "maxOutsideHandoffUs": 4026
+      },
+      "650": {
+        "pid": 10410,
+        "exitCode": 1,
+        "gaps": 9,
+        "injectedGaps": 9,
+        "blocks": 14880,
+        "snapshots": 5792,
+        "writesAtLeast1ms": 19,
+        "maxTimedWriteUs": 74794,
+        "writesAtLeast20ms": [
+          {
+            "beginUs": 1797906047936298,
+            "endUs": 1797906048011092,
+            "durationUs": 74794,
+            "source": "PCM_TIMING",
+            "witnessedAdmissionsUs": []
+          }
+        ],
+        "maxListenerWaitUs": 4823,
+        "outsideCount": 1429,
+        "maxOutsideHandoffUs": 85747
+      }
+    }
+  },
+  "pipes": {
+    "commonPlaybackUs": 553029170,
+    "streamBytes": {
+      "0/stderr.log": 1653327,
+      "0/playback.jsonl": 1048488,
+      "200/stderr.log": 1653694,
+      "200/playback.jsonl": 1057829,
+      "650/stderr.log": 1657015,
+      "650/playback.jsonl": 1067053
+    },
+    "reports": {
+      "0": {
+        "pid": 11571,
+        "exitCode": 0,
+        "gaps": 0,
+        "injectedGaps": 0,
+        "blocks": 14880,
+        "snapshots": 5764,
+        "writesAtLeast1ms": 1,
+        "maxTimedWriteUs": 1176,
+        "writesAtLeast20ms": [],
+        "maxListenerWaitUs": 4696,
+        "outsideCount": 1438,
+        "maxOutsideHandoffUs": 8006
+      },
+      "200": {
+        "pid": 11572,
+        "exitCode": 0,
+        "gaps": 0,
+        "injectedGaps": 0,
+        "blocks": 14880,
+        "snapshots": 5764,
+        "writesAtLeast1ms": 0,
+        "maxTimedWriteUs": null,
+        "writesAtLeast20ms": [],
+        "maxListenerWaitUs": 4458,
+        "outsideCount": 1436,
+        "maxOutsideHandoffUs": 5970
+      },
+      "650": {
+        "pid": 11573,
+        "exitCode": 1,
+        "gaps": 9,
+        "injectedGaps": 9,
+        "blocks": 14880,
+        "snapshots": 5787,
+        "writesAtLeast1ms": 2,
+        "maxTimedWriteUs": 1888,
+        "writesAtLeast20ms": [],
+        "maxListenerWaitUs": 4507,
+        "outsideCount": 1429,
+        "maxOutsideHandoffUs": 39428
+      }
+    }
+  }
+}

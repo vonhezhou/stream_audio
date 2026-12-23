@@ -1,0 +1,215 @@
+{
+  "system": [
+    "Linux (none) 6.12.115-0-virt #1-Alpine SMP PREEMPT_DYNAMIC 2026-11-01 10:34:06 aarch64 Linux",
+    "3.22.8",
+    "3"
+  ],
+  "exitCode": 0,
+  "format": [
+    {
+      "paused": false,
+      "before": [
+        0,
+        "sequence",
+        "s16le 2ch 44100Hz"
+      ],
+      "after": [
+        0,
+        "sequence",
+        "s16le 2ch 48000Hz"
+      ],
+      "negotiated": 48000,
+      "status": -2,
+      "addedInputs": 0,
+      "returned": 9600,
+      "passed": true
+    },
+    {
+      "paused": true,
+      "before": [
+        0,
+        "sequence",
+        "s16le 2ch 44100Hz"
+      ],
+      "after": [
+        0,
+        "sequence",
+        "s16le 2ch 48000Hz"
+      ],
+      "negotiated": 48000,
+      "status": -2,
+      "addedInputs": 0,
+      "returned": 9600,
+      "passed": true
+    }
+  ],
+  "control": {
+    "unrelated": 0,
+    "sinkIndices": [
+      0,
+      2
+    ],
+    "replaced": -2,
+    "replacementInputs": 0,
+    "pause": {
+      "status": 0,
+      "resumed": true,
+      "elapsedMs": 67.29
+    },
+    "pausedBytes": 852,
+    "lateBytes": 0,
+    "resume": {
+      "status": 0,
+      "resumed": true,
+      "elapsedMs": 67.83
+    },
+    "totalBytes": 48000,
+    "stalled": {
+      "status": -3,
+      "resumed": false,
+      "elapsedMs": 250.56
+    },
+    "beforeFirstFrame": -2,
+    "staleInputs": 0,
+    "route": -2,
+    "reopened": 0
+  },
+  "freeze": [
+    {
+      "mode": "stable",
+      "prefix": 0,
+      "passed": true
+    },
+    {
+      "mode": "default",
+      "prefix": -2,
+      "passed": true
+    },
+    {
+      "mode": "move",
+      "prefix": -2,
+      "passed": true
+    }
+  ],
+  "freeze-wait": [
+    {
+      "mode": "default",
+      "prefix": -2,
+      "switched": [
+        "default"
+      ],
+      "ack": 1,
+      "passed": true
+    },
+    {
+      "mode": "move",
+      "prefix": -2,
+      "switched": [
+        "move"
+      ],
+      "ack": 1,
+      "passed": true
+    }
+  ],
+  "probe": [
+    {
+      "mode": "default",
+      "timing": "after",
+      "resume": 0,
+      "status": -2,
+      "returnedBytes": 0,
+      "markerFrames": 0,
+      "passed": true
+    },
+    {
+      "mode": "move",
+      "timing": "after",
+      "resume": 0,
+      "status": -2,
+      "returnedBytes": 0,
+      "markerFrames": 0,
+      "passed": true
+    },
+    {
+      "mode": "resume",
+      "timing": "after",
+      "resume": 0,
+      "status": 0,
+      "returnedBytes": 9600,
+      "markerFrames": 0,
+      "passed": true
+    },
+    {
+      "mode": "pause",
+      "timing": "after",
+      "resume": 0,
+      "status": 0,
+      "returnedBytes": 9600,
+      "markerFrames": 0,
+      "passed": true
+    },
+    {
+      "mode": "idle",
+      "timing": "after",
+      "resume": 0,
+      "status": 0,
+      "returnedBytes": 9600,
+      "markerFrames": 0,
+      "passed": true
+    },
+    {
+      "mode": "default",
+      "timing": "before",
+      "resume": -2,
+      "status": -2,
+      "returnedBytes": 0,
+      "markerFrames": 0,
+      "passed": true
+    },
+    {
+      "mode": "move",
+      "timing": "before",
+      "resume": -2,
+      "status": -2,
+      "returnedBytes": 0,
+      "markerFrames": 0,
+      "passed": true
+    },
+    {
+      "mode": "default",
+      "timing": "during",
+      "resume": -2,
+      "status": -2,
+      "returnedBytes": 0,
+      "markerFrames": 0,
+      "passed": true
+    },
+    {
+      "mode": "move",
+      "timing": "during",
+      "resume": -2,
+      "status": -2,
+      "returnedBytes": 0,
+      "markerFrames": 0,
+      "passed": true
+    },
+    {
+      "mode": "default",
+      "timing": "wake",
+      "resume": -2,
+      "status": -2,
+      "returnedBytes": 0,
+      "markerFrames": 0,
+      "passed": true
+    },
+    {
+      "mode": "move",
+      "timing": "wake",
+      "resume": -2,
+      "status": -2,
+      "returnedBytes": 0,
+      "markerFrames": 0,
+      "passed": true
+    }
+  ]
+}

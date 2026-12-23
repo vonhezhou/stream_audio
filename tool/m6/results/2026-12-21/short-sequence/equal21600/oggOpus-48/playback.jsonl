@@ -1,0 +1,4 @@
+{"phase":"start","pid":15830,"elapsedUs":118,"rssBytes":108281856,"platform":"macos","stallMs":0,"mode":"oggOpus","requests":450,"batches":450,"segmentUs":48000,"os":"Version 27.3 (Build 26C62)","dart":"3.13.4 (stable) (Tue Sep 15 01:01:15 2026 -0700) on \"macos_arm64\"","bytes":[0,0,176]}
+{"phase":"drained","pid":15830,"elapsedUs":21789486,"rssBytes":128811008,"epochUs":1797833773653428,"lastBlockUs":1797833773497977,"lastAckUs":1797833773498216,"pendingBlocks":0,"tickAgeUs":14431,"lastDelayUs":37121,"delayedAtUs":1797833767176190,"maxWaitUs":721,"maxOpenUs":1611,"waitingForDecoder":false,"completed":450,"opens":1,"decoders":450,"marks":450,"positionUs":21600000,"state":"completed","bufferedUs":0,"lastEventAgeUs":64,"maxBufferedUs":48000,"gaps":0,"stalls":0,"backwards":false,"wallUs":21777538}
+{"phase":"disposed","pid":15830,"elapsedUs":21806446,"rssBytes":128745472}
+{"phase":"finished","pid":15830,"elapsedUs":21806568,"rssBytes":128745472}

@@ -1,0 +1,24 @@
+recovery
+recovery freezeRate failed once at 12000 us and discarded held PCM
+recovery freezeDevice failed once at 12000 us and discarded held PCM
+recovery freezeRead failed once at 12000 us and discarded held PCM
+recovery freezeRateRead failed once at 12000 us and discarded held PCM
+recovery pause 24000 us
+recovery freezePcm 24000 us
+recovery pressure 36000 us
+recovery route failed once at 12000 us and discarded held PCM
+recovery silentRate failed once at 12000 us and discarded held PCM
+recovery queuedRate failed once at 12000 us and discarded held PCM
+recovery expiredRate failed once at 12000 us and discarded held PCM
+recovery stableRate 24000 us
+recovery expired 24000 us
+recovery cancel released held PCM
+tail
+TAIL peakBuffers=5 flushRequests=0
+PASS player node: 4920 exact samples, split=4800, leading frames=768
+pcm_sequence
+Failed to foreground app; open returned 1
+00:03 +6: All tests passed!
+decoded_sequence
+Failed to foreground app; open returned 1
+00:21 +24: All tests passed!

@@ -1,0 +1,12 @@
+PULSE_THREE round=0 removed=0 frozen=9794 returnedBytes=19588 prefixBytes=0 drainedBytes=24000
+PULSE_THREE round=0 removed=1 frozen=9762 returnedBytes=19524 prefixBytes=0 drainedBytes=14076
+PULSE_THREE round=0 removed=2 frozen=9352 returnedBytes=18704 prefixBytes=0 drainedBytes=19696
+PULSE_THREE round=1 removed=0 frozen=9699 returnedBytes=17548 prefixBytes=1850 drainedBytes=24000
+PULSE_THREE round=1 removed=1 frozen=9727 returnedBytes=19454 prefixBytes=0 drainedBytes=14146
+PULSE_THREE round=1 removed=2 frozen=9685 returnedBytes=19370 prefixBytes=0 drainedBytes=19030
+PULSE_THREE round=2 removed=0 frozen=10634 returnedBytes=21268 prefixBytes=0 drainedBytes=24000
+PULSE_THREE round=2 removed=1 frozen=9737 returnedBytes=17694 prefixBytes=1780 drainedBytes=14126
+PULSE_THREE round=2 removed=2 frozen=9745 returnedBytes=19490 prefixBytes=0 drainedBytes=18910
+PULSE_THREE round=3 removed=0 frozen=10456 returnedBytes=20912 prefixBytes=0 drainedBytes=24000
+PULSE_THREE round=3 removed=1 frozen=10153 returnedBytes=20306 prefixBytes=0 drainedBytes=13294
+PULSE_THREE round=3 removed=2 frozen=10323 returnedBytes=18500 prefixBytes=2146 drainedBytes=17754

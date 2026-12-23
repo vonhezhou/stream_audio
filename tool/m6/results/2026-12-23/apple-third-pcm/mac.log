@@ -1,0 +1,7 @@
+00:00 +0: loading example/integration_test/pcm_sequence_test.dart
+Building macOS application...
+✓ Built build/macos/Build/Products/Debug/stream_audio_example.app
+Failed to foreground app; open returned 1
+00:00 +0: Apple third PCM slot retains both sides of a cancelled middle
+00:00 +1: (tearDownAll)
+00:00 +1: All tests passed!

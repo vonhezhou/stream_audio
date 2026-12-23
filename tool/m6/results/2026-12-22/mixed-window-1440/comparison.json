@@ -1,0 +1,300 @@
+{
+  "commonPlaybackUs": 552989438,
+  "streamBytes": {
+    "0/stderr.log": 1653324,
+    "0/playback.jsonl": 1048462,
+    "200/stderr.log": 1653765,
+    "200/playback.jsonl": 1057869,
+    "650/stderr.log": 1656965,
+    "650/playback.jsonl": 1067293
+  },
+  "reports": {
+    "0": {
+      "pid": 30514,
+      "exitCode": 0,
+      "gaps": 0,
+      "injectedGaps": 0,
+      "blocks": 14880,
+      "snapshots": 5764,
+      "writesAtLeast1ms": 1,
+      "maxTimedWriteUs": 1337,
+      "writesAtLeast20ms": [],
+      "maxListenerWaitUs": 10758,
+      "outsideCount": 1438,
+      "maxOutsideHandoffUs": 13206,
+      "windowTiming": {
+        "encodesUs": [
+          [
+            1797911489028931,
+            1797911489035102
+          ]
+        ],
+        "pendingUs": [
+          [
+            1797911489035102,
+            1797911489073015
+          ]
+        ],
+        "mainIntervals": []
+      }
+    },
+    "200": {
+      "pid": 30515,
+      "exitCode": 0,
+      "gaps": 0,
+      "injectedGaps": 0,
+      "blocks": 14880,
+      "snapshots": 5764,
+      "writesAtLeast1ms": 1,
+      "maxTimedWriteUs": 1154,
+      "writesAtLeast20ms": [],
+      "maxListenerWaitUs": 1346,
+      "outsideCount": 1437,
+      "maxOutsideHandoffUs": 6205,
+      "windowTiming": {
+        "encodesUs": [
+          [
+            1797911489028938,
+            1797911489035126
+          ]
+        ],
+        "pendingUs": [
+          [
+            1797911489035126,
+            1797911489073016
+          ]
+        ],
+        "mainIntervals": [
+          {
+            "startUs": 1797911475417583,
+            "endUs": 1797911475619366,
+            "stallOverlapsUs": [
+              201146
+            ],
+            "encodeOverlapsUs": [],
+            "pendingOverlapsUs": [],
+            "activityPoints": 2,
+            "gaps": 0
+          },
+          {
+            "startUs": 1797911536838602,
+            "endUs": 1797911537133405,
+            "stallOverlapsUs": [
+              275016
+            ],
+            "encodeOverlapsUs": [],
+            "pendingOverlapsUs": [],
+            "activityPoints": 2,
+            "gaps": 0
+          },
+          {
+            "startUs": 1797911598279921,
+            "endUs": 1797911598503157,
+            "stallOverlapsUs": [
+              211916
+            ],
+            "encodeOverlapsUs": [],
+            "pendingOverlapsUs": [],
+            "activityPoints": 4,
+            "gaps": 0
+          },
+          {
+            "startUs": 1797911659740427,
+            "endUs": 1797911660007118,
+            "stallOverlapsUs": [
+              266139
+            ],
+            "encodeOverlapsUs": [],
+            "pendingOverlapsUs": [],
+            "activityPoints": 2,
+            "gaps": 0
+          },
+          {
+            "startUs": 1797911721160067,
+            "endUs": 1797911721451014,
+            "stallOverlapsUs": [
+              273687
+            ],
+            "encodeOverlapsUs": [],
+            "pendingOverlapsUs": [],
+            "activityPoints": 3,
+            "gaps": 0
+          },
+          {
+            "startUs": 1797911782612019,
+            "endUs": 1797911782881290,
+            "stallOverlapsUs": [
+              268488
+            ],
+            "encodeOverlapsUs": [],
+            "pendingOverlapsUs": [],
+            "activityPoints": 2,
+            "gaps": 0
+          },
+          {
+            "startUs": 1797911844062979,
+            "endUs": 1797911844315775,
+            "stallOverlapsUs": [
+              252105
+            ],
+            "encodeOverlapsUs": [],
+            "pendingOverlapsUs": [],
+            "activityPoints": 2,
+            "gaps": 0
+          },
+          {
+            "startUs": 1797911905479019,
+            "endUs": 1797911905766605,
+            "stallOverlapsUs": [
+              273157
+            ],
+            "encodeOverlapsUs": [],
+            "pendingOverlapsUs": [],
+            "activityPoints": 2,
+            "gaps": 0
+          },
+          {
+            "startUs": 1797911966920506,
+            "endUs": 1797911967295269,
+            "stallOverlapsUs": [
+              349126
+            ],
+            "encodeOverlapsUs": [],
+            "pendingOverlapsUs": [],
+            "activityPoints": 4,
+            "gaps": 0
+          }
+        ]
+      }
+    },
+    "650": {
+      "pid": 30516,
+      "exitCode": 1,
+      "gaps": 9,
+      "injectedGaps": 9,
+      "blocks": 14880,
+      "snapshots": 5789,
+      "writesAtLeast1ms": 0,
+      "maxTimedWriteUs": null,
+      "writesAtLeast20ms": [],
+      "maxListenerWaitUs": 760,
+      "outsideCount": 1429,
+      "maxOutsideHandoffUs": 3175,
+      "windowTiming": {
+        "encodesUs": [
+          [
+            1797911489028933,
+            1797911489035156
+          ]
+        ],
+        "pendingUs": [
+          [
+            1797911489035156,
+            1797911489073012
+          ]
+        ],
+        "mainIntervals": [
+          {
+            "startUs": 1797911475437768,
+            "endUs": 1797911476088822,
+            "stallOverlapsUs": [
+              650403
+            ],
+            "encodeOverlapsUs": [],
+            "pendingOverlapsUs": [],
+            "activityPoints": 2,
+            "gaps": 1
+          },
+          {
+            "startUs": 1797911537077279,
+            "endUs": 1797911537737486,
+            "stallOverlapsUs": [
+              651073
+            ],
+            "encodeOverlapsUs": [],
+            "pendingOverlapsUs": [],
+            "activityPoints": 2,
+            "gaps": 1
+          },
+          {
+            "startUs": 1797911598737334,
+            "endUs": 1797911599389137,
+            "stallOverlapsUs": [
+              651099
+            ],
+            "encodeOverlapsUs": [],
+            "pendingOverlapsUs": [],
+            "activityPoints": 2,
+            "gaps": 1
+          },
+          {
+            "startUs": 1797911660277351,
+            "endUs": 1797911660936561,
+            "stallOverlapsUs": [
+              650635
+            ],
+            "encodeOverlapsUs": [],
+            "pendingOverlapsUs": [],
+            "activityPoints": 3,
+            "gaps": 1
+          },
+          {
+            "startUs": 1797911721937652,
+            "endUs": 1797911722589178,
+            "stallOverlapsUs": [
+              651090
+            ],
+            "encodeOverlapsUs": [],
+            "pendingOverlapsUs": [],
+            "activityPoints": 2,
+            "gaps": 1
+          },
+          {
+            "startUs": 1797911783577075,
+            "endUs": 1797911784238569,
+            "stallOverlapsUs": [
+              650903
+            ],
+            "encodeOverlapsUs": [],
+            "pendingOverlapsUs": [],
+            "activityPoints": 4,
+            "gaps": 1
+          },
+          {
+            "startUs": 1797911845136832,
+            "endUs": 1797911845788025,
+            "stallOverlapsUs": [
+              650360
+            ],
+            "encodeOverlapsUs": [],
+            "pendingOverlapsUs": [],
+            "activityPoints": 2,
+            "gaps": 1
+          },
+          {
+            "startUs": 1797911906777055,
+            "endUs": 1797911907438568,
+            "stallOverlapsUs": [
+              650824
+            ],
+            "encodeOverlapsUs": [],
+            "pendingOverlapsUs": [],
+            "activityPoints": 2,
+            "gaps": 1
+          },
+          {
+            "startUs": 1797911968437430,
+            "endUs": 1797911969089351,
+            "stallOverlapsUs": [
+              651330
+            ],
+            "encodeOverlapsUs": [],
+            "pendingOverlapsUs": [],
+            "activityPoints": 2,
+            "gaps": 1
+          }
+        ]
+      }
+    }
+  }
+}

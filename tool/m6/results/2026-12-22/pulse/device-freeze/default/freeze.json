@@ -1,0 +1,642 @@
+[
+  {
+    "channel": 0,
+    "round": 0,
+    "positionUs": 180000,
+    "frozen": null,
+    "start": 451,
+    "before": 9600,
+    "after": 9582,
+    "end": 24000,
+    "gapFrames": -19,
+    "contiguousRuns": true,
+    "passed": false,
+    "monitorPassed": false,
+    "device": {
+      "returnedBytes": 48000,
+      "prefixBytes": 0,
+      "drainedBytes": 0,
+      "passed": true
+    }
+  },
+  {
+    "channel": 0,
+    "round": 0,
+    "positionUs": 90000,
+    "frozen": 4671,
+    "start": 125,
+    "before": 4800,
+    "after": 5071,
+    "end": 24000,
+    "gapFrames": 270,
+    "contiguousRuns": true,
+    "passed": false,
+    "monitorPassed": false,
+    "device": {
+      "returnedBytes": 8840,
+      "prefixBytes": 502,
+      "drainedBytes": 38658,
+      "passed": true
+    }
+  },
+  {
+    "channel": 0,
+    "round": 1,
+    "positionUs": 92000,
+    "frozen": null,
+    "start": 28,
+    "before": 4800,
+    "after": 4952,
+    "end": 24000,
+    "gapFrames": 151,
+    "contiguousRuns": true,
+    "passed": false,
+    "monitorPassed": false,
+    "device": {
+      "returnedBytes": 48000,
+      "prefixBytes": 0,
+      "drainedBytes": 0,
+      "passed": true
+    }
+  },
+  {
+    "channel": 0,
+    "round": 1,
+    "positionUs": 180000,
+    "frozen": 9895,
+    "start": 5,
+    "before": 10080,
+    "after": 10322,
+    "end": 24000,
+    "gapFrames": 241,
+    "contiguousRuns": true,
+    "passed": false,
+    "monitorPassed": false,
+    "device": {
+      "returnedBytes": 19790,
+      "prefixBytes": 0,
+      "drainedBytes": 28210,
+      "passed": true
+    }
+  },
+  {
+    "channel": 0,
+    "round": 2,
+    "positionUs": 90000,
+    "frozen": null,
+    "start": 141,
+    "before": 5280,
+    "after": 5158,
+    "end": 24000,
+    "gapFrames": -123,
+    "contiguousRuns": true,
+    "passed": false,
+    "monitorPassed": false,
+    "device": {
+      "returnedBytes": 48000,
+      "prefixBytes": 0,
+      "drainedBytes": 0,
+      "passed": true
+    }
+  },
+  {
+    "channel": 0,
+    "round": 2,
+    "positionUs": 98375,
+    "frozen": 5162,
+    "start": 175,
+    "before": 5280,
+    "after": 5533,
+    "end": 24000,
+    "gapFrames": 252,
+    "contiguousRuns": true,
+    "passed": false,
+    "monitorPassed": false,
+    "device": {
+      "returnedBytes": 10324,
+      "prefixBytes": 0,
+      "drainedBytes": 37676,
+      "passed": true
+    }
+  },
+  {
+    "channel": 0,
+    "round": 3,
+    "positionUs": 180000,
+    "frozen": null,
+    "start": 312,
+    "before": 10560,
+    "after": 10449,
+    "end": 24000,
+    "gapFrames": -112,
+    "contiguousRuns": true,
+    "passed": false,
+    "monitorPassed": false,
+    "device": {
+      "returnedBytes": 48000,
+      "prefixBytes": 0,
+      "drainedBytes": 0,
+      "passed": true
+    }
+  },
+  {
+    "channel": 0,
+    "round": 3,
+    "positionUs": 93708,
+    "frozen": 5138,
+    "start": 312,
+    "before": 5280,
+    "after": 5559,
+    "end": 24000,
+    "gapFrames": 278,
+    "contiguousRuns": true,
+    "passed": false,
+    "monitorPassed": false,
+    "device": {
+      "returnedBytes": 10276,
+      "prefixBytes": 0,
+      "drainedBytes": 37724,
+      "passed": true
+    }
+  },
+  {
+    "channel": 0,
+    "round": 4,
+    "positionUs": 180000,
+    "frozen": null,
+    "start": 306,
+    "before": 10080,
+    "after": 9919,
+    "end": 24000,
+    "gapFrames": -162,
+    "contiguousRuns": true,
+    "passed": false,
+    "monitorPassed": false,
+    "device": {
+      "returnedBytes": 48000,
+      "prefixBytes": 0,
+      "drainedBytes": 0,
+      "passed": true
+    }
+  },
+  {
+    "channel": 0,
+    "round": 4,
+    "positionUs": 190000,
+    "frozen": 9623,
+    "start": 19,
+    "before": 10080,
+    "after": 10076,
+    "end": 24000,
+    "gapFrames": -5,
+    "contiguousRuns": true,
+    "passed": false,
+    "monitorPassed": false,
+    "device": {
+      "returnedBytes": 19246,
+      "prefixBytes": 0,
+      "drainedBytes": 28754,
+      "passed": true
+    }
+  },
+  {
+    "channel": 0,
+    "round": 5,
+    "positionUs": 90000,
+    "frozen": null,
+    "start": 346,
+    "before": 5280,
+    "after": 5310,
+    "end": 24000,
+    "gapFrames": 29,
+    "contiguousRuns": true,
+    "passed": false,
+    "monitorPassed": false,
+    "device": {
+      "returnedBytes": 48000,
+      "prefixBytes": 0,
+      "drainedBytes": 0,
+      "passed": true
+    }
+  },
+  {
+    "channel": 0,
+    "round": 5,
+    "positionUs": 90000,
+    "frozen": 5008,
+    "start": 242,
+    "before": 5280,
+    "after": 5358,
+    "end": 24000,
+    "gapFrames": 77,
+    "contiguousRuns": true,
+    "passed": false,
+    "monitorPassed": false,
+    "device": {
+      "returnedBytes": 9376,
+      "prefixBytes": 640,
+      "drainedBytes": 37984,
+      "passed": true
+    }
+  },
+  {
+    "channel": 0,
+    "round": 6,
+    "positionUs": 90937,
+    "frozen": null,
+    "start": 176,
+    "before": 5280,
+    "after": 5386,
+    "end": 24000,
+    "gapFrames": 105,
+    "contiguousRuns": true,
+    "passed": false,
+    "monitorPassed": false,
+    "device": {
+      "returnedBytes": 48000,
+      "prefixBytes": 0,
+      "drainedBytes": 0,
+      "passed": true
+    }
+  },
+  {
+    "channel": 0,
+    "round": 6,
+    "positionUs": 90000,
+    "frozen": 5070,
+    "start": 414,
+    "before": 5280,
+    "after": 5519,
+    "end": 24000,
+    "gapFrames": 238,
+    "contiguousRuns": true,
+    "passed": false,
+    "monitorPassed": false,
+    "device": {
+      "returnedBytes": 10140,
+      "prefixBytes": 0,
+      "drainedBytes": 37860,
+      "passed": true
+    }
+  },
+  {
+    "channel": 0,
+    "round": 7,
+    "positionUs": 90000,
+    "frozen": null,
+    "start": 279,
+    "before": 4800,
+    "after": 4791,
+    "end": 24000,
+    "gapFrames": -10,
+    "contiguousRuns": true,
+    "passed": false,
+    "monitorPassed": false,
+    "device": {
+      "returnedBytes": 48000,
+      "prefixBytes": 0,
+      "drainedBytes": 0,
+      "passed": true
+    }
+  },
+  {
+    "channel": 0,
+    "round": 7,
+    "positionUs": 93270,
+    "frozen": 4556,
+    "start": 287,
+    "before": 4800,
+    "after": 4996,
+    "end": 24000,
+    "gapFrames": 195,
+    "contiguousRuns": true,
+    "passed": false,
+    "monitorPassed": false,
+    "device": {
+      "returnedBytes": 9112,
+      "prefixBytes": 0,
+      "drainedBytes": 38888,
+      "passed": true
+    }
+  },
+  {
+    "channel": 1,
+    "round": 0,
+    "positionUs": 180000,
+    "frozen": null,
+    "start": 451,
+    "before": 9600,
+    "after": 9582,
+    "end": 24000,
+    "gapFrames": -19,
+    "contiguousRuns": true,
+    "passed": false,
+    "monitorPassed": false,
+    "device": {
+      "returnedBytes": 48000,
+      "prefixBytes": 0,
+      "drainedBytes": 0,
+      "passed": true
+    }
+  },
+  {
+    "channel": 1,
+    "round": 0,
+    "positionUs": 90000,
+    "frozen": 4671,
+    "start": 125,
+    "before": 4800,
+    "after": 5071,
+    "end": 24000,
+    "gapFrames": 270,
+    "contiguousRuns": true,
+    "passed": false,
+    "monitorPassed": false,
+    "device": {
+      "returnedBytes": 8840,
+      "prefixBytes": 502,
+      "drainedBytes": 38658,
+      "passed": true
+    }
+  },
+  {
+    "channel": 1,
+    "round": 1,
+    "positionUs": 92000,
+    "frozen": null,
+    "start": 28,
+    "before": 4800,
+    "after": 4952,
+    "end": 24000,
+    "gapFrames": 151,
+    "contiguousRuns": true,
+    "passed": false,
+    "monitorPassed": false,
+    "device": {
+      "returnedBytes": 48000,
+      "prefixBytes": 0,
+      "drainedBytes": 0,
+      "passed": true
+    }
+  },
+  {
+    "channel": 1,
+    "round": 1,
+    "positionUs": 180000,
+    "frozen": 9895,
+    "start": 5,
+    "before": 10080,
+    "after": 10322,
+    "end": 24000,
+    "gapFrames": 241,
+    "contiguousRuns": true,
+    "passed": false,
+    "monitorPassed": false,
+    "device": {
+      "returnedBytes": 19790,
+      "prefixBytes": 0,
+      "drainedBytes": 28210,
+      "passed": true
+    }
+  },
+  {
+    "channel": 1,
+    "round": 2,
+    "positionUs": 90000,
+    "frozen": null,
+    "start": 141,
+    "before": 5280,
+    "after": 5158,
+    "end": 24000,
+    "gapFrames": -123,
+    "contiguousRuns": true,
+    "passed": false,
+    "monitorPassed": false,
+    "device": {
+      "returnedBytes": 48000,
+      "prefixBytes": 0,
+      "drainedBytes": 0,
+      "passed": true
+    }
+  },
+  {
+    "channel": 1,
+    "round": 2,
+    "positionUs": 98375,
+    "frozen": 5162,
+    "start": 175,
+    "before": 5280,
+    "after": 5533,
+    "end": 24000,
+    "gapFrames": 252,
+    "contiguousRuns": true,
+    "passed": false,
+    "monitorPassed": false,
+    "device": {
+      "returnedBytes": 10324,
+      "prefixBytes": 0,
+      "drainedBytes": 37676,
+      "passed": true
+    }
+  },
+  {
+    "channel": 1,
+    "round": 3,
+    "positionUs": 180000,
+    "frozen": null,
+    "start": 312,
+    "before": 10560,
+    "after": 10449,
+    "end": 24000,
+    "gapFrames": -112,
+    "contiguousRuns": true,
+    "passed": false,
+    "monitorPassed": false,
+    "device": {
+      "returnedBytes": 48000,
+      "prefixBytes": 0,
+      "drainedBytes": 0,
+      "passed": true
+    }
+  },
+  {
+    "channel": 1,
+    "round": 3,
+    "positionUs": 93708,
+    "frozen": 5138,
+    "start": 312,
+    "before": 5280,
+    "after": 5559,
+    "end": 24000,
+    "gapFrames": 278,
+    "contiguousRuns": true,
+    "passed": false,
+    "monitorPassed": false,
+    "device": {
+      "returnedBytes": 10276,
+      "prefixBytes": 0,
+      "drainedBytes": 37724,
+      "passed": true
+    }
+  },
+  {
+    "channel": 1,
+    "round": 4,
+    "positionUs": 180000,
+    "frozen": null,
+    "start": 306,
+    "before": 10080,
+    "after": 9919,
+    "end": 24000,
+    "gapFrames": -162,
+    "contiguousRuns": true,
+    "passed": false,
+    "monitorPassed": false,
+    "device": {
+      "returnedBytes": 48000,
+      "prefixBytes": 0,
+      "drainedBytes": 0,
+      "passed": true
+    }
+  },
+  {
+    "channel": 1,
+    "round": 4,
+    "positionUs": 190000,
+    "frozen": 9623,
+    "start": 19,
+    "before": 10080,
+    "after": 10076,
+    "end": 24000,
+    "gapFrames": -5,
+    "contiguousRuns": true,
+    "passed": false,
+    "monitorPassed": false,
+    "device": {
+      "returnedBytes": 19246,
+      "prefixBytes": 0,
+      "drainedBytes": 28754,
+      "passed": true
+    }
+  },
+  {
+    "channel": 1,
+    "round": 5,
+    "positionUs": 90000,
+    "frozen": null,
+    "start": 346,
+    "before": 5280,
+    "after": 5310,
+    "end": 24000,
+    "gapFrames": 29,
+    "contiguousRuns": true,
+    "passed": false,
+    "monitorPassed": false,
+    "device": {
+      "returnedBytes": 48000,
+      "prefixBytes": 0,
+      "drainedBytes": 0,
+      "passed": true
+    }
+  },
+  {
+    "channel": 1,
+    "round": 5,
+    "positionUs": 90000,
+    "frozen": 5008,
+    "start": 242,
+    "before": 5280,
+    "after": 5358,
+    "end": 24000,
+    "gapFrames": 77,
+    "contiguousRuns": true,
+    "passed": false,
+    "monitorPassed": false,
+    "device": {
+      "returnedBytes": 9376,
+      "prefixBytes": 640,
+      "drainedBytes": 37984,
+      "passed": true
+    }
+  },
+  {
+    "channel": 1,
+    "round": 6,
+    "positionUs": 90937,
+    "frozen": null,
+    "start": 176,
+    "before": 5280,
+    "after": 5386,
+    "end": 24000,
+    "gapFrames": 105,
+    "contiguousRuns": true,
+    "passed": false,
+    "monitorPassed": false,
+    "device": {
+      "returnedBytes": 48000,
+      "prefixBytes": 0,
+      "drainedBytes": 0,
+      "passed": true
+    }
+  },
+  {
+    "channel": 1,
+    "round": 6,
+    "positionUs": 90000,
+    "frozen": 5070,
+    "start": 414,
+    "before": 5280,
+    "after": 5519,
+    "end": 24000,
+    "gapFrames": 238,
+    "contiguousRuns": true,
+    "passed": false,
+    "monitorPassed": false,
+    "device": {
+      "returnedBytes": 10140,
+      "prefixBytes": 0,
+      "drainedBytes": 37860,
+      "passed": true
+    }
+  },
+  {
+    "channel": 1,
+    "round": 7,
+    "positionUs": 90000,
+    "frozen": null,
+    "start": 279,
+    "before": 4800,
+    "after": 4791,
+    "end": 24000,
+    "gapFrames": -10,
+    "contiguousRuns": true,
+    "passed": false,
+    "monitorPassed": false,
+    "device": {
+      "returnedBytes": 48000,
+      "prefixBytes": 0,
+      "drainedBytes": 0,
+      "passed": true
+    }
+  },
+  {
+    "channel": 1,
+    "round": 7,
+    "positionUs": 93270,
+    "frozen": 4556,
+    "start": 287,
+    "before": 4800,
+    "after": 4996,
+    "end": 24000,
+    "gapFrames": 195,
+    "contiguousRuns": true,
+    "passed": false,
+    "monitorPassed": false,
+    "device": {
+      "returnedBytes": 9112,
+      "prefixBytes": 0,
+      "drainedBytes": 38888,
+      "passed": true
+    }
+  }
+]

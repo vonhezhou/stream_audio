@@ -1,0 +1,7 @@
+PASS first play device beforeNotification=true errors=["routeChanged"]
+PASS first play rate beforeNotification=true errors=["routeChanged"]
+PASS first play channels beforeNotification=true errors=["routeChanged"]
+PASS first play read beforeNotification=true errors=["nativeFailure"]
+PASS first play engine beforeNotification=true errors=["routeChanged"]
+PASS first play stable beforeNotification=true errors=[]
+PASS offline cancel=false chunk=0 rate=48000 timing=queue lead=1 pull=256 rounds=1 cycles=1 frames=2304 split=1151 channels=2 truncatedInput silentFrames=1 refill=false hold=none start=411190854292000 end=411190877555666

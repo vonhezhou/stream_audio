@@ -1,0 +1,534 @@
+{
+  "lead": {
+    "exitCode": 0,
+    "blocks": 605,
+    "gaps": 0,
+    "trials": [
+      {
+        "segment": 4,
+        "mp3TailMinusAdtsHeadUs": 2167,
+        "oggLead": {
+          "epochUs": 1797844989524999,
+          "positionUs": 861500,
+          "bufferedUs": 500000,
+          "marks": 3,
+          "decoders": 4,
+          "startUs": 1797844989525235,
+          "durationUs": 321123,
+          "emptyPositionsUs": []
+        },
+        "adtsFirst": {
+          "epochUs": 1797844989851801,
+          "positionUs": 1152000,
+          "bufferedUs": 228979,
+          "marks": 3,
+          "decoders": 5
+        },
+        "mp3ReadFrames": 15599,
+        "emptyMinusReadUs": [],
+        "mp3NoticeMinusAdtsStartUs": 3113
+      },
+      {
+        "segment": 10,
+        "mp3TailMinusAdtsHeadUs": 1174,
+        "oggLead": {
+          "epochUs": 1797844991824414,
+          "positionUs": 3165500,
+          "bufferedUs": 500000,
+          "marks": 9,
+          "decoders": 10,
+          "startUs": 1797844991824494,
+          "durationUs": 321076,
+          "emptyPositionsUs": []
+        },
+        "adtsFirst": {
+          "epochUs": 1797844992148533,
+          "positionUs": 3456000,
+          "bufferedUs": 228979,
+          "marks": 9,
+          "decoders": 11
+        },
+        "mp3ReadFrames": 15599,
+        "emptyMinusReadUs": [],
+        "mp3NoticeMinusAdtsStartUs": 1696
+      },
+      {
+        "segment": 16,
+        "mp3TailMinusAdtsHeadUs": 325,
+        "oggLead": {
+          "epochUs": 1797844994134464,
+          "positionUs": 5469500,
+          "bufferedUs": 500000,
+          "marks": 15,
+          "decoders": 16,
+          "startUs": 1797844994134588,
+          "durationUs": 320369,
+          "emptyPositionsUs": []
+        },
+        "adtsFirst": {
+          "epochUs": 1797844994459142,
+          "positionUs": 5760000,
+          "bufferedUs": 228979,
+          "marks": 15,
+          "decoders": 17
+        },
+        "mp3ReadFrames": 17903,
+        "emptyMinusReadUs": [],
+        "mp3NoticeMinusAdtsStartUs": 1068
+      },
+      {
+        "segment": 22,
+        "mp3TailMinusAdtsHeadUs": 2073,
+        "oggLead": {
+          "epochUs": 1797844996434599,
+          "positionUs": 7773500,
+          "bufferedUs": 500000,
+          "marks": 21,
+          "decoders": 22,
+          "startUs": 1797844996434775,
+          "durationUs": 321131,
+          "emptyPositionsUs": []
+        },
+        "adtsFirst": {
+          "epochUs": 1797844996761069,
+          "positionUs": 8064000,
+          "bufferedUs": 228979,
+          "marks": 21,
+          "decoders": 23
+        },
+        "mp3ReadFrames": 15599,
+        "emptyMinusReadUs": [],
+        "mp3NoticeMinusAdtsStartUs": 2652
+      },
+      {
+        "segment": 28,
+        "mp3TailMinusAdtsHeadUs": 827,
+        "oggLead": {
+          "epochUs": 1797844998734711,
+          "positionUs": 10077500,
+          "bufferedUs": 500000,
+          "marks": 27,
+          "decoders": 28,
+          "startUs": 1797844998734765,
+          "durationUs": 321125,
+          "emptyPositionsUs": []
+        },
+        "adtsFirst": {
+          "epochUs": 1797844999059519,
+          "positionUs": 10368000,
+          "bufferedUs": 228979,
+          "marks": 27,
+          "decoders": 29
+        },
+        "mp3ReadFrames": 15599,
+        "emptyMinusReadUs": [],
+        "mp3NoticeMinusAdtsStartUs": 1256
+      }
+    ],
+    "details": []
+  },
+  "adts": {
+    "exitCode": 0,
+    "blocks": 605,
+    "gaps": 0,
+    "trials": [
+      {
+        "segment": 4,
+        "mp3TailMinusAdtsHeadUs": -120639,
+        "oggLead": {
+          "epochUs": 1797844989515003,
+          "positionUs": 861500,
+          "bufferedUs": 500000,
+          "marks": 3,
+          "decoders": 4
+        },
+        "adtsFirst": {
+          "epochUs": 1797844989796509,
+          "positionUs": 1152000,
+          "bufferedUs": 384000,
+          "marks": 4,
+          "decoders": 5,
+          "startUs": 1797844989796704,
+          "durationUs": 321150,
+          "emptyPositionsUs": []
+        },
+        "mp3ReadFrames": 18432,
+        "emptyMinusReadUs": [],
+        "mp3NoticeMinusAdtsStartUs": -119744
+      },
+      {
+        "segment": 10,
+        "mp3TailMinusAdtsHeadUs": -119521,
+        "oggLead": {
+          "epochUs": 1797844991814441,
+          "positionUs": 3165500,
+          "bufferedUs": 500000,
+          "marks": 9,
+          "decoders": 10
+        },
+        "adtsFirst": {
+          "epochUs": 1797844992099288,
+          "positionUs": 3456000,
+          "bufferedUs": 384000,
+          "marks": 10,
+          "decoders": 11,
+          "startUs": 1797844992099458,
+          "durationUs": 321150,
+          "emptyPositionsUs": []
+        },
+        "mp3ReadFrames": 18432,
+        "emptyMinusReadUs": [],
+        "mp3NoticeMinusAdtsStartUs": -118908
+      },
+      {
+        "segment": 16,
+        "mp3TailMinusAdtsHeadUs": -119167,
+        "oggLead": {
+          "epochUs": 1797844994124417,
+          "positionUs": 5469500,
+          "bufferedUs": 500000,
+          "marks": 15,
+          "decoders": 16
+        },
+        "adtsFirst": {
+          "epochUs": 1797844994402584,
+          "positionUs": 5760000,
+          "bufferedUs": 384000,
+          "marks": 16,
+          "decoders": 17,
+          "startUs": 1797844994402647,
+          "durationUs": 321042,
+          "emptyPositionsUs": []
+        },
+        "mp3ReadFrames": 18432,
+        "emptyMinusReadUs": [],
+        "mp3NoticeMinusAdtsStartUs": -118905
+      },
+      {
+        "segment": 22,
+        "mp3TailMinusAdtsHeadUs": -119198,
+        "oggLead": {
+          "epochUs": 1797844996424565,
+          "positionUs": 7773500,
+          "bufferedUs": 500000,
+          "marks": 21,
+          "decoders": 22
+        },
+        "adtsFirst": {
+          "epochUs": 1797844996707261,
+          "positionUs": 8064000,
+          "bufferedUs": 384000,
+          "marks": 22,
+          "decoders": 23,
+          "startUs": 1797844996707431,
+          "durationUs": 321160,
+          "emptyPositionsUs": []
+        },
+        "mp3ReadFrames": 18432,
+        "emptyMinusReadUs": [],
+        "mp3NoticeMinusAdtsStartUs": -118453
+      },
+      {
+        "segment": 28,
+        "mp3TailMinusAdtsHeadUs": -120084,
+        "oggLead": {
+          "epochUs": 1797844998724743,
+          "positionUs": 10077500,
+          "bufferedUs": 500000,
+          "marks": 27,
+          "decoders": 28
+        },
+        "adtsFirst": {
+          "epochUs": 1797844999012166,
+          "positionUs": 10368000,
+          "bufferedUs": 384000,
+          "marks": 28,
+          "decoders": 29,
+          "startUs": 1797844999012448,
+          "durationUs": 321097,
+          "emptyPositionsUs": []
+        },
+        "mp3ReadFrames": 18432,
+        "emptyMinusReadUs": [],
+        "mp3NoticeMinusAdtsStartUs": -119290
+      }
+    ],
+    "details": []
+  },
+  "paired": {
+    "exitCode": 1,
+    "blocks": 605,
+    "gaps": 4,
+    "trials": [
+      {
+        "segment": 4,
+        "mp3TailMinusAdtsHeadUs": 324742,
+        "oggLead": {
+          "epochUs": 1797844989524999,
+          "positionUs": 861500,
+          "bufferedUs": 500000,
+          "marks": 3,
+          "decoders": 4,
+          "startUs": 1797844989525235,
+          "durationUs": 321123,
+          "emptyPositionsUs": []
+        },
+        "adtsFirst": {
+          "epochUs": 1797844989851714,
+          "positionUs": 1152000,
+          "bufferedUs": 228979,
+          "marks": 3,
+          "decoders": 5,
+          "startUs": 1797844989851920,
+          "durationUs": 321156,
+          "emptyPositionsUs": [
+            1476979
+          ]
+        },
+        "mp3ReadFrames": 15599,
+        "emptyMinusReadUs": [
+          0
+        ],
+        "mp3NoticeMinusAdtsStartUs": 325615
+      },
+      {
+        "segment": 10,
+        "mp3TailMinusAdtsHeadUs": 324119,
+        "oggLead": {
+          "epochUs": 1797844991904527,
+          "positionUs": 3165500,
+          "bufferedUs": 500000,
+          "marks": 9,
+          "decoders": 10,
+          "startUs": 1797844991904643,
+          "durationUs": 321130,
+          "emptyPositionsUs": []
+        },
+        "adtsFirst": {
+          "epochUs": 1797844992230443,
+          "positionUs": 3456000,
+          "bufferedUs": 228979,
+          "marks": 9,
+          "decoders": 11,
+          "startUs": 1797844992230629,
+          "durationUs": 321200,
+          "emptyPositionsUs": [
+            3780979
+          ]
+        },
+        "mp3ReadFrames": 15599,
+        "emptyMinusReadUs": [
+          0
+        ],
+        "mp3NoticeMinusAdtsStartUs": 325016
+      },
+      {
+        "segment": 16,
+        "mp3TailMinusAdtsHeadUs": 322131,
+        "oggLead": {
+          "epochUs": 1797844994284430,
+          "positionUs": 5469500,
+          "bufferedUs": 500000,
+          "marks": 15,
+          "decoders": 16,
+          "startUs": 1797844994284521,
+          "durationUs": 321070,
+          "emptyPositionsUs": []
+        },
+        "adtsFirst": {
+          "epochUs": 1797844994607996,
+          "positionUs": 5760000,
+          "bufferedUs": 228979,
+          "marks": 15,
+          "decoders": 17,
+          "startUs": 1797844994608066,
+          "durationUs": 321047,
+          "emptyPositionsUs": [
+            6108979
+          ]
+        },
+        "mp3ReadFrames": 16751,
+        "emptyMinusReadUs": [
+          0
+        ],
+        "mp3NoticeMinusAdtsStartUs": 322486
+      },
+      {
+        "segment": 22,
+        "mp3TailMinusAdtsHeadUs": 322113,
+        "oggLead": {
+          "epochUs": 1797844996624746,
+          "positionUs": 7773500,
+          "bufferedUs": 500000,
+          "marks": 21,
+          "decoders": 22,
+          "startUs": 1797844996625021,
+          "durationUs": 321022,
+          "emptyPositionsUs": []
+        },
+        "adtsFirst": {
+          "epochUs": 1797844996949585,
+          "positionUs": 8064000,
+          "bufferedUs": 228979,
+          "marks": 21,
+          "decoders": 23,
+          "startUs": 1797844996949709,
+          "durationUs": 320525,
+          "emptyPositionsUs": []
+        },
+        "mp3ReadFrames": 17903,
+        "emptyMinusReadUs": [],
+        "mp3NoticeMinusAdtsStartUs": 322803
+      },
+      {
+        "segment": 28,
+        "mp3TailMinusAdtsHeadUs": 323085,
+        "oggLead": {
+          "epochUs": 1797844998934850,
+          "positionUs": 10077500,
+          "bufferedUs": 500000,
+          "marks": 27,
+          "decoders": 28,
+          "startUs": 1797844998935078,
+          "durationUs": 321138,
+          "emptyPositionsUs": []
+        },
+        "adtsFirst": {
+          "epochUs": 1797844999258561,
+          "positionUs": 10368000,
+          "bufferedUs": 228979,
+          "marks": 27,
+          "decoders": 29,
+          "startUs": 1797844999258605,
+          "durationUs": 321066,
+          "emptyPositionsUs": [
+            10716979
+          ]
+        },
+        "mp3ReadFrames": 16751,
+        "emptyMinusReadUs": [
+          0
+        ],
+        "mp3NoticeMinusAdtsStartUs": 323493
+      }
+    ],
+    "details": [
+      {
+        "positionUs": 1476979,
+        "previousPlayingPositionUs": 1152000,
+        "previousPlayingMainToEmptyUs": 286411,
+        "epochUs": 1797844990133823,
+        "withinSegmentUs": 324979,
+        "duringPlannedStall": true,
+        "lastAdmissionToEmptyUs": 282269,
+        "emptyToMainUs": 40193,
+        "mainToDartUs": 274,
+        "emptyToPlayingUs": 53226,
+        "lastReplyRelativeToEmptyUs": 39809,
+        "lastAckRelativeToEmptyUs": 40396,
+        "lastBlockRelativeToEmptyUs": -282110,
+        "pendingBlocks": 1,
+        "tickAgeUs": 695,
+        "lastDelayUs": 306742,
+        "delayEndRelativeToEmptyUs": 39772,
+        "nextBlock": {
+          "segment": 4,
+          "codec": "mp3",
+          "offsetBytes": 31198,
+          "phase": "beforeReady",
+          "readyUs": 40897,
+          "mainUs": 40945,
+          "readUs": 41255
+        },
+        "duringObservedStall": true
+      },
+      {
+        "positionUs": 3780979,
+        "previousPlayingPositionUs": 3456000,
+        "previousPlayingMainToEmptyUs": 285796,
+        "epochUs": 1797844992512240,
+        "withinSegmentUs": 324979,
+        "duringPlannedStall": true,
+        "lastAdmissionToEmptyUs": 281921,
+        "emptyToMainUs": 40394,
+        "mainToDartUs": 164,
+        "emptyToPlayingUs": 53412,
+        "lastReplyRelativeToEmptyUs": 40097,
+        "lastAckRelativeToEmptyUs": 40513,
+        "lastBlockRelativeToEmptyUs": -281799,
+        "pendingBlocks": 1,
+        "tickAgeUs": 490,
+        "lastDelayUs": 306176,
+        "delayEndRelativeToEmptyUs": 40069,
+        "nextBlock": {
+          "segment": 10,
+          "codec": "mp3",
+          "offsetBytes": 31198,
+          "phase": "beforeReady",
+          "readyUs": 40878,
+          "mainUs": 40899,
+          "readUs": 41081
+        },
+        "duringObservedStall": true
+      },
+      {
+        "positionUs": 6108979,
+        "previousPlayingPositionUs": 5760000,
+        "previousPlayingMainToEmptyUs": 306761,
+        "epochUs": 1797844994912823,
+        "withinSegmentUs": 348979,
+        "duringPlannedStall": true,
+        "lastAdmissionToEmptyUs": 304887,
+        "emptyToMainUs": 16720,
+        "mainToDartUs": 96,
+        "emptyToPlayingUs": 21083,
+        "lastReplyRelativeToEmptyUs": -304846,
+        "lastAckRelativeToEmptyUs": 16436,
+        "lastBlockRelativeToEmptyUs": -304828,
+        "pendingBlocks": 1,
+        "tickAgeUs": 315,
+        "lastDelayUs": 303490,
+        "delayEndRelativeToEmptyUs": 16502,
+        "nextBlock": {
+          "segment": 16,
+          "codec": "mp3",
+          "offsetBytes": 33502,
+          "phase": "beforeReady",
+          "readyUs": 16671,
+          "mainUs": 16877,
+          "readUs": 16983
+        },
+        "duringObservedStall": true
+      },
+      {
+        "positionUs": 10716979,
+        "previousPlayingPositionUs": 10368000,
+        "previousPlayingMainToEmptyUs": 306800,
+        "epochUs": 1797844999563338,
+        "withinSegmentUs": 348979,
+        "duringPlannedStall": true,
+        "lastAdmissionToEmptyUs": 304792,
+        "emptyToMainUs": 17169,
+        "mainToDartUs": 203,
+        "emptyToPlayingUs": 32059,
+        "lastReplyRelativeToEmptyUs": 16848,
+        "lastAckRelativeToEmptyUs": 17324,
+        "lastBlockRelativeToEmptyUs": -304778,
+        "pendingBlocks": 1,
+        "tickAgeUs": 556,
+        "lastDelayUs": 303774,
+        "delayEndRelativeToEmptyUs": 16817,
+        "nextBlock": {
+          "segment": 28,
+          "codec": "mp3",
+          "offsetBytes": 33502,
+          "phase": "beforeReady",
+          "readyUs": 17743,
+          "mainUs": 17764,
+          "readUs": 17917
+        },
+        "duringObservedStall": true
+      }
+    ]
+  }
+}

@@ -1,0 +1,18 @@
+[
+  {
+    "mode": "lagging",
+    "first": 9598,
+    "limit": 9598,
+    "total": 19200,
+    "extra": 0,
+    "passed": true
+  },
+  {
+    "mode": "corrupt",
+    "first": 0,
+    "limit": 0,
+    "total": 19200,
+    "extra": 0,
+    "passed": true
+  }
+]

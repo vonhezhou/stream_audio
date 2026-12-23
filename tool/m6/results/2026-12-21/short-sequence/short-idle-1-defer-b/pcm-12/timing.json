@@ -1,0 +1,114 @@
+{
+  "batches": 1800,
+  "stallMs": 0,
+  "gaps": 1,
+  "details": [
+    {
+      "positionUs": 15132000,
+      "previousPlayingPositionUs": 15120000,
+      "previousPlayingMainToEmptyUs": -10006,
+      "epochUs": 1797854678539887,
+      "withinSegmentUs": 0,
+      "duringPlannedStall": false,
+      "lastAdmissionToEmptyUs": 21010,
+      "emptyToMainUs": 10087,
+      "mainToDartUs": 37,
+      "emptyToPlayingUs": 21148,
+      "lastReplyRelativeToEmptyUs": -20982,
+      "lastAckRelativeToEmptyUs": null,
+      "lastBlockRelativeToEmptyUs": null,
+      "pendingBlocks": 0,
+      "tickAgeUs": 139,
+      "lastDelayUs": 23763,
+      "delayEndRelativeToEmptyUs": 9987,
+      "previousDartToEmptyUs": -10118,
+      "previousBufferedUs": 12000,
+      "previousNativeToEmptyUs": 11005,
+      "previousNativeToMainUs": 21011,
+      "previousMainToDartUs": 112,
+      "waitingAtDelivery": false,
+      "render": {
+        "callbackToQueueUs": 7,
+        "queueToEmptyUs": 4,
+        "duringPump": true,
+        "scheduledToCallbackUs": 20958,
+        "callbackSpacingUs": 11027,
+        "queueSpacingUs": 11008,
+        "previousCallbackToQueueUs": 26,
+        "previousQueueToBoundaryUs": 7,
+        "previousDuringPump": true,
+        "scheduledBeforePreviousCallbackUs": 9931
+      },
+      "node": {
+        "endSample": 727871,
+        "nextSample": 729408,
+        "zeros": 1536,
+        "unobserved": 0,
+        "boundarySpacingFrames": 576
+      },
+      "windowAtEmptyUs": [],
+      "windowPendingAtEmptyUs": [
+        [
+          -5706,
+          10085
+        ]
+      ],
+      "overlapUs": {
+        "observer": [],
+        "pcm": [],
+        "main": [
+          [
+            -18074,
+            10078
+          ]
+        ]
+      }
+    }
+  ],
+  "playbackFailed": true,
+  "render": {
+    "buffers": 1800,
+    "adjacentPairs": 1799,
+    "callbacksUnder1ms": 0,
+    "dequeuesUnder1ms": 0,
+    "maxCallbackToQueueUs": 667,
+    "maxPumpUs": 2450
+  },
+  "node": {
+    "buffers": 218,
+    "missingHost": 0,
+    "frames": 1036800,
+    "zeroFrames": 1536,
+    "unobservedFrames": 0,
+    "changes": 1,
+    "outsideGaps": [],
+    "continuous": false
+  },
+  "windowEncodeUs": [
+    [
+      1797854678526161,
+      1797854678534181
+    ]
+  ],
+  "windowDeliveryUs": [
+    [
+      1797854678534181,
+      1797854678549972
+    ]
+  ],
+  "admissions": {
+    "count": 1796,
+    "outsideInterval": 0,
+    "byMillisecond": {
+      "0": 1783,
+      "1": 11,
+      "2": 1,
+      "4": 1
+    }
+  },
+  "scheduler": {
+    "observer": 0,
+    "pcm": 0,
+    "main": 1
+  }
+}

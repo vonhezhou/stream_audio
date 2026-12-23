@@ -1,0 +1,1 @@
+0	sequence.monitor	module-null-sink.c	s16le 2ch 48000Hz	IDLE

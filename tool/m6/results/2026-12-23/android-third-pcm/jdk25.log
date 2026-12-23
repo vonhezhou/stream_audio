@@ -1,0 +1,5 @@
+StreamAudioAndroidPluginTest > disposeOnlyReleasesTheSelectedPlayerAndIsIdempotent FAILED
+StreamAudioAndroidPluginTest > detachUnregistersEveryLivePlayerAndRejectsFurtherCreation FAILED
+StreamAudioAndroidPluginTest > detachReleasesActiveOutputsForEveryHandle FAILED
+26 tests completed, 3 failed
+BUILD FAILED in 9s

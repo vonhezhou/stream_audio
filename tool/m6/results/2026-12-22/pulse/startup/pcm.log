@@ -1,0 +1,26 @@
+Shell: PULSE_STEP index=0 phase=open us=10755
+Shell: PULSE_STEP index=0 phase=write us=27473
+Shell: PULSE_STEP index=0 phase=seal us=28352
+Shell: PULSE_STEP index=1 phase=open us=28507
+Shell: PULSE_STEP index=1 phase=write us=28653
+Shell: PULSE_STEP index=1 phase=seal us=28834
+Shell: PULSE_STEP index=0 phase=done us=526656
+Shell: PULSE_STEP index=2 phase=open us=527043
+Shell: PULSE_STEP index=2 phase=write us=527645
+Shell: PULSE_STEP index=2 phase=seal us=528124
+Shell: PULSE_STEP index=1 phase=done us=905458
+Shell: PULSE_STEP index=3 phase=open us=906029
+Shell: PULSE_STEP index=3 phase=write us=907090
+Shell: PULSE_STEP index=3 phase=seal us=907655
+Shell: PULSE_STEP index=2 phase=done us=1290762
+Shell: PULSE_STEP index=4 phase=open us=1291296
+Shell: PULSE_STEP index=4 phase=write us=1292309
+Shell: PULSE_STEP index=4 phase=seal us=1292860
+Shell: PULSE_STEP index=3 phase=done us=1672452
+Shell: PULSE_STEP index=5 phase=open us=1673038
+Shell: PULSE_STEP index=5 phase=write us=1673915
+Shell: PULSE_STEP index=5 phase=seal us=1674556
+Shell: PULSE_STEP index=4 phase=done us=2059845
+Shell: PULSE_STEP index=5 phase=done us=2474278
+Shell: {"completed":6,"pid":38158,"pcm":true,"elapsedMs":2474,"rssBytes":164249600,"outputs":1,"marks":6,"decoders":0}
+00:02 +1: All tests passed!

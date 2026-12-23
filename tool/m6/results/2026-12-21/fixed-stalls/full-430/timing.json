@@ -1,0 +1,58 @@
+{
+  "batches": 36,
+  "stallMs": 430,
+  "gaps": 0,
+  "details": [],
+  "playbackFailed": false,
+  "trigger": "full",
+  "trials": [
+    {
+      "positionUs": 1236979,
+      "bufferedUs": 500000,
+      "durationUs": 430486,
+      "marks": 4,
+      "decoders": 5,
+      "emptyPositionsUs": []
+    },
+    {
+      "positionUs": 3165500,
+      "bufferedUs": 500000,
+      "durationUs": 431308,
+      "marks": 9,
+      "decoders": 10,
+      "emptyPositionsUs": []
+    },
+    {
+      "positionUs": 5098666,
+      "bufferedUs": 490833,
+      "durationUs": 431412,
+      "marks": 14,
+      "decoders": 15,
+      "emptyPositionsUs": []
+    },
+    {
+      "positionUs": 6996979,
+      "bufferedUs": 500000,
+      "durationUs": 431019,
+      "marks": 19,
+      "decoders": 20,
+      "emptyPositionsUs": []
+    },
+    {
+      "positionUs": 8925500,
+      "bufferedUs": 500000,
+      "durationUs": 431427,
+      "marks": 24,
+      "decoders": 25,
+      "emptyPositionsUs": []
+    },
+    {
+      "positionUs": 10858666,
+      "bufferedUs": 490833,
+      "durationUs": 431299,
+      "marks": 29,
+      "decoders": 30,
+      "emptyPositionsUs": []
+    }
+  ]
+}

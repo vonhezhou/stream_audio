@@ -1,0 +1,218 @@
+{
+  "default-idle-forward": {
+    "order": [
+      "single",
+      "split"
+    ],
+    "mixerPeriods": 28,
+    "betweenWrites": 5,
+    "signalDistanceFrames": 29656,
+    "excessFrames": 88,
+    "firstShiftFrames": 88,
+    "residualFrames": 0,
+    "mixerStartGapUs": 555359,
+    "mixerEndGapUs": 612909,
+    "firstWriteUs": [
+      244,
+      20635
+    ],
+    "trackSpanUs": [
+      447580,
+      505130
+    ],
+    "packetIndices": [
+      12,
+      64
+    ],
+    "packetGapUs": 612608
+  },
+  "default-idle-reverse": {
+    "order": [
+      "split",
+      "single"
+    ],
+    "mixerPeriods": 29,
+    "betweenWrites": 6,
+    "signalDistanceFrames": 30624,
+    "excessFrames": 0,
+    "firstShiftFrames": 0,
+    "residualFrames": 0,
+    "mixerStartGapUs": 576240,
+    "mixerEndGapUs": 637879,
+    "firstWriteUs": [
+      414,
+      21918
+    ],
+    "trackSpanUs": [
+      445848,
+      507487
+    ],
+    "packetIndices": [
+      13,
+      67
+    ],
+    "packetGapUs": 638354
+  },
+  "deferred-idle-forward": {
+    "order": [
+      "single",
+      "split"
+    ],
+    "mixerPeriods": 28,
+    "betweenWrites": 5,
+    "signalDistanceFrames": 29710,
+    "excessFrames": 142,
+    "firstShiftFrames": 142,
+    "residualFrames": 0,
+    "mixerStartGapUs": 551135,
+    "mixerEndGapUs": 617234,
+    "firstWriteUs": [
+      396,
+      22600
+    ],
+    "trackSpanUs": [
+      441352,
+      507451
+    ],
+    "packetIndices": [
+      11,
+      63
+    ],
+    "packetGapUs": 619464
+  },
+  "deferred-idle-reverse": {
+    "order": [
+      "split",
+      "single"
+    ],
+    "mixerPeriods": 29,
+    "betweenWrites": 6,
+    "signalDistanceFrames": 30756,
+    "excessFrames": 132,
+    "firstShiftFrames": 132,
+    "residualFrames": 0,
+    "mixerStartGapUs": 581963,
+    "mixerEndGapUs": 635542,
+    "firstWriteUs": [
+      201,
+      12495
+    ],
+    "trackSpanUs": [
+      446000,
+      499579
+    ],
+    "packetIndices": [
+      9,
+      62
+    ],
+    "packetGapUs": 631056
+  },
+  "drawn-idle-forward": {
+    "order": [
+      "single",
+      "split"
+    ],
+    "mixerPeriods": 29,
+    "betweenWrites": 6,
+    "signalDistanceFrames": 30756,
+    "excessFrames": 132,
+    "firstShiftFrames": 132,
+    "residualFrames": 0,
+    "mixerStartGapUs": 573456,
+    "mixerEndGapUs": 635389,
+    "firstWriteUs": [
+      482,
+      22017
+    ],
+    "trackSpanUs": [
+      445015,
+      506948
+    ],
+    "packetIndices": [
+      11,
+      65
+    ],
+    "packetGapUs": 637092
+  },
+  "drawn-idle-reverse": {
+    "order": [
+      "split",
+      "single"
+    ],
+    "mixerPeriods": 30,
+    "betweenWrites": 7,
+    "signalDistanceFrames": 32063,
+    "excessFrames": 383,
+    "firstShiftFrames": 383,
+    "residualFrames": 0,
+    "mixerStartGapUs": 595730,
+    "mixerEndGapUs": 656602,
+    "firstWriteUs": [
+      160,
+      20828
+    ],
+    "trackSpanUs": [
+      449845,
+      510717
+    ],
+    "packetIndices": [
+      9,
+      65
+    ],
+    "packetGapUs": 672131
+  },
+  "immediate-forward": {
+    "order": [
+      "single",
+      "split"
+    ],
+    "mixerPeriods": 27,
+    "betweenWrites": 4,
+    "signalDistanceFrames": 28605,
+    "excessFrames": 93,
+    "firstShiftFrames": 93,
+    "residualFrames": 0,
+    "mixerStartGapUs": 530859,
+    "mixerEndGapUs": 600293,
+    "firstWriteUs": [
+      79,
+      22538
+    ],
+    "trackSpanUs": [
+      441687,
+      511121
+    ],
+    "packetIndices": [
+      13,
+      63
+    ],
+    "packetGapUs": 598784
+  },
+  "immediate-reverse": {
+    "order": [
+      "split",
+      "single"
+    ],
+    "mixerPeriods": 28,
+    "betweenWrites": 5,
+    "signalDistanceFrames": 29568,
+    "excessFrames": 0,
+    "firstShiftFrames": 0,
+    "residualFrames": 0,
+    "mixerStartGapUs": 552854,
+    "mixerEndGapUs": 620165,
+    "firstWriteUs": [
+      769,
+      20658
+    ],
+    "trackSpanUs": [
+      442646,
+      509957
+    ],
+    "packetIndices": [
+      14,
+      65
+    ],
+    "packetGapUs": 617110
+  }
+}

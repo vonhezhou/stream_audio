@@ -1,0 +1,70 @@
+{
+  "mixed": {
+    "elapsedMs": 921675,
+    "outputs": 1,
+    "decoders": 2400,
+    "marks": 2400,
+    "samples": 88,
+    "windows": [
+      {
+        "startSeconds": 300,
+        "samples": 30,
+        "medianRssMiB": 163.047,
+        "medianFootprintMiB": 115.313,
+        "minFootprintMiB": 110.751,
+        "maxFootprintMiB": 115.892
+      },
+      {
+        "startSeconds": 600,
+        "samples": 29,
+        "medianRssMiB": 163.891,
+        "medianFootprintMiB": 115.61,
+        "minFootprintMiB": 115.282,
+        "maxFootprintMiB": 115.892
+      }
+    ],
+    "cpuPercentOfCore": 11.4
+  },
+  "pcm": {
+    "elapsedMs": 921601,
+    "outputs": 1,
+    "decoders": 0,
+    "marks": 2400,
+    "samples": 90,
+    "windows": [
+      {
+        "startSeconds": 300,
+        "samples": 30,
+        "medianRssMiB": 149.641,
+        "medianFootprintMiB": 107.087,
+        "minFootprintMiB": 99.548,
+        "maxFootprintMiB": 108.407
+      },
+      {
+        "startSeconds": 600,
+        "samples": 30,
+        "medianRssMiB": 151.992,
+        "medianFootprintMiB": 108.985,
+        "minFootprintMiB": 108.454,
+        "maxFootprintMiB": 109.563
+      }
+    ],
+    "cpuPercentOfCore": 10.54
+  },
+  "native5": {
+    "elapsedMs": 480551,
+    "returnedBytes": 46080000,
+    "polls": 67310,
+    "pendingPolls": 36295,
+    "minAfter60MiB": 3.219,
+    "maxAfter60MiB": 3.219
+  },
+  "native20": {
+    "elapsedMs": 480756,
+    "returnedBytes": 46080000,
+    "polls": 18030,
+    "pendingPolls": 15621,
+    "minAfter60MiB": 3.11,
+    "maxAfter60MiB": 3.126
+  }
+}

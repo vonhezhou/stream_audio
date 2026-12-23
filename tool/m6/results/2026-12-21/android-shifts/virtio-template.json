@@ -1,0 +1,990 @@
+{
+  "control": "p768-n4",
+  "controlCount": 8,
+  "template": [
+    [
+      -1.0,
+      1.0
+    ],
+    [
+      1.0,
+      2.0
+    ],
+    [
+      2.0,
+      2.0
+    ],
+    [
+      2.0,
+      1.0
+    ],
+    [
+      1.0,
+      -1.0
+    ],
+    [
+      -1.0,
+      -2.0
+    ],
+    [
+      -2.0,
+      -2.0
+    ],
+    [
+      -2.0,
+      -1.0
+    ]
+  ],
+  "unresolved": [
+    "checked-single",
+    "p1056-n12",
+    "p960-n4",
+    "tiny1056"
+  ],
+  "shifts": [
+    {
+      "source": "checked-split",
+      "block": 14784,
+      "frames": 66,
+      "start": 46497,
+      "spectral": true,
+      "comparison": {
+        "coreFrames": 58,
+        "maxError": 1.0,
+        "alternateMin": 2.0,
+        "stereo": true,
+        "consistent": true
+      },
+      "stereoPhase": {
+        "nonzero": 40,
+        "fixed": 0.857986,
+        "alternateMax": 0.608873
+      }
+    },
+    {
+      "source": "direct",
+      "block": 8448,
+      "frames": 66,
+      "start": 8806,
+      "spectral": true,
+      "comparison": {
+        "coreFrames": 58,
+        "maxError": 1.0,
+        "alternateMin": 2.0,
+        "stereo": true,
+        "consistent": true
+      },
+      "stereoPhase": {
+        "nonzero": 42,
+        "fixed": 0.824381,
+        "alternateMax": 0.63055
+      }
+    },
+    {
+      "source": "direct",
+      "block": 10560,
+      "frames": 66,
+      "start": 10984,
+      "spectral": true,
+      "comparison": {
+        "coreFrames": 58,
+        "maxError": 1.0,
+        "alternateMin": 2.0,
+        "stereo": true,
+        "consistent": true
+      },
+      "stereoPhase": {
+        "nonzero": 45,
+        "fixed": 0.804274,
+        "alternateMax": 0.603206
+      }
+    },
+    {
+      "source": "direct",
+      "block": 6336,
+      "frames": 60,
+      "start": 6600,
+      "spectral": true,
+      "comparison": {
+        "coreFrames": 52,
+        "maxError": 1.0,
+        "alternateMin": 2.0,
+        "stereo": true,
+        "consistent": true
+      },
+      "stereoPhase": {
+        "nonzero": 43,
+        "fixed": 0.822192,
+        "alternateMax": 0.632456
+      }
+    },
+    {
+      "source": "direct",
+      "block": 7392,
+      "frames": 34,
+      "start": 7716,
+      "spectral": null,
+      "comparison": {
+        "coreFrames": 26,
+        "maxError": 1.0,
+        "alternateMin": 2.0,
+        "stereo": true,
+        "consistent": true
+      },
+      "stereoPhase": {
+        "nonzero": 18,
+        "fixed": 0.787948,
+        "alternateMax": 0.681468
+      }
+    },
+    {
+      "source": "direct",
+      "block": 20064,
+      "frames": 34,
+      "start": 20554,
+      "spectral": null,
+      "comparison": {
+        "coreFrames": 26,
+        "maxError": 1.0,
+        "alternateMin": 2.0,
+        "stereo": true,
+        "consistent": true
+      },
+      "stereoPhase": {
+        "nonzero": 23,
+        "fixed": 0.801784,
+        "alternateMax": 0.62409
+      }
+    },
+    {
+      "source": "noaudio-single",
+      "block": 1056,
+      "frames": 66,
+      "start": 1188,
+      "spectral": true,
+      "comparison": {
+        "coreFrames": 58,
+        "maxError": 1.0,
+        "alternateMin": 2.0,
+        "stereo": true,
+        "consistent": true
+      },
+      "stereoPhase": {
+        "nonzero": 41,
+        "fixed": 0.846285,
+        "alternateMax": 0.634214
+      }
+    },
+    {
+      "source": "noaudio-single",
+      "block": 2112,
+      "frames": 54,
+      "start": 2310,
+      "spectral": true,
+      "comparison": {
+        "coreFrames": 46,
+        "maxError": 1.0,
+        "alternateMin": 2.0,
+        "stereo": true,
+        "consistent": true
+      },
+      "stereoPhase": {
+        "nonzero": 39,
+        "fixed": 0.832292,
+        "alternateMax": 0.611934
+      }
+    },
+    {
+      "source": "noaudio-single",
+      "block": 7392,
+      "frames": 10,
+      "start": 7644,
+      "spectral": null,
+      "comparison": null,
+      "stereoPhase": {
+        "nonzero": 5,
+        "fixed": 0.752618,
+        "alternateMax": 0.585018
+      },
+      "controls": {
+        "noaudio-split": {
+          "start": 36278,
+          "nonzero": 0,
+          "fixed": null,
+          "alternateMax": null
+        },
+        "native24sequence-single": {
+          "start": 7392,
+          "nonzero": 0,
+          "fixed": null,
+          "alternateMax": null
+        }
+      }
+    },
+    {
+      "source": "noaudio-single",
+      "block": 11616,
+      "frames": 13,
+      "start": 11878,
+      "spectral": null,
+      "comparison": null,
+      "stereoPhase": {
+        "nonzero": 7,
+        "fixed": 0.789474,
+        "alternateMax": 0.648886
+      },
+      "controls": {
+        "noaudio-split": {
+          "start": 40502,
+          "nonzero": 0,
+          "fixed": null,
+          "alternateMax": null
+        },
+        "native24sequence-single": {
+          "start": 11616,
+          "nonzero": 0,
+          "fixed": null,
+          "alternateMax": null
+        }
+      }
+    },
+    {
+      "source": "noaudio-single",
+      "block": 21120,
+      "frames": 20,
+      "start": 21395,
+      "spectral": null,
+      "comparison": {
+        "coreFrames": 12,
+        "maxError": 1.0,
+        "alternateMin": 2.0,
+        "stereo": true,
+        "consistent": true
+      },
+      "stereoPhase": {
+        "nonzero": 13,
+        "fixed": 0.92376,
+        "alternateMax": 0.635085
+      }
+    },
+    {
+      "source": "noaudio-single",
+      "block": 22176,
+      "frames": 15,
+      "start": 22471,
+      "spectral": null,
+      "comparison": null,
+      "stereoPhase": {
+        "nonzero": 8,
+        "fixed": 0.88588,
+        "alternateMax": 0.608696
+      },
+      "controls": {
+        "noaudio-split": {
+          "start": 51062,
+          "nonzero": 0,
+          "fixed": null,
+          "alternateMax": null
+        },
+        "native24sequence-single": {
+          "start": 22176,
+          "nonzero": 0,
+          "fixed": null,
+          "alternateMax": null
+        }
+      }
+    },
+    {
+      "source": "noaudio-single",
+      "block": 23232,
+      "frames": 35,
+      "start": 23542,
+      "spectral": null,
+      "comparison": {
+        "coreFrames": 27,
+        "maxError": 1.0,
+        "alternateMin": 2.0,
+        "stereo": true,
+        "consistent": true
+      },
+      "stereoPhase": {
+        "nonzero": 21,
+        "fixed": 0.912871,
+        "alternateMax": 0.638394
+      }
+    },
+    {
+      "source": "noaudio-split",
+      "block": 3168,
+      "frames": 11,
+      "start": 32041,
+      "spectral": null,
+      "comparison": null,
+      "stereoPhase": {
+        "nonzero": 6,
+        "fixed": 0.694365,
+        "alternateMax": 0.490098
+      },
+      "controls": {
+        "noaudio-single": {
+          "start": 3420,
+          "nonzero": 0,
+          "fixed": null,
+          "alternateMax": null
+        },
+        "native24sequence-split": {
+          "start": 33888,
+          "nonzero": 0,
+          "fixed": null,
+          "alternateMax": null
+        }
+      }
+    },
+    {
+      "source": "noaudio-split",
+      "block": 6336,
+      "frames": 2,
+      "start": 35220,
+      "spectral": null,
+      "comparison": null,
+      "stereoPhase": {
+        "nonzero": 0,
+        "fixed": null,
+        "alternateMax": null
+      },
+      "controls": {
+        "noaudio-single": {
+          "start": 6588,
+          "nonzero": 0,
+          "fixed": null,
+          "alternateMax": null,
+          "edgeSamples": [
+            [
+              82,
+              82,
+              82,
+              80,
+              76,
+              75,
+              75,
+              75
+            ],
+            [
+              82,
+              82,
+              82,
+              80,
+              76,
+              75,
+              75,
+              75
+            ]
+          ]
+        },
+        "native24sequence-split": {
+          "start": 37056,
+          "nonzero": 0,
+          "fixed": null,
+          "alternateMax": null,
+          "edgeSamples": [
+            [
+              1476,
+              1476,
+              1476,
+              1476,
+              1348,
+              1348,
+              1348,
+              1348
+            ],
+            [
+              1476,
+              1476,
+              1476,
+              1476,
+              1348,
+              1348,
+              1348,
+              1348
+            ]
+          ]
+        }
+      },
+      "edgeSamples": [
+        [
+          82,
+          82,
+          82,
+          59,
+          19,
+          15,
+          60,
+          75,
+          75,
+          75
+        ],
+        [
+          82,
+          82,
+          82,
+          59,
+          19,
+          15,
+          60,
+          75,
+          75,
+          75
+        ]
+      ]
+    },
+    {
+      "source": "p1056-n4",
+      "block": 5280,
+      "frames": 66,
+      "start": 5544,
+      "spectral": true,
+      "comparison": {
+        "coreFrames": 58,
+        "maxError": 1.0,
+        "alternateMin": 2.0,
+        "stereo": true,
+        "consistent": true
+      },
+      "stereoPhase": {
+        "nonzero": 44,
+        "fixed": 0.808246,
+        "alternateMax": 0.60396
+      }
+    },
+    {
+      "source": "p1056-n4",
+      "block": 6336,
+      "frames": 66,
+      "start": 6666,
+      "spectral": true,
+      "comparison": {
+        "coreFrames": 58,
+        "maxError": 1.0,
+        "alternateMin": 2.0,
+        "stereo": true,
+        "consistent": true
+      },
+      "stereoPhase": {
+        "nonzero": 42,
+        "fixed": 0.871285,
+        "alternateMax": 0.638942
+      }
+    },
+    {
+      "source": "p1056-n4",
+      "block": 7392,
+      "frames": 66,
+      "start": 7788,
+      "spectral": true,
+      "comparison": {
+        "coreFrames": 58,
+        "maxError": 1.0,
+        "alternateMin": 2.0,
+        "stereo": true,
+        "consistent": true
+      },
+      "stereoPhase": {
+        "nonzero": 46,
+        "fixed": 0.830374,
+        "alternateMax": 0.620279
+      }
+    },
+    {
+      "source": "p1056-n4",
+      "block": 8448,
+      "frames": 66,
+      "start": 8910,
+      "spectral": true,
+      "comparison": {
+        "coreFrames": 58,
+        "maxError": 1.0,
+        "alternateMin": 2.0,
+        "stereo": true,
+        "consistent": true
+      },
+      "stereoPhase": {
+        "nonzero": 39,
+        "fixed": 0.863784,
+        "alternateMax": 0.638022
+      }
+    },
+    {
+      "source": "p1056-n4",
+      "block": 12672,
+      "frames": 66,
+      "start": 13332,
+      "spectral": true,
+      "comparison": {
+        "coreFrames": 58,
+        "maxError": 1.0,
+        "alternateMin": 2.0,
+        "stereo": true,
+        "consistent": true
+      },
+      "stereoPhase": {
+        "nonzero": 39,
+        "fixed": 0.842245,
+        "alternateMax": 0.602055
+      }
+    },
+    {
+      "source": "p1056-n4",
+      "block": 13728,
+      "frames": 66,
+      "start": 14454,
+      "spectral": true,
+      "comparison": {
+        "coreFrames": 58,
+        "maxError": 1.0,
+        "alternateMin": 2.0,
+        "stereo": true,
+        "consistent": true
+      },
+      "stereoPhase": {
+        "nonzero": 47,
+        "fixed": 0.803519,
+        "alternateMax": 0.6099
+      }
+    },
+    {
+      "source": "p1056-n4",
+      "block": 14784,
+      "frames": 66,
+      "start": 15576,
+      "spectral": true,
+      "comparison": {
+        "coreFrames": 58,
+        "maxError": 1.0,
+        "alternateMin": 2.0,
+        "stereo": true,
+        "consistent": true
+      },
+      "stereoPhase": {
+        "nonzero": 39,
+        "fixed": 0.842245,
+        "alternateMax": 0.621476
+      }
+    },
+    {
+      "source": "p1056-n4",
+      "block": 19008,
+      "frames": 66,
+      "start": 19866,
+      "spectral": true,
+      "comparison": {
+        "coreFrames": 58,
+        "maxError": 1.0,
+        "alternateMin": 2.0,
+        "stereo": true,
+        "consistent": true
+      },
+      "stereoPhase": {
+        "nonzero": 46,
+        "fixed": 0.830374,
+        "alternateMax": 0.607872
+      }
+    },
+    {
+      "source": "p1056-n4",
+      "block": 20064,
+      "frames": 66,
+      "start": 20988,
+      "spectral": true,
+      "comparison": {
+        "coreFrames": 58,
+        "maxError": 1.0,
+        "alternateMin": 2.0,
+        "stereo": true,
+        "consistent": true
+      },
+      "stereoPhase": {
+        "nonzero": 41,
+        "fixed": 0.846285,
+        "alternateMax": 0.647159
+      }
+    },
+    {
+      "source": "p1056-n4",
+      "block": 21120,
+      "frames": 66,
+      "start": 22110,
+      "spectral": true,
+      "comparison": {
+        "coreFrames": 58,
+        "maxError": 1.0,
+        "alternateMin": 2.0,
+        "stereo": true,
+        "consistent": true
+      },
+      "stereoPhase": {
+        "nonzero": 45,
+        "fixed": 0.80261,
+        "alternateMax": 0.602055
+      }
+    },
+    {
+      "source": "p1056-n4",
+      "block": 22176,
+      "frames": 66,
+      "start": 23232,
+      "spectral": true,
+      "comparison": {
+        "coreFrames": 58,
+        "maxError": 1.0,
+        "alternateMin": 2.0,
+        "stereo": true,
+        "consistent": true
+      },
+      "stereoPhase": {
+        "nonzero": 41,
+        "fixed": 0.846285,
+        "alternateMax": 0.627246
+      }
+    },
+    {
+      "source": "p1056-n4",
+      "block": 23232,
+      "frames": 66,
+      "start": 24354,
+      "spectral": true,
+      "comparison": {
+        "coreFrames": 58,
+        "maxError": 1.0,
+        "alternateMin": 2.0,
+        "stereo": true,
+        "consistent": true
+      },
+      "stereoPhase": {
+        "nonzero": 46,
+        "fixed": 0.828401,
+        "alternateMax": 0.611439
+      }
+    },
+    {
+      "source": "p1056-n4",
+      "block": 26400,
+      "frames": 66,
+      "start": 27588,
+      "spectral": true,
+      "comparison": {
+        "coreFrames": 58,
+        "maxError": 1.0,
+        "alternateMin": 2.0,
+        "stereo": true,
+        "consistent": true
+      },
+      "stereoPhase": {
+        "nonzero": 41,
+        "fixed": 0.846285,
+        "alternateMax": 0.634214
+      }
+    },
+    {
+      "source": "p1056-n4",
+      "block": 10560,
+      "frames": 132,
+      "start": 11088,
+      "spectral": false,
+      "comparison": {
+        "coreFrames": 124,
+        "maxError": 3.0,
+        "alternateMin": 3.0,
+        "stereo": true,
+        "consistent": false
+      },
+      "stereoPhase": {
+        "nonzero": 78,
+        "fixed": 0.436205,
+        "alternateMax": 0.57676
+      },
+      "halves": [
+        {
+          "coreFrames": 58,
+          "maxError": 1.0,
+          "alternateMin": 2.0,
+          "stereo": true,
+          "consistent": true
+        },
+        {
+          "coreFrames": 58,
+          "maxError": 1.0,
+          "alternateMin": 2.0,
+          "stereo": true,
+          "consistent": true
+        }
+      ]
+    },
+    {
+      "source": "p1056-n4",
+      "block": 42240,
+      "frames": 39,
+      "start": 43494,
+      "spectral": null,
+      "comparison": {
+        "coreFrames": 31,
+        "maxError": 1.0,
+        "alternateMin": 2.0,
+        "stereo": true,
+        "consistent": true
+      },
+      "stereoPhase": {
+        "nonzero": 25,
+        "fixed": 0.810844,
+        "alternateMax": 0.596859
+      }
+    },
+    {
+      "source": "p1920-n4",
+      "block": 7680,
+      "frames": 120,
+      "start": 8760,
+      "spectral": true,
+      "comparison": {
+        "coreFrames": 112,
+        "maxError": 1.0,
+        "alternateMin": 2.0,
+        "stereo": true,
+        "consistent": true
+      },
+      "stereoPhase": {
+        "nonzero": 78,
+        "fixed": 0.854981,
+        "alternateMax": 0.616011
+      }
+    },
+    {
+      "source": "p1920-n4",
+      "block": 9600,
+      "frames": 120,
+      "start": 10800,
+      "spectral": true,
+      "comparison": {
+        "coreFrames": 112,
+        "maxError": 1.0,
+        "alternateMin": 2.0,
+        "stereo": true,
+        "consistent": true
+      },
+      "stereoPhase": {
+        "nonzero": 78,
+        "fixed": 0.853815,
+        "alternateMax": 0.611374
+      }
+    },
+    {
+      "source": "p1920-n4",
+      "block": 13440,
+      "frames": 120,
+      "start": 14857,
+      "spectral": true,
+      "comparison": {
+        "coreFrames": 112,
+        "maxError": 1.0,
+        "alternateMin": 2.0,
+        "stereo": true,
+        "consistent": true
+      },
+      "stereoPhase": {
+        "nonzero": 76,
+        "fixed": 0.842225,
+        "alternateMax": 0.619751
+      }
+    },
+    {
+      "source": "p1920-n4",
+      "block": 21120,
+      "frames": 120,
+      "start": 22778,
+      "spectral": true,
+      "comparison": {
+        "coreFrames": 112,
+        "maxError": 1.0,
+        "alternateMin": 2.0,
+        "stereo": true,
+        "consistent": true
+      },
+      "stereoPhase": {
+        "nonzero": 81,
+        "fixed": 0.843342,
+        "alternateMax": 0.613825
+      }
+    },
+    {
+      "source": "p1920-n4",
+      "block": 24960,
+      "frames": 120,
+      "start": 26738,
+      "spectral": true,
+      "comparison": {
+        "coreFrames": 112,
+        "maxError": 1.0,
+        "alternateMin": 2.0,
+        "stereo": true,
+        "consistent": true
+      },
+      "stereoPhase": {
+        "nonzero": 79,
+        "fixed": 0.843551,
+        "alternateMax": 0.616441
+      }
+    },
+    {
+      "source": "p1920-n4",
+      "block": 5760,
+      "frames": 240,
+      "start": 6600,
+      "spectral": true,
+      "comparison": {
+        "coreFrames": 232,
+        "maxError": 1.0,
+        "alternateMin": 2.0,
+        "stereo": true,
+        "consistent": true
+      },
+      "stereoPhase": {
+        "nonzero": 166,
+        "fixed": 0.833845,
+        "alternateMax": 0.60834
+      },
+      "halves": [
+        {
+          "coreFrames": 112,
+          "maxError": 1.0,
+          "alternateMin": 2.0,
+          "stereo": true,
+          "consistent": true
+        },
+        {
+          "coreFrames": 112,
+          "maxError": 1.0,
+          "alternateMin": 2.0,
+          "stereo": true,
+          "consistent": true
+        }
+      ]
+    },
+    {
+      "source": "p1920-n4",
+      "block": 11520,
+      "frames": 97,
+      "start": 12840,
+      "spectral": true,
+      "comparison": {
+        "coreFrames": 89,
+        "maxError": 1.0,
+        "alternateMin": 2.0,
+        "stereo": true,
+        "consistent": true
+      },
+      "stereoPhase": {
+        "nonzero": 66,
+        "fixed": 0.835158,
+        "alternateMax": 0.619987
+      }
+    },
+    {
+      "source": "p1920-n4",
+      "block": 19200,
+      "frames": 121,
+      "start": 20737,
+      "spectral": true,
+      "comparison": {
+        "coreFrames": 113,
+        "maxError": 1.0,
+        "alternateMin": 2.0,
+        "stereo": true,
+        "consistent": true
+      },
+      "stereoPhase": {
+        "nonzero": 84,
+        "fixed": 0.821814,
+        "alternateMax": 0.612648
+      }
+    },
+    {
+      "source": "pair-48000",
+      "block": 25344,
+      "frames": 66,
+      "start": 25591,
+      "spectral": true,
+      "comparison": {
+        "coreFrames": 58,
+        "maxError": 1.0,
+        "alternateMin": 2.0,
+        "stereo": true,
+        "consistent": true
+      },
+      "stereoPhase": {
+        "nonzero": 40,
+        "fixed": 0.867848,
+        "alternateMax": 0.67061
+      }
+    },
+    {
+      "source": "parallel",
+      "block": 6336,
+      "frames": 66,
+      "start": 6673,
+      "spectral": true,
+      "comparison": {
+        "coreFrames": 58,
+        "maxError": 1.0,
+        "alternateMin": 2.0,
+        "stereo": true,
+        "consistent": true
+      },
+      "stereoPhase": {
+        "nonzero": 43,
+        "fixed": 0.867848,
+        "alternateMax": 0.637867
+      }
+    },
+    {
+      "source": "parallel",
+      "block": 7392,
+      "frames": 66,
+      "start": 7795,
+      "spectral": true,
+      "comparison": {
+        "coreFrames": 58,
+        "maxError": 1.0,
+        "alternateMin": 2.0,
+        "stereo": true,
+        "consistent": true
+      },
+      "stereoPhase": {
+        "nonzero": 43,
+        "fixed": 0.802123,
+        "alternateMax": 0.619361
+      }
+    },
+    {
+      "source": "parallel",
+      "block": 9504,
+      "frames": 66,
+      "start": 9973,
+      "spectral": true,
+      "comparison": {
+        "coreFrames": 58,
+        "maxError": 1.0,
+        "alternateMin": 2.0,
+        "stereo": true,
+        "consistent": true
+      },
+      "stereoPhase": {
+        "nonzero": 42,
+        "fixed": 0.822427,
+        "alternateMax": 0.634161
+      }
+    }
+  ],
+  "negativeApi24": {
+    "windows": 187385,
+    "withinTolerance": 0
+  }
+}

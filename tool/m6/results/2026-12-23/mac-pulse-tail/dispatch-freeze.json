@@ -1,0 +1,17 @@
+[
+  {
+    "mode": "stable",
+    "prefix": 0,
+    "passed": true
+  },
+  {
+    "mode": "default",
+    "prefix": -2,
+    "passed": true
+  },
+  {
+    "mode": "move",
+    "prefix": -2,
+    "passed": true
+  }
+]

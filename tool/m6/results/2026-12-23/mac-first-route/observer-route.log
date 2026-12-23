@@ -1,0 +1,20 @@
+PASS: truncated output configuration rejected before reading channels
+PASS: default-output subscription; device-only change; duplicate/late callback
+PASS: registration race and failed recheck both remove the listener
+PASS: same-device rate or channel change, duplicate notification and reopen
+PASS: unavailable channel listener preserves rate and default listeners
+PASS: rejected channel subscription still rechecks layout and reopens
+PASS: rate change before rejected subscription rolls back default listener
+PASS: before play detect silent rate change and propagate default device read failure
+PASS: playing checks only unobserved formats once per second, resets after resume and reopen
+PASS: initial rate read recovers with a listener or polling
+PASS: unsupported format is not polled
+PASS: layout change during recovered subscription invalidates before play
+PASS: unreadable format fails once and detaches both listeners
+PASS: channel change during registration rolls back both listeners
+PASS: old callback cannot stop a new listener
+PASS: explicit resume checks device, rate, layout and read failure before queued notifications
+PASS: explicit shutdown; idempotent removal; observer release
+PASS: freeze must verify known rate and layout after subscription rejection
+PASS: callback read failure is reported once
+PASS: initial read and listener registration failures

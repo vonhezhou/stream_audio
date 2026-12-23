@@ -1,0 +1,96 @@
+{
+  "batches": 9600,
+  "stallMs": 0,
+  "gaps": 1,
+  "details": [
+    {
+      "positionUs": 29676000,
+      "previousPlayingPositionUs": 29664000,
+      "previousPlayingMainToEmptyUs": -8073,
+      "epochUs": 1797853807918205,
+      "withinSegmentUs": 0,
+      "duringPlannedStall": false,
+      "lastAdmissionToEmptyUs": 31397,
+      "emptyToMainUs": 8135,
+      "mainToDartUs": 40,
+      "emptyToPlayingUs": 10410,
+      "lastReplyRelativeToEmptyUs": -31367,
+      "lastAckRelativeToEmptyUs": null,
+      "lastBlockRelativeToEmptyUs": null,
+      "pendingBlocks": 0,
+      "tickAgeUs": 14,
+      "lastDelayUs": 18819,
+      "delayEndRelativeToEmptyUs": 8056,
+      "previousDartToEmptyUs": -8171,
+      "previousBufferedUs": 12000,
+      "previousNativeToEmptyUs": 21375,
+      "previousNativeToMainUs": 29448,
+      "previousMainToDartUs": 98,
+      "waitingAtDelivery": false,
+      "render": {
+        "callbackToQueueUs": 16,
+        "queueToEmptyUs": 28,
+        "duringPump": true,
+        "scheduledToCallbackUs": 31320,
+        "callbackSpacingUs": 21353,
+        "queueSpacingUs": 21349,
+        "previousCallbackToQueueUs": 20,
+        "previousQueueToBoundaryUs": 2,
+        "previousDuringPump": true,
+        "scheduledBeforePreviousCallbackUs": 9967
+      },
+      "windowAtEmptyUs": [],
+      "windowPendingAtEmptyUs": [
+        [
+          -16248,
+          8127
+        ]
+      ],
+      "overlapUs": {
+        "observer": [],
+        "pcm": [],
+        "main": [
+          [
+            -24506,
+            8133
+          ]
+        ]
+      }
+    }
+  ],
+  "playbackFailed": true,
+  "render": {
+    "buffers": 9600,
+    "adjacentPairs": 9599,
+    "callbacksUnder1ms": 0,
+    "dequeuesUnder1ms": 0,
+    "maxCallbackToQueueUs": 756,
+    "maxPumpUs": 1221
+  },
+  "windowEncodeUs": [
+    [
+      1797853807896560,
+      1797853807901957
+    ]
+  ],
+  "windowDeliveryUs": [
+    [
+      1797853807901957,
+      1797853807926332
+    ]
+  ],
+  "admissions": {
+    "count": 9596,
+    "outsideInterval": 0,
+    "byMillisecond": {
+      "0": 9578,
+      "1": 15,
+      "2": 3
+    }
+  },
+  "scheduler": {
+    "observer": 1,
+    "pcm": 0,
+    "main": 1
+  }
+}

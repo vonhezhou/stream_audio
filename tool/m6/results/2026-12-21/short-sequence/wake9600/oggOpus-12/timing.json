@@ -1,0 +1,46 @@
+{
+  "batches": 9600,
+  "stallMs": 0,
+  "gaps": 1,
+  "details": [
+    {
+      "positionUs": 15036000,
+      "previousPlayingPositionUs": 15024000,
+      "previousPlayingMainToEmptyUs": -27117,
+      "epochUs": 1797832798301777,
+      "withinSegmentUs": 0,
+      "duringPlannedStall": false,
+      "lastAdmissionToEmptyUs": 19238,
+      "emptyToMainUs": 27281,
+      "mainToDartUs": 84,
+      "emptyToPlayingUs": 31913,
+      "lastReplyRelativeToEmptyUs": -19232,
+      "lastAckRelativeToEmptyUs": -19221,
+      "lastBlockRelativeToEmptyUs": -19300,
+      "pendingBlocks": 0,
+      "tickAgeUs": 277,
+      "lastDelayUs": 37451,
+      "delayEndRelativeToEmptyUs": 27089,
+      "previousDartToEmptyUs": -27331,
+      "previousBufferedUs": 12000,
+      "previousNativeToEmptyUs": 10582,
+      "previousNativeToMainUs": 37699,
+      "previousMainToDartUs": 214,
+      "waitingAtDelivery": false
+    }
+  ],
+  "playbackFailed": true,
+  "admissions": {
+    "count": 9596,
+    "outsideInterval": 0,
+    "byMillisecond": {
+      "0": 1997,
+      "1": 6534,
+      "2": 1021,
+      "3": 40,
+      "4": 1,
+      "5": 2,
+      "6": 1
+    }
+  }
+}

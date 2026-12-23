@@ -1,0 +1,9 @@
+depth=2 marks=300 empty=6 holdsNs=[16000042, 16000042, 16000000, 16000041, 16000042, 16000083]
+gapBefore=14976 frames=384
+gapBefore=43776 frames=384
+gapBefore=72576 frames=384
+gapBefore=101376 frames=384
+gapBefore=130176 frames=384
+gapBefore=158976 frames=384
+matched=172800 gaps=6
+exit=1

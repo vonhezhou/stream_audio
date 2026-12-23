@@ -1,0 +1,1391 @@
+{
+  "android-order/forward": {
+    "counts": {
+      "shift_away": 3,
+      "steady_away": 40,
+      "steady_near": 1
+    },
+    "cases": [
+      {
+        "playback": "single",
+        "block": 1056,
+        "delta": 66,
+        "observed": null,
+        "pairedDelta": 0,
+        "paired": null
+      },
+      {
+        "playback": "single",
+        "block": 2112,
+        "delta": 12,
+        "observed": null,
+        "pairedDelta": 0,
+        "paired": null
+      },
+      {
+        "playback": "single",
+        "block": 7392,
+        "delta": 66,
+        "observed": null,
+        "pairedDelta": 0,
+        "paired": null
+      },
+      {
+        "playback": "single",
+        "block": 9504,
+        "delta": 0,
+        "observed": {
+          "packet": 43,
+          "offsets": [
+            1,
+            1
+          ],
+          "certain": true,
+          "elapsedUs": 5789,
+          "frames": 450,
+          "residual": -172.128
+        },
+        "pairedDelta": 0,
+        "paired": null
+      }
+    ]
+  },
+  "android-order/reverse": {
+    "counts": {
+      "shift_near": 1,
+      "shift_away": 4,
+      "steady_away": 38,
+      "steady_near": 1
+    },
+    "cases": [
+      {
+        "playback": "split",
+        "block": 1056,
+        "delta": 132,
+        "observed": {
+          "packet": 16,
+          "offsets": [
+            1,
+            1
+          ],
+          "certain": true,
+          "elapsedUs": 10678,
+          "frames": 209,
+          "residual": 303.544
+        },
+        "pairedDelta": 0,
+        "paired": null
+      },
+      {
+        "playback": "split",
+        "block": 2112,
+        "delta": 66,
+        "observed": null,
+        "pairedDelta": 0,
+        "paired": null
+      },
+      {
+        "playback": "split",
+        "block": 3168,
+        "delta": 45,
+        "observed": null,
+        "pairedDelta": 0,
+        "paired": null
+      },
+      {
+        "playback": "split",
+        "block": 7392,
+        "delta": 66,
+        "observed": null,
+        "pairedDelta": 0,
+        "paired": null
+      },
+      {
+        "playback": "split",
+        "block": 8448,
+        "delta": 3,
+        "observed": null,
+        "pairedDelta": 0,
+        "paired": null
+      },
+      {
+        "playback": "split",
+        "block": 23232,
+        "delta": 0,
+        "observed": {
+          "packet": 55,
+          "offsets": [
+            1,
+            1
+          ],
+          "certain": true,
+          "elapsedUs": 53207,
+          "frames": 819,
+          "residual": 1734.936
+        },
+        "pairedDelta": 0,
+        "paired": null
+      }
+    ]
+  },
+  "android-order/warm-forward": {
+    "counts": {
+      "steady_away": 43,
+      "steady_near": 1
+    },
+    "cases": [
+      {
+        "playback": "single",
+        "block": 11616,
+        "delta": 0,
+        "observed": {
+          "packet": 133,
+          "offsets": [
+            1,
+            1
+          ],
+          "certain": true,
+          "elapsedUs": 25139,
+          "frames": 485,
+          "residual": 721.672
+        },
+        "pairedDelta": 0,
+        "paired": null
+      }
+    ]
+  },
+  "android-order/warm-reverse": {
+    "counts": {
+      "steady_away": 44
+    },
+    "cases": []
+  },
+  "android-frame/default-forward": {
+    "counts": {
+      "shift_away": 4,
+      "steady_away": 36,
+      "steady_near": 1,
+      "shift_near": 3
+    },
+    "cases": [
+      {
+        "playback": "single",
+        "block": 1056,
+        "delta": 66,
+        "observed": null,
+        "pairedDelta": 0,
+        "paired": null
+      },
+      {
+        "playback": "single",
+        "block": 2112,
+        "delta": 2,
+        "observed": null,
+        "pairedDelta": 0,
+        "paired": null
+      },
+      {
+        "playback": "single",
+        "block": 5280,
+        "delta": 0,
+        "observed": {
+          "packet": 11,
+          "offsets": [
+            1,
+            1
+          ],
+          "certain": true,
+          "elapsedUs": 12552,
+          "frames": 590,
+          "residual": 12.496
+        },
+        "pairedDelta": 0,
+        "paired": null
+      },
+      {
+        "playback": "single",
+        "block": 6336,
+        "delta": 66,
+        "observed": {
+          "packet": 13,
+          "offsets": [
+            1,
+            1
+          ],
+          "certain": true,
+          "elapsedUs": 10754,
+          "frames": 499,
+          "residual": 17.192
+        },
+        "pairedDelta": 0,
+        "paired": null
+      },
+      {
+        "playback": "single",
+        "block": 7392,
+        "delta": 66,
+        "observed": {
+          "packet": 15,
+          "offsets": [
+            1,
+            1
+          ],
+          "certain": true,
+          "elapsedUs": 13579,
+          "frames": 616,
+          "residual": 35.792
+        },
+        "pairedDelta": 0,
+        "paired": null
+      },
+      {
+        "playback": "single",
+        "block": 8448,
+        "delta": 66,
+        "observed": {
+          "packet": 17,
+          "offsets": [
+            1,
+            1
+          ],
+          "certain": true,
+          "elapsedUs": 11986,
+          "frames": 569,
+          "residual": 6.328
+        },
+        "pairedDelta": 0,
+        "paired": null
+      },
+      {
+        "playback": "single",
+        "block": 10560,
+        "delta": 66,
+        "observed": null,
+        "pairedDelta": 0,
+        "paired": null
+      },
+      {
+        "playback": "single",
+        "block": 20064,
+        "delta": 32,
+        "observed": null,
+        "pairedDelta": 0,
+        "paired": null
+      }
+    ]
+  },
+  "android-frame/default-idle-forward": {
+    "counts": {
+      "shift_away": 2,
+      "steady_away": 40,
+      "steady_near": 2
+    },
+    "cases": [
+      {
+        "playback": "single",
+        "block": 1056,
+        "delta": 66,
+        "observed": null,
+        "pairedDelta": 0,
+        "paired": null
+      },
+      {
+        "playback": "single",
+        "block": 3168,
+        "delta": 22,
+        "observed": null,
+        "pairedDelta": 0,
+        "paired": null
+      },
+      {
+        "playback": "single",
+        "block": 16896,
+        "delta": 0,
+        "observed": {
+          "packet": 41,
+          "offsets": [
+            1,
+            1
+          ],
+          "certain": true,
+          "elapsedUs": 13186,
+          "frames": 616,
+          "residual": 16.928
+        },
+        "pairedDelta": 0,
+        "paired": null
+      },
+      {
+        "playback": "split",
+        "block": 7392,
+        "delta": 0,
+        "observed": {
+          "packet": 77,
+          "offsets": [
+            1,
+            1
+          ],
+          "certain": true,
+          "elapsedUs": 15494,
+          "frames": 698,
+          "residual": 45.712
+        },
+        "pairedDelta": 0,
+        "paired": null
+      }
+    ]
+  },
+  "android-frame/default-idle-reverse": {
+    "counts": {
+      "steady_away": 43,
+      "steady_near": 1
+    },
+    "cases": [
+      {
+        "playback": "split",
+        "block": 10560,
+        "delta": 0,
+        "observed": {
+          "packet": 30,
+          "offsets": [
+            2,
+            2
+          ],
+          "certain": true,
+          "elapsedUs": 13846,
+          "frames": 663,
+          "residual": 1.608
+        },
+        "pairedDelta": 0,
+        "paired": null
+      }
+    ]
+  },
+  "android-frame/default-reverse": {
+    "counts": {
+      "shift_near": 2,
+      "shift_away": 2,
+      "steady_away": 40
+    },
+    "cases": [
+      {
+        "playback": "split",
+        "block": 1056,
+        "delta": 66,
+        "observed": {
+          "packet": 12,
+          "offsets": [
+            2,
+            2
+          ],
+          "certain": true,
+          "elapsedUs": 13332,
+          "frames": 561,
+          "residual": 78.936
+        },
+        "pairedDelta": 0,
+        "paired": null
+      },
+      {
+        "playback": "split",
+        "block": 2112,
+        "delta": 66,
+        "observed": {
+          "packet": 14,
+          "offsets": [
+            1,
+            1
+          ],
+          "certain": true,
+          "elapsedUs": 12960,
+          "frames": 477,
+          "residual": 145.08
+        },
+        "pairedDelta": 0,
+        "paired": null
+      },
+      {
+        "playback": "split",
+        "block": 3168,
+        "delta": 66,
+        "observed": null,
+        "pairedDelta": 0,
+        "paired": null
+      },
+      {
+        "playback": "split",
+        "block": 11616,
+        "delta": 66,
+        "observed": null,
+        "pairedDelta": 0,
+        "paired": null
+      }
+    ]
+  },
+  "android-frame/deferred-idle-forward": {
+    "counts": {
+      "shift_near": 1,
+      "steady_away": 40,
+      "shift_away": 2,
+      "steady_near": 1
+    },
+    "cases": [
+      {
+        "playback": "single",
+        "block": 1056,
+        "delta": 66,
+        "observed": {
+          "packet": 12,
+          "offsets": [
+            2,
+            2
+          ],
+          "certain": true,
+          "elapsedUs": 15036,
+          "frames": 638,
+          "residual": 83.728
+        },
+        "pairedDelta": 0,
+        "paired": null
+      },
+      {
+        "playback": "single",
+        "block": 14784,
+        "delta": 66,
+        "observed": null,
+        "pairedDelta": 0,
+        "paired": null
+      },
+      {
+        "playback": "single",
+        "block": 21120,
+        "delta": 10,
+        "observed": null,
+        "pairedDelta": 0,
+        "paired": null
+      },
+      {
+        "playback": "split",
+        "block": 6336,
+        "delta": 0,
+        "observed": {
+          "packet": 73,
+          "offsets": [
+            1,
+            1
+          ],
+          "certain": true,
+          "elapsedUs": 14374,
+          "frames": 654,
+          "residual": 35.952
+        },
+        "pairedDelta": 0,
+        "paired": null
+      }
+    ]
+  },
+  "android-frame/deferred-idle-reverse": {
+    "counts": {
+      "shift_near": 1,
+      "steady_away": 42,
+      "shift_away": 1
+    },
+    "cases": [
+      {
+        "playback": "split",
+        "block": 1056,
+        "delta": 66,
+        "observed": {
+          "packet": 10,
+          "offsets": [
+            1,
+            1
+          ],
+          "certain": true,
+          "elapsedUs": 12629,
+          "frames": 401,
+          "residual": 205.192
+        },
+        "pairedDelta": 0,
+        "paired": null
+      },
+      {
+        "playback": "split",
+        "block": 14784,
+        "delta": 66,
+        "observed": null,
+        "pairedDelta": 0,
+        "paired": null
+      }
+    ]
+  },
+  "android-frame/drawn-forward": {
+    "counts": {
+      "shift_away": 4,
+      "shift_near": 2,
+      "steady_away": 37,
+      "steady_near": 1
+    },
+    "cases": [
+      {
+        "playback": "single",
+        "block": 1056,
+        "delta": 66,
+        "observed": null,
+        "pairedDelta": 0,
+        "paired": null
+      },
+      {
+        "playback": "single",
+        "block": 2112,
+        "delta": 66,
+        "observed": {
+          "packet": 17,
+          "offsets": [
+            1,
+            1
+          ],
+          "certain": true,
+          "elapsedUs": 12837,
+          "frames": 453,
+          "residual": 163.176
+        },
+        "pairedDelta": 0,
+        "paired": null
+      },
+      {
+        "playback": "single",
+        "block": 3168,
+        "delta": 66,
+        "observed": null,
+        "pairedDelta": 0,
+        "paired": null
+      },
+      {
+        "playback": "single",
+        "block": 4224,
+        "delta": 66,
+        "observed": {
+          "packet": 21,
+          "offsets": [
+            1,
+            1
+          ],
+          "certain": true,
+          "elapsedUs": 11918,
+          "frames": 566,
+          "residual": 6.064
+        },
+        "pairedDelta": 0,
+        "paired": null
+      },
+      {
+        "playback": "single",
+        "block": 5280,
+        "delta": 66,
+        "observed": null,
+        "pairedDelta": 0,
+        "paired": null
+      },
+      {
+        "playback": "single",
+        "block": 16896,
+        "delta": 63,
+        "observed": null,
+        "pairedDelta": 0,
+        "paired": null
+      },
+      {
+        "playback": "single",
+        "block": 17952,
+        "delta": 0,
+        "observed": {
+          "packet": 46,
+          "offsets": [
+            1,
+            1
+          ],
+          "certain": true,
+          "elapsedUs": 12275,
+          "frames": 544,
+          "residual": 45.2
+        },
+        "pairedDelta": 0,
+        "paired": null
+      }
+    ]
+  },
+  "android-frame/drawn-idle-forward": {
+    "counts": {
+      "shift_near": 2,
+      "steady_away": 40,
+      "steady_near": 2
+    },
+    "cases": [
+      {
+        "playback": "single",
+        "block": 1056,
+        "delta": 66,
+        "observed": {
+          "packet": 12,
+          "offsets": [
+            2,
+            2
+          ],
+          "certain": true,
+          "elapsedUs": 13102,
+          "frames": 499,
+          "residual": 129.896
+        },
+        "pairedDelta": 0,
+        "paired": null
+      },
+      {
+        "playback": "single",
+        "block": 4224,
+        "delta": 66,
+        "observed": {
+          "packet": 18,
+          "offsets": [
+            1,
+            1
+          ],
+          "certain": true,
+          "elapsedUs": 14996,
+          "frames": 583,
+          "residual": 136.808
+        },
+        "pairedDelta": 0,
+        "paired": null
+      },
+      {
+        "playback": "single",
+        "block": 13728,
+        "delta": 0,
+        "observed": {
+          "packet": 35,
+          "offsets": [
+            0,
+            0
+          ],
+          "certain": true,
+          "elapsedUs": 13689,
+          "frames": 656,
+          "residual": 1.072
+        },
+        "pairedDelta": 0,
+        "paired": null
+      },
+      {
+        "playback": "split",
+        "block": 3168,
+        "delta": 0,
+        "observed": {
+          "packet": 70,
+          "offsets": [
+            1,
+            1
+          ],
+          "certain": true,
+          "elapsedUs": 15086,
+          "frames": 724,
+          "residual": 0.128
+        },
+        "pairedDelta": 0,
+        "paired": null
+      }
+    ]
+  },
+  "android-frame/drawn-idle-reverse": {
+    "counts": {
+      "shift_away": 6,
+      "shift_near": 2,
+      "steady_away": 34,
+      "steady_near": 2
+    },
+    "cases": [
+      {
+        "playback": "split",
+        "block": 1056,
+        "delta": 66,
+        "observed": null,
+        "pairedDelta": 0,
+        "paired": null
+      },
+      {
+        "playback": "split",
+        "block": 2112,
+        "delta": 45,
+        "observed": null,
+        "pairedDelta": 0,
+        "paired": null
+      },
+      {
+        "playback": "split",
+        "block": 3168,
+        "delta": 63,
+        "observed": null,
+        "pairedDelta": 0,
+        "paired": null
+      },
+      {
+        "playback": "split",
+        "block": 4224,
+        "delta": 21,
+        "observed": null,
+        "pairedDelta": 0,
+        "paired": null
+      },
+      {
+        "playback": "split",
+        "block": 5280,
+        "delta": 42,
+        "observed": {
+          "packet": 18,
+          "offsets": [
+            1,
+            1
+          ],
+          "certain": true,
+          "elapsedUs": 12063,
+          "frames": 458,
+          "residual": 121.024
+        },
+        "pairedDelta": 0,
+        "paired": null
+      },
+      {
+        "playback": "split",
+        "block": 6336,
+        "delta": 66,
+        "observed": null,
+        "pairedDelta": 0,
+        "paired": null
+      },
+      {
+        "playback": "split",
+        "block": 7392,
+        "delta": 14,
+        "observed": null,
+        "pairedDelta": 0,
+        "paired": null
+      },
+      {
+        "playback": "split",
+        "block": 8448,
+        "delta": 66,
+        "observed": {
+          "packet": 24,
+          "offsets": [
+            1,
+            1
+          ],
+          "certain": true,
+          "elapsedUs": 15086,
+          "frames": 642,
+          "residual": 82.128
+        },
+        "pairedDelta": 0,
+        "paired": null
+      },
+      {
+        "playback": "single",
+        "block": 9504,
+        "delta": 0,
+        "observed": {
+          "packet": 80,
+          "offsets": [
+            1,
+            1
+          ],
+          "certain": true,
+          "elapsedUs": 15153,
+          "frames": 703,
+          "residual": 24.344
+        },
+        "pairedDelta": 0,
+        "paired": null
+      },
+      {
+        "playback": "single",
+        "block": 20064,
+        "delta": 0,
+        "observed": {
+          "packet": 98,
+          "offsets": [
+            1,
+            1
+          ],
+          "certain": true,
+          "elapsedUs": 15278,
+          "frames": 722,
+          "residual": 11.344
+        },
+        "pairedDelta": 0,
+        "paired": null
+      }
+    ]
+  },
+  "android-frame/drawn-reverse": {
+    "counts": {
+      "shift_away": 11,
+      "shift_near": 1,
+      "steady_away": 30,
+      "steady_near": 2
+    },
+    "cases": [
+      {
+        "playback": "split",
+        "block": 1056,
+        "delta": 66,
+        "observed": null,
+        "pairedDelta": 0,
+        "paired": null
+      },
+      {
+        "playback": "split",
+        "block": 2112,
+        "delta": 66,
+        "observed": {
+          "packet": 14,
+          "offsets": [
+            1,
+            1
+          ],
+          "certain": true,
+          "elapsedUs": 12167,
+          "frames": 562,
+          "residual": 22.016
+        },
+        "pairedDelta": 0,
+        "paired": null
+      },
+      {
+        "playback": "split",
+        "block": 3168,
+        "delta": 66,
+        "observed": null,
+        "pairedDelta": 0,
+        "paired": null
+      },
+      {
+        "playback": "split",
+        "block": 4224,
+        "delta": 7,
+        "observed": null,
+        "pairedDelta": 0,
+        "paired": null
+      },
+      {
+        "playback": "split",
+        "block": 5280,
+        "delta": 7,
+        "observed": null,
+        "pairedDelta": 0,
+        "paired": {
+          "packet": 75,
+          "offsets": [
+            1,
+            1
+          ],
+          "certain": true,
+          "elapsedUs": 12075,
+          "frames": 552,
+          "residual": 27.6
+        }
+      },
+      {
+        "playback": "split",
+        "block": 6336,
+        "delta": 4,
+        "observed": null,
+        "pairedDelta": 0,
+        "paired": null
+      },
+      {
+        "playback": "split",
+        "block": 7392,
+        "delta": 23,
+        "observed": null,
+        "pairedDelta": 0,
+        "paired": null
+      },
+      {
+        "playback": "split",
+        "block": 8448,
+        "delta": 66,
+        "observed": null,
+        "pairedDelta": 0,
+        "paired": null
+      },
+      {
+        "playback": "split",
+        "block": 9504,
+        "delta": 9,
+        "observed": null,
+        "pairedDelta": 0,
+        "paired": null
+      },
+      {
+        "playback": "split",
+        "block": 10560,
+        "delta": 66,
+        "observed": null,
+        "pairedDelta": 0,
+        "paired": null
+      },
+      {
+        "playback": "split",
+        "block": 11616,
+        "delta": 35,
+        "observed": null,
+        "pairedDelta": 0,
+        "paired": null
+      },
+      {
+        "playback": "split",
+        "block": 21120,
+        "delta": 26,
+        "observed": null,
+        "pairedDelta": 0,
+        "paired": null
+      },
+      {
+        "playback": "single",
+        "block": 5280,
+        "delta": 0,
+        "observed": {
+          "packet": 75,
+          "offsets": [
+            1,
+            1
+          ],
+          "certain": true,
+          "elapsedUs": 12075,
+          "frames": 552,
+          "residual": 27.6
+        },
+        "pairedDelta": 7,
+        "paired": null
+      },
+      {
+        "playback": "single",
+        "block": 15840,
+        "delta": 0,
+        "observed": {
+          "packet": 92,
+          "offsets": [
+            1,
+            1
+          ],
+          "certain": true,
+          "elapsedUs": 15135,
+          "frames": 628,
+          "residual": 98.48
+        },
+        "pairedDelta": 0,
+        "paired": null
+      }
+    ]
+  },
+  "android-frame/immediate-forward": {
+    "counts": {
+      "shift_away": 3,
+      "steady_away": 40,
+      "steady_near": 1
+    },
+    "cases": [
+      {
+        "playback": "single",
+        "block": 1056,
+        "delta": 66,
+        "observed": null,
+        "pairedDelta": 0,
+        "paired": null
+      },
+      {
+        "playback": "single",
+        "block": 5280,
+        "delta": 11,
+        "observed": null,
+        "pairedDelta": 0,
+        "paired": null
+      },
+      {
+        "playback": "single",
+        "block": 20064,
+        "delta": 16,
+        "observed": null,
+        "pairedDelta": 0,
+        "paired": null
+      },
+      {
+        "playback": "single",
+        "block": 21120,
+        "delta": 0,
+        "observed": {
+          "packet": 50,
+          "offsets": [
+            1,
+            1
+          ],
+          "certain": true,
+          "elapsedUs": 15043,
+          "frames": 501,
+          "residual": 221.064
+        },
+        "pairedDelta": 0,
+        "paired": null
+      }
+    ]
+  },
+  "android-frame/immediate-reverse": {
+    "counts": {
+      "steady_away": 43,
+      "steady_near": 1
+    },
+    "cases": [
+      {
+        "playback": "split",
+        "block": 4224,
+        "delta": 0,
+        "observed": {
+          "packet": 20,
+          "offsets": [
+            1,
+            1
+          ],
+          "certain": true,
+          "elapsedUs": 24686,
+          "frames": 854,
+          "residual": 330.928
+        },
+        "pairedDelta": 0,
+        "paired": null
+      }
+    ]
+  },
+  "android-standby/adjacent-forward": {
+    "counts": {
+      "shift_near": 1,
+      "shift_away": 1,
+      "steady_away": 38,
+      "steady_near": 4
+    },
+    "cases": [
+      {
+        "playback": "single",
+        "block": 1056,
+        "delta": 66,
+        "observed": {
+          "packet": 12,
+          "offsets": [
+            2,
+            2
+          ],
+          "certain": true,
+          "elapsedUs": 12052,
+          "frames": 493,
+          "residual": 85.496
+        },
+        "pairedDelta": 0,
+        "paired": null
+      },
+      {
+        "playback": "single",
+        "block": 2112,
+        "delta": 66,
+        "observed": null,
+        "pairedDelta": 0,
+        "paired": null
+      },
+      {
+        "playback": "single",
+        "block": 9504,
+        "delta": 0,
+        "observed": {
+          "packet": 27,
+          "offsets": [
+            1,
+            1
+          ],
+          "certain": true,
+          "elapsedUs": 11584,
+          "frames": 518,
+          "residual": 38.032
+        },
+        "pairedDelta": 0,
+        "paired": null
+      },
+      {
+        "playback": "single",
+        "block": 12672,
+        "delta": 0,
+        "observed": {
+          "packet": 32,
+          "offsets": [
+            2,
+            2
+          ],
+          "certain": true,
+          "elapsedUs": 15130,
+          "frames": 724,
+          "residual": 2.24
+        },
+        "pairedDelta": 0,
+        "paired": null
+      },
+      {
+        "playback": "single",
+        "block": 15840,
+        "delta": 0,
+        "observed": {
+          "packet": 37,
+          "offsets": [
+            1,
+            1
+          ],
+          "certain": true,
+          "elapsedUs": 15166,
+          "frames": 664,
+          "residual": 63.968
+        },
+        "pairedDelta": 0,
+        "paired": null
+      },
+      {
+        "playback": "single",
+        "block": 20064,
+        "delta": 0,
+        "observed": {
+          "packet": 44,
+          "offsets": [
+            1,
+            1
+          ],
+          "certain": true,
+          "elapsedUs": 15177,
+          "frames": 671,
+          "residual": 57.496
+        },
+        "pairedDelta": 0,
+        "paired": null
+      }
+    ]
+  },
+  "android-standby/adjacent-reverse": {
+    "counts": {
+      "shift_near": 1,
+      "steady_away": 42,
+      "steady_near": 1
+    },
+    "cases": [
+      {
+        "playback": "split",
+        "block": 1056,
+        "delta": 66,
+        "observed": {
+          "packet": 12,
+          "offsets": [
+            2,
+            2
+          ],
+          "certain": true,
+          "elapsedUs": 15030,
+          "frames": 543,
+          "residual": 178.44
+        },
+        "pairedDelta": 0,
+        "paired": null
+      },
+      {
+        "playback": "single",
+        "block": 17952,
+        "delta": 0,
+        "observed": {
+          "packet": 94,
+          "offsets": [
+            2,
+            2
+          ],
+          "certain": true,
+          "elapsedUs": 15189,
+          "frames": 678,
+          "residual": 51.072
+        },
+        "pairedDelta": 0,
+        "paired": null
+      }
+    ]
+  },
+  "android-standby/idle8-forward": {
+    "counts": {
+      "shift_near": 2,
+      "steady_away": 39,
+      "shift_away": 1,
+      "steady_near": 2
+    },
+    "cases": [
+      {
+        "playback": "single",
+        "block": 1056,
+        "delta": 66,
+        "observed": {
+          "packet": 3,
+          "offsets": [
+            1,
+            1
+          ],
+          "certain": true,
+          "elapsedUs": 14730,
+          "frames": 565,
+          "residual": 142.04
+        },
+        "pairedDelta": 0,
+        "paired": null
+      },
+      {
+        "playback": "single",
+        "block": 12672,
+        "delta": 66,
+        "observed": null,
+        "pairedDelta": 0,
+        "paired": null
+      },
+      {
+        "playback": "single",
+        "block": 19008,
+        "delta": 0,
+        "observed": {
+          "packet": 35,
+          "offsets": [
+            1,
+            1
+          ],
+          "certain": true,
+          "elapsedUs": 15169,
+          "frames": 684,
+          "residual": 44.112
+        },
+        "pairedDelta": 0,
+        "paired": null
+      },
+      {
+        "playback": "split",
+        "block": 6336,
+        "delta": 0,
+        "observed": {
+          "packet": 310,
+          "offsets": [
+            1,
+            2
+          ],
+          "certain": true,
+          "elapsedUs": 11737,
+          "frames": 553,
+          "residual": 10.376
+        },
+        "pairedDelta": 0,
+        "paired": null
+      },
+      {
+        "playback": "split",
+        "block": 7392,
+        "delta": 66,
+        "observed": {
+          "packet": 312,
+          "offsets": [
+            0,
+            1
+          ],
+          "certain": true,
+          "elapsedUs": 14101,
+          "frames": 542,
+          "residual": 134.848
+        },
+        "pairedDelta": 0,
+        "paired": null
+      }
+    ]
+  },
+  "android-standby/idle8-reverse": {
+    "counts": {
+      "shift_away": 2,
+      "shift_near": 2,
+      "steady_away": 39,
+      "steady_near": 1
+    },
+    "cases": [
+      {
+        "playback": "split",
+        "block": 1056,
+        "delta": 66,
+        "observed": null,
+        "pairedDelta": 0,
+        "paired": null
+      },
+      {
+        "playback": "split",
+        "block": 2112,
+        "delta": 56,
+        "observed": null,
+        "pairedDelta": 0,
+        "paired": null
+      },
+      {
+        "playback": "split",
+        "block": 3168,
+        "delta": 66,
+        "observed": {
+          "packet": 16,
+          "offsets": [
+            1,
+            1
+          ],
+          "certain": true,
+          "elapsedUs": 14216,
+          "frames": 649,
+          "residual": 33.368
+        },
+        "pairedDelta": 0,
+        "paired": null
+      },
+      {
+        "playback": "split",
+        "block": 4224,
+        "delta": 66,
+        "observed": {
+          "packet": 18,
+          "offsets": [
+            1,
+            1
+          ],
+          "certain": true,
+          "elapsedUs": 12798,
+          "frames": 610,
+          "residual": 4.304
+        },
+        "pairedDelta": 0,
+        "paired": null
+      },
+      {
+        "playback": "split",
+        "block": 9504,
+        "delta": 0,
+        "observed": {
+          "packet": 27,
+          "offsets": [
+            1,
+            1
+          ],
+          "certain": true,
+          "elapsedUs": 15091,
+          "frames": 646,
+          "residual": 78.368
+        },
+        "pairedDelta": 0,
+        "paired": null
+      }
+    ]
+  }
+}

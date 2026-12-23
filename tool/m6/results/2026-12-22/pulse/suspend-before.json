@@ -1,0 +1,37 @@
+[
+  {
+    "mode": "default",
+    "status": -2,
+    "returnedBytes": 0,
+    "markerFrames": 4676,
+    "passed": false
+  },
+  {
+    "mode": "move",
+    "status": -2,
+    "returnedBytes": 0,
+    "markerFrames": 3904,
+    "passed": false
+  },
+  {
+    "mode": "resume",
+    "status": 0,
+    "returnedBytes": 9600,
+    "markerFrames": 0,
+    "passed": true
+  },
+  {
+    "mode": "pause",
+    "status": 0,
+    "returnedBytes": 9600,
+    "markerFrames": 0,
+    "passed": true
+  },
+  {
+    "mode": "idle",
+    "status": 0,
+    "returnedBytes": 9600,
+    "markerFrames": 0,
+    "passed": true
+  }
+]

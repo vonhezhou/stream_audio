@@ -1,0 +1,4 @@
+{"ms": 40, "sizes": [1, 1], "freeze": false, "events": [{"rate": 44100}], "captured": 2, "expected": 2, "trailing": 16317, "exact": true, "firstDiff": null}
+{"ms": 40, "sizes": [1151, 2305], "freeze": false, "events": [{"rate": 44100}], "captured": 3176, "expected": 3176, "trailing": 16043, "exact": true, "firstDiff": null}
+{"ms": 120, "sizes": [1151, 2305, 20544], "freeze": false, "events": [{"rate": 44100}], "captured": 22050, "expected": 22050, "trailing": 26009, "exact": true, "firstDiff": null}
+{"ms": 500, "sizes": [48000, 4800], "freeze": true, "events": [{"rate": 44100}, {"source": 7475, "target": 6868}, {"rate": 44100}], "captured": 45424, "expected": 44100, "trailing": 17023, "prefix": true, "freshSuffix": true, "continuousSuffix": false, "gapToFresh": 1323, "exact": false, "firstDiff": 6868}

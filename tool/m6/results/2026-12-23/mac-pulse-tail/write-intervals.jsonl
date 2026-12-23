@@ -1,0 +1,8 @@
+{"source": "service-5000-active", "capacity": 720, "mode": "pause", "frame": 49170, "silence": 540, "betweenUs": 2845, "writeUs": 48, "afterUs": 19074}
+{"source": "service-5000-active", "capacity": 720, "mode": "pause", "frame": 87573, "silence": 41, "betweenUs": 4176, "writeUs": 50, "afterUs": 90}
+{"source": "service-5000-active", "capacity": 720, "mode": "pause", "frame": 87738, "silence": 162, "betweenUs": 5682, "writeUs": 93, "afterUs": 1819}
+{"source": "service-5000-active", "capacity": 960, "mode": "pause", "frame": 31528, "silence": 648, "betweenUs": 4137, "writeUs": 46, "afterUs": 25348}
+{"source": "service-10000-active", "capacity": 720, "mode": "stall", "frame": 22733, "silence": 91, "betweenUs": 11930, "writeUs": 118, "afterUs": 517}
+{"source": "service-10000-active", "capacity": 720, "mode": "stall", "frame": 66885, "silence": 71, "betweenUs": 9580, "writeUs": 77, "afterUs": 517}
+{"source": "service-10000-active", "capacity": 1920, "mode": "sequence", "frame": 62237, "silence": 197, "betweenUs": 8109, "writeUs": 87, "afterUs": 20630}
+{"source": "service-10000-active", "capacity": 1920, "mode": "sequence", "frame": 63074, "silence": 583, "betweenUs": 36032, "writeUs": 55, "afterUs": 112}

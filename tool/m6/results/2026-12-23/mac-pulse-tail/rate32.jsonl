@@ -1,0 +1,6 @@
+{"files": "stereo-tail.pcm", "rate": 44100, "sourceRate": 32000, "source": 160, "target": 221, "exact": true, "trailing": 16575}
+{"files": "stereo-a.pcm,stereo-b.pcm,stereo-tail.pcm", "rate": 44100, "sourceRate": 32000, "source": 3616, "target": 4984, "exact": true, "trailing": 16948}
+{"files": "mono-tail.pcm", "rate": 44100, "sourceRate": 32000, "source": 160, "target": 221, "exact": true, "trailing": 16116}
+{"files": "mono-a.pcm,mono-b.pcm,mono-tail.pcm", "rate": 44100, "sourceRate": 32000, "source": 3616, "target": 4984, "exact": true, "trailing": 17023}
+{"files": "mono-tail.pcm", "rate": 44100, "sourceRate": 48000, "source": 160, "target": 147, "exact": true, "trailing": 17544}
+{"files": "mono-a.pcm,mono-b.pcm,mono-tail.pcm", "rate": 44100, "sourceRate": 48000, "source": 3616, "target": 3323, "exact": true, "trailing": 17084}

@@ -1,0 +1,2245 @@
+{
+  "historical": {
+    "targetMs": 0,
+    "guardUs": 1152000,
+    "reports": [
+      {
+        "firstUs": 89610825,
+        "lastUs": 95184721,
+        "runs": {
+          "0": {
+            "firstUs": 89781646,
+            "lastUs": 94859953,
+            "driftUs": {
+              "mp3Start": 893832,
+              "mp3Notice": 995856,
+              "aacStart": 886607,
+              "aacNotice": 941913
+            },
+            "floorUs": 866607,
+            "ceilingUs": 1015856
+          },
+          "200": {
+            "firstUs": 89801479,
+            "lastUs": 95174721,
+            "driftUs": {
+              "mp3Start": 765242,
+              "mp3Notice": 809584,
+              "aacStart": 884902,
+              "aacNotice": 863905
+            },
+            "floorUs": 745242,
+            "ceilingUs": 904902
+          },
+          "650": {
+            "firstUs": 89620825,
+            "lastUs": 95151987,
+            "driftUs": {
+              "mp3Start": 915206,
+              "mp3Notice": 831070,
+              "aacStart": 826052,
+              "aacNotice": 923162
+            },
+            "floorUs": 806052,
+            "ceilingUs": 943162
+          }
+        },
+        "allFloorUs": 745242,
+        "gapUs": [
+          91905058,
+          92567079,
+          93056820
+        ],
+        "plannedOverlap": false,
+        "nearbyReports": {
+          "0": 3,
+          "200": 2,
+          "650": 3
+        }
+      },
+      {
+        "firstUs": 100560775,
+        "lastUs": 106750082,
+        "runs": {
+          "0": {
+            "firstUs": 100570775,
+            "lastUs": 106735843,
+            "driftUs": {
+              "mp3Start": 1063396,
+              "mp3Notice": 1185334,
+              "aacStart": 1074274,
+              "aacNotice": 1066430
+            },
+            "floorUs": 1043396,
+            "ceilingUs": 1205334
+          },
+          "200": {
+            "firstUs": 100614100,
+            "lastUs": 106715727,
+            "driftUs": {
+              "mp3Start": 788818,
+              "mp3Notice": 789705,
+              "aacStart": 790193,
+              "aacNotice": 695025
+            },
+            "floorUs": 675025,
+            "ceilingUs": 810193
+          },
+          "650": {
+            "firstUs": 100612363,
+            "lastUs": 106740082,
+            "driftUs": {
+              "mp3Start": 862548,
+              "mp3Notice": 696661,
+              "aacStart": 753560,
+              "aacNotice": 862306
+            },
+            "floorUs": 676661,
+            "ceilingUs": 882548
+          }
+        },
+        "allFloorUs": 675025,
+        "gapUs": [
+          102793038,
+          104736243
+        ],
+        "plannedOverlap": false,
+        "nearbyReports": {
+          "0": 2,
+          "200": 1,
+          "650": 1
+        }
+      },
+      {
+        "firstUs": 146079190,
+        "lastUs": 150638354,
+        "runs": {
+          "0": {
+            "firstUs": 146169603,
+            "lastUs": 150255393,
+            "driftUs": {
+              "mp3Start": 248306,
+              "mp3Notice": 252622,
+              "aacStart": 373433,
+              "aacNotice": 235081
+            },
+            "floorUs": 215081,
+            "ceilingUs": 393433
+          },
+          "200": {
+            "firstUs": 146159036,
+            "lastUs": 150628354,
+            "driftUs": {
+              "mp3Start": 245579,
+              "mp3Notice": 256034,
+              "aacStart": 246821,
+              "aacNotice": 274838
+            },
+            "floorUs": 225579,
+            "ceilingUs": 294838
+          },
+          "650": {
+            "firstUs": 146089190,
+            "lastUs": 150536922,
+            "driftUs": {
+              "mp3Start": 374462,
+              "mp3Notice": 348012,
+              "aacStart": 332190,
+              "aacNotice": 330899
+            },
+            "floorUs": 310899,
+            "ceilingUs": 394462
+          }
+        },
+        "allFloorUs": 215081,
+        "gapUs": [
+          148476912
+        ],
+        "plannedOverlap": false,
+        "nearbyReports": {
+          "0": 1,
+          "200": 1,
+          "650": 1
+        }
+      },
+      {
+        "firstUs": 216794902,
+        "lastUs": 221390178,
+        "runs": {
+          "0": {
+            "firstUs": 216804902,
+            "lastUs": 221380178,
+            "driftUs": {
+              "mp3Start": 85444,
+              "mp3Notice": 85493,
+              "aacStart": 85094,
+              "aacNotice": 84749
+            },
+            "floorUs": 64749,
+            "ceilingUs": 105493
+          },
+          "200": {
+            "firstUs": 217167378,
+            "lastUs": 221326648,
+            "driftUs": {
+              "mp3Start": 53848,
+              "mp3Notice": 53362,
+              "aacStart": 53142,
+              "aacNotice": 53324
+            },
+            "floorUs": 33142,
+            "ceilingUs": 73848
+          },
+          "650": {
+            "firstUs": 216894422,
+            "lastUs": 221021708,
+            "driftUs": {
+              "mp3Start": 11172,
+              "mp3Notice": 10909,
+              "aacStart": 11403,
+              "aacNotice": 10564
+            },
+            "floorUs": -9436,
+            "ceilingUs": 31403
+          }
+        },
+        "allFloorUs": -9436,
+        "gapUs": [
+          219209981
+        ],
+        "plannedOverlap": false,
+        "nearbyReports": {
+          "0": 1,
+          "200": 1,
+          "650": 0
+        }
+      },
+      {
+        "firstUs": 257028598,
+        "lastUs": 261615385,
+        "runs": {
+          "0": {
+            "firstUs": 257095546,
+            "lastUs": 261542305,
+            "driftUs": {
+              "mp3Start": 107955,
+              "mp3Notice": 103198,
+              "aacStart": 90915,
+              "aacNotice": 106135
+            },
+            "floorUs": 70915,
+            "ceilingUs": 127955
+          },
+          "200": {
+            "firstUs": 257038598,
+            "lastUs": 261529689,
+            "driftUs": {
+              "mp3Start": 97534,
+              "mp3Notice": 161732,
+              "aacStart": 148596,
+              "aacNotice": 129554
+            },
+            "floorUs": 77534,
+            "ceilingUs": 181732
+          },
+          "650": {
+            "firstUs": 257485537,
+            "lastUs": 261605385,
+            "driftUs": {
+              "mp3Start": -3708,
+              "mp3Notice": -278,
+              "aacStart": 17072,
+              "aacNotice": 7718
+            },
+            "floorUs": -23708,
+            "ceilingUs": 37072
+          }
+        },
+        "allFloorUs": -23708,
+        "gapUs": [
+          259468397
+        ],
+        "plannedOverlap": false,
+        "nearbyReports": {
+          "0": 1,
+          "200": 1,
+          "650": 0
+        }
+      },
+      {
+        "firstUs": 337798748,
+        "lastUs": 342332893,
+        "runs": {
+          "0": {
+            "firstUs": 337839618,
+            "lastUs": 341949662,
+            "driftUs": {
+              "mp3Start": 251687,
+              "mp3Notice": 259451,
+              "aacStart": 262782,
+              "aacNotice": 271072
+            },
+            "floorUs": 231687,
+            "ceilingUs": 291072
+          },
+          "200": {
+            "firstUs": 337808748,
+            "lastUs": 342320853,
+            "driftUs": {
+              "mp3Start": 290382,
+              "mp3Notice": 301310,
+              "aacStart": 301283,
+              "aacNotice": 298143
+            },
+            "floorUs": 270382,
+            "ceilingUs": 321310
+          },
+          "650": {
+            "firstUs": 337874927,
+            "lastUs": 342322893,
+            "driftUs": {
+              "mp3Start": 236739,
+              "mp3Notice": 234978,
+              "aacStart": 244593,
+              "aacNotice": 235234
+            },
+            "floorUs": 214978,
+            "ceilingUs": 264593
+          }
+        },
+        "allFloorUs": 214978,
+        "gapUs": [
+          340242606
+        ],
+        "plannedOverlap": false,
+        "nearbyReports": {
+          "0": 1,
+          "200": 1,
+          "650": 1
+        }
+      },
+      {
+        "firstUs": 361524787,
+        "lastUs": 366016506,
+        "runs": {
+          "0": {
+            "firstUs": 361534787,
+            "lastUs": 365972614,
+            "driftUs": {
+              "mp3Start": 487238,
+              "mp3Notice": 490780,
+              "aacStart": 345525,
+              "aacNotice": 478922
+            },
+            "floorUs": 325525,
+            "ceilingUs": 510780
+          },
+          "200": {
+            "firstUs": 361661747,
+            "lastUs": 366006506,
+            "driftUs": {
+              "mp3Start": 532897,
+              "mp3Notice": 527241,
+              "aacStart": 528461,
+              "aacNotice": 528382
+            },
+            "floorUs": 507241,
+            "ceilingUs": 552897
+          },
+          "650": {
+            "firstUs": 361668442,
+            "lastUs": 365963989,
+            "driftUs": {
+              "mp3Start": 452321,
+              "mp3Notice": 483592,
+              "aacStart": 477300,
+              "aacNotice": 480388
+            },
+            "floorUs": 432321,
+            "ceilingUs": 503592
+          }
+        },
+        "allFloorUs": 325525,
+        "gapUs": [
+          363904332
+        ],
+        "plannedOverlap": false,
+        "nearbyReports": {
+          "0": 1,
+          "200": 1,
+          "650": 1
+        }
+      },
+      {
+        "firstUs": 392842391,
+        "lastUs": 397821778,
+        "runs": {
+          "0": {
+            "firstUs": 392852391,
+            "lastUs": 397809737,
+            "driftUs": {
+              "mp3Start": 281195,
+              "mp3Notice": 302022,
+              "aacStart": 349346,
+              "aacNotice": 387545
+            },
+            "floorUs": 261195,
+            "ceilingUs": 407545
+          },
+          "200": {
+            "firstUs": 393368233,
+            "lastUs": 397497413,
+            "driftUs": {
+              "mp3Start": 201246,
+              "mp3Notice": 60879,
+              "aacStart": 102536,
+              "aacNotice": 114101
+            },
+            "floorUs": 40879,
+            "ceilingUs": 221246
+          },
+          "650": {
+            "firstUs": 392999742,
+            "lastUs": 397811778,
+            "driftUs": {
+              "mp3Start": 353154,
+              "mp3Notice": 461977,
+              "aacStart": 479667,
+              "aacNotice": 472703
+            },
+            "floorUs": 333154,
+            "ceilingUs": 499667
+          }
+        },
+        "allFloorUs": 40879,
+        "gapUs": [
+          395306042,
+          395856227
+        ],
+        "plannedOverlap": false,
+        "nearbyReports": {
+          "0": 2,
+          "200": 1,
+          "650": 2
+        }
+      },
+      {
+        "firstUs": 418093518,
+        "lastUs": 422535456,
+        "runs": {
+          "0": {
+            "firstUs": 418103518,
+            "lastUs": 422525456,
+            "driftUs": {
+              "mp3Start": 306582,
+              "mp3Notice": 310915,
+              "aacStart": 310472,
+              "aacNotice": 302564
+            },
+            "floorUs": 282564,
+            "ceilingUs": 330915
+          },
+          "200": {
+            "firstUs": 418215889,
+            "lastUs": 422420698,
+            "driftUs": {
+              "mp3Start": 231276,
+              "mp3Notice": 162255,
+              "aacStart": 192881,
+              "aacNotice": 244629
+            },
+            "floorUs": 142255,
+            "ceilingUs": 264629
+          },
+          "650": {
+            "firstUs": 418152432,
+            "lastUs": 422353741,
+            "driftUs": {
+              "mp3Start": 85445,
+              "mp3Notice": 88373,
+              "aacStart": 85701,
+              "aacNotice": 29347
+            },
+            "floorUs": 9347,
+            "ceilingUs": 108373
+          }
+        },
+        "allFloorUs": 9347,
+        "gapUs": [
+          420483364
+        ],
+        "plannedOverlap": false,
+        "nearbyReports": {
+          "0": 1,
+          "200": 1,
+          "650": 1
+        }
+      },
+      {
+        "firstUs": 506333136,
+        "lastUs": 510854177,
+        "runs": {
+          "0": {
+            "firstUs": 506343136,
+            "lastUs": 510632354,
+            "driftUs": {
+              "mp3Start": 557098,
+              "mp3Notice": 554784,
+              "aacStart": 555140,
+              "aacNotice": 556762
+            },
+            "floorUs": 534784,
+            "ceilingUs": 577098
+          },
+          "200": {
+            "firstUs": 506513827,
+            "lastUs": 510844177,
+            "driftUs": {
+              "mp3Start": 609069,
+              "mp3Notice": 608405,
+              "aacStart": 607001,
+              "aacNotice": 608191
+            },
+            "floorUs": 587001,
+            "ceilingUs": 629069
+          },
+          "650": {
+            "firstUs": 506353323,
+            "lastUs": 510770965,
+            "driftUs": {
+              "mp3Start": 576972,
+              "mp3Notice": 576649,
+              "aacStart": 577402,
+              "aacNotice": 568318
+            },
+            "floorUs": 548318,
+            "ceilingUs": 597402
+          }
+        },
+        "allFloorUs": 534784,
+        "gapUs": [
+          508740880
+        ],
+        "plannedOverlap": false,
+        "nearbyReports": {
+          "0": 1,
+          "200": 1,
+          "650": 0
+        }
+      }
+    ],
+    "unbounded": [],
+    "summary": {
+      "count": 10,
+      "positive": 8,
+      "over100ms": 6,
+      "maximumFloorUs": 745242
+    },
+    "controls": {
+      "count": 442,
+      "positive": 0,
+      "over100ms": 0,
+      "maximumFloorUs": -19918
+    },
+    "earlyControls": {
+      "count": 55,
+      "positive": 0,
+      "over100ms": 0,
+      "maximumFloorUs": -19981
+    },
+    "withStall": {
+      "count": 0,
+      "positive": 0,
+      "over100ms": 0,
+      "maximumFloorUs": null
+    },
+    "outsideStall": {
+      "count": 10,
+      "positive": 8,
+      "over100ms": 6,
+      "maximumFloorUs": 745242
+    },
+    "targetPositive": 10,
+    "twoCycleCheck": {
+      "summary": {
+        "count": 10,
+        "positive": 8,
+        "over100ms": 6,
+        "maximumFloorUs": 742088
+      },
+      "unbounded": [],
+      "controls": {
+        "count": 231,
+        "positive": 0,
+        "over100ms": 0,
+        "maximumFloorUs": -19998
+      },
+      "withStall": {
+        "count": 0,
+        "positive": 0,
+        "over100ms": 0,
+        "maximumFloorUs": null
+      },
+      "outsideStall": {
+        "count": 10,
+        "positive": 8,
+        "over100ms": 6,
+        "maximumFloorUs": 742088
+      }
+    }
+  },
+  "timing": {
+    "targetMs": 650,
+    "guardUs": 1152000,
+    "reports": [
+      {
+        "firstUs": 1797821528229079,
+        "lastUs": 1797821532675913,
+        "runs": {
+          "0": {
+            "firstUs": 1797821528333290,
+            "lastUs": 1797821532665913,
+            "driftUs": {
+              "mp3Start": 535,
+              "mp3Notice": 541,
+              "aacStart": 1101,
+              "aacNotice": 729
+            },
+            "floorUs": -19465,
+            "ceilingUs": 21101
+          },
+          "200": {
+            "firstUs": 1797821528322359,
+            "lastUs": 1797821532654810,
+            "driftUs": {
+              "mp3Start": -723,
+              "mp3Notice": 338,
+              "aacStart": -679,
+              "aacNotice": 854
+            },
+            "floorUs": -20723,
+            "ceilingUs": 20854
+          },
+          "650": {
+            "firstUs": 1797821528239079,
+            "lastUs": 1797821532645961,
+            "driftUs": {
+              "mp3Start": 182774,
+              "mp3Notice": 181385,
+              "aacStart": 181246,
+              "aacNotice": 181301
+            },
+            "floorUs": 161246,
+            "ceilingUs": 202774
+          }
+        },
+        "allFloorUs": -20723,
+        "gapUs": [
+          63863568
+        ],
+        "plannedOverlap": true,
+        "nearbyReports": {
+          "0": 0,
+          "200": 0,
+          "650": 1
+        }
+      },
+      {
+        "firstUs": 1797821589860713,
+        "lastUs": 1797821594488785,
+        "runs": {
+          "0": {
+            "firstUs": 1797821589880964,
+            "lastUs": 1797821593996826,
+            "driftUs": {
+              "mp3Start": -50,
+              "mp3Notice": 22,
+              "aacStart": 224,
+              "aacNotice": -280
+            },
+            "floorUs": -20280,
+            "ceilingUs": 20224
+          },
+          "200": {
+            "firstUs": 1797821589870713,
+            "lastUs": 1797821594478785,
+            "driftUs": {
+              "mp3Start": 72,
+              "mp3Notice": -139,
+              "aacStart": 1577,
+              "aacNotice": -200
+            },
+            "floorUs": -20200,
+            "ceilingUs": 21577
+          },
+          "650": {
+            "firstUs": 1797821590245001,
+            "lastUs": 1797821594254912,
+            "driftUs": {
+              "mp3Start": 170664,
+              "mp3Notice": 170294,
+              "aacStart": 170451,
+              "aacNotice": 170880
+            },
+            "floorUs": 150294,
+            "ceilingUs": 190880
+          }
+        },
+        "allFloorUs": -20280,
+        "gapUs": [
+          125483932
+        ],
+        "plannedOverlap": true,
+        "nearbyReports": {
+          "0": 0,
+          "200": 0,
+          "650": 1
+        }
+      },
+      {
+        "firstUs": 1797821651459855,
+        "lastUs": 1797821655938222,
+        "runs": {
+          "0": {
+            "firstUs": 1797821651596412,
+            "lastUs": 1797821655928222,
+            "driftUs": {
+              "mp3Start": -521,
+              "mp3Notice": -538,
+              "aacStart": -528,
+              "aacNotice": 227
+            },
+            "floorUs": -20538,
+            "ceilingUs": 20227
+          },
+          "200": {
+            "firstUs": 1797821651586016,
+            "lastUs": 1797821655918246,
+            "driftUs": {
+              "mp3Start": 1579,
+              "mp3Notice": 447,
+              "aacStart": -451,
+              "aacNotice": 2369
+            },
+            "floorUs": -20451,
+            "ceilingUs": 22369
+          },
+          "650": {
+            "firstUs": 1797821651469855,
+            "lastUs": 1797821655777833,
+            "driftUs": {
+              "mp3Start": 192322,
+              "mp3Notice": 192041,
+              "aacStart": 192332,
+              "aacNotice": 192081
+            },
+            "floorUs": 172041,
+            "ceilingUs": 212332
+          }
+        },
+        "allFloorUs": -20538,
+        "gapUs": [
+          187093647
+        ],
+        "plannedOverlap": true,
+        "nearbyReports": {
+          "0": 0,
+          "200": 0,
+          "650": 1
+        }
+      },
+      {
+        "firstUs": 1797821713092341,
+        "lastUs": 1797821717516832,
+        "runs": {
+          "0": {
+            "firstUs": 1797821713144350,
+            "lastUs": 1797821717260370,
+            "driftUs": {
+              "mp3Start": -157,
+              "mp3Notice": 404,
+              "aacStart": 148,
+              "aacNotice": -10
+            },
+            "floorUs": -20157,
+            "ceilingUs": 20404
+          },
+          "200": {
+            "firstUs": 1797821713134132,
+            "lastUs": 1797821717249916,
+            "driftUs": {
+              "mp3Start": 921,
+              "mp3Notice": -49,
+              "aacStart": 1293,
+              "aacNotice": 221
+            },
+            "floorUs": -20049,
+            "ceilingUs": 21293
+          },
+          "650": {
+            "firstUs": 1797821713102341,
+            "lastUs": 1797821717506832,
+            "driftUs": {
+              "mp3Start": 179781,
+              "mp3Notice": 181928,
+              "aacStart": 182470,
+              "aacNotice": 181284
+            },
+            "floorUs": 159781,
+            "ceilingUs": 202470
+          }
+        },
+        "allFloorUs": -20157,
+        "gapUs": [
+          248722892
+        ],
+        "plannedOverlap": true,
+        "nearbyReports": {
+          "0": 0,
+          "200": 0,
+          "650": 1
+        }
+      },
+      {
+        "firstUs": 1797821774444740,
+        "lastUs": 1797821779201773,
+        "runs": {
+          "0": {
+            "firstUs": 1797821774860018,
+            "lastUs": 1797821779191773,
+            "driftUs": {
+              "mp3Start": 235,
+              "mp3Notice": 43,
+              "aacStart": -1025,
+              "aacNotice": -87
+            },
+            "floorUs": -21025,
+            "ceilingUs": 20235
+          },
+          "200": {
+            "firstUs": 1797821774454740,
+            "lastUs": 1797821779181452,
+            "driftUs": {
+              "mp3Start": 1439,
+              "mp3Notice": -356,
+              "aacStart": -517,
+              "aacNotice": -574
+            },
+            "floorUs": -20574,
+            "ceilingUs": 21439
+          },
+          "650": {
+            "firstUs": 1797821775107576,
+            "lastUs": 1797821779118451,
+            "driftUs": {
+              "mp3Start": 171501,
+              "mp3Notice": 170604,
+              "aacStart": 170800,
+              "aacNotice": 170911
+            },
+            "floorUs": 150604,
+            "ceilingUs": 191501
+          }
+        },
+        "allFloorUs": -21025,
+        "gapUs": [
+          310343846
+        ],
+        "plannedOverlap": true,
+        "nearbyReports": {
+          "0": 0,
+          "200": 0,
+          "650": 1
+        }
+      },
+      {
+        "firstUs": 1797821836323816,
+        "lastUs": 1797821840650609,
+        "runs": {
+          "0": {
+            "firstUs": 1797821836407902,
+            "lastUs": 1797821840523281,
+            "driftUs": {
+              "mp3Start": -1226,
+              "mp3Notice": -43,
+              "aacStart": -2709,
+              "aacNotice": -435
+            },
+            "floorUs": -22709,
+            "ceilingUs": 19957
+          },
+          "200": {
+            "firstUs": 1797821836398482,
+            "lastUs": 1797821840513108,
+            "driftUs": {
+              "mp3Start": -2428,
+              "mp3Notice": -902,
+              "aacStart": -675,
+              "aacNotice": -112288
+            },
+            "floorUs": -132288,
+            "ceilingUs": 19325
+          },
+          "650": {
+            "firstUs": 1797821836333816,
+            "lastUs": 1797821840640609,
+            "driftUs": {
+              "mp3Start": 190786,
+              "mp3Notice": 191627,
+              "aacStart": 191389,
+              "aacNotice": 191447
+            },
+            "floorUs": 170786,
+            "ceilingUs": 211627
+          }
+        },
+        "allFloorUs": -132288,
+        "gapUs": [
+          371954358
+        ],
+        "plannedOverlap": true,
+        "nearbyReports": {
+          "0": 0,
+          "200": 0,
+          "650": 1
+        }
+      },
+      {
+        "firstUs": 1797821897956636,
+        "lastUs": 1797821902466006,
+        "runs": {
+          "0": {
+            "firstUs": 1797821898123319,
+            "lastUs": 1797821902456006,
+            "driftUs": {
+              "mp3Start": -1010,
+              "mp3Notice": -256,
+              "aacStart": 626,
+              "aacNotice": -262
+            },
+            "floorUs": -21010,
+            "ceilingUs": 20626
+          },
+          "200": {
+            "firstUs": 1797821898112494,
+            "lastUs": 1797821902446477,
+            "driftUs": {
+              "mp3Start": -1014,
+              "mp3Notice": -10428,
+              "aacStart": 1437,
+              "aacNotice": 261
+            },
+            "floorUs": -30428,
+            "ceilingUs": 21437
+          },
+          "650": {
+            "firstUs": 1797821897966636,
+            "lastUs": 1797821902446405,
+            "driftUs": {
+              "mp3Start": 255882,
+              "mp3Notice": 255880,
+              "aacStart": 254178,
+              "aacNotice": 255982
+            },
+            "floorUs": 234178,
+            "ceilingUs": 275982
+          }
+        },
+        "allFloorUs": -30428,
+        "gapUs": [
+          433660069
+        ],
+        "plannedOverlap": true,
+        "nearbyReports": {
+          "0": 0,
+          "200": 0,
+          "650": 1
+        }
+      },
+      {
+        "firstUs": 1797821959661467,
+        "lastUs": 1797821964288759,
+        "runs": {
+          "0": {
+            "firstUs": 1797821959671467,
+            "lastUs": 1797821964278759,
+            "driftUs": {
+              "mp3Start": -708,
+              "mp3Notice": 298,
+              "aacStart": 734,
+              "aacNotice": 287
+            },
+            "floorUs": -20708,
+            "ceilingUs": 20734
+          },
+          "200": {
+            "firstUs": 1797821960034465,
+            "lastUs": 1797821964269733,
+            "driftUs": {
+              "mp3Start": 1266,
+              "mp3Notice": -108760,
+              "aacStart": 1922,
+              "aacNotice": 672
+            },
+            "floorUs": -128760,
+            "ceilingUs": 21922
+          },
+          "650": {
+            "firstUs": 1797821960044034,
+            "lastUs": 1797821964130428,
+            "driftUs": {
+              "mp3Start": 245714,
+              "mp3Notice": 245058,
+              "aacStart": 245053,
+              "aacNotice": 245321
+            },
+            "floorUs": 225053,
+            "ceilingUs": 265714
+          }
+        },
+        "allFloorUs": -128760,
+        "gapUs": [
+          495358485
+        ],
+        "plannedOverlap": true,
+        "nearbyReports": {
+          "0": 0,
+          "200": 0,
+          "650": 1
+        }
+      },
+      {
+        "firstUs": 1797822010475184,
+        "lastUs": 1797822014986734,
+        "runs": {
+          "0": {
+            "firstUs": 1797822010623778,
+            "lastUs": 1797822014602444,
+            "driftUs": {
+              "mp3Start": 127414,
+              "mp3Notice": 128610,
+              "aacStart": 127803,
+              "aacNotice": 127966
+            },
+            "floorUs": 107414,
+            "ceilingUs": 148610
+          },
+          "200": {
+            "firstUs": 1797822010613660,
+            "lastUs": 1797822014602456,
+            "driftUs": {
+              "mp3Start": 137658,
+              "mp3Notice": 138728,
+              "aacStart": 140064,
+              "aacNotice": 137307
+            },
+            "floorUs": 117307,
+            "ceilingUs": 160064
+          },
+          "650": {
+            "firstUs": 1797822010485184,
+            "lastUs": 1797822014976734,
+            "driftUs": {
+              "mp3Start": 277963,
+              "mp3Notice": 277426,
+              "aacStart": 277132,
+              "aacNotice": 277562
+            },
+            "floorUs": 257132,
+            "ceilingUs": 297963
+          }
+        },
+        "allFloorUs": 107414,
+        "gapUs": [
+          546088575
+        ],
+        "plannedOverlap": false,
+        "nearbyReports": {
+          "0": 1,
+          "200": 1,
+          "650": 1
+        }
+      }
+    ],
+    "unbounded": [
+      [
+        2233778
+      ]
+    ],
+    "summary": {
+      "count": 9,
+      "positive": 1,
+      "over100ms": 1,
+      "maximumFloorUs": 107414
+    },
+    "controls": {
+      "count": 70,
+      "positive": 0,
+      "over100ms": 0,
+      "maximumFloorUs": -20227
+    },
+    "earlyControls": {
+      "count": 70,
+      "positive": 0,
+      "over100ms": 0,
+      "maximumFloorUs": -20227
+    },
+    "withStall": {
+      "count": 8,
+      "positive": 0,
+      "over100ms": 0,
+      "maximumFloorUs": -20157
+    },
+    "outsideStall": {
+      "count": 1,
+      "positive": 1,
+      "over100ms": 1,
+      "maximumFloorUs": 107414
+    },
+    "targetPositive": 9,
+    "twoCycleCheck": {
+      "summary": {
+        "count": 9,
+        "positive": 1,
+        "over100ms": 1,
+        "maximumFloorUs": 107654
+      },
+      "unbounded": [
+        [
+          2233778
+        ]
+      ],
+      "controls": {
+        "count": 35,
+        "positive": 0,
+        "over100ms": 0,
+        "maximumFloorUs": -20147
+      },
+      "withStall": {
+        "count": 8,
+        "positive": 0,
+        "over100ms": 0,
+        "maximumFloorUs": -20552
+      },
+      "outsideStall": {
+        "count": 1,
+        "positive": 1,
+        "over100ms": 1,
+        "maximumFloorUs": 107654
+      }
+    }
+  },
+  "wake": {
+    "targetMs": 650,
+    "guardUs": 1152000,
+    "reports": [
+      {
+        "firstUs": 1797824461784993,
+        "lastUs": 1797824466231519,
+        "runs": {
+          "0": {
+            "firstUs": 1797824461888449,
+            "lastUs": 1797824466221404,
+            "driftUs": {
+              "mp3Start": 312,
+              "mp3Notice": -782,
+              "aacStart": 484,
+              "aacNotice": -340
+            },
+            "floorUs": -20782,
+            "ceilingUs": 20484
+          },
+          "200": {
+            "firstUs": 1797824461888489,
+            "lastUs": 1797824466221404,
+            "driftUs": {
+              "mp3Start": 312,
+              "mp3Notice": -793,
+              "aacStart": 450,
+              "aacNotice": -272
+            },
+            "floorUs": -20793,
+            "ceilingUs": 20450
+          },
+          "650": {
+            "firstUs": 1797824461794993,
+            "lastUs": 1797824466221519,
+            "driftUs": {
+              "mp3Start": 202820,
+              "mp3Notice": 202877,
+              "aacStart": 202490,
+              "aacNotice": 202516
+            },
+            "floorUs": 182490,
+            "ceilingUs": 222877
+          }
+        },
+        "allFloorUs": -20793,
+        "gapUs": [
+          63750515
+        ],
+        "plannedOverlap": true,
+        "nearbyReports": {
+          "0": 0,
+          "200": 0,
+          "650": 1
+        }
+      },
+      {
+        "firstUs": 1797824523690747,
+        "lastUs": 1797824528053629,
+        "runs": {
+          "0": {
+            "firstUs": 1797824523700772,
+            "lastUs": 1797824528043629,
+            "driftUs": {
+              "mp3Start": -829,
+              "mp3Notice": 86,
+              "aacStart": 460,
+              "aacNotice": -296
+            },
+            "floorUs": -20829,
+            "ceilingUs": 20460
+          },
+          "200": {
+            "firstUs": 1797824523700747,
+            "lastUs": 1797824528043563,
+            "driftUs": {
+              "mp3Start": -930,
+              "mp3Notice": 111,
+              "aacStart": 562,
+              "aacNotice": -294
+            },
+            "floorUs": -20930,
+            "ceilingUs": 20562
+          },
+          "650": {
+            "firstUs": 1797824523820749,
+            "lastUs": 1797824527905448,
+            "driftUs": {
+              "mp3Start": 244913,
+              "mp3Notice": 245261,
+              "aacStart": 243463,
+              "aacNotice": 244868
+            },
+            "floorUs": 223463,
+            "ceilingUs": 265261
+          }
+        },
+        "allFloorUs": -20930,
+        "gapUs": [
+          125449506
+        ],
+        "plannedOverlap": true,
+        "nearbyReports": {
+          "0": 0,
+          "200": 0,
+          "650": 1
+        }
+      },
+      {
+        "firstUs": 1797824585111596,
+        "lastUs": 1797824589769013,
+        "runs": {
+          "0": {
+            "firstUs": 1797824585151752,
+            "lastUs": 1797824589759013,
+            "driftUs": {
+              "mp3Start": -1952,
+              "mp3Notice": 489,
+              "aacStart": 266,
+              "aacNotice": -739
+            },
+            "floorUs": -21952,
+            "ceilingUs": 20489
+          },
+          "200": {
+            "firstUs": 1797824585151537,
+            "lastUs": 1797824589758992,
+            "driftUs": {
+              "mp3Start": -1952,
+              "mp3Notice": 570,
+              "aacStart": 267,
+              "aacNotice": -545
+            },
+            "floorUs": -21952,
+            "ceilingUs": 20570
+          },
+          "650": {
+            "firstUs": 1797824585121596,
+            "lastUs": 1797824589492521,
+            "driftUs": {
+              "mp3Start": 255642,
+              "mp3Notice": 255730,
+              "aacStart": 254662,
+              "aacNotice": 255979
+            },
+            "floorUs": 234662,
+            "ceilingUs": 275979
+          }
+        },
+        "allFloorUs": -21952,
+        "gapUs": [
+          187128146
+        ],
+        "plannedOverlap": true,
+        "nearbyReports": {
+          "0": 0,
+          "200": 0,
+          "650": 1
+        }
+      },
+      {
+        "firstUs": 1797824646807130,
+        "lastUs": 1797824651317285,
+        "runs": {
+          "0": {
+            "firstUs": 1797824646964640,
+            "lastUs": 1797824651307285,
+            "driftUs": {
+              "mp3Start": -100,
+              "mp3Notice": 227,
+              "aacStart": 413,
+              "aacNotice": -1124
+            },
+            "floorUs": -21124,
+            "ceilingUs": 20413
+          },
+          "200": {
+            "firstUs": 1797824646964686,
+            "lastUs": 1797824651307285,
+            "driftUs": {
+              "mp3Start": -100,
+              "mp3Notice": 365,
+              "aacStart": 422,
+              "aacNotice": -1647
+            },
+            "floorUs": -21647,
+            "ceilingUs": 20422
+          },
+          "650": {
+            "firstUs": 1797824646817130,
+            "lastUs": 1797824651285850,
+            "driftUs": {
+              "mp3Start": 245270,
+              "mp3Notice": 245079,
+              "aacStart": 245889,
+              "aacNotice": 245109
+            },
+            "floorUs": 225079,
+            "ceilingUs": 265889
+          }
+        },
+        "allFloorUs": -21647,
+        "gapUs": [
+          248819764
+        ],
+        "plannedOverlap": true,
+        "nearbyReports": {
+          "0": 0,
+          "200": 0,
+          "650": 1
+        }
+      },
+      {
+        "firstUs": 1797824708876523,
+        "lastUs": 1797824713032512,
+        "runs": {
+          "0": {
+            "firstUs": 1797824708906965,
+            "lastUs": 1797824713022481,
+            "driftUs": {
+              "mp3Start": -120,
+              "mp3Notice": 174,
+              "aacStart": -433,
+              "aacNotice": -1140
+            },
+            "floorUs": -21140,
+            "ceilingUs": 20174
+          },
+          "200": {
+            "firstUs": 1797824708906965,
+            "lastUs": 1797824713022512,
+            "driftUs": {
+              "mp3Start": -120,
+              "mp3Notice": -127855,
+              "aacStart": -7922,
+              "aacNotice": -853
+            },
+            "floorUs": -147855,
+            "ceilingUs": 19880
+          },
+          "650": {
+            "firstUs": 1797824708886523,
+            "lastUs": 1797824712971278,
+            "driftUs": {
+              "mp3Start": 244856,
+              "mp3Notice": 244809,
+              "aacStart": 244444,
+              "aacNotice": 245086
+            },
+            "floorUs": 224444,
+            "ceilingUs": 265086
+          }
+        },
+        "allFloorUs": -147855,
+        "gapUs": [
+          310514557
+        ],
+        "plannedOverlap": true,
+        "nearbyReports": {
+          "0": 0,
+          "200": 0,
+          "650": 1
+        }
+      },
+      {
+        "firstUs": 1797824770176757,
+        "lastUs": 1797824774845414,
+        "runs": {
+          "0": {
+            "firstUs": 1797824770227952,
+            "lastUs": 1797824774835414,
+            "driftUs": {
+              "mp3Start": 216,
+              "mp3Notice": -538,
+              "aacStart": 1060,
+              "aacNotice": -399
+            },
+            "floorUs": -20538,
+            "ceilingUs": 21060
+          },
+          "200": {
+            "firstUs": 1797824770227955,
+            "lastUs": 1797824774835414,
+            "driftUs": {
+              "mp3Start": 216,
+              "mp3Notice": -541,
+              "aacStart": 1083,
+              "aacNotice": -102940
+            },
+            "floorUs": -122940,
+            "ceilingUs": 21083
+          },
+          "650": {
+            "firstUs": 1797824770186757,
+            "lastUs": 1797824774558375,
+            "driftUs": {
+              "mp3Start": 256324,
+              "mp3Notice": 255632,
+              "aacStart": 256873,
+              "aacNotice": 255731
+            },
+            "floorUs": 235632,
+            "ceilingUs": 276873
+          }
+        },
+        "allFloorUs": -122940,
+        "gapUs": [
+          372192600
+        ],
+        "plannedOverlap": true,
+        "nearbyReports": {
+          "0": 0,
+          "200": 0,
+          "650": 1
+        }
+      },
+      {
+        "firstUs": 1797824832147925,
+        "lastUs": 1797824836383672,
+        "runs": {
+          "0": {
+            "firstUs": 1797824832170513,
+            "lastUs": 1797824836285899,
+            "driftUs": {
+              "mp3Start": -349,
+              "mp3Notice": -36,
+              "aacStart": 229,
+              "aacNotice": -1045
+            },
+            "floorUs": -21045,
+            "ceilingUs": 20229
+          },
+          "200": {
+            "firstUs": 1797824832234835,
+            "lastUs": 1797824836285915,
+            "driftUs": {
+              "mp3Start": -64671,
+              "mp3Notice": -11120,
+              "aacStart": 229,
+              "aacNotice": -1281
+            },
+            "floorUs": -84671,
+            "ceilingUs": 20229
+          },
+          "650": {
+            "firstUs": 1797824832157925,
+            "lastUs": 1797824836373672,
+            "driftUs": {
+              "mp3Start": 266326,
+              "mp3Notice": 266586,
+              "aacStart": 266441,
+              "aacNotice": 266712
+            },
+            "floorUs": 246326,
+            "ceilingUs": 286712
+          }
+        },
+        "allFloorUs": -84671,
+        "gapUs": [
+          433901974
+        ],
+        "plannedOverlap": true,
+        "nearbyReports": {
+          "0": 0,
+          "200": 0,
+          "650": 1
+        }
+      },
+      {
+        "firstUs": 1797824893876121,
+        "lastUs": 1797824898228464,
+        "runs": {
+          "0": {
+            "firstUs": 1797824893886163,
+            "lastUs": 1797824898218464,
+            "driftUs": {
+              "mp3Start": -2911,
+              "mp3Notice": -620,
+              "aacStart": -1646,
+              "aacNotice": -170
+            },
+            "floorUs": -22911,
+            "ceilingUs": 19830
+          },
+          "200": {
+            "firstUs": 1797824893886121,
+            "lastUs": 1797824898218415,
+            "driftUs": {
+              "mp3Start": -2894,
+              "mp3Notice": -349,
+              "aacStart": -1731,
+              "aacNotice": -125
+            },
+            "floorUs": -22894,
+            "ceilingUs": 19875
+          },
+          "650": {
+            "firstUs": 1797824893973843,
+            "lastUs": 1797824898132065,
+            "driftUs": {
+              "mp3Start": 317709,
+              "mp3Notice": 320074,
+              "aacStart": 318178,
+              "aacNotice": 319586
+            },
+            "floorUs": 297709,
+            "ceilingUs": 340074
+          }
+        },
+        "allFloorUs": -22911,
+        "gapUs": [
+          495679963
+        ],
+        "plannedOverlap": true,
+        "nearbyReports": {
+          "0": 0,
+          "200": 0,
+          "650": 1
+        }
+      },
+      {
+        "firstUs": 1797824955423475,
+        "lastUs": 1797824960051341,
+        "runs": {
+          "0": {
+            "firstUs": 1797824955433475,
+            "lastUs": 1797824960041340,
+            "driftUs": {
+              "mp3Start": -135,
+              "mp3Notice": 481,
+              "aacStart": 41,
+              "aacNotice": -81
+            },
+            "floorUs": -20135,
+            "ceilingUs": 20481
+          },
+          "200": {
+            "firstUs": 1797824955433475,
+            "lastUs": 1797824960041341,
+            "driftUs": {
+              "mp3Start": -134,
+              "mp3Notice": 506,
+              "aacStart": 89,
+              "aacNotice": -83
+            },
+            "floorUs": -20134,
+            "ceilingUs": 20506
+          },
+          "650": {
+            "firstUs": 1797824955613332,
+            "lastUs": 1797824959815758,
+            "driftUs": {
+              "mp3Start": 350110,
+              "mp3Notice": 352097,
+              "aacStart": 351618,
+              "aacNotice": 351599
+            },
+            "floorUs": 330110,
+            "ceilingUs": 372097
+          }
+        },
+        "allFloorUs": -20135,
+        "gapUs": [
+          557444912
+        ],
+        "plannedOverlap": true,
+        "nearbyReports": {
+          "0": 0,
+          "200": 0,
+          "650": 1
+        }
+      },
+      {
+        "firstUs": 1797825017405533,
+        "lastUs": 1797825021767085,
+        "runs": {
+          "0": {
+            "firstUs": 1797825017641677,
+            "lastUs": 1797825021756976,
+            "driftUs": {
+              "mp3Start": -1098,
+              "mp3Notice": -916,
+              "aacStart": 204,
+              "aacNotice": -307
+            },
+            "floorUs": -21098,
+            "ceilingUs": 20204
+          },
+          "200": {
+            "firstUs": 1797825017641677,
+            "lastUs": 1797825021757085,
+            "driftUs": {
+              "mp3Start": -1098,
+              "mp3Notice": -823,
+              "aacStart": 198,
+              "aacNotice": -217
+            },
+            "floorUs": -21098,
+            "ceilingUs": 20198
+          },
+          "650": {
+            "firstUs": 1797825017415533,
+            "lastUs": 1797825021694341,
+            "driftUs": {
+              "mp3Start": 328989,
+              "mp3Notice": 330640,
+              "aacStart": 330032,
+              "aacNotice": 330980
+            },
+            "floorUs": 308989,
+            "ceilingUs": 350980
+          }
+        },
+        "allFloorUs": -21098,
+        "gapUs": [
+          619228350
+        ],
+        "plannedOverlap": true,
+        "nearbyReports": {
+          "0": 0,
+          "200": 0,
+          "650": 1
+        }
+      },
+      {
+        "firstUs": 1797825079071253,
+        "lastUs": 1797825083580182,
+        "runs": {
+          "0": {
+            "firstUs": 1797825079081253,
+            "lastUs": 1797825083570182,
+            "driftUs": {
+              "mp3Start": 417,
+              "mp3Notice": -74,
+              "aacStart": 1214,
+              "aacNotice": -516
+            },
+            "floorUs": -20516,
+            "ceilingUs": 21214
+          },
+          "200": {
+            "firstUs": 1797825079081253,
+            "lastUs": 1797825083570182,
+            "driftUs": {
+              "mp3Start": 418,
+              "mp3Notice": -69,
+              "aacStart": 1186,
+              "aacNotice": -265
+            },
+            "floorUs": -20265,
+            "ceilingUs": 21186
+          },
+          "650": {
+            "firstUs": 1797825079296042,
+            "lastUs": 1797825083434099,
+            "driftUs": {
+              "mp3Start": 300201,
+              "mp3Notice": 298786,
+              "aacStart": 297632,
+              "aacNotice": 298694
+            },
+            "floorUs": 277632,
+            "ceilingUs": 320201
+          }
+        },
+        "allFloorUs": -20516,
+        "gapUs": [
+          680979129
+        ],
+        "plannedOverlap": true,
+        "nearbyReports": {
+          "0": 0,
+          "200": 0,
+          "650": 1
+        }
+      },
+      {
+        "firstUs": 1797825140895871,
+        "lastUs": 1797825145115533,
+        "runs": {
+          "0": {
+            "firstUs": 1797825140905871,
+            "lastUs": 1797825145020934,
+            "driftUs": {
+              "mp3Start": -1089,
+              "mp3Notice": -659,
+              "aacStart": 773,
+              "aacNotice": 218
+            },
+            "floorUs": -21089,
+            "ceilingUs": 20773
+          },
+          "200": {
+            "firstUs": 1797825140905871,
+            "lastUs": 1797825145020934,
+            "driftUs": {
+              "mp3Start": -1083,
+              "mp3Notice": -591,
+              "aacStart": 773,
+              "aacNotice": 317
+            },
+            "floorUs": -21083,
+            "ceilingUs": 20773
+          },
+          "650": {
+            "firstUs": 1797825140913732,
+            "lastUs": 1797825145105533,
+            "driftUs": {
+              "mp3Start": 340835,
+              "mp3Notice": 341339,
+              "aacStart": 340693,
+              "aacNotice": 340796
+            },
+            "floorUs": 320693,
+            "ceilingUs": 361339
+          }
+        },
+        "allFloorUs": -21089,
+        "gapUs": [
+          742737322
+        ],
+        "plannedOverlap": true,
+        "nearbyReports": {
+          "0": 0,
+          "200": 0,
+          "650": 1
+        }
+      },
+      {
+        "firstUs": 1797825202420369,
+        "lastUs": 1797825206963468,
+        "runs": {
+          "0": {
+            "firstUs": 1797825202619972,
+            "lastUs": 1797825206953468,
+            "driftUs": {
+              "mp3Start": 2410,
+              "mp3Notice": 114,
+              "aacStart": 702,
+              "aacNotice": -244
+            },
+            "floorUs": -20244,
+            "ceilingUs": 22410
+          },
+          "200": {
+            "firstUs": 1797825202619958,
+            "lastUs": 1797825206953467,
+            "driftUs": {
+              "mp3Start": 2389,
+              "mp3Notice": 238,
+              "aacStart": 707,
+              "aacNotice": -199
+            },
+            "floorUs": -20199,
+            "ceilingUs": 22389
+          },
+          "650": {
+            "firstUs": 1797825202430369,
+            "lastUs": 1797825206899254,
+            "driftUs": {
+              "mp3Start": 245379,
+              "mp3Notice": 245131,
+              "aacStart": 243522,
+              "aacNotice": 245578
+            },
+            "floorUs": 223522,
+            "ceilingUs": 265578
+          }
+        },
+        "allFloorUs": -20244,
+        "gapUs": [
+          804432249
+        ],
+        "plannedOverlap": true,
+        "nearbyReports": {
+          "0": 0,
+          "200": 0,
+          "650": 1
+        }
+      },
+      {
+        "firstUs": 1797825264158124,
+        "lastUs": 1797825268786578,
+        "runs": {
+          "0": {
+            "firstUs": 1797825264168124,
+            "lastUs": 1797825268776578,
+            "driftUs": {
+              "mp3Start": 454,
+              "mp3Notice": -189,
+              "aacStart": 352,
+              "aacNotice": -1585
+            },
+            "floorUs": -21585,
+            "ceilingUs": 20454
+          },
+          "200": {
+            "firstUs": 1797825264168124,
+            "lastUs": 1797825268776578,
+            "driftUs": {
+              "mp3Start": 454,
+              "mp3Notice": -163,
+              "aacStart": 380,
+              "aacNotice": -1029
+            },
+            "floorUs": -21029,
+            "ceilingUs": 20454
+          },
+          "650": {
+            "firstUs": 1797825264498492,
+            "lastUs": 1797825268584671,
+            "driftUs": {
+              "mp3Start": 244993,
+              "mp3Notice": 245212,
+              "aacStart": 245304,
+              "aacNotice": 245855
+            },
+            "floorUs": 224993,
+            "ceilingUs": 265855
+          }
+        },
+        "allFloorUs": -21585,
+        "gapUs": [
+          866128223
+        ],
+        "plannedOverlap": true,
+        "nearbyReports": {
+          "0": 0,
+          "200": 0,
+          "650": 1
+        }
+      },
+      {
+        "firstUs": 1797825325791002,
+        "lastUs": 1797825330226308,
+        "runs": {
+          "0": {
+            "firstUs": 1797825325883325,
+            "lastUs": 1797825330216308,
+            "driftUs": {
+              "mp3Start": -2140,
+              "mp3Notice": -325,
+              "aacStart": -128,
+              "aacNotice": 372
+            },
+            "floorUs": -22140,
+            "ceilingUs": 20372
+          },
+          "200": {
+            "firstUs": 1797825325883353,
+            "lastUs": 1797825330216308,
+            "driftUs": {
+              "mp3Start": -2139,
+              "mp3Notice": -363,
+              "aacStart": -120,
+              "aacNotice": 444
+            },
+            "floorUs": -22139,
+            "ceilingUs": 20444
+          },
+          "650": {
+            "firstUs": 1797825325801002,
+            "lastUs": 1797825330128416,
+            "driftUs": {
+              "mp3Start": 211363,
+              "mp3Notice": 213327,
+              "aacStart": 214113,
+              "aacNotice": 213381
+            },
+            "floorUs": 191363,
+            "ceilingUs": 234113
+          }
+        },
+        "allFloorUs": -22140,
+        "gapUs": [
+          927760981
+        ],
+        "plannedOverlap": true,
+        "nearbyReports": {
+          "0": 0,
+          "200": 0,
+          "650": 1
+        }
+      },
+      {
+        "firstUs": 1797825387422198,
+        "lastUs": 1797825392050709,
+        "runs": {
+          "0": {
+            "firstUs": 1797825387432198,
+            "lastUs": 1797825392040708,
+            "driftUs": {
+              "mp3Start": 510,
+              "mp3Notice": -468,
+              "aacStart": 573,
+              "aacNotice": -449
+            },
+            "floorUs": -20468,
+            "ceilingUs": 20573
+          },
+          "200": {
+            "firstUs": 1797825387432198,
+            "lastUs": 1797825392040709,
+            "driftUs": {
+              "mp3Start": 511,
+              "mp3Notice": -478,
+              "aacStart": 591,
+              "aacNotice": -515
+            },
+            "floorUs": -20515,
+            "ceilingUs": 20591
+          },
+          "650": {
+            "firstUs": 1797825387453180,
+            "lastUs": 1797825391900934,
+            "driftUs": {
+              "mp3Start": 224057,
+              "mp3Notice": 223812,
+              "aacStart": 223747,
+              "aacNotice": 223364
+            },
+            "floorUs": 203364,
+            "ceilingUs": 244057
+          }
+        },
+        "allFloorUs": -20515,
+        "gapUs": [
+          989434263
+        ],
+        "plannedOverlap": true,
+        "nearbyReports": {
+          "0": 0,
+          "200": 0,
+          "650": 1
+        }
+      },
+      {
+        "firstUs": 1797825449136538,
+        "lastUs": 1797825453765228,
+        "runs": {
+          "0": {
+            "firstUs": 1797825449146538,
+            "lastUs": 1797825453755175,
+            "driftUs": {
+              "mp3Start": -940,
+              "mp3Notice": -127,
+              "aacStart": 1876,
+              "aacNotice": 637
+            },
+            "floorUs": -20940,
+            "ceilingUs": 21876
+          },
+          "200": {
+            "firstUs": 1797825449146567,
+            "lastUs": 1797825453755228,
+            "driftUs": {
+              "mp3Start": -940,
+              "mp3Notice": -117,
+              "aacStart": 1876,
+              "aacNotice": 661
+            },
+            "floorUs": -20940,
+            "ceilingUs": 21876
+          },
+          "650": {
+            "firstUs": 1797825449500185,
+            "lastUs": 1797825453554030,
+            "driftUs": {
+              "mp3Start": 213677,
+              "mp3Notice": 213578,
+              "aacStart": 213432,
+              "aacNotice": 213726
+            },
+            "floorUs": 193432,
+            "ceilingUs": 233726
+          }
+        },
+        "allFloorUs": -20940,
+        "gapUs": [
+          1051099131
+        ],
+        "plannedOverlap": true,
+        "nearbyReports": {
+          "0": 0,
+          "200": 0,
+          "650": 1
+        }
+      },
+      {
+        "firstUs": 1797825510760359,
+        "lastUs": 1797825515312732,
+        "runs": {
+          "0": {
+            "firstUs": 1797825510961226,
+            "lastUs": 1797825515302731,
+            "driftUs": {
+              "mp3Start": 2,
+              "mp3Notice": -1267,
+              "aacStart": 1179,
+              "aacNotice": 146
+            },
+            "floorUs": -21267,
+            "ceilingUs": 21179
+          },
+          "200": {
+            "firstUs": 1797825510961186,
+            "lastUs": 1797825515302732,
+            "driftUs": {
+              "mp3Start": 2,
+              "mp3Notice": -1162,
+              "aacStart": 1179,
+              "aacNotice": 159
+            },
+            "floorUs": -21162,
+            "ceilingUs": 21179
+          },
+          "650": {
+            "firstUs": 1797825510770359,
+            "lastUs": 1797825515098483,
+            "driftUs": {
+              "mp3Start": 215671,
+              "mp3Notice": 212918,
+              "aacStart": 212287,
+              "aacNotice": 213102
+            },
+            "floorUs": 192287,
+            "ceilingUs": 235671
+          }
+        },
+        "allFloorUs": -21267,
+        "gapUs": [
+          1112728865
+        ],
+        "plannedOverlap": true,
+        "nearbyReports": {
+          "0": 0,
+          "200": 0,
+          "650": 1
+        }
+      },
+      {
+        "firstUs": 1797825572401024,
+        "lastUs": 1797825577028533,
+        "runs": {
+          "0": {
+            "firstUs": 1797825572411024,
+            "lastUs": 1797825577018437,
+            "driftUs": {
+              "mp3Start": 1045,
+              "mp3Notice": 316,
+              "aacStart": 926,
+              "aacNotice": -587
+            },
+            "floorUs": -20587,
+            "ceilingUs": 21045
+          },
+          "200": {
+            "firstUs": 1797825572411024,
+            "lastUs": 1797825577018533,
+            "driftUs": {
+              "mp3Start": 1045,
+              "mp3Notice": 372,
+              "aacStart": 996,
+              "aacNotice": -491
+            },
+            "floorUs": -20491,
+            "ceilingUs": 21045
+          },
+          "650": {
+            "firstUs": 1797825572423883,
+            "lastUs": 1797825576860485,
+            "driftUs": {
+              "mp3Start": 213383,
+              "mp3Notice": 213539,
+              "aacStart": 212445,
+              "aacNotice": 213500
+            },
+            "floorUs": 192445,
+            "ceilingUs": 233539
+          }
+        },
+        "allFloorUs": -20587,
+        "gapUs": [
+          1174392854
+        ],
+        "plannedOverlap": true,
+        "nearbyReports": {
+          "0": 0,
+          "200": 0,
+          "650": 1
+        }
+      },
+      {
+        "firstUs": 1797825634213462,
+        "lastUs": 1797825638576713,
+        "runs": {
+          "0": {
+            "firstUs": 1797825634223607,
+            "lastUs": 1797825638566668,
+            "driftUs": {
+              "mp3Start": -192,
+              "mp3Notice": -374,
+              "aacStart": 724,
+              "aacNotice": -497
+            },
+            "floorUs": -20497,
+            "ceilingUs": 20724
+          },
+          "200": {
+            "firstUs": 1797825634223462,
+            "lastUs": 1797825638566713,
+            "driftUs": {
+              "mp3Start": -147,
+              "mp3Notice": -242,
+              "aacStart": 724,
+              "aacNotice": -782
+            },
+            "floorUs": -20782,
+            "ceilingUs": 20724
+          },
+          "650": {
+            "firstUs": 1797825634460013,
+            "lastUs": 1797825638480782,
+            "driftUs": {
+              "mp3Start": 180087,
+              "mp3Notice": 180902,
+              "aacStart": 180150,
+              "aacNotice": 181598
+            },
+            "floorUs": 160087,
+            "ceilingUs": 201598
+          }
+        },
+        "allFloorUs": -20782,
+        "gapUs": [
+          1236024824
+        ],
+        "plannedOverlap": true,
+        "nearbyReports": {
+          "0": 0,
+          "200": 0,
+          "650": 1
+        }
+      }
+    ],
+    "unbounded": [
+      [
+        2106986
+      ]
+    ],
+    "summary": {
+      "count": 20,
+      "positive": 0,
+      "over100ms": 0,
+      "maximumFloorUs": -20135
+    },
+    "controls": {
+      "count": 162,
+      "positive": 0,
+      "over100ms": 0,
+      "maximumFloorUs": -19800
+    },
+    "earlyControls": {
+      "count": 155,
+      "positive": 0,
+      "over100ms": 0,
+      "maximumFloorUs": -19800
+    },
+    "withStall": {
+      "count": 20,
+      "positive": 0,
+      "over100ms": 0,
+      "maximumFloorUs": -20135
+    },
+    "outsideStall": {
+      "count": 0,
+      "positive": 0,
+      "over100ms": 0,
+      "maximumFloorUs": null
+    },
+    "targetPositive": 20,
+    "twoCycleCheck": {
+      "summary": {
+        "count": 20,
+        "positive": 0,
+        "over100ms": 0,
+        "maximumFloorUs": -20158
+      },
+      "unbounded": [
+        [
+          2106986
+        ]
+      ],
+      "controls": {
+        "count": 84,
+        "positive": 0,
+        "over100ms": 0,
+        "maximumFloorUs": -19817
+      },
+      "withStall": {
+        "count": 20,
+        "positive": 0,
+        "over100ms": 0,
+        "maximumFloorUs": -20158
+      },
+      "outsideStall": {
+        "count": 0,
+        "positive": 0,
+        "over100ms": 0,
+        "maximumFloorUs": null
+      }
+    }
+  }
+}

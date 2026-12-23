@@ -1,0 +1,8 @@
+Output thread AudioOut_D, tid 470, type 0 (MIXER):
+  Standby: yes
+  Sample rate: 48000 Hz
+  HAL frame count: 1056
+Output thread AudioOut_15, tid 476, type 0 (MIXER):
+  Standby: yes
+  Sample rate: 48000 Hz
+  HAL frame count: 1056

@@ -1,0 +1,230 @@
+{
+  "pairs": [
+    [
+      "mp3",
+      "mp3"
+    ],
+    [
+      "adts",
+      "adts"
+    ],
+    [
+      "ogg",
+      "ogg"
+    ],
+    [
+      "mp3",
+      "adts"
+    ]
+  ],
+  "frames": [
+    13824,
+    13824,
+    13312,
+    13312,
+    12288,
+    12288,
+    13824,
+    13312
+  ],
+  "channels": [
+    [
+      {
+        "first": [
+          969,
+          0.408334
+        ],
+        "second": [
+          14793,
+          0.994801
+        ],
+        "left": [
+          8793,
+          0.969437
+        ],
+        "right": [
+          14793,
+          0.994934
+        ],
+        "passed": false
+      },
+      {
+        "first": [
+          37979,
+          0.713191
+        ],
+        "second": [
+          51291,
+          0.994384
+        ],
+        "left": [
+          45291,
+          0.994896
+        ],
+        "right": [
+          51291,
+          0.99403
+        ],
+        "passed": false
+      },
+      {
+        "first": [
+          77051,
+          0.994185
+        ],
+        "second": [
+          89339,
+          0.99404
+        ],
+        "left": [
+          83339,
+          0.994239
+        ],
+        "right": [
+          89339,
+          0.994062
+        ],
+        "passed": true
+      },
+      {
+        "first": [
+          107675,
+          0.994785
+        ],
+        "second": [
+          121499,
+          0.994768
+        ],
+        "left": [
+          115499,
+          0.994292
+        ],
+        "right": [
+          121499,
+          0.99478
+        ],
+        "passed": true
+      }
+    ],
+    [
+      {
+        "first": [
+          969,
+          0.408303
+        ],
+        "second": [
+          14793,
+          0.994801
+        ],
+        "left": [
+          8793,
+          0.969437
+        ],
+        "right": [
+          14793,
+          0.994934
+        ],
+        "passed": false
+      },
+      {
+        "first": [
+          37979,
+          0.713184
+        ],
+        "second": [
+          51291,
+          0.994384
+        ],
+        "left": [
+          45291,
+          0.994896
+        ],
+        "right": [
+          51291,
+          0.99403
+        ],
+        "passed": false
+      },
+      {
+        "first": [
+          77051,
+          0.994185
+        ],
+        "second": [
+          89339,
+          0.99404
+        ],
+        "left": [
+          83339,
+          0.994239
+        ],
+        "right": [
+          89339,
+          0.994062
+        ],
+        "passed": true
+      },
+      {
+        "first": [
+          107675,
+          0.994785
+        ],
+        "second": [
+          121499,
+          0.994768
+        ],
+        "left": [
+          115499,
+          0.994292
+        ],
+        "right": [
+          121499,
+          0.99478
+        ],
+        "passed": true
+      }
+    ]
+  ],
+  "nativeAlignment": [
+    {
+      "ffmpegOffsetFrames": 529,
+      "score": 1.0,
+      "trailingZeros": 545
+    },
+    {
+      "ffmpegOffsetFrames": 529,
+      "score": 1.0,
+      "trailingZeros": 552
+    },
+    {
+      "ffmpegOffsetFrames": 0,
+      "score": 1.0,
+      "trailingZeros": 0
+    },
+    {
+      "ffmpegOffsetFrames": 0,
+      "score": 1.0,
+      "trailingZeros": 0
+    },
+    {
+      "ffmpegOffsetFrames": 0,
+      "score": 1.0,
+      "trailingZeros": 0
+    },
+    {
+      "ffmpegOffsetFrames": 0,
+      "score": 1.0,
+      "trailingZeros": 0
+    },
+    {
+      "ffmpegOffsetFrames": 529,
+      "score": 1.0,
+      "trailingZeros": 552
+    },
+    {
+      "ffmpegOffsetFrames": 0,
+      "score": 1.0,
+      "trailingZeros": 0
+    }
+  ]
+}

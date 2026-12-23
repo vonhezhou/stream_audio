@@ -1,0 +1,29 @@
+{
+  "shared": 101,
+  "modes": {
+    "0": {
+      "pid": 32457,
+      "active": 0,
+      "inactive": 101,
+      "uncertain": 0,
+      "longestActive": false
+    },
+    "200": {
+      "pid": 32458,
+      "active": 0,
+      "inactive": 101,
+      "uncertain": 0,
+      "longestActive": false
+    },
+    "650": {
+      "pid": 32459,
+      "active": 0,
+      "inactive": 101,
+      "uncertain": 0,
+      "longestActive": false
+    }
+  },
+  "overloadLines": 24,
+  "sharedWithLog": 1,
+  "nearestToLongestUs": 8323916
+}

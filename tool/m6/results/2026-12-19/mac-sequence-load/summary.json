@@ -1,0 +1,38 @@
+{
+  "playbackPassed": false,
+  "disposalObserved": true,
+  "pid": 46234,
+  "samples": 130,
+  "steadySamples": 110,
+  "completed": 9600,
+  "decoders": 9600,
+  "opens": 5,
+  "marks": 9600,
+  "wallSeconds": 3851.693,
+  "mediaSeconds": 3686.4,
+  "lastDevicePositionUs": 1676544000,
+  "backwards": true,
+  "gaps": 341,
+  "maxBufferedUs": 500000,
+  "rssMiB": {
+    "steadyMin": 21.125,
+    "steadyMax": 90.484,
+    "fiveMinuteMediansFromMinute5": [
+      89.688,
+      88.555,
+      89.688,
+      89.898,
+      55.297,
+      30.023,
+      28.828,
+      32.102,
+      33.484,
+      33.008,
+      32.445
+    ],
+    "lastMinusFirstMedian": -57.243,
+    "linearSlopePerHour": -89.659,
+    "atDrain": 29.328,
+    "after35s": 15.391
+  }
+}

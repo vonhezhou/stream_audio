@@ -1,0 +1,45 @@
+{
+  "platform": "ios-simulator-native",
+  "playbackPassed": true,
+  "gaps": 0,
+  "samples": 246,
+  "lastSampleSec": 3681.364,
+  "rssMiB": {
+    "steadyMin": 37.562,
+    "steadyMax": 67.312,
+    "fiveMinuteMediansFromMinute5": [
+      57.648,
+      55.711,
+      54.211,
+      54.172,
+      54.156,
+      53.898,
+      53.891,
+      50.172,
+      50.188,
+      51.016,
+      51.031
+    ],
+    "lastMinusFirstMedian": -6.617,
+    "linearSlopePerHour": -10.264
+  },
+  "footprintMiB": {
+    "steadyMin": 9.924,
+    "steadyMax": 10.174,
+    "fiveMinuteMediansFromMinute5": [
+      10.033,
+      10.018,
+      9.955,
+      10.018,
+      9.979,
+      10.01,
+      10.01,
+      10.033,
+      9.987,
+      10.033,
+      10.002
+    ],
+    "lastMinusFirstMedian": -0.031,
+    "linearSlopePerHour": -0.005
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "mode": "decoded",
+  "batches": 9600,
+  "playbackPassed": true,
+  "disposalObserved": true,
+  "pid": 6183,
+  "samples": 125,
+  "steadySamples": 110,
+  "completed": 9600,
+  "decoders": 9600,
+  "opens": 1,
+  "marks": 9600,
+  "wallSeconds": 3687.931,
+  "mediaSeconds": 3686.4,
+  "lastDevicePositionUs": 3686400000,
+  "backwards": false,
+  "gaps": 0,
+  "maxBufferedUs": 500000,
+  "rssMiB": {
+    "steadyMin": 197.516,
+    "steadyMax": 200.297,
+    "fiveMinuteMediansFromMinute5": [
+      198.617,
+      198.883,
+      198.203,
+      198.312,
+      198.297,
+      198.656,
+      198.688,
+      198.898,
+      199.281,
+      199.188,
+      199.602
+    ],
+    "lastMinusFirstMedian": 0.985,
+    "linearSlopePerHour": 1.173,
+    "atDrain": 199.312,
+    "after35s": 199.078
+  },
+  "platform": "android",
+  "pssMiB": {
+    "steadyMin": 65.393,
+    "steadyMax": 68.058,
+    "fiveMinuteMediansFromMinute5": [
+      66.615,
+      66.733,
+      66.102,
+      66.183,
+      66.253,
+      66.448,
+      66.56,
+      66.606,
+      67.082,
+      67.043,
+      67.378
+    ],
+    "lastMinusFirstMedian": 0.763,
+    "linearSlopePerHour": 0.971,
+    "lastAfterDispose": 66.888
+  }
+}

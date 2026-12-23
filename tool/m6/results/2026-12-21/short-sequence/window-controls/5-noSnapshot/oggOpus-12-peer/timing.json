@@ -1,0 +1,103 @@
+{
+  "batches": 1800,
+  "stallMs": 0,
+  "gaps": 2,
+  "details": [
+    {
+      "positionUs": 1668000,
+      "previousPlayingPositionUs": 1656000,
+      "previousPlayingMainToEmptyUs": 10671,
+      "epochUs": 1797851723926489,
+      "withinSegmentUs": 0,
+      "duringPlannedStall": false,
+      "lastAdmissionToEmptyUs": 19347,
+      "emptyToMainUs": 24,
+      "mainToDartUs": 241,
+      "emptyToPlayingUs": 10415,
+      "lastReplyRelativeToEmptyUs": -19318,
+      "lastAckRelativeToEmptyUs": -19258,
+      "lastBlockRelativeToEmptyUs": -19505,
+      "pendingBlocks": 0,
+      "tickAgeUs": 1065,
+      "lastDelayUs": 0,
+      "delayEndRelativeToEmptyUs": null,
+      "previousDartToEmptyUs": 633,
+      "previousBufferedUs": 12000,
+      "previousNativeToEmptyUs": 10701,
+      "previousNativeToMainUs": 30,
+      "previousMainToDartUs": 10038,
+      "waitingAtDelivery": false,
+      "windowAtEmptyUs": [],
+      "windowPendingAtEmptyUs": [],
+      "overlapUs": {
+        "observer": [],
+        "pcm": [],
+        "main": []
+      }
+    },
+    {
+      "positionUs": 18420000,
+      "previousPlayingPositionUs": 18408000,
+      "previousPlayingMainToEmptyUs": 10714,
+      "epochUs": 1797851740704974,
+      "withinSegmentUs": 0,
+      "duringPlannedStall": false,
+      "lastAdmissionToEmptyUs": 19378,
+      "emptyToMainUs": 27,
+      "mainToDartUs": 329,
+      "emptyToPlayingUs": 10543,
+      "lastReplyRelativeToEmptyUs": -19357,
+      "lastAckRelativeToEmptyUs": -19328,
+      "lastBlockRelativeToEmptyUs": -19485,
+      "pendingBlocks": 0,
+      "tickAgeUs": 28234,
+      "lastDelayUs": 11169,
+      "delayEndRelativeToEmptyUs": -6696603,
+      "previousDartToEmptyUs": 10304,
+      "previousBufferedUs": 12000,
+      "previousNativeToEmptyUs": 10755,
+      "previousNativeToMainUs": 41,
+      "previousMainToDartUs": 410,
+      "waitingAtDelivery": false,
+      "windowAtEmptyUs": [],
+      "windowPendingAtEmptyUs": [],
+      "overlapUs": {
+        "observer": [],
+        "pcm": [],
+        "main": []
+      }
+    }
+  ],
+  "playbackFailed": true,
+  "windowEncodeUs": [
+    [
+      1797851737392269,
+      1797851737392825
+    ]
+  ],
+  "windowDeliveryUs": [
+    [
+      1797851737392825,
+      1797851737405503
+    ]
+  ],
+  "admissions": {
+    "count": 1794,
+    "outsideInterval": 0,
+    "byMillisecond": {
+      "0": 151,
+      "1": 971,
+      "2": 569,
+      "3": 92,
+      "4": 5,
+      "5": 2,
+      "7": 3,
+      "13": 1
+    }
+  },
+  "scheduler": {
+    "observer": 1,
+    "pcm": 0,
+    "main": 0
+  }
+}

@@ -1,0 +1,82 @@
+PulseAudio before fix
+00:00 +0: moving a paused stream releases a backpressured writer
+00:03 +1: moving a stream releases blocked Ogg input for the next request
+00:05 +1 -1: moving a stream releases blocked Ogg input for the next request [E]
+  Expected: TtsErrorCode:<TtsErrorCode.outputWriteFailed>
+    Actual: TtsErrorCode:<TtsErrorCode.internalError>
+
+PulseAudio after fix
+00:00 +0: moving a paused stream releases a backpressured writer
+00:02 +1: moving a stream releases blocked Ogg input for the next request
+Shell: Ogg input stalled after 9970 of 49127 bytes
+00:15 +2: TtsFlow isolates two failed requests after PulseAudio moves
+00:19 +3: All tests passed!
+00:00 +0: TtsFlow preserves split frames across three requests on stereo
+00:01 +1: All tests passed!
+00:00 +0: TtsFlow preserves split frames across three requests after switching to mono
+00:01 +1: All tests passed!
+00:00 +0: TtsFlow preserves split frames across three requests after private service restart
+00:02 +1: All tests passed!
+Matched 57600 stereo frames across three requests
+Matched 57600 mono frames across three requests
+Matched 57600 stereo frames across three requests
+
+macOS
+Failed to foreground app; open returned 1
+00:00 +0: mp3 independent decoders preserve both clocks on one output
+00:01 +1: adts independent decoders preserve both clocks on one output
+00:02 +2: oggOpus independent decoders preserve both clocks on one output
+00:03 +3: same-rate MP3 channel changes reopen PCM in both directions
+00:06 +4: cancel an unsealed short request after boundary starvation
+00:06 +5: independent Ogg headers, pre-skip and final granules
+00:09 +6: MP3 to ADTS shares matching PCM, Ogg rate change drains
+00:10 +7: cancel decoder creation and reuse its slot without losing the head
+00:11 +8: withdraw submitted decoder, stopFirst=true
+00:11 +9: withdraw submitted decoder, stopFirst=false
+00:12 +10: repeated withdrawal replays a sealed multi-block Ogg window
+00:14 +11: stop before output open reply lets queued audio start
+00:14 +12: withdraw MP3 while sealed PCM successor is being submitted
+00:14 +13: route loss reaches an unsealed Ogg successor
+00:15 +14: partial stereo ADTS delivery, route loss=false
+00:16 +15: partial stereo ADTS delivery, route loss=true
+00:16 +16: pause during opening resume holds both segments at zero
+00:16 +17: pending resume survives withdrawal of the PCM successor
+00:17 +18: resume during withdrawal leaves the frozen output silent
+00:18 +19: route loss during reopen keeps frozen decoder progress
+00:18 +20: route loss releases withdrawal before late freeze reply
+00:18 +21: route loss before successor PCM preserves its input
+00:19 +22: route loss invalidates both decoders and permits a new format
+00:19 +23: malformed successor leaves first stream playable
+00:21 +24: (tearDownAll)
+00:21 +24: All tests passed!
+
+iOS simulator
+00:00 +0: mp3 independent decoders preserve both clocks on one output
+00:01 +1: adts independent decoders preserve both clocks on one output
+00:03 +2: oggOpus independent decoders preserve both clocks on one output
+00:04 +3: same-rate MP3 channel changes reopen PCM in both directions
+00:06 +4: cancel an unsealed short request after boundary starvation
+00:06 +5: independent Ogg headers, pre-skip and final granules
+00:09 +6: MP3 to ADTS shares matching PCM, Ogg rate change drains
+00:10 +7: cancel decoder creation and reuse its slot without losing the head
+00:11 +8: withdraw submitted decoder, stopFirst=true
+00:11 +9: withdraw submitted decoder, stopFirst=false
+00:12 +10: repeated withdrawal replays a sealed multi-block Ogg window
+00:14 +11: stop before output open reply lets queued audio start
+00:14 +12: withdraw MP3 while sealed PCM successor is being submitted
+00:15 +13: route loss reaches an unsealed Ogg successor
+00:15 +14: partial stereo ADTS delivery, route loss=false
+00:16 +15: partial stereo ADTS delivery, route loss=true
+00:16 +16: pause during opening resume holds both segments at zero
+00:17 +17: pending resume survives withdrawal of the PCM successor
+00:17 +18: resume during withdrawal leaves the frozen output silent
+00:18 +19: route loss during reopen keeps frozen decoder progress
+00:18 +20: route loss releases withdrawal before late freeze reply
+00:19 +21: route loss before successor PCM preserves its input
+00:19 +22: route loss invalidates both decoders and permits a new format
+00:20 +23: interruptionBegan invalidates both decoders and permits a new format
+00:20 +24: servicesLost invalidates both decoders and permits a new format
+00:21 +25: servicesReset invalidates both decoders and permits a new format
+00:21 +26: malformed successor leaves first stream playable
+00:22 +27: (tearDownAll)
+00:23 +27: All tests passed!

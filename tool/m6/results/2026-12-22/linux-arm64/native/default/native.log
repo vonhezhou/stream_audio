@@ -1,0 +1,32 @@
+PULSE_DEVICE round=0 withdraw=false returnedBytes=48000 prefixBytes=0 drainedBytes=0
+PULSE_FREEZE withdraw=false positionUs=92937 frozen=null
+PULSE_DEVICE round=0 withdraw=true returnedBytes=8788 prefixBytes=0 drainedBytes=39212
+PULSE_FREEZE withdraw=true positionUs=91541 frozen=4394
+PULSE_DEVICE round=1 withdraw=false returnedBytes=48000 prefixBytes=0 drainedBytes=0
+PULSE_FREEZE withdraw=false positionUs=98583 frozen=null
+PULSE_DEVICE round=1 withdraw=true returnedBytes=9430 prefixBytes=2 drainedBytes=38568
+PULSE_FREEZE withdraw=true positionUs=98229 frozen=4716
+PULSE_DEVICE round=2 withdraw=false returnedBytes=48000 prefixBytes=0 drainedBytes=0
+PULSE_FREEZE withdraw=false positionUs=101020 frozen=null
+PULSE_DEVICE round=2 withdraw=true returnedBytes=9442 prefixBytes=0 drainedBytes=38558
+PULSE_FREEZE withdraw=true positionUs=98354 frozen=4721
+PULSE_DEVICE round=3 withdraw=false returnedBytes=48000 prefixBytes=0 drainedBytes=0
+PULSE_FREEZE withdraw=false positionUs=103645 frozen=null
+PULSE_DEVICE round=3 withdraw=true returnedBytes=9936 prefixBytes=0 drainedBytes=38064
+PULSE_FREEZE withdraw=true positionUs=103500 frozen=4968
+PULSE_DEVICE round=4 withdraw=false returnedBytes=48000 prefixBytes=0 drainedBytes=0
+PULSE_FREEZE withdraw=false positionUs=95895 frozen=null
+PULSE_DEVICE round=4 withdraw=true returnedBytes=9258 prefixBytes=0 drainedBytes=38742
+PULSE_FREEZE withdraw=true positionUs=96437 frozen=4629
+PULSE_DEVICE round=5 withdraw=false returnedBytes=48000 prefixBytes=0 drainedBytes=0
+PULSE_FREEZE withdraw=false positionUs=99604 frozen=null
+PULSE_DEVICE round=5 withdraw=true returnedBytes=9234 prefixBytes=0 drainedBytes=38766
+PULSE_FREEZE withdraw=true positionUs=96187 frozen=4617
+PULSE_DEVICE round=6 withdraw=false returnedBytes=48000 prefixBytes=0 drainedBytes=0
+PULSE_FREEZE withdraw=false positionUs=100416 frozen=null
+PULSE_DEVICE round=6 withdraw=true returnedBytes=9870 prefixBytes=0 drainedBytes=38130
+PULSE_FREEZE withdraw=true positionUs=102812 frozen=4935
+PULSE_DEVICE round=7 withdraw=false returnedBytes=48000 prefixBytes=0 drainedBytes=0
+PULSE_FREEZE withdraw=false positionUs=92958 frozen=null
+PULSE_DEVICE round=7 withdraw=true returnedBytes=9124 prefixBytes=14 drainedBytes=38862
+PULSE_FREEZE withdraw=true positionUs=95041 frozen=4569

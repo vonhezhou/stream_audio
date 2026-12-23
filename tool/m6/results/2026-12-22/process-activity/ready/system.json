@@ -1,0 +1,61 @@
+[
+  {
+    "pid": 25658,
+    "recordUs": 1797873104568219,
+    "reportUs": 1797873104498000,
+    "cmio": true,
+    "voiceIO": true
+  },
+  {
+    "pid": 25658,
+    "recordUs": 1797873110289091,
+    "frame": 271872
+  },
+  {
+    "pid": 25658,
+    "recordUs": 1797873110332435,
+    "frame": 273920
+  },
+  {
+    "pid": 25739,
+    "recordUs": 1797873153274794,
+    "reportUs": 1797873153251000,
+    "cmio": true,
+    "voiceIO": true
+  },
+  {
+    "pid": 25740,
+    "recordUs": 1797873153303910,
+    "reportUs": 1797873153275000,
+    "cmio": true,
+    "voiceIO": true
+  },
+  {
+    "pid": 25738,
+    "recordUs": 1797873153333188,
+    "reportUs": 1797873153304000,
+    "cmio": true,
+    "voiceIO": true
+  },
+  {
+    "pid": 25848,
+    "recordUs": 1797873202130862,
+    "reportUs": 1797873202105000,
+    "cmio": true,
+    "voiceIO": true
+  },
+  {
+    "pid": 25850,
+    "recordUs": 1797873202160866,
+    "reportUs": 1797873202130000,
+    "cmio": true,
+    "voiceIO": true
+  },
+  {
+    "pid": 25849,
+    "recordUs": 1797873202191552,
+    "reportUs": 1797873202160000,
+    "cmio": true,
+    "voiceIO": true
+  }
+]

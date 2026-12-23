@@ -1,0 +1,4 @@
+{"rate": 48000, "stallMs": 45, "frames": 4800, "credit": 0, "prefix": 2400, "cursor": 2400, "captured": 2400, "exact": true, "passed": true}
+{"rate": 48000, "stallMs": 160, "frames": 4800, "credit": 0, "prefix": 0, "cursor": 0, "captured": 4800, "exact": true, "passed": false}
+{"rate": 44100, "stallMs": 45, "frames": 4410, "credit": 0, "prefix": 1764, "cursor": 1764, "captured": 1764, "exact": true, "passed": true}
+{"rate": 44100, "stallMs": 160, "frames": 4410, "credit": 0, "prefix": 0, "cursor": 0, "captured": 4410, "exact": true, "passed": false}

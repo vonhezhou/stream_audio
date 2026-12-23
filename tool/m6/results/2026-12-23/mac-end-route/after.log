@@ -1,0 +1,13 @@
+PASS boundary=true mode=device state=failed us=12500 error=routeChanged
+PASS boundary=true mode=rate state=failed us=12500 error=routeChanged
+PASS boundary=true mode=channels state=failed us=12500 error=routeChanged
+PASS boundary=true mode=read state=failed us=12500 error=nativeFailure
+PASS boundary=true mode=engine state=failed us=12500 error=routeChanged
+PASS boundary=true mode=stable state=playing us=12500 error=-
+PASS boundary=false mode=device state=failed us=12500 error=routeChanged
+PASS boundary=false mode=rate state=failed us=12500 error=routeChanged
+PASS boundary=false mode=channels state=failed us=12500 error=routeChanged
+PASS boundary=false mode=read state=failed us=12500 error=nativeFailure
+PASS boundary=false mode=engine state=failed us=12500 error=routeChanged
+PASS boundary=false mode=stable state=completed us=12500 error=-
+PASS offline cancel=false chunk=0 rate=48000 timing=queue lead=1 pull=256 rounds=1 cycles=1 frames=2304 split=1151 channels=2 truncatedInput silentFrames=1 refill=false hold=none start=411419974956666 end=411420013628625

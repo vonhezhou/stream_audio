@@ -1,0 +1,79 @@
+[
+  {
+    "name": "oggOpus-24",
+    "recovery": {
+      "mode": 3,
+      "warm": 2,
+      "expired": 0
+    },
+    "seams": 4799,
+    "atOrAfterCallback": 1,
+    "scheduleReturns": true,
+    "silentAtOrAfter": 1,
+    "silentBefore": 0,
+    "latestContinuousUs": -8538,
+    "callbackWindowsUnder1ms": 0,
+    "minCallbackWindowUs": 20038,
+    "silent": [
+      {
+        "frame": 728064,
+        "relativeUs": 16547,
+        "zeros": 512,
+        "reported": true,
+        "callbackToQueueUs": 47,
+        "returnRelativeUs": 16556,
+        "returnRelativeToQueueUs": 16509,
+        "submitDurationUs": 9,
+        "callbackWindowUs": 21321,
+        "previousCallbackToSubmitUs": 37868
+      }
+    ]
+  },
+  {
+    "name": "oggOpus-24-peer",
+    "recovery": {
+      "mode": 3,
+      "warm": 2,
+      "expired": 0
+    },
+    "seams": 4799,
+    "atOrAfterCallback": 1,
+    "scheduleReturns": true,
+    "silentAtOrAfter": 1,
+    "silentBefore": 0,
+    "latestContinuousUs": -9140,
+    "callbackWindowsUnder1ms": 0,
+    "minCallbackWindowUs": 14756,
+    "silent": [
+      {
+        "frame": 728064,
+        "relativeUs": 20122,
+        "zeros": 512,
+        "reported": true,
+        "callbackToQueueUs": 48,
+        "returnRelativeUs": 20127,
+        "returnRelativeToQueueUs": 20079,
+        "submitDurationUs": 5,
+        "callbackWindowUs": 21377,
+        "previousCallbackToSubmitUs": 41499
+      }
+    ]
+  },
+  {
+    "name": "pcm-24",
+    "recovery": {
+      "mode": 3,
+      "warm": 1,
+      "expired": 0
+    },
+    "seams": 4799,
+    "atOrAfterCallback": 0,
+    "scheduleReturns": true,
+    "silentAtOrAfter": 0,
+    "silentBefore": 0,
+    "latestContinuousUs": -192,
+    "callbackWindowsUnder1ms": 0,
+    "minCallbackWindowUs": 17508,
+    "silent": []
+  }
+]

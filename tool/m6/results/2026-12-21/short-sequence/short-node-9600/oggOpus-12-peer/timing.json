@@ -1,0 +1,176 @@
+{
+  "batches": 9600,
+  "stallMs": 0,
+  "gaps": 2,
+  "details": [
+    {
+      "positionUs": 15156000,
+      "previousPlayingPositionUs": 15144000,
+      "previousPlayingMainToEmptyUs": -21052,
+      "epochUs": 1797854184186243,
+      "withinSegmentUs": 0,
+      "duringPlannedStall": false,
+      "lastAdmissionToEmptyUs": 20131,
+      "emptyToMainUs": 21120,
+      "mainToDartUs": 53,
+      "emptyToPlayingUs": 31912,
+      "lastReplyRelativeToEmptyUs": -20120,
+      "lastAckRelativeToEmptyUs": -20083,
+      "lastBlockRelativeToEmptyUs": -20247,
+      "pendingBlocks": 0,
+      "tickAgeUs": 132,
+      "lastDelayUs": 34037,
+      "delayEndRelativeToEmptyUs": 21041,
+      "previousDartToEmptyUs": -21158,
+      "previousBufferedUs": 12000,
+      "previousNativeToEmptyUs": 10663,
+      "previousNativeToMainUs": 31715,
+      "previousMainToDartUs": 106,
+      "waitingAtDelivery": false,
+      "render": {
+        "callbackToQueueUs": 18,
+        "queueToEmptyUs": 82,
+        "duringPump": true,
+        "scheduledToCallbackUs": 20010,
+        "callbackSpacingUs": 10635,
+        "queueSpacingUs": 10583,
+        "previousCallbackToQueueUs": 70,
+        "previousQueueToBoundaryUs": 2,
+        "previousDuringPump": true,
+        "scheduledBeforePreviousCallbackUs": 9375
+      },
+      "node": {
+        "endSample": 729023,
+        "nextSample": 731584,
+        "zeros": 2560,
+        "unobserved": 0,
+        "boundarySpacingFrames": 576
+      },
+      "windowAtEmptyUs": [
+        [
+          -13557,
+          5631
+        ]
+      ],
+      "windowPendingAtEmptyUs": [],
+      "overlapUs": {
+        "observer": [],
+        "pcm": [],
+        "main": [
+          [
+            -19049,
+            21113
+          ]
+        ]
+      }
+    },
+    {
+      "positionUs": 26100000,
+      "previousPlayingPositionUs": 26088000,
+      "previousPlayingMainToEmptyUs": 11370,
+      "epochUs": 1797854195185024,
+      "withinSegmentUs": 0,
+      "duringPlannedStall": false,
+      "lastAdmissionToEmptyUs": 22301,
+      "emptyToMainUs": 29,
+      "mainToDartUs": 166,
+      "emptyToPlayingUs": 19846,
+      "lastReplyRelativeToEmptyUs": -22299,
+      "lastAckRelativeToEmptyUs": -22290,
+      "lastBlockRelativeToEmptyUs": -22340,
+      "pendingBlocks": 0,
+      "tickAgeUs": 32144,
+      "lastDelayUs": 34037,
+      "delayEndRelativeToEmptyUs": -10977740,
+      "previousDartToEmptyUs": 11086,
+      "previousBufferedUs": 12000,
+      "previousNativeToEmptyUs": 11424,
+      "previousNativeToMainUs": 54,
+      "previousMainToDartUs": 284,
+      "waitingAtDelivery": false,
+      "render": {
+        "callbackToQueueUs": 25,
+        "queueToEmptyUs": 30,
+        "duringPump": true,
+        "scheduledToCallbackUs": 22237,
+        "callbackSpacingUs": 11461,
+        "queueSpacingUs": 11408,
+        "previousCallbackToQueueUs": 78,
+        "previousQueueToBoundaryUs": 14,
+        "previousDuringPump": true,
+        "scheduledBeforePreviousCallbackUs": 10776
+      },
+      "node": {
+        "endSample": 1256895,
+        "nextSample": 1258944,
+        "zeros": 2048,
+        "unobserved": 0,
+        "boundarySpacingFrames": 576
+      },
+      "windowAtEmptyUs": [],
+      "windowPendingAtEmptyUs": [],
+      "overlapUs": {
+        "observer": [
+          [
+            -26814,
+            6258
+          ]
+        ],
+        "pcm": [],
+        "main": []
+      }
+    }
+  ],
+  "playbackFailed": true,
+  "render": {
+    "buffers": 9600,
+    "adjacentPairs": 9599,
+    "callbacksUnder1ms": 0,
+    "dequeuesUnder1ms": 0,
+    "maxCallbackToQueueUs": 1062,
+    "maxPumpUs": 1518
+  },
+  "node": {
+    "buffers": 1155,
+    "missingHost": 0,
+    "frames": 5529600,
+    "zeroFrames": 4608,
+    "unobservedFrames": 0,
+    "changes": 2,
+    "outsideGaps": [],
+    "continuous": false
+  },
+  "windowEncodeUs": [
+    [
+      1797854184172686,
+      1797854184191874
+    ]
+  ],
+  "windowDeliveryUs": [
+    [
+      1797854184191874,
+      1797854184207381
+    ]
+  ],
+  "admissions": {
+    "count": 9594,
+    "outsideInterval": 0,
+    "byMillisecond": {
+      "0": 1955,
+      "1": 6018,
+      "2": 1490,
+      "3": 109,
+      "4": 12,
+      "5": 5,
+      "6": 1,
+      "7": 2,
+      "9": 1,
+      "17": 1
+    }
+  },
+  "scheduler": {
+    "observer": 4,
+    "pcm": 260,
+    "main": 263
+  }
+}

@@ -1,0 +1,296 @@
+{
+  "period": 1056,
+  "frames": 78990,
+  "channels": [
+    {
+      "calibration": {
+        "first": [
+          5744,
+          0.609015
+        ],
+        "second": [
+          34544,
+          0.990662
+        ],
+        "spacing": 28800,
+        "passed": false
+      },
+      "windows": {
+        "6000": {
+          "before": [
+            [
+              5744,
+              0.503207
+            ],
+            [
+              34544,
+              0.990465
+            ]
+          ],
+          "after": [
+            [
+              5744,
+              0.991574
+            ],
+            [
+              34544,
+              0.991574
+            ]
+          ],
+          "shift": [
+            0,
+            0
+          ]
+        },
+        "240": {
+          "before": [
+            [
+              5744,
+              0.985426
+            ],
+            [
+              34544,
+              0.985426
+            ]
+          ],
+          "after": [
+            [
+              5744,
+              0.992407
+            ],
+            [
+              34544,
+              0.992407
+            ]
+          ],
+          "shift": [
+            0,
+            0
+          ]
+        }
+      },
+      "trace": {
+        "periods": 46,
+        "minimumScore": 0.988492,
+        "initialOffset": 620,
+        "changes": [
+          {
+            "previousBlock": 4224,
+            "block": 5280,
+            "delta": 66
+          },
+          {
+            "previousBlock": 5280,
+            "block": 6336,
+            "delta": 66
+          },
+          {
+            "previousBlock": 6336,
+            "block": 7392,
+            "delta": 10
+          },
+          {
+            "previousBlock": 8448,
+            "block": 9504,
+            "delta": 66
+          },
+          {
+            "previousBlock": 9504,
+            "block": 10560,
+            "delta": 50
+          },
+          {
+            "previousBlock": 12672,
+            "block": 13728,
+            "delta": 66
+          }
+        ]
+      }
+    },
+    {
+      "calibration": {
+        "first": [
+          5744,
+          0.609015
+        ],
+        "second": [
+          34544,
+          0.990662
+        ],
+        "spacing": 28800,
+        "passed": false
+      },
+      "windows": {
+        "6000": {
+          "before": [
+            [
+              5744,
+              0.503207
+            ],
+            [
+              34544,
+              0.990465
+            ]
+          ],
+          "after": [
+            [
+              5744,
+              0.991574
+            ],
+            [
+              34544,
+              0.991574
+            ]
+          ],
+          "shift": [
+            0,
+            0
+          ]
+        },
+        "240": {
+          "before": [
+            [
+              5744,
+              0.985426
+            ],
+            [
+              34544,
+              0.985426
+            ]
+          ],
+          "after": [
+            [
+              5744,
+              0.992407
+            ],
+            [
+              34544,
+              0.992407
+            ]
+          ],
+          "shift": [
+            0,
+            0
+          ]
+        }
+      },
+      "trace": {
+        "periods": 46,
+        "minimumScore": 0.988492,
+        "initialOffset": 620,
+        "changes": [
+          {
+            "previousBlock": 4224,
+            "block": 5280,
+            "delta": 66
+          },
+          {
+            "previousBlock": 5280,
+            "block": 6336,
+            "delta": 66
+          },
+          {
+            "previousBlock": 6336,
+            "block": 7392,
+            "delta": 10
+          },
+          {
+            "previousBlock": 8448,
+            "block": 9504,
+            "delta": 66
+          },
+          {
+            "previousBlock": 9504,
+            "block": 10560,
+            "delta": 50
+          },
+          {
+            "previousBlock": 12672,
+            "block": 13728,
+            "delta": 66
+          }
+        ]
+      }
+    }
+  ],
+  "candidates": [
+    {
+      "block": 5280,
+      "start": 5900,
+      "frames": 66,
+      "signature": {
+        "peak": 2.0,
+        "amplitudes": [
+          2.0553,
+          2.0358
+        ],
+        "phaseRad": 0.8026,
+        "matched": true
+      }
+    },
+    {
+      "block": 6336,
+      "start": 7022,
+      "frames": 66,
+      "signature": {
+        "peak": 2.0,
+        "amplitudes": [
+          2.1434,
+          2.0165
+        ],
+        "phaseRad": 0.8154,
+        "matched": true
+      }
+    },
+    {
+      "block": 9504,
+      "start": 10266,
+      "frames": 66,
+      "signature": {
+        "peak": 2.0,
+        "amplitudes": [
+          2.0223,
+          2.0608
+        ],
+        "phaseRad": 0.7664,
+        "matched": true
+      }
+    },
+    {
+      "block": 13728,
+      "start": 14606,
+      "frames": 66,
+      "signature": {
+        "peak": 2.0,
+        "amplitudes": [
+          1.9952,
+          2.028
+        ],
+        "phaseRad": 0.8194,
+        "matched": true
+      }
+    }
+  ],
+  "otherShifts": [
+    {
+      "block": 7392,
+      "start": 8144,
+      "frames": 10,
+      "signature": null
+    },
+    {
+      "block": 10560,
+      "start": 11388,
+      "frames": 50,
+      "signature": {
+        "peak": 2.0,
+        "amplitudes": [
+          2.0236,
+          2.0888
+        ],
+        "phaseRad": 0.7535,
+        "matched": true
+      }
+    }
+  ]
+}

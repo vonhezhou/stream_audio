@@ -1,0 +1,774 @@
+{
+  "android-frame/default-forward": {
+    "prefix": {
+      "shortPackets": 2,
+      "shortFrames": 131,
+      "firstRegularPacketUs": 20684,
+      "firstSignal": 132,
+      "unconfirmed": [],
+      "secondPlaybackMatches": []
+    },
+    "shifts": [
+      {
+        "playback": "single",
+        "block": 1056,
+        "start": 1188,
+        "frames": 66,
+        "inside": 0,
+        "startsOnEdge": false,
+        "endsOnEdge": false,
+        "framesSincePreviousEdge": 123
+      },
+      {
+        "playback": "single",
+        "block": 2112,
+        "start": 2310,
+        "frames": 2,
+        "inside": 0,
+        "startsOnEdge": false,
+        "endsOnEdge": false,
+        "framesSincePreviousEdge": 191
+      },
+      {
+        "playback": "single",
+        "block": 6336,
+        "start": 6536,
+        "frames": 66,
+        "inside": 1,
+        "startsOnEdge": false,
+        "endsOnEdge": false,
+        "framesSincePreviousEdge": 1
+      },
+      {
+        "playback": "single",
+        "block": 7392,
+        "start": 7658,
+        "frames": 66,
+        "inside": 1,
+        "startsOnEdge": false,
+        "endsOnEdge": false,
+        "framesSincePreviousEdge": 1
+      },
+      {
+        "playback": "single",
+        "block": 8448,
+        "start": 8780,
+        "frames": 66,
+        "inside": 1,
+        "startsOnEdge": false,
+        "endsOnEdge": false,
+        "framesSincePreviousEdge": 1
+      },
+      {
+        "playback": "single",
+        "block": 10560,
+        "start": 10958,
+        "frames": 66,
+        "inside": 0,
+        "startsOnEdge": false,
+        "endsOnEdge": false,
+        "framesSincePreviousEdge": 116
+      },
+      {
+        "playback": "single",
+        "block": 20064,
+        "start": 20528,
+        "frames": 32,
+        "inside": 0,
+        "startsOnEdge": false,
+        "endsOnEdge": false,
+        "framesSincePreviousEdge": 158
+      }
+    ]
+  },
+  "android-frame/default-idle-forward": {
+    "prefix": {
+      "shortPackets": 12,
+      "shortFrames": 791,
+      "firstRegularPacketUs": 135023,
+      "firstSignal": 792,
+      "unconfirmed": [],
+      "secondPlaybackMatches": []
+    },
+    "shifts": [
+      {
+        "playback": "single",
+        "block": 1056,
+        "start": 1848,
+        "frames": 66,
+        "inside": 0,
+        "startsOnEdge": false,
+        "endsOnEdge": false,
+        "framesSincePreviousEdge": 133
+      },
+      {
+        "playback": "single",
+        "block": 3168,
+        "start": 4026,
+        "frames": 22,
+        "inside": 0,
+        "startsOnEdge": false,
+        "endsOnEdge": false,
+        "framesSincePreviousEdge": 108
+      }
+    ]
+  },
+  "android-frame/default-idle-reverse": {
+    "prefix": {
+      "shortPackets": 13,
+      "shortFrames": 857,
+      "firstRegularPacketUs": 159371,
+      "firstSignal": 858,
+      "unconfirmed": [
+        6,
+        7
+      ],
+      "secondPlaybackMatches": []
+    },
+    "shifts": []
+  },
+  "android-frame/default-reverse": {
+    "prefix": {
+      "shortPackets": 11,
+      "shortFrames": 725,
+      "firstRegularPacketUs": 121465,
+      "firstSignal": 726,
+      "unconfirmed": [
+        3
+      ],
+      "secondPlaybackMatches": []
+    },
+    "shifts": [
+      {
+        "playback": "split",
+        "block": 1056,
+        "start": 1782,
+        "frames": 66,
+        "inside": 1,
+        "startsOnEdge": false,
+        "endsOnEdge": false,
+        "framesSincePreviousEdge": 2
+      },
+      {
+        "playback": "split",
+        "block": 2112,
+        "start": 2904,
+        "frames": 66,
+        "inside": 1,
+        "startsOnEdge": false,
+        "endsOnEdge": false,
+        "framesSincePreviousEdge": 1
+      },
+      {
+        "playback": "split",
+        "block": 3168,
+        "start": 4026,
+        "frames": 66,
+        "inside": 1,
+        "startsOnEdge": false,
+        "endsOnEdge": false,
+        "framesSincePreviousEdge": 4
+      },
+      {
+        "playback": "split",
+        "block": 11616,
+        "start": 12540,
+        "frames": 66,
+        "inside": 0,
+        "startsOnEdge": false,
+        "endsOnEdge": false,
+        "framesSincePreviousEdge": 118
+      }
+    ]
+  },
+  "android-frame/deferred-idle-forward": {
+    "prefix": {
+      "shortPackets": 11,
+      "shortFrames": 725,
+      "firstRegularPacketUs": 134505,
+      "firstSignal": 726,
+      "unconfirmed": [],
+      "secondPlaybackMatches": []
+    },
+    "shifts": [
+      {
+        "playback": "single",
+        "block": 1056,
+        "start": 1782,
+        "frames": 66,
+        "inside": 1,
+        "startsOnEdge": false,
+        "endsOnEdge": false,
+        "framesSincePreviousEdge": 2
+      },
+      {
+        "playback": "single",
+        "block": 14784,
+        "start": 15576,
+        "frames": 66,
+        "inside": 0,
+        "startsOnEdge": false,
+        "endsOnEdge": false,
+        "framesSincePreviousEdge": 114
+      },
+      {
+        "playback": "single",
+        "block": 21120,
+        "start": 21978,
+        "frames": 10,
+        "inside": 0,
+        "startsOnEdge": false,
+        "endsOnEdge": false,
+        "framesSincePreviousEdge": 47
+      }
+    ]
+  },
+  "android-frame/deferred-idle-reverse": {
+    "prefix": {
+      "shortPackets": 9,
+      "shortFrames": 593,
+      "firstRegularPacketUs": 120574,
+      "firstSignal": 594,
+      "unconfirmed": [],
+      "secondPlaybackMatches": []
+    },
+    "shifts": [
+      {
+        "playback": "split",
+        "block": 1056,
+        "start": 1650,
+        "frames": 66,
+        "inside": 1,
+        "startsOnEdge": false,
+        "endsOnEdge": false,
+        "framesSincePreviousEdge": 1
+      },
+      {
+        "playback": "split",
+        "block": 14784,
+        "start": 15444,
+        "frames": 66,
+        "inside": 0,
+        "startsOnEdge": false,
+        "endsOnEdge": false,
+        "framesSincePreviousEdge": 132
+      }
+    ]
+  },
+  "android-frame/drawn-forward": {
+    "prefix": {
+      "shortPackets": 14,
+      "shortFrames": 923,
+      "firstRegularPacketUs": 157549,
+      "firstSignal": 924,
+      "unconfirmed": [
+        6,
+        7
+      ],
+      "secondPlaybackMatches": []
+    },
+    "shifts": [
+      {
+        "playback": "single",
+        "block": 1056,
+        "start": 1980,
+        "frames": 66,
+        "inside": 1,
+        "startsOnEdge": false,
+        "endsOnEdge": false,
+        "framesSincePreviousEdge": 9
+      },
+      {
+        "playback": "single",
+        "block": 2112,
+        "start": 3102,
+        "frames": 66,
+        "inside": 1,
+        "startsOnEdge": false,
+        "endsOnEdge": false,
+        "framesSincePreviousEdge": 1
+      },
+      {
+        "playback": "single",
+        "block": 3168,
+        "start": 4224,
+        "frames": 66,
+        "inside": 1,
+        "startsOnEdge": false,
+        "endsOnEdge": false,
+        "framesSincePreviousEdge": 58
+      },
+      {
+        "playback": "single",
+        "block": 4224,
+        "start": 5346,
+        "frames": 66,
+        "inside": 1,
+        "startsOnEdge": false,
+        "endsOnEdge": false,
+        "framesSincePreviousEdge": 1
+      },
+      {
+        "playback": "single",
+        "block": 5280,
+        "start": 6468,
+        "frames": 66,
+        "inside": 1,
+        "startsOnEdge": false,
+        "endsOnEdge": false,
+        "framesSincePreviousEdge": 34
+      },
+      {
+        "playback": "single",
+        "block": 16896,
+        "start": 18150,
+        "frames": 63,
+        "inside": 0,
+        "startsOnEdge": false,
+        "endsOnEdge": false,
+        "framesSincePreviousEdge": 210
+      }
+    ]
+  },
+  "android-frame/drawn-idle-forward": {
+    "prefix": {
+      "shortPackets": 11,
+      "shortFrames": 725,
+      "firstRegularPacketUs": 132613,
+      "firstSignal": 726,
+      "unconfirmed": [],
+      "secondPlaybackMatches": []
+    },
+    "shifts": [
+      {
+        "playback": "single",
+        "block": 1056,
+        "start": 1782,
+        "frames": 66,
+        "inside": 1,
+        "startsOnEdge": false,
+        "endsOnEdge": false,
+        "framesSincePreviousEdge": 2
+      },
+      {
+        "playback": "single",
+        "block": 4224,
+        "start": 5016,
+        "frames": 66,
+        "inside": 1,
+        "startsOnEdge": false,
+        "endsOnEdge": false,
+        "framesSincePreviousEdge": 1
+      }
+    ]
+  },
+  "android-frame/drawn-idle-reverse": {
+    "prefix": {
+      "shortPackets": 9,
+      "shortFrames": 593,
+      "firstRegularPacketUs": 99552,
+      "firstSignal": 594,
+      "unconfirmed": [],
+      "secondPlaybackMatches": []
+    },
+    "shifts": [
+      {
+        "playback": "split",
+        "block": 1056,
+        "start": 1650,
+        "frames": 66,
+        "inside": 0,
+        "startsOnEdge": false,
+        "endsOnEdge": false,
+        "framesSincePreviousEdge": 80
+      },
+      {
+        "playback": "split",
+        "block": 2112,
+        "start": 2772,
+        "frames": 45,
+        "inside": 0,
+        "startsOnEdge": false,
+        "endsOnEdge": false,
+        "framesSincePreviousEdge": 62
+      },
+      {
+        "playback": "split",
+        "block": 3168,
+        "start": 3873,
+        "frames": 63,
+        "inside": 0,
+        "startsOnEdge": false,
+        "endsOnEdge": false,
+        "framesSincePreviousEdge": 103
+      },
+      {
+        "playback": "split",
+        "block": 4224,
+        "start": 4992,
+        "frames": 21,
+        "inside": 0,
+        "startsOnEdge": false,
+        "endsOnEdge": false,
+        "framesSincePreviousEdge": 83
+      },
+      {
+        "playback": "split",
+        "block": 5280,
+        "start": 6069,
+        "frames": 42,
+        "inside": 1,
+        "startsOnEdge": false,
+        "endsOnEdge": false,
+        "framesSincePreviousEdge": 1
+      },
+      {
+        "playback": "split",
+        "block": 6336,
+        "start": 7167,
+        "frames": 66,
+        "inside": 0,
+        "startsOnEdge": false,
+        "endsOnEdge": false,
+        "framesSincePreviousEdge": 111
+      },
+      {
+        "playback": "split",
+        "block": 7392,
+        "start": 8289,
+        "frames": 14,
+        "inside": 0,
+        "startsOnEdge": false,
+        "endsOnEdge": false,
+        "framesSincePreviousEdge": 27
+      },
+      {
+        "playback": "split",
+        "block": 8448,
+        "start": 9359,
+        "frames": 66,
+        "inside": 1,
+        "startsOnEdge": false,
+        "endsOnEdge": false,
+        "framesSincePreviousEdge": 1
+      }
+    ]
+  },
+  "android-frame/drawn-reverse": {
+    "prefix": {
+      "shortPackets": 11,
+      "shortFrames": 725,
+      "firstRegularPacketUs": 114841,
+      "firstSignal": 726,
+      "unconfirmed": [
+        8,
+        9
+      ],
+      "secondPlaybackMatches": []
+    },
+    "shifts": [
+      {
+        "playback": "split",
+        "block": 1056,
+        "start": 1782,
+        "frames": 66,
+        "inside": 1,
+        "startsOnEdge": false,
+        "endsOnEdge": false,
+        "framesSincePreviousEdge": 20
+      },
+      {
+        "playback": "split",
+        "block": 2112,
+        "start": 2904,
+        "frames": 66,
+        "inside": 1,
+        "startsOnEdge": false,
+        "endsOnEdge": false,
+        "framesSincePreviousEdge": 1
+      },
+      {
+        "playback": "split",
+        "block": 3168,
+        "start": 4026,
+        "frames": 66,
+        "inside": 0,
+        "startsOnEdge": false,
+        "endsOnEdge": false,
+        "framesSincePreviousEdge": 118
+      },
+      {
+        "playback": "split",
+        "block": 4224,
+        "start": 5148,
+        "frames": 7,
+        "inside": 0,
+        "startsOnEdge": false,
+        "endsOnEdge": false,
+        "framesSincePreviousEdge": 117
+      },
+      {
+        "playback": "split",
+        "block": 5280,
+        "start": 6211,
+        "frames": 7,
+        "inside": 0,
+        "startsOnEdge": false,
+        "endsOnEdge": false,
+        "framesSincePreviousEdge": 120
+      },
+      {
+        "playback": "split",
+        "block": 6336,
+        "start": 7274,
+        "frames": 4,
+        "inside": 0,
+        "startsOnEdge": false,
+        "endsOnEdge": false,
+        "framesSincePreviousEdge": 101
+      },
+      {
+        "playback": "split",
+        "block": 7392,
+        "start": 8334,
+        "frames": 23,
+        "inside": 0,
+        "startsOnEdge": false,
+        "endsOnEdge": false,
+        "framesSincePreviousEdge": 58
+      },
+      {
+        "playback": "split",
+        "block": 8448,
+        "start": 9413,
+        "frames": 66,
+        "inside": 0,
+        "startsOnEdge": false,
+        "endsOnEdge": false,
+        "framesSincePreviousEdge": 116
+      },
+      {
+        "playback": "split",
+        "block": 9504,
+        "start": 10535,
+        "frames": 9,
+        "inside": 0,
+        "startsOnEdge": false,
+        "endsOnEdge": false,
+        "framesSincePreviousEdge": 29
+      },
+      {
+        "playback": "split",
+        "block": 10560,
+        "start": 11600,
+        "frames": 66,
+        "inside": 0,
+        "startsOnEdge": false,
+        "endsOnEdge": false,
+        "framesSincePreviousEdge": 90
+      },
+      {
+        "playback": "split",
+        "block": 11616,
+        "start": 12722,
+        "frames": 35,
+        "inside": 0,
+        "startsOnEdge": false,
+        "endsOnEdge": false,
+        "framesSincePreviousEdge": 97
+      },
+      {
+        "playback": "split",
+        "block": 21120,
+        "start": 22261,
+        "frames": 26,
+        "inside": 0,
+        "startsOnEdge": false,
+        "endsOnEdge": false,
+        "framesSincePreviousEdge": 123
+      }
+    ]
+  },
+  "android-frame/immediate-forward": {
+    "prefix": {
+      "shortPackets": 13,
+      "shortFrames": 857,
+      "firstRegularPacketUs": 145057,
+      "firstSignal": 858,
+      "unconfirmed": [
+        9,
+        10
+      ],
+      "secondPlaybackMatches": []
+    },
+    "shifts": [
+      {
+        "playback": "single",
+        "block": 1056,
+        "start": 1914,
+        "frames": 66,
+        "inside": 0,
+        "startsOnEdge": false,
+        "endsOnEdge": false,
+        "framesSincePreviousEdge": 129
+      },
+      {
+        "playback": "single",
+        "block": 5280,
+        "start": 6204,
+        "frames": 11,
+        "inside": 0,
+        "startsOnEdge": false,
+        "endsOnEdge": false,
+        "framesSincePreviousEdge": 181
+      },
+      {
+        "playback": "single",
+        "block": 20064,
+        "start": 20999,
+        "frames": 16,
+        "inside": 0,
+        "startsOnEdge": false,
+        "endsOnEdge": false,
+        "framesSincePreviousEdge": 168
+      }
+    ]
+  },
+  "android-frame/immediate-reverse": {
+    "prefix": {
+      "shortPackets": 14,
+      "shortFrames": 923,
+      "firstRegularPacketUs": 224086,
+      "firstSignal": 924,
+      "unconfirmed": [],
+      "secondPlaybackMatches": []
+    },
+    "shifts": []
+  },
+  "android-order/forward": {
+    "prefix": {
+      "shortPackets": 26,
+      "shortFrames": 1715,
+      "firstRegularPacketUs": 271954,
+      "firstSignal": 1716,
+      "unconfirmed": [],
+      "secondPlaybackMatches": []
+    },
+    "shifts": [
+      {
+        "playback": "single",
+        "block": 1056,
+        "start": 2772,
+        "frames": 66,
+        "inside": 0,
+        "startsOnEdge": false,
+        "endsOnEdge": false,
+        "framesSincePreviousEdge": 112
+      },
+      {
+        "playback": "single",
+        "block": 2112,
+        "start": 3894,
+        "frames": 12,
+        "inside": 0,
+        "startsOnEdge": false,
+        "endsOnEdge": false,
+        "framesSincePreviousEdge": 206
+      },
+      {
+        "playback": "single",
+        "block": 7392,
+        "start": 9186,
+        "frames": 66,
+        "inside": 1,
+        "startsOnEdge": false,
+        "endsOnEdge": false,
+        "framesSincePreviousEdge": 25
+      }
+    ]
+  },
+  "android-order/reverse": {
+    "prefix": {
+      "shortPackets": 14,
+      "shortFrames": 923,
+      "firstRegularPacketUs": 157267,
+      "firstSignal": 924,
+      "unconfirmed": [],
+      "secondPlaybackMatches": []
+    },
+    "shifts": [
+      {
+        "playback": "split",
+        "block": 1056,
+        "start": 1980,
+        "frames": 132,
+        "inside": 1,
+        "startsOnEdge": false,
+        "endsOnEdge": false,
+        "framesSincePreviousEdge": 1
+      },
+      {
+        "playback": "split",
+        "block": 2112,
+        "start": 3168,
+        "frames": 66,
+        "inside": 0,
+        "startsOnEdge": false,
+        "endsOnEdge": false,
+        "framesSincePreviousEdge": 79
+      },
+      {
+        "playback": "split",
+        "block": 3168,
+        "start": 4290,
+        "frames": 45,
+        "inside": 0,
+        "startsOnEdge": false,
+        "endsOnEdge": false,
+        "framesSincePreviousEdge": 134
+      },
+      {
+        "playback": "split",
+        "block": 7392,
+        "start": 8559,
+        "frames": 66,
+        "inside": 0,
+        "startsOnEdge": false,
+        "endsOnEdge": false,
+        "framesSincePreviousEdge": 122
+      },
+      {
+        "playback": "split",
+        "block": 8448,
+        "start": 9681,
+        "frames": 3,
+        "inside": 0,
+        "startsOnEdge": false,
+        "endsOnEdge": false,
+        "framesSincePreviousEdge": 169
+      }
+    ]
+  },
+  "android-order/warm-forward": {
+    "prefix": {
+      "shortPackets": 2,
+      "shortFrames": 131,
+      "firstRegularPacketUs": 21493,
+      "firstSignal": 63693,
+      "unconfirmed": [],
+      "secondPlaybackMatches": []
+    },
+    "shifts": []
+  },
+  "android-order/warm-reverse": {
+    "prefix": {
+      "shortPackets": 5,
+      "shortFrames": 329,
+      "firstRegularPacketUs": 56455,
+      "firstSignal": 65873,
+      "unconfirmed": [],
+      "secondPlaybackMatches": []
+    },
+    "shifts": []
+  }
+}

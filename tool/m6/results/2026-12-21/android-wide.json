@@ -1,0 +1,1165 @@
+{
+  "android-frame/default-forward": {
+    "single": {
+      "rawMinimum": [
+        0.354646,
+        0.991345
+      ],
+      "rawDelta": [
+        66,
+        66
+      ],
+      "rawPassed": false,
+      "inside": [
+        [
+          6336,
+          66
+        ],
+        [
+          7392,
+          66
+        ],
+        [
+          8448,
+          66
+        ],
+        [
+          10560,
+          66
+        ]
+      ],
+      "unconfirmed": [],
+      "templateOnly": [
+        0.990024,
+        0.991345
+      ],
+      "allOffsets": [
+        0.990024,
+        0.991345
+      ],
+      "weakestTile": {
+        "start": 11759,
+        "score": 0.98506
+      }
+    },
+    "split": {
+      "rawMinimum": [
+        0.990339,
+        0.991011
+      ],
+      "rawDelta": [
+        0,
+        0
+      ],
+      "rawPassed": true,
+      "inside": [],
+      "unconfirmed": [],
+      "templateOnly": [
+        0.990339,
+        0.991011
+      ],
+      "allOffsets": [
+        0.990339,
+        0.991011
+      ],
+      "weakestTile": {
+        "start": 11759,
+        "score": 0.985447
+      }
+    }
+  },
+  "android-frame/default-idle-forward": {
+    "single": {
+      "rawMinimum": [
+        0.99013,
+        0.990788
+      ],
+      "rawDelta": [
+        0,
+        0
+      ],
+      "rawPassed": true,
+      "inside": [],
+      "unconfirmed": [],
+      "templateOnly": [
+        0.99013,
+        0.990788
+      ],
+      "allOffsets": [
+        0.99013,
+        0.990788
+      ],
+      "weakestTile": {
+        "start": 12479,
+        "score": 0.985845
+      }
+    },
+    "split": {
+      "rawMinimum": [
+        0.990339,
+        0.991011
+      ],
+      "rawDelta": [
+        0,
+        0
+      ],
+      "rawPassed": true,
+      "inside": [],
+      "unconfirmed": [],
+      "templateOnly": [
+        0.990339,
+        0.991011
+      ],
+      "allOffsets": [
+        0.990339,
+        0.991011
+      ],
+      "weakestTile": {
+        "start": 11759,
+        "score": 0.985447
+      }
+    }
+  },
+  "android-frame/default-idle-reverse": {
+    "single": {
+      "rawMinimum": [
+        0.990367,
+        0.990962
+      ],
+      "rawDelta": [
+        0,
+        0
+      ],
+      "rawPassed": true,
+      "inside": [],
+      "unconfirmed": [],
+      "templateOnly": [
+        0.990367,
+        0.990962
+      ],
+      "allOffsets": [
+        0.990367,
+        0.990962
+      ],
+      "weakestTile": {
+        "start": 11759,
+        "score": 0.985608
+      }
+    },
+    "split": {
+      "rawMinimum": [
+        0.990205,
+        0.99134
+      ],
+      "rawDelta": [
+        0,
+        0
+      ],
+      "rawPassed": true,
+      "inside": [],
+      "unconfirmed": [],
+      "templateOnly": [
+        0.990205,
+        0.99134
+      ],
+      "allOffsets": [
+        0.990205,
+        0.99134
+      ],
+      "weakestTile": {
+        "start": 11759,
+        "score": 0.98499
+      }
+    }
+  },
+  "android-frame/default-reverse": {
+    "single": {
+      "rawMinimum": [
+        0.990306,
+        0.991218
+      ],
+      "rawDelta": [
+        0,
+        0
+      ],
+      "rawPassed": true,
+      "inside": [],
+      "unconfirmed": [],
+      "templateOnly": [
+        0.990306,
+        0.991218
+      ],
+      "allOffsets": [
+        0.990306,
+        0.991218
+      ],
+      "weakestTile": {
+        "start": 11759,
+        "score": 0.985043
+      }
+    },
+    "split": {
+      "rawMinimum": [
+        0.938166,
+        0.990515
+      ],
+      "rawDelta": [
+        66,
+        66
+      ],
+      "rawPassed": false,
+      "inside": [
+        [
+          11616,
+          66
+        ]
+      ],
+      "unconfirmed": [],
+      "templateOnly": [
+        0.990465,
+        0.990515
+      ],
+      "allOffsets": [
+        0.990465,
+        0.990515
+      ],
+      "weakestTile": {
+        "start": 12479,
+        "score": 0.985276
+      }
+    }
+  },
+  "android-frame/deferred-idle-forward": {
+    "single": {
+      "rawMinimum": [
+        0.990138,
+        0.509903
+      ],
+      "rawDelta": [
+        0,
+        0
+      ],
+      "rawPassed": false,
+      "inside": [
+        [
+          14784,
+          66
+        ]
+      ],
+      "unconfirmed": [],
+      "templateOnly": [
+        0.990138,
+        0.990903
+      ],
+      "allOffsets": [
+        0.990138,
+        0.990903
+      ],
+      "weakestTile": {
+        "start": 12479,
+        "score": 0.984813
+      }
+    },
+    "split": {
+      "rawMinimum": [
+        0.99034,
+        0.990905
+      ],
+      "rawDelta": [
+        0,
+        0
+      ],
+      "rawPassed": true,
+      "inside": [],
+      "unconfirmed": [],
+      "templateOnly": [
+        0.99034,
+        0.990905
+      ],
+      "allOffsets": [
+        0.99034,
+        0.990905
+      ],
+      "weakestTile": {
+        "start": 11759,
+        "score": 0.985729
+      }
+    }
+  },
+  "android-frame/deferred-idle-reverse": {
+    "single": {
+      "rawMinimum": [
+        0.99025,
+        0.990035
+      ],
+      "rawDelta": [
+        0,
+        0
+      ],
+      "rawPassed": true,
+      "inside": [],
+      "unconfirmed": [],
+      "templateOnly": [
+        0.99025,
+        0.990035
+      ],
+      "allOffsets": [
+        0.99025,
+        0.990035
+      ],
+      "weakestTile": {
+        "start": 12479,
+        "score": 0.985441
+      }
+    },
+    "split": {
+      "rawMinimum": [
+        0.99016,
+        0.510929
+      ],
+      "rawDelta": [
+        0,
+        0
+      ],
+      "rawPassed": false,
+      "inside": [
+        [
+          14784,
+          66
+        ]
+      ],
+      "unconfirmed": [],
+      "templateOnly": [
+        0.99016,
+        0.991032
+      ],
+      "allOffsets": [
+        0.99016,
+        0.991032
+      ],
+      "weakestTile": {
+        "start": 11759,
+        "score": 0.985508
+      }
+    }
+  },
+  "android-frame/drawn-forward": {
+    "single": {
+      "rawMinimum": [
+        0.990323,
+        0.800644
+      ],
+      "rawDelta": [
+        0,
+        0
+      ],
+      "rawPassed": false,
+      "inside": [
+        [
+          16896,
+          63
+        ]
+      ],
+      "unconfirmed": [],
+      "templateOnly": [
+        0.990323,
+        0.990956
+      ],
+      "allOffsets": [
+        0.990323,
+        0.990956
+      ],
+      "weakestTile": {
+        "start": 11759,
+        "score": 0.985424
+      }
+    },
+    "split": {
+      "rawMinimum": [
+        0.990157,
+        0.991175
+      ],
+      "rawDelta": [
+        0,
+        0
+      ],
+      "rawPassed": true,
+      "inside": [],
+      "unconfirmed": [],
+      "templateOnly": [
+        0.990157,
+        0.991175
+      ],
+      "allOffsets": [
+        0.990157,
+        0.991175
+      ],
+      "weakestTile": {
+        "start": 11759,
+        "score": 0.985653
+      }
+    }
+  },
+  "android-frame/drawn-idle-forward": {
+    "single": {
+      "rawMinimum": [
+        0.990205,
+        0.99134
+      ],
+      "rawDelta": [
+        0,
+        0
+      ],
+      "rawPassed": true,
+      "inside": [],
+      "unconfirmed": [],
+      "templateOnly": [
+        0.990205,
+        0.99134
+      ],
+      "allOffsets": [
+        0.990205,
+        0.99134
+      ],
+      "weakestTile": {
+        "start": 11759,
+        "score": 0.98499
+      }
+    },
+    "split": {
+      "rawMinimum": [
+        0.990367,
+        0.990962
+      ],
+      "rawDelta": [
+        0,
+        0
+      ],
+      "rawPassed": true,
+      "inside": [],
+      "unconfirmed": [],
+      "templateOnly": [
+        0.990367,
+        0.990962
+      ],
+      "allOffsets": [
+        0.990367,
+        0.990962
+      ],
+      "weakestTile": {
+        "start": 11759,
+        "score": 0.985608
+      }
+    }
+  },
+  "android-frame/drawn-idle-reverse": {
+    "single": {
+      "rawMinimum": [
+        0.990152,
+        0.990279
+      ],
+      "rawDelta": [
+        0,
+        0
+      ],
+      "rawPassed": true,
+      "inside": [],
+      "unconfirmed": [],
+      "templateOnly": [
+        0.990152,
+        0.990279
+      ],
+      "allOffsets": [
+        0.990152,
+        0.990279
+      ],
+      "weakestTile": {
+        "start": 12479,
+        "score": 0.984921
+      }
+    },
+    "split": {
+      "rawMinimum": [
+        0.61467,
+        0.990279
+      ],
+      "rawDelta": [
+        0,
+        0
+      ],
+      "rawPassed": false,
+      "inside": [
+        [
+          6336,
+          66
+        ],
+        [
+          7392,
+          14
+        ],
+        [
+          8448,
+          66
+        ]
+      ],
+      "unconfirmed": [
+        [
+          7392,
+          14
+        ]
+      ],
+      "templateOnly": [
+        0.230088,
+        -0.023857
+      ],
+      "allOffsets": [
+        0.990047,
+        0.990279
+      ],
+      "weakestTile": {
+        "start": 12479,
+        "score": 0.984921
+      }
+    }
+  },
+  "android-frame/drawn-reverse": {
+    "single": {
+      "rawMinimum": [
+        0.990379,
+        0.990535
+      ],
+      "rawDelta": [
+        0,
+        0
+      ],
+      "rawPassed": true,
+      "inside": [],
+      "unconfirmed": [],
+      "templateOnly": [
+        0.990379,
+        0.990535
+      ],
+      "allOffsets": [
+        0.990379,
+        0.990535
+      ],
+      "weakestTile": {
+        "start": 11759,
+        "score": 0.986613
+      }
+    },
+    "split": {
+      "rawMinimum": [
+        0.191788,
+        0.991345
+      ],
+      "rawDelta": [
+        199,
+        199
+      ],
+      "rawPassed": false,
+      "inside": [
+        [
+          6336,
+          4
+        ],
+        [
+          7392,
+          23
+        ],
+        [
+          8448,
+          66
+        ],
+        [
+          9504,
+          9
+        ],
+        [
+          10560,
+          66
+        ],
+        [
+          11616,
+          35
+        ]
+      ],
+      "unconfirmed": [
+        [
+          6336,
+          4
+        ],
+        [
+          9504,
+          9
+        ]
+      ],
+      "templateOnly": [
+        0.348333,
+        -0.010434
+      ],
+      "allOffsets": [
+        0.99006,
+        0.991345
+      ],
+      "weakestTile": {
+        "start": 11759,
+        "score": 0.984975
+      }
+    }
+  },
+  "android-frame/immediate-forward": {
+    "single": {
+      "rawMinimum": [
+        0.990374,
+        0.990732
+      ],
+      "rawDelta": [
+        0,
+        0
+      ],
+      "rawPassed": true,
+      "inside": [],
+      "unconfirmed": [],
+      "templateOnly": [
+        0.990374,
+        0.990732
+      ],
+      "allOffsets": [
+        0.990374,
+        0.990732
+      ],
+      "weakestTile": {
+        "start": 11759,
+        "score": 0.986043
+      }
+    },
+    "split": {
+      "rawMinimum": [
+        0.990326,
+        0.991123
+      ],
+      "rawDelta": [
+        0,
+        0
+      ],
+      "rawPassed": true,
+      "inside": [],
+      "unconfirmed": [],
+      "templateOnly": [
+        0.990326,
+        0.991123
+      ],
+      "allOffsets": [
+        0.990326,
+        0.991123
+      ],
+      "weakestTile": {
+        "start": 11759,
+        "score": 0.985209
+      }
+    }
+  },
+  "android-frame/immediate-reverse": {
+    "single": {
+      "rawMinimum": [
+        0.990124,
+        0.990676
+      ],
+      "rawDelta": [
+        0,
+        0
+      ],
+      "rawPassed": true,
+      "inside": [],
+      "unconfirmed": [],
+      "templateOnly": [
+        0.990124,
+        0.990676
+      ],
+      "allOffsets": [
+        0.990124,
+        0.990676
+      ],
+      "weakestTile": {
+        "start": 12479,
+        "score": 0.985631
+      }
+    },
+    "split": {
+      "rawMinimum": [
+        0.990349,
+        0.990347
+      ],
+      "rawDelta": [
+        0,
+        0
+      ],
+      "rawPassed": true,
+      "inside": [],
+      "unconfirmed": [],
+      "templateOnly": [
+        0.990349,
+        0.990347
+      ],
+      "allOffsets": [
+        0.990349,
+        0.990347
+      ],
+      "weakestTile": {
+        "start": 13439,
+        "score": 0.986436
+      }
+    }
+  },
+  "android-order/forward": {
+    "single": {
+      "rawMinimum": [
+        0.761237,
+        0.990167
+      ],
+      "rawDelta": [
+        0,
+        0
+      ],
+      "rawPassed": false,
+      "inside": [
+        [
+          7392,
+          66
+        ]
+      ],
+      "unconfirmed": [],
+      "templateOnly": [
+        0.990266,
+        0.990167
+      ],
+      "allOffsets": [
+        0.990266,
+        0.990167
+      ],
+      "weakestTile": {
+        "start": 13439,
+        "score": 0.986091
+      }
+    },
+    "split": {
+      "rawMinimum": [
+        0.990311,
+        0.990167
+      ],
+      "rawDelta": [
+        0,
+        0
+      ],
+      "rawPassed": true,
+      "inside": [],
+      "unconfirmed": [],
+      "templateOnly": [
+        0.990311,
+        0.990167
+      ],
+      "allOffsets": [
+        0.990311,
+        0.990167
+      ],
+      "weakestTile": {
+        "start": 13439,
+        "score": 0.986091
+      }
+    }
+  },
+  "android-order/reverse": {
+    "single": {
+      "rawMinimum": [
+        0.990136,
+        0.990455
+      ],
+      "rawDelta": [
+        0,
+        0
+      ],
+      "rawPassed": true,
+      "inside": [],
+      "unconfirmed": [],
+      "templateOnly": [
+        0.990136,
+        0.990455
+      ],
+      "allOffsets": [
+        0.990136,
+        0.990455
+      ],
+      "weakestTile": {
+        "start": 12479,
+        "score": 0.985189
+      }
+    },
+    "split": {
+      "rawMinimum": [
+        0.712857,
+        0.990455
+      ],
+      "rawDelta": [
+        0,
+        0
+      ],
+      "rawPassed": false,
+      "inside": [
+        [
+          7392,
+          66
+        ],
+        [
+          8448,
+          3
+        ]
+      ],
+      "unconfirmed": [
+        [
+          8448,
+          3
+        ]
+      ],
+      "templateOnly": [
+        0.77931,
+        0.668815
+      ],
+      "allOffsets": [
+        0.990038,
+        0.990455
+      ],
+      "weakestTile": {
+        "start": 12479,
+        "score": 0.985189
+      }
+    }
+  },
+  "android-order/warm-forward": {
+    "single": {
+      "rawMinimum": [
+        0.990363,
+        0.990373
+      ],
+      "rawDelta": [
+        0,
+        0
+      ],
+      "rawPassed": true,
+      "inside": [],
+      "unconfirmed": [],
+      "templateOnly": [
+        0.990363,
+        0.990373
+      ],
+      "allOffsets": [
+        0.990363,
+        0.990373
+      ],
+      "weakestTile": {
+        "start": 13439,
+        "score": 0.98659
+      }
+    },
+    "split": {
+      "rawMinimum": [
+        0.990363,
+        0.990375
+      ],
+      "rawDelta": [
+        0,
+        0
+      ],
+      "rawPassed": true,
+      "inside": [],
+      "unconfirmed": [],
+      "templateOnly": [
+        0.990363,
+        0.990375
+      ],
+      "allOffsets": [
+        0.990363,
+        0.990375
+      ],
+      "weakestTile": {
+        "start": 13439,
+        "score": 0.98659
+      }
+    }
+  },
+  "android-order/warm-reverse": {
+    "single": {
+      "rawMinimum": [
+        0.99015,
+        0.991101
+      ],
+      "rawDelta": [
+        0,
+        0
+      ],
+      "rawPassed": true,
+      "inside": [],
+      "unconfirmed": [],
+      "templateOnly": [
+        0.99015,
+        0.991101
+      ],
+      "allOffsets": [
+        0.99015,
+        0.991101
+      ],
+      "weakestTile": {
+        "start": 11759,
+        "score": 0.985833
+      }
+    },
+    "split": {
+      "rawMinimum": [
+        0.990264,
+        0.990041
+      ],
+      "rawDelta": [
+        0,
+        0
+      ],
+      "rawPassed": true,
+      "inside": [],
+      "unconfirmed": [],
+      "templateOnly": [
+        0.990264,
+        0.990041
+      ],
+      "allOffsets": [
+        0.990264,
+        0.990041
+      ],
+      "weakestTile": {
+        "start": 12479,
+        "score": 0.985472
+      }
+    }
+  },
+  "android-standby/adjacent-forward": {
+    "single": {
+      "rawMinimum": [
+        0.990205,
+        0.99134
+      ],
+      "rawDelta": [
+        0,
+        0
+      ],
+      "rawPassed": true,
+      "inside": [],
+      "unconfirmed": [],
+      "templateOnly": [
+        0.990205,
+        0.99134
+      ],
+      "allOffsets": [
+        0.990205,
+        0.99134
+      ],
+      "weakestTile": {
+        "start": 11759,
+        "score": 0.98499
+      }
+    },
+    "split": {
+      "rawMinimum": [
+        0.990367,
+        0.990962
+      ],
+      "rawDelta": [
+        0,
+        0
+      ],
+      "rawPassed": true,
+      "inside": [],
+      "unconfirmed": [],
+      "templateOnly": [
+        0.990367,
+        0.990962
+      ],
+      "allOffsets": [
+        0.990367,
+        0.990962
+      ],
+      "weakestTile": {
+        "start": 11759,
+        "score": 0.985608
+      }
+    }
+  },
+  "android-standby/adjacent-reverse": {
+    "single": {
+      "rawMinimum": [
+        0.990151,
+        0.990983
+      ],
+      "rawDelta": [
+        0,
+        0
+      ],
+      "rawPassed": true,
+      "inside": [],
+      "unconfirmed": [],
+      "templateOnly": [
+        0.990151,
+        0.990983
+      ],
+      "allOffsets": [
+        0.990151,
+        0.990983
+      ],
+      "weakestTile": {
+        "start": 11759,
+        "score": 0.986283
+      }
+    },
+    "split": {
+      "rawMinimum": [
+        0.990138,
+        0.990198
+      ],
+      "rawDelta": [
+        0,
+        0
+      ],
+      "rawPassed": true,
+      "inside": [],
+      "unconfirmed": [],
+      "templateOnly": [
+        0.990138,
+        0.990198
+      ],
+      "allOffsets": [
+        0.990138,
+        0.990198
+      ],
+      "weakestTile": {
+        "start": 12479,
+        "score": 0.984813
+      }
+    }
+  },
+  "android-standby/idle8-forward": {
+    "single": {
+      "rawMinimum": [
+        0.990354,
+        0.866045
+      ],
+      "rawDelta": [
+        66,
+        66
+      ],
+      "rawPassed": false,
+      "inside": [
+        [
+          12672,
+          66
+        ]
+      ],
+      "unconfirmed": [],
+      "templateOnly": [
+        0.990354,
+        0.990518
+      ],
+      "allOffsets": [
+        0.990354,
+        0.990518
+      ],
+      "weakestTile": {
+        "start": 15359,
+        "score": 0.986553
+      }
+    },
+    "split": {
+      "rawMinimum": [
+        0.752133,
+        0.980889
+      ],
+      "rawDelta": [
+        0,
+        0
+      ],
+      "rawPassed": false,
+      "inside": [
+        [
+          7392,
+          66
+        ]
+      ],
+      "unconfirmed": [
+        [
+          7392,
+          66
+        ]
+      ],
+      "templateOnly": [
+        0.150831,
+        0.017986
+      ],
+      "allOffsets": [
+        0.980011,
+        0.980889
+      ],
+      "weakestTile": {
+        "start": 12479,
+        "score": 0.971141
+      }
+    }
+  },
+  "android-standby/idle8-reverse": {
+    "single": {
+      "rawMinimum": [
+        0.990065,
+        0.990523
+      ],
+      "rawDelta": [
+        0,
+        0
+      ],
+      "rawPassed": true,
+      "inside": [],
+      "unconfirmed": [],
+      "templateOnly": [
+        0.990065,
+        0.990523
+      ],
+      "allOffsets": [
+        0.990065,
+        0.990523
+      ],
+      "weakestTile": {
+        "start": 11759,
+        "score": 0.985509
+      }
+    },
+    "split": {
+      "rawMinimum": [
+        0.99016,
+        0.991214
+      ],
+      "rawDelta": [
+        0,
+        0
+      ],
+      "rawPassed": true,
+      "inside": [],
+      "unconfirmed": [],
+      "templateOnly": [
+        0.99016,
+        0.991214
+      ],
+      "allOffsets": [
+        0.99016,
+        0.991214
+      ],
+      "weakestTile": {
+        "start": 11759,
+        "score": 0.985508
+      }
+    }
+  }
+}

@@ -1,0 +1,1475 @@
+{
+  "minimum": 30,
+  "continuous": 813,
+  "continuousRange": [
+    0.004855,
+    0.009202
+  ],
+  "cases": [
+    {
+      "recording": "android-order/forward",
+      "playback": "single",
+      "block": 1056,
+      "frames": 66,
+      "observed": [
+        [
+          0.006225,
+          0.127075
+        ]
+      ],
+      "lateControl": [
+        [
+          0.12372,
+          0.00659
+        ]
+      ]
+    },
+    {
+      "recording": "android-order/forward",
+      "playback": "single",
+      "block": 2112,
+      "frames": 12,
+      "observed": [
+        [
+          0.006362,
+          0.015076
+        ]
+      ],
+      "lateControl": [
+        [
+          0.0144,
+          0.006797
+        ]
+      ]
+    },
+    {
+      "recording": "android-order/forward",
+      "playback": "single",
+      "block": 7392,
+      "frames": 66,
+      "observed": [
+        [
+          0.008336,
+          0.128001
+        ]
+      ],
+      "lateControl": [
+        [
+          0.121668,
+          0.008492
+        ]
+      ]
+    },
+    {
+      "recording": "android-order/reverse",
+      "playback": "split",
+      "block": 1056,
+      "frames": 132,
+      "observed": [
+        [
+          0.005782,
+          0.105853
+        ]
+      ],
+      "lateControl": [
+        [
+          0.106793,
+          0.006575
+        ]
+      ]
+    },
+    {
+      "recording": "android-order/reverse",
+      "playback": "split",
+      "block": 2112,
+      "frames": 66,
+      "observed": [
+        [
+          0.006666,
+          0.128929
+        ]
+      ],
+      "lateControl": [
+        [
+          0.122857,
+          0.007121
+        ]
+      ]
+    },
+    {
+      "recording": "android-order/reverse",
+      "playback": "split",
+      "block": 3168,
+      "frames": 45,
+      "observed": [
+        [
+          0.007477,
+          0.11981
+        ]
+      ],
+      "lateControl": [
+        [
+          0.124759,
+          0.007235
+        ]
+      ]
+    },
+    {
+      "recording": "android-order/reverse",
+      "playback": "split",
+      "block": 7392,
+      "frames": 66,
+      "observed": [
+        [
+          0.007768,
+          0.129531
+        ]
+      ],
+      "lateControl": [
+        [
+          0.121114,
+          0.008289
+        ]
+      ]
+    },
+    {
+      "recording": "android-order/reverse",
+      "playback": "split",
+      "block": 8448,
+      "frames": 3,
+      "observed": [
+        [
+          0.006444,
+          0.099923
+        ]
+      ],
+      "lateControl": [
+        [
+          0.099191,
+          0.006766
+        ]
+      ]
+    },
+    {
+      "recording": "android-frame/default-forward",
+      "playback": "single",
+      "block": 1056,
+      "frames": 66,
+      "observed": [
+        [
+          0.005894,
+          0.120917
+        ]
+      ],
+      "lateControl": [
+        [
+          0.128412,
+          0.006681
+        ]
+      ]
+    },
+    {
+      "recording": "android-frame/default-forward",
+      "playback": "single",
+      "block": 2112,
+      "frames": 2,
+      "observed": [
+        [
+          0.006505,
+          0.072524
+        ]
+      ],
+      "lateControl": [
+        [
+          0.075973,
+          0.006602
+        ]
+      ]
+    },
+    {
+      "recording": "android-frame/default-forward",
+      "playback": "single",
+      "block": 6336,
+      "frames": 66,
+      "observed": [
+        [
+          0.007484,
+          0.132909
+        ]
+      ],
+      "lateControl": [
+        [
+          0.115437,
+          0.007616
+        ]
+      ]
+    },
+    {
+      "recording": "android-frame/default-forward",
+      "playback": "single",
+      "block": 7392,
+      "frames": 66,
+      "observed": [
+        [
+          0.008324,
+          0.122985
+        ]
+      ],
+      "lateControl": [
+        [
+          0.130452,
+          0.008212
+        ]
+      ]
+    },
+    {
+      "recording": "android-frame/default-forward",
+      "playback": "single",
+      "block": 8448,
+      "frames": 66,
+      "observed": [
+        [
+          0.007932,
+          0.125511
+        ]
+      ],
+      "lateControl": [
+        [
+          0.122991,
+          0.00726
+        ]
+      ]
+    },
+    {
+      "recording": "android-frame/default-forward",
+      "playback": "single",
+      "block": 10560,
+      "frames": 66,
+      "observed": [
+        [
+          0.00678,
+          0.129251
+        ]
+      ],
+      "lateControl": [
+        [
+          0.126431,
+          0.006825
+        ]
+      ]
+    },
+    {
+      "recording": "android-frame/default-forward",
+      "playback": "single",
+      "block": 20064,
+      "frames": 32,
+      "observed": [
+        [
+          0.008807,
+          0.132919
+        ]
+      ],
+      "lateControl": [
+        [
+          0.13149,
+          0.006936
+        ]
+      ]
+    },
+    {
+      "recording": "android-frame/default-idle-forward",
+      "playback": "single",
+      "block": 1056,
+      "frames": 66,
+      "observed": [
+        [
+          0.006062,
+          0.125007
+        ]
+      ],
+      "lateControl": [
+        [
+          0.128412,
+          0.006681
+        ]
+      ]
+    },
+    {
+      "recording": "android-frame/default-idle-forward",
+      "playback": "single",
+      "block": 3168,
+      "frames": 22,
+      "observed": [
+        [
+          0.007038,
+          0.093049
+        ]
+      ],
+      "lateControl": [
+        [
+          0.091473,
+          0.007172
+        ]
+      ]
+    },
+    {
+      "recording": "android-frame/default-reverse",
+      "playback": "split",
+      "block": 1056,
+      "frames": 66,
+      "observed": [
+        [
+          0.005596,
+          0.135065
+        ]
+      ],
+      "lateControl": [
+        [
+          0.123463,
+          0.006317
+        ]
+      ]
+    },
+    {
+      "recording": "android-frame/default-reverse",
+      "playback": "split",
+      "block": 2112,
+      "frames": 66,
+      "observed": [
+        [
+          0.006461,
+          0.126811
+        ]
+      ],
+      "lateControl": [
+        [
+          0.1278,
+          0.00622
+        ]
+      ]
+    },
+    {
+      "recording": "android-frame/default-reverse",
+      "playback": "split",
+      "block": 3168,
+      "frames": 66,
+      "observed": [
+        [
+          0.006734,
+          0.12622
+        ]
+      ],
+      "lateControl": [
+        [
+          0.123096,
+          0.007019
+        ]
+      ]
+    },
+    {
+      "recording": "android-frame/default-reverse",
+      "playback": "split",
+      "block": 11616,
+      "frames": 66,
+      "observed": [
+        [
+          0.007354,
+          0.127296
+        ]
+      ],
+      "lateControl": [
+        [
+          0.119682,
+          0.007505
+        ]
+      ]
+    },
+    {
+      "recording": "android-frame/deferred-idle-forward",
+      "playback": "single",
+      "block": 1056,
+      "frames": 66,
+      "observed": [
+        [
+          0.005596,
+          0.135065
+        ]
+      ],
+      "lateControl": [
+        [
+          0.130676,
+          0.005836
+        ]
+      ]
+    },
+    {
+      "recording": "android-frame/deferred-idle-forward",
+      "playback": "single",
+      "block": 14784,
+      "frames": 66,
+      "observed": [
+        [
+          0.008066,
+          0.125408
+        ]
+      ],
+      "lateControl": [
+        [
+          0.12525,
+          0.009202
+        ]
+      ]
+    },
+    {
+      "recording": "android-frame/deferred-idle-forward",
+      "playback": "single",
+      "block": 21120,
+      "frames": 10,
+      "observed": [
+        [
+          0.007184,
+          0.086678
+        ]
+      ],
+      "lateControl": [
+        [
+          0.081634,
+          0.008083
+        ]
+      ]
+    },
+    {
+      "recording": "android-frame/deferred-idle-reverse",
+      "playback": "split",
+      "block": 1056,
+      "frames": 66,
+      "observed": [
+        [
+          0.005788,
+          0.121497
+        ]
+      ],
+      "lateControl": [
+        [
+          0.120394,
+          0.0059
+        ]
+      ]
+    },
+    {
+      "recording": "android-frame/deferred-idle-reverse",
+      "playback": "split",
+      "block": 14784,
+      "frames": 66,
+      "observed": [
+        [
+          0.008174,
+          0.128879
+        ]
+      ],
+      "lateControl": [
+        [
+          0.123937,
+          0.008282
+        ]
+      ]
+    },
+    {
+      "recording": "android-frame/drawn-forward",
+      "playback": "single",
+      "block": 1056,
+      "frames": 66,
+      "observed": [
+        [
+          0.006253,
+          0.128659
+        ]
+      ],
+      "lateControl": [
+        [
+          0.122516,
+          0.005961
+        ]
+      ]
+    },
+    {
+      "recording": "android-frame/drawn-forward",
+      "playback": "single",
+      "block": 2112,
+      "frames": 66,
+      "observed": [
+        [
+          0.007241,
+          0.124085
+        ]
+      ],
+      "lateControl": [
+        [
+          0.122453,
+          0.006653
+        ]
+      ]
+    },
+    {
+      "recording": "android-frame/drawn-forward",
+      "playback": "single",
+      "block": 3168,
+      "frames": 66,
+      "observed": [
+        [
+          0.007581,
+          0.122426
+        ]
+      ],
+      "lateControl": [
+        [
+          0.124812,
+          0.007126
+        ]
+      ]
+    },
+    {
+      "recording": "android-frame/drawn-forward",
+      "playback": "single",
+      "block": 4224,
+      "frames": 66,
+      "observed": [
+        [
+          0.007166,
+          0.127576
+        ]
+      ],
+      "lateControl": [
+        [
+          0.120981,
+          0.007596
+        ]
+      ]
+    },
+    {
+      "recording": "android-frame/drawn-forward",
+      "playback": "single",
+      "block": 5280,
+      "frames": 66,
+      "observed": [
+        [
+          0.007261,
+          0.126625
+        ]
+      ],
+      "lateControl": [
+        [
+          0.123872,
+          0.007731
+        ]
+      ]
+    },
+    {
+      "recording": "android-frame/drawn-forward",
+      "playback": "single",
+      "block": 16896,
+      "frames": 63,
+      "observed": [
+        [
+          0.007536,
+          0.055914
+        ]
+      ],
+      "lateControl": [
+        [
+          0.059011,
+          0.007648
+        ]
+      ]
+    },
+    {
+      "recording": "android-frame/drawn-idle-forward",
+      "playback": "single",
+      "block": 1056,
+      "frames": 66,
+      "observed": [
+        [
+          0.005596,
+          0.135065
+        ]
+      ],
+      "lateControl": [
+        [
+          0.129743,
+          0.006487
+        ]
+      ]
+    },
+    {
+      "recording": "android-frame/drawn-idle-forward",
+      "playback": "single",
+      "block": 4224,
+      "frames": 66,
+      "observed": [
+        [
+          0.006606,
+          0.126545
+        ]
+      ],
+      "lateControl": [
+        [
+          0.122565,
+          0.007568
+        ]
+      ]
+    },
+    {
+      "recording": "android-frame/drawn-idle-reverse",
+      "playback": "split",
+      "block": 1056,
+      "frames": 66,
+      "observed": [
+        [
+          0.005788,
+          0.121497
+        ]
+      ],
+      "lateControl": [
+        [
+          0.126695,
+          0.005821
+        ]
+      ]
+    },
+    {
+      "recording": "android-frame/drawn-idle-reverse",
+      "playback": "split",
+      "block": 2112,
+      "frames": 45,
+      "observed": [
+        [
+          0.006856,
+          0.12458
+        ]
+      ],
+      "lateControl": [
+        [
+          0.121455,
+          0.005835
+        ]
+      ]
+    },
+    {
+      "recording": "android-frame/drawn-idle-reverse",
+      "playback": "split",
+      "block": 3168,
+      "frames": 63,
+      "observed": [
+        [
+          0.00709,
+          0.057532
+        ]
+      ],
+      "lateControl": [
+        [
+          0.056653,
+          0.006901
+        ]
+      ]
+    },
+    {
+      "recording": "android-frame/drawn-idle-reverse",
+      "playback": "split",
+      "block": 4224,
+      "frames": 21,
+      "observed": [
+        [
+          0.006878,
+          0.112184
+        ]
+      ],
+      "lateControl": [
+        [
+          0.110704,
+          0.006678
+        ]
+      ]
+    },
+    {
+      "recording": "android-frame/drawn-idle-reverse",
+      "playback": "split",
+      "block": 5280,
+      "frames": 42,
+      "observed": [
+        [
+          0.007614,
+          0.131964
+        ]
+      ],
+      "lateControl": [
+        [
+          0.131412,
+          0.007537
+        ]
+      ]
+    },
+    {
+      "recording": "android-frame/drawn-idle-reverse",
+      "playback": "split",
+      "block": 6336,
+      "frames": 66,
+      "observed": [
+        [
+          0.008405,
+          0.121692
+        ]
+      ],
+      "lateControl": [
+        [
+          0.120064,
+          0.006984
+        ]
+      ]
+    },
+    {
+      "recording": "android-frame/drawn-idle-reverse",
+      "playback": "split",
+      "block": 7392,
+      "frames": 14,
+      "observed": [
+        [
+          0.007697,
+          0.067713
+        ]
+      ],
+      "lateControl": [
+        [
+          0.063756,
+          0.007528
+        ]
+      ]
+    },
+    {
+      "recording": "android-frame/drawn-idle-reverse",
+      "playback": "split",
+      "block": 8448,
+      "frames": 66,
+      "observed": [
+        [
+          0.00758,
+          0.125518
+        ]
+      ],
+      "lateControl": [
+        [
+          0.124694,
+          0.007652
+        ]
+      ]
+    },
+    {
+      "recording": "android-frame/drawn-reverse",
+      "playback": "split",
+      "block": 1056,
+      "frames": 66,
+      "observed": [
+        [
+          0.005596,
+          0.135065
+        ]
+      ],
+      "lateControl": [
+        [
+          0.133295,
+          0.005593
+        ]
+      ]
+    },
+    {
+      "recording": "android-frame/drawn-reverse",
+      "playback": "split",
+      "block": 2112,
+      "frames": 66,
+      "observed": [
+        [
+          0.006461,
+          0.126811
+        ]
+      ],
+      "lateControl": [
+        [
+          0.12228,
+          0.006706
+        ]
+      ]
+    },
+    {
+      "recording": "android-frame/drawn-reverse",
+      "playback": "split",
+      "block": 3168,
+      "frames": 66,
+      "observed": [
+        [
+          0.006734,
+          0.12622
+        ]
+      ],
+      "lateControl": [
+        [
+          0.126912,
+          0.008209
+        ]
+      ]
+    },
+    {
+      "recording": "android-frame/drawn-reverse",
+      "playback": "split",
+      "block": 4224,
+      "frames": 7,
+      "observed": [
+        [
+          0.007526,
+          0.131984
+        ]
+      ],
+      "lateControl": [
+        [
+          0.128716,
+          0.007635
+        ]
+      ]
+    },
+    {
+      "recording": "android-frame/drawn-reverse",
+      "playback": "split",
+      "block": 5280,
+      "frames": 7,
+      "observed": [
+        [
+          0.007634,
+          0.133228
+        ]
+      ],
+      "lateControl": [
+        [
+          0.129847,
+          0.007935
+        ]
+      ]
+    },
+    {
+      "recording": "android-frame/drawn-reverse",
+      "playback": "split",
+      "block": 6336,
+      "frames": 4,
+      "observed": [
+        [
+          0.007971,
+          0.124767
+        ]
+      ],
+      "lateControl": [
+        [
+          0.117134,
+          0.008292
+        ]
+      ]
+    },
+    {
+      "recording": "android-frame/drawn-reverse",
+      "playback": "split",
+      "block": 7392,
+      "frames": 23,
+      "observed": [
+        [
+          0.008384,
+          0.060529
+        ]
+      ],
+      "lateControl": [
+        [
+          0.063072,
+          0.008402
+        ]
+      ]
+    },
+    {
+      "recording": "android-frame/drawn-reverse",
+      "playback": "split",
+      "block": 8448,
+      "frames": 66,
+      "observed": [
+        [
+          0.007693,
+          0.125571
+        ]
+      ],
+      "lateControl": [
+        [
+          0.125208,
+          0.008019
+        ]
+      ]
+    },
+    {
+      "recording": "android-frame/drawn-reverse",
+      "playback": "split",
+      "block": 9504,
+      "frames": 9,
+      "observed": [
+        [
+          0.008243,
+          0.103966
+        ]
+      ],
+      "lateControl": [
+        [
+          0.107118,
+          0.006642
+        ]
+      ]
+    },
+    {
+      "recording": "android-frame/drawn-reverse",
+      "playback": "split",
+      "block": 10560,
+      "frames": 66,
+      "observed": [
+        [
+          0.00694,
+          0.124004
+        ]
+      ],
+      "lateControl": [
+        [
+          0.124651,
+          0.006674
+        ]
+      ]
+    },
+    {
+      "recording": "android-frame/drawn-reverse",
+      "playback": "split",
+      "block": 11616,
+      "frames": 35,
+      "observed": [
+        [
+          0.007322,
+          0.073937
+        ]
+      ],
+      "lateControl": [
+        [
+          0.068896,
+          0.007099
+        ]
+      ]
+    },
+    {
+      "recording": "android-frame/drawn-reverse",
+      "playback": "split",
+      "block": 21120,
+      "frames": 26,
+      "observed": [
+        [
+          0.006596,
+          0.055031
+        ]
+      ],
+      "lateControl": [
+        [
+          0.05169,
+          0.007488
+        ]
+      ]
+    },
+    {
+      "recording": "android-frame/immediate-forward",
+      "playback": "single",
+      "block": 1056,
+      "frames": 66,
+      "observed": [
+        [
+          0.005777,
+          0.120951
+        ]
+      ],
+      "lateControl": [
+        [
+          0.125028,
+          0.006132
+        ]
+      ]
+    },
+    {
+      "recording": "android-frame/immediate-forward",
+      "playback": "single",
+      "block": 5280,
+      "frames": 11,
+      "observed": [
+        [
+          0.007122,
+          0.052206
+        ]
+      ],
+      "lateControl": [
+        [
+          0.05025,
+          0.007269
+        ]
+      ]
+    },
+    {
+      "recording": "android-frame/immediate-forward",
+      "playback": "single",
+      "block": 20064,
+      "frames": 16,
+      "observed": [
+        [
+          0.007422,
+          0.116976
+        ]
+      ],
+      "lateControl": [
+        [
+          0.11594,
+          0.007062
+        ]
+      ]
+    },
+    {
+      "recording": "android-standby/adjacent-forward",
+      "playback": "single",
+      "block": 1056,
+      "frames": 66,
+      "observed": [
+        [
+          0.005596,
+          0.135065
+        ]
+      ],
+      "lateControl": [
+        [
+          0.129743,
+          0.006487
+        ]
+      ]
+    },
+    {
+      "recording": "android-standby/adjacent-forward",
+      "playback": "single",
+      "block": 2112,
+      "frames": 66,
+      "observed": [
+        [
+          0.006461,
+          0.126811
+        ]
+      ],
+      "lateControl": [
+        [
+          0.123949,
+          0.007489
+        ]
+      ]
+    },
+    {
+      "recording": "android-standby/adjacent-reverse",
+      "playback": "split",
+      "block": 1056,
+      "frames": 66,
+      "observed": [
+        [
+          0.005596,
+          0.135065
+        ]
+      ],
+      "lateControl": [
+        [
+          0.124931,
+          0.006034
+        ]
+      ]
+    },
+    {
+      "recording": "android-standby/idle8-forward",
+      "playback": "single",
+      "block": 1056,
+      "frames": 66,
+      "observed": [
+        [
+          0.005894,
+          0.120917
+        ]
+      ],
+      "lateControl": [
+        [
+          0.098493,
+          0.005811
+        ],
+        [
+          0.065549,
+          0.004855
+        ]
+      ]
+    },
+    {
+      "recording": "android-standby/idle8-forward",
+      "playback": "single",
+      "block": 12672,
+      "frames": 66,
+      "observed": [
+        [
+          0.007374,
+          0.121057
+        ]
+      ],
+      "lateControl": [
+        [
+          0.098936,
+          0.006273
+        ],
+        [
+          0.066782,
+          0.005247
+        ]
+      ]
+    },
+    {
+      "recording": "android-standby/idle8-forward",
+      "playback": "split",
+      "block": 7392,
+      "frames": 66,
+      "observed": [
+        [
+          0.007343,
+          0.094833
+        ],
+        [
+          0.005616,
+          0.064396
+        ]
+      ],
+      "lateControl": [
+        [
+          0.121174,
+          0.008556
+        ]
+      ]
+    },
+    {
+      "recording": "android-standby/idle8-reverse",
+      "playback": "split",
+      "block": 1056,
+      "frames": 66,
+      "observed": [
+        [
+          0.005596,
+          0.135065
+        ]
+      ],
+      "lateControl": [
+        [
+          0.13075,
+          0.006003
+        ]
+      ]
+    },
+    {
+      "recording": "android-standby/idle8-reverse",
+      "playback": "split",
+      "block": 2112,
+      "frames": 56,
+      "observed": [
+        [
+          0.00579,
+          0.132926
+        ]
+      ],
+      "lateControl": [
+        [
+          0.128948,
+          0.006986
+        ]
+      ]
+    },
+    {
+      "recording": "android-standby/idle8-reverse",
+      "playback": "split",
+      "block": 3168,
+      "frames": 66,
+      "observed": [
+        [
+          0.007095,
+          0.12337
+        ]
+      ],
+      "lateControl": [
+        [
+          0.123515,
+          0.007793
+        ]
+      ]
+    },
+    {
+      "recording": "android-standby/idle8-reverse",
+      "playback": "split",
+      "block": 4224,
+      "frames": 66,
+      "observed": [
+        [
+          0.007176,
+          0.131817
+        ]
+      ],
+      "lateControl": [
+        [
+          0.120999,
+          0.007234
+        ]
+      ]
+    }
+  ],
+  "tinyplay": {
+    "p1056-n12": {
+      "unresolved": "Missing or inconsistent stereo alignment"
+    },
+    "p1056-n4": {
+      "excluded": 1,
+      "cases": [
+        {
+          "block": 6336,
+          "frames": 66,
+          "observed": [
+            0.001274,
+            0.123964
+          ]
+        },
+        {
+          "block": 7392,
+          "frames": 66,
+          "observed": [
+            0.001308,
+            0.127374
+          ]
+        },
+        {
+          "block": 8448,
+          "frames": 66,
+          "observed": [
+            0.00118,
+            0.125089
+          ]
+        },
+        {
+          "block": 12672,
+          "frames": 66,
+          "observed": [
+            0.001328,
+            0.1252
+          ]
+        },
+        {
+          "block": 13728,
+          "frames": 66,
+          "observed": [
+            0.001371,
+            0.126667
+          ]
+        },
+        {
+          "block": 14784,
+          "frames": 66,
+          "observed": [
+            0.001068,
+            0.125979
+          ]
+        },
+        {
+          "block": 19008,
+          "frames": 66,
+          "observed": [
+            0.001208,
+            0.127113
+          ]
+        },
+        {
+          "block": 20064,
+          "frames": 66,
+          "observed": [
+            0.001201,
+            0.124646
+          ]
+        },
+        {
+          "block": 21120,
+          "frames": 66,
+          "observed": [
+            0.001267,
+            0.128088
+          ]
+        },
+        {
+          "block": 22176,
+          "frames": 66,
+          "observed": [
+            0.000966,
+            0.124757
+          ]
+        },
+        {
+          "block": 23232,
+          "frames": 66,
+          "observed": [
+            0.001413,
+            0.125519
+          ]
+        },
+        {
+          "block": 26400,
+          "frames": 66,
+          "observed": [
+            0.001317,
+            0.126833
+          ]
+        },
+        {
+          "block": 10560,
+          "frames": 132,
+          "observed": [
+            0.001273,
+            0.108455
+          ]
+        },
+        {
+          "block": 42240,
+          "frames": 39,
+          "observed": [
+            0.001425,
+            0.077021
+          ]
+        }
+      ]
+    },
+    "p1920-n4": {
+      "excluded": 1,
+      "cases": [
+        {
+          "block": 7680,
+          "frames": 120,
+          "observed": [
+            0.000395,
+            0.102431
+          ]
+        },
+        {
+          "block": 9600,
+          "frames": 120,
+          "observed": [
+            0.000371,
+            0.103115
+          ]
+        },
+        {
+          "block": 13440,
+          "frames": 120,
+          "observed": [
+            0.000616,
+            0.102623
+          ]
+        },
+        {
+          "block": 21120,
+          "frames": 120,
+          "observed": [
+            0.00045,
+            0.102235
+          ]
+        },
+        {
+          "block": 24960,
+          "frames": 120,
+          "observed": [
+            0.000607,
+            0.101224
+          ]
+        },
+        {
+          "block": 11520,
+          "frames": 97,
+          "observed": [
+            0.001534,
+            0.057397
+          ]
+        },
+        {
+          "block": 19200,
+          "frames": 121,
+          "observed": [
+            0.001096,
+            0.076331
+          ]
+        }
+      ]
+    },
+    "p768-n4": {
+      "excluded": 1,
+      "cases": [
+        {
+          "block": 7680,
+          "frames": 48,
+          "observed": [
+            0.000451,
+            0.049166
+          ]
+        },
+        {
+          "block": 9216,
+          "frames": 48,
+          "observed": [
+            0.000519,
+            0.049145
+          ]
+        },
+        {
+          "block": 11520,
+          "frames": 48,
+          "observed": [
+            0.000519,
+            0.049386
+          ]
+        },
+        {
+          "block": 13824,
+          "frames": 48,
+          "observed": [
+            0.000628,
+            0.049504
+          ]
+        },
+        {
+          "block": 15360,
+          "frames": 48,
+          "observed": [
+            0.000558,
+            0.049187
+          ]
+        },
+        {
+          "block": 17664,
+          "frames": 48,
+          "observed": [
+            0.000481,
+            0.049158
+          ]
+        },
+        {
+          "block": 50688,
+          "frames": 48,
+          "observed": [
+            0.000525,
+            0.049564
+          ]
+        }
+      ]
+    },
+    "p960-n4": {
+      "unresolved": "Missing or inconsistent stereo alignment"
+    }
+  }
+}

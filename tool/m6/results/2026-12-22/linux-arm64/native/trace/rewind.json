@@ -1,0 +1,322 @@
+[
+  {
+    "channel": 0,
+    "segment": 0,
+    "startFrames": 480,
+    "pauseFrames": 394,
+    "resumeFrames": 283,
+    "startResidual": 0,
+    "gapResidual": 0,
+    "cursorResidual": null
+  },
+  {
+    "channel": 0,
+    "segment": 1,
+    "startFrames": 496,
+    "pauseFrames": 275,
+    "resumeFrames": 258,
+    "startResidual": 0,
+    "gapResidual": 0,
+    "cursorResidual": 0
+  },
+  {
+    "channel": 0,
+    "segment": 2,
+    "startFrames": 480,
+    "pauseFrames": 197,
+    "resumeFrames": 133,
+    "startResidual": 0,
+    "gapResidual": 0,
+    "cursorResidual": null
+  },
+  {
+    "channel": 0,
+    "segment": 3,
+    "startFrames": 480,
+    "pauseFrames": 255,
+    "resumeFrames": 169,
+    "startResidual": 0,
+    "gapResidual": 0,
+    "cursorResidual": 0
+  },
+  {
+    "channel": 0,
+    "segment": 4,
+    "startFrames": 513,
+    "pauseFrames": 408,
+    "resumeFrames": 276,
+    "startResidual": 0,
+    "gapResidual": 0,
+    "cursorResidual": null
+  },
+  {
+    "channel": 0,
+    "segment": 5,
+    "startFrames": 453,
+    "pauseFrames": 469,
+    "resumeFrames": 173,
+    "startResidual": 0,
+    "gapResidual": 0,
+    "cursorResidual": 0
+  },
+  {
+    "channel": 0,
+    "segment": 6,
+    "startFrames": 480,
+    "pauseFrames": 354,
+    "resumeFrames": 269,
+    "startResidual": 0,
+    "gapResidual": 0,
+    "cursorResidual": null
+  },
+  {
+    "channel": 0,
+    "segment": 7,
+    "startFrames": 502,
+    "pauseFrames": 281,
+    "resumeFrames": 52,
+    "startResidual": 0,
+    "gapResidual": 0,
+    "cursorResidual": 0
+  },
+  {
+    "channel": 0,
+    "segment": 8,
+    "startFrames": 485,
+    "pauseFrames": 169,
+    "resumeFrames": 269,
+    "startResidual": 0,
+    "gapResidual": 0,
+    "cursorResidual": null
+  },
+  {
+    "channel": 0,
+    "segment": 9,
+    "startFrames": 401,
+    "pauseFrames": 184,
+    "resumeFrames": 85,
+    "startResidual": 0,
+    "gapResidual": 0,
+    "cursorResidual": 0
+  },
+  {
+    "channel": 0,
+    "segment": 10,
+    "startFrames": 480,
+    "pauseFrames": 223,
+    "resumeFrames": 281,
+    "startResidual": 0,
+    "gapResidual": 0,
+    "cursorResidual": null
+  },
+  {
+    "channel": 0,
+    "segment": 11,
+    "startFrames": 480,
+    "pauseFrames": 99,
+    "resumeFrames": 151,
+    "startResidual": 0,
+    "gapResidual": 0,
+    "cursorResidual": 0
+  },
+  {
+    "channel": 0,
+    "segment": 12,
+    "startFrames": 480,
+    "pauseFrames": 405,
+    "resumeFrames": 270,
+    "startResidual": 0,
+    "gapResidual": 0,
+    "cursorResidual": null
+  },
+  {
+    "channel": 0,
+    "segment": 13,
+    "startFrames": 392,
+    "pauseFrames": 323,
+    "resumeFrames": 189,
+    "startResidual": 0,
+    "gapResidual": 0,
+    "cursorResidual": 0
+  },
+  {
+    "channel": 0,
+    "segment": 14,
+    "startFrames": 420,
+    "pauseFrames": 253,
+    "resumeFrames": 112,
+    "startResidual": 0,
+    "gapResidual": 0,
+    "cursorResidual": null
+  },
+  {
+    "channel": 0,
+    "segment": 15,
+    "startFrames": 480,
+    "pauseFrames": 353,
+    "resumeFrames": 193,
+    "startResidual": 0,
+    "gapResidual": 0,
+    "cursorResidual": 0
+  },
+  {
+    "channel": 1,
+    "segment": 0,
+    "startFrames": 480,
+    "pauseFrames": 394,
+    "resumeFrames": 283,
+    "startResidual": 0,
+    "gapResidual": 0,
+    "cursorResidual": null
+  },
+  {
+    "channel": 1,
+    "segment": 1,
+    "startFrames": 496,
+    "pauseFrames": 275,
+    "resumeFrames": 258,
+    "startResidual": 0,
+    "gapResidual": 0,
+    "cursorResidual": 0
+  },
+  {
+    "channel": 1,
+    "segment": 2,
+    "startFrames": 480,
+    "pauseFrames": 197,
+    "resumeFrames": 133,
+    "startResidual": 0,
+    "gapResidual": 0,
+    "cursorResidual": null
+  },
+  {
+    "channel": 1,
+    "segment": 3,
+    "startFrames": 480,
+    "pauseFrames": 255,
+    "resumeFrames": 169,
+    "startResidual": 0,
+    "gapResidual": 0,
+    "cursorResidual": 0
+  },
+  {
+    "channel": 1,
+    "segment": 4,
+    "startFrames": 513,
+    "pauseFrames": 408,
+    "resumeFrames": 276,
+    "startResidual": 0,
+    "gapResidual": 0,
+    "cursorResidual": null
+  },
+  {
+    "channel": 1,
+    "segment": 5,
+    "startFrames": 453,
+    "pauseFrames": 469,
+    "resumeFrames": 173,
+    "startResidual": 0,
+    "gapResidual": 0,
+    "cursorResidual": 0
+  },
+  {
+    "channel": 1,
+    "segment": 6,
+    "startFrames": 480,
+    "pauseFrames": 354,
+    "resumeFrames": 269,
+    "startResidual": 0,
+    "gapResidual": 0,
+    "cursorResidual": null
+  },
+  {
+    "channel": 1,
+    "segment": 7,
+    "startFrames": 502,
+    "pauseFrames": 281,
+    "resumeFrames": 52,
+    "startResidual": 0,
+    "gapResidual": 0,
+    "cursorResidual": 0
+  },
+  {
+    "channel": 1,
+    "segment": 8,
+    "startFrames": 485,
+    "pauseFrames": 169,
+    "resumeFrames": 269,
+    "startResidual": 0,
+    "gapResidual": 0,
+    "cursorResidual": null
+  },
+  {
+    "channel": 1,
+    "segment": 9,
+    "startFrames": 401,
+    "pauseFrames": 184,
+    "resumeFrames": 85,
+    "startResidual": 0,
+    "gapResidual": 0,
+    "cursorResidual": 0
+  },
+  {
+    "channel": 1,
+    "segment": 10,
+    "startFrames": 480,
+    "pauseFrames": 223,
+    "resumeFrames": 281,
+    "startResidual": 0,
+    "gapResidual": 0,
+    "cursorResidual": null
+  },
+  {
+    "channel": 1,
+    "segment": 11,
+    "startFrames": 480,
+    "pauseFrames": 99,
+    "resumeFrames": 151,
+    "startResidual": 0,
+    "gapResidual": 0,
+    "cursorResidual": 0
+  },
+  {
+    "channel": 1,
+    "segment": 12,
+    "startFrames": 480,
+    "pauseFrames": 405,
+    "resumeFrames": 270,
+    "startResidual": 0,
+    "gapResidual": 0,
+    "cursorResidual": null
+  },
+  {
+    "channel": 1,
+    "segment": 13,
+    "startFrames": 392,
+    "pauseFrames": 323,
+    "resumeFrames": 189,
+    "startResidual": 0,
+    "gapResidual": 0,
+    "cursorResidual": 0
+  },
+  {
+    "channel": 1,
+    "segment": 14,
+    "startFrames": 420,
+    "pauseFrames": 253,
+    "resumeFrames": 112,
+    "startResidual": 0,
+    "gapResidual": 0,
+    "cursorResidual": null
+  },
+  {
+    "channel": 1,
+    "segment": 15,
+    "startFrames": 480,
+    "pauseFrames": 353,
+    "resumeFrames": 193,
+    "startResidual": 0,
+    "gapResidual": 0,
+    "cursorResidual": 0
+  }
+]

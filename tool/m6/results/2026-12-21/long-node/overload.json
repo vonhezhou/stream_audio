@@ -1,0 +1,82 @@
+[
+  {
+    "explicitOverload": true,
+    "local": "2026-12-21 20:42:34.799",
+    "reporterID": 184236917129217,
+    "frame": 337408,
+    "startTicks": 6984627136070,
+    "lateness": 1,
+    "ioPageFaultsDuration": 0,
+    "multiCycleIoPageFaults": 0
+  },
+  {
+    "explicitOverload": true,
+    "local": "2026-12-21 20:42:34.839",
+    "reporterID": 184236917129217,
+    "frame": 339456,
+    "startTicks": 6984628160065,
+    "lateness": 2048,
+    "ioPageFaultsDuration": 0,
+    "multiCycleIoPageFaults": 0
+  },
+  {
+    "explicitOverload": true,
+    "local": "2026-12-21 20:42:34.882",
+    "reporterID": 184241212096513,
+    "frame": 342016,
+    "startTicks": 6984629184060,
+    "lateness": 1,
+    "ioPageFaultsDuration": 0,
+    "multiCycleIoPageFaults": 0
+  },
+  {
+    "explicitOverload": true,
+    "local": "2026-12-21 20:42:34.924",
+    "reporterID": 184241212096513,
+    "frame": 344064,
+    "startTicks": 6984630208055,
+    "lateness": 2048,
+    "ioPageFaultsDuration": 0,
+    "multiCycleIoPageFaults": 0
+  },
+  {
+    "explicitOverload": false,
+    "local": "2026-12-21 20:45:00.344",
+    "reporterID": 185684321107969,
+    "frame": 266752,
+    "startTicks": 6988120290318,
+    "lateness": 1,
+    "ioPageFaultsDuration": 0,
+    "multiCycleIoPageFaults": 0
+  },
+  {
+    "explicitOverload": true,
+    "local": "2026-12-21 20:45:00.354",
+    "reporterID": 185684321107969,
+    "frame": 267264,
+    "startTicks": 6988120546316,
+    "lateness": 512,
+    "ioPageFaultsDuration": 0,
+    "multiCycleIoPageFaults": 0
+  },
+  {
+    "explicitOverload": true,
+    "local": "2026-12-21 20:45:00.386",
+    "reporterID": 185688616075265,
+    "frame": 268288,
+    "startTicks": 6988121314313,
+    "lateness": 1,
+    "ioPageFaultsDuration": 0,
+    "multiCycleIoPageFaults": 0
+  },
+  {
+    "explicitOverload": true,
+    "local": "2026-12-21 20:45:00.409",
+    "reporterID": 185688616075265,
+    "frame": 269312,
+    "startTicks": 6988121826310,
+    "lateness": 1024,
+    "ioPageFaultsDuration": 0,
+    "multiCycleIoPageFaults": 0
+  }
+]

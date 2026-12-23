@@ -1,0 +1,12 @@
+5 min
+Date/Time:       2026-12-19 18:21:15.702 +0800
+Launch Time:     2026-12-19 18:16:15.530 +0800
+Physical footprint:         43.1M
+MALLOC ZONE                                      SIZE       SIZE       SIZE       SIZE      COUNT  ALLOCATED  FRAG SIZE  % FRAG   COUNT
+TOTAL                                           72.5M      13.6M      13.5M      4800K      71588      11.7M      6549K     36%      97
+30 min
+Date/Time:       2026-12-19 18:46:17.731 +0800
+Launch Time:     2026-12-19 18:16:15.530 +0800
+Physical footprint:         48.4M
+MALLOC ZONE                                      SIZE       SIZE       SIZE       SIZE      COUNT  ALLOCATED  FRAG SIZE  % FRAG   COUNT
+TOTAL                                           72.5M       9.9M       9.9M      9152K      72123      11.4M      7594K     40%      99

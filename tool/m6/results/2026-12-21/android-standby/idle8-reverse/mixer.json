@@ -1,0 +1,47 @@
+[
+  {
+    "playback": "split",
+    "periods": 23,
+    "firstToLastEndUs": 444326,
+    "shifts": [
+      {
+        "block": 1056,
+        "delta": 66,
+        "sincePreviousStartUs": 458,
+        "writeUs": 185,
+        "endFromFirstStartUs": 643,
+        "sourceOffsetUs": 22000
+      },
+      {
+        "block": 2112,
+        "delta": 56,
+        "sincePreviousStartUs": 12999,
+        "writeUs": 154,
+        "endFromFirstStartUs": 13611,
+        "sourceOffsetUs": 44000
+      },
+      {
+        "block": 3168,
+        "delta": 66,
+        "sincePreviousStartUs": 11711,
+        "writeUs": 328,
+        "endFromFirstStartUs": 25496,
+        "sourceOffsetUs": 66000
+      },
+      {
+        "block": 4224,
+        "delta": 66,
+        "sincePreviousStartUs": 12101,
+        "writeUs": 7487,
+        "endFromFirstStartUs": 44756,
+        "sourceOffsetUs": 88000
+      }
+    ]
+  },
+  {
+    "playback": "single",
+    "periods": 23,
+    "firstToLastEndUs": 444138,
+    "shifts": []
+  }
+]

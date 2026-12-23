@@ -1,0 +1,54 @@
+{
+  "period": 1056,
+  "sameChanges": true,
+  "captures": [
+    {
+      "periods": 46,
+      "minimumScore": 0.988058,
+      "initialOffset": 247,
+      "changes": [
+        {
+          "previousBlock": 24288,
+          "block": 25344,
+          "delta": 66
+        }
+      ]
+    },
+    {
+      "periods": 46,
+      "minimumScore": 0.988058,
+      "initialOffset": 247,
+      "changes": [
+        {
+          "previousBlock": 24288,
+          "block": 25344,
+          "delta": 66
+        }
+      ]
+    },
+    {
+      "periods": 46,
+      "minimumScore": 0.992885,
+      "initialOffset": 247,
+      "changes": [
+        {
+          "previousBlock": 24288,
+          "block": 25344,
+          "delta": 66
+        }
+      ]
+    },
+    {
+      "periods": 46,
+      "minimumScore": 0.992885,
+      "initialOffset": 247,
+      "changes": [
+        {
+          "previousBlock": 24288,
+          "block": 25344,
+          "delta": 66
+        }
+      ]
+    }
+  ]
+}

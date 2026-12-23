@@ -1,0 +1,1131 @@
+{
+  "unpaired": {
+    "name": "t100-1",
+    "packets": 153,
+    "common": 0,
+    "grids": [],
+    "calibrated": 0,
+    "passed": 0,
+    "resolved": 1,
+    "before_first": 6,
+    "minusOne_first": 6,
+    "plusOne_first": 6,
+    "shift_first": 6,
+    "steady_first": 26,
+    "steady_second": 10,
+    "firstCopy": 6,
+    "secondCopy": 0,
+    "fill66": 3,
+    "cadence": {
+      "packets": 153,
+      "medianFrames": 495,
+      "medianIntervalUs": 10354.5
+    }
+  },
+  "t100": {
+    "passed": 2,
+    "minBound": 3168,
+    "resolved": 4,
+    "shifts": 4,
+    "frames": 68,
+    "runs": [
+      {
+        "name": "t100-2",
+        "samples": 990,
+        "lastHw": 80256,
+        "xrun": false,
+        "minObserved": 3168,
+        "minBound": 3168,
+        "maxSpanUs": 2903,
+        "maxWriteGapUs": 1,
+        "passed": 1,
+        "calibrated": 1,
+        "copies": [
+          {
+            "firstBlock": 5280,
+            "extraFrames": 0,
+            "elapsedUs": [
+              461578,
+              465799
+            ],
+            "adjacentUs": [
+              [
+                456561,
+                459950
+              ],
+              [
+                459277,
+                463101
+              ]
+            ]
+          },
+          {
+            "firstBlock": 33792,
+            "extraFrames": 0,
+            "elapsedUs": [
+              460313,
+              463037
+            ],
+            "adjacentUs": [
+              [
+                463173,
+                467310
+              ],
+              [
+                462195,
+                465894
+              ]
+            ]
+          }
+        ],
+        "fill66": 0,
+        "shifts": [],
+        "cadence": {
+          "packets": 139,
+          "medianFrames": 563,
+          "medianIntervalUs": 11778.5
+        }
+      },
+      {
+        "name": "t100-3",
+        "samples": 986,
+        "lastHw": 79200,
+        "xrun": false,
+        "minObserved": 3168,
+        "minBound": 3168,
+        "maxSpanUs": 3496,
+        "maxWriteGapUs": 1,
+        "passed": 0,
+        "calibrated": 0,
+        "copies": [
+          {
+            "firstBlock": 5280,
+            "extraFrames": 61,
+            "elapsedUs": [
+              460004,
+              463589
+            ],
+            "adjacentUs": [
+              [
+                460676,
+                463714
+              ],
+              [
+                463955,
+                467388
+              ]
+            ]
+          },
+          {
+            "firstBlock": 33792,
+            "extraFrames": 0,
+            "elapsedUs": [
+              461874,
+              465039
+            ],
+            "adjacentUs": [
+              [
+                460201,
+                464443
+              ],
+              [
+                459039,
+                463822
+              ]
+            ]
+          }
+        ],
+        "fill66": 0,
+        "shifts": [
+          {
+            "block": 6336,
+            "frames": 42,
+            "lower": 3168,
+            "spanUs": 1700
+          },
+          {
+            "block": 16896,
+            "frames": 14,
+            "lower": 3168,
+            "spanUs": 1947
+          },
+          {
+            "block": 27456,
+            "frames": 5,
+            "lower": 3168,
+            "spanUs": 1887
+          }
+        ],
+        "cadence": {
+          "packets": 139,
+          "medianFrames": 555,
+          "medianIntervalUs": 11584.0
+        }
+      },
+      {
+        "name": "t100-4",
+        "samples": 986,
+        "lastHw": 79200,
+        "xrun": false,
+        "minObserved": 3168,
+        "minBound": 3168,
+        "maxSpanUs": 2840,
+        "maxWriteGapUs": 1,
+        "passed": 0,
+        "calibrated": 0,
+        "copies": [
+          {
+            "firstBlock": 5280,
+            "extraFrames": 7,
+            "elapsedUs": [
+              460384,
+              463298
+            ],
+            "adjacentUs": [
+              [
+                462053,
+                465885
+              ],
+              [
+                464294,
+                467681
+              ]
+            ]
+          },
+          {
+            "firstBlock": 33792,
+            "extraFrames": 0,
+            "elapsedUs": [
+              458798,
+              462283
+            ],
+            "adjacentUs": [
+              [
+                463183,
+                467115
+              ],
+              [
+                461100,
+                465055
+              ]
+            ]
+          }
+        ],
+        "fill66": 0,
+        "shifts": [
+          {
+            "block": 14784,
+            "frames": 7,
+            "lower": 3168,
+            "spanUs": 2144
+          }
+        ],
+        "cadence": {
+          "packets": 138,
+          "medianFrames": 558.5,
+          "medianIntervalUs": 11711
+        }
+      },
+      {
+        "name": "t100-5",
+        "samples": 995,
+        "lastHw": 79200,
+        "xrun": false,
+        "minObserved": 3168,
+        "minBound": 3168,
+        "maxSpanUs": 2890,
+        "maxWriteGapUs": 1,
+        "passed": 1,
+        "calibrated": 1,
+        "copies": [
+          {
+            "firstBlock": 5280,
+            "extraFrames": 0,
+            "elapsedUs": [
+              456445,
+              459520
+            ],
+            "adjacentUs": [
+              [
+                462679,
+                466656
+              ],
+              [
+                461219,
+                464018
+              ]
+            ]
+          },
+          {
+            "firstBlock": 33792,
+            "extraFrames": 0,
+            "elapsedUs": [
+              461415,
+              465604
+            ],
+            "adjacentUs": [
+              [
+                462626,
+                467226
+              ],
+              [
+                458490,
+                462391
+              ]
+            ]
+          }
+        ],
+        "fill66": 0,
+        "shifts": [],
+        "cadence": {
+          "packets": 138,
+          "medianFrames": 551.5,
+          "medianIntervalUs": 11578
+        }
+      }
+    ]
+  },
+  "t200": {
+    "passed": 0,
+    "minBound": 3168,
+    "resolved": 4,
+    "shifts": 15,
+    "frames": 694,
+    "runs": [
+      {
+        "name": "t200-1",
+        "samples": 1286,
+        "lastHw": 79200,
+        "xrun": false,
+        "minObserved": 3168,
+        "minBound": 3168,
+        "maxSpanUs": 8955,
+        "maxWriteGapUs": 1,
+        "passed": 0,
+        "calibrated": 0,
+        "copies": [
+          {
+            "firstBlock": 5280,
+            "extraFrames": 114,
+            "elapsedUs": [
+              459661,
+              463082
+            ],
+            "adjacentUs": [
+              [
+                459712,
+                462331
+              ],
+              [
+                458625,
+                461311
+              ]
+            ]
+          },
+          {
+            "firstBlock": 33792,
+            "extraFrames": 0,
+            "elapsedUs": [
+              460437,
+              463058
+            ],
+            "adjacentUs": [
+              [
+                460345,
+                462948
+              ],
+              [
+                462479,
+                464911
+              ]
+            ]
+          }
+        ],
+        "fill66": 1,
+        "shifts": [
+          {
+            "block": 6336,
+            "frames": 66,
+            "lower": 3168,
+            "spanUs": 1218
+          },
+          {
+            "block": 10560,
+            "frames": 48,
+            "lower": 3168,
+            "spanUs": 1276
+          }
+        ],
+        "cadence": {
+          "packets": 294,
+          "medianFrames": 253.0,
+          "medianIntervalUs": 5274
+        }
+      },
+      {
+        "name": "t200-2",
+        "samples": 1205,
+        "lastHw": 79200,
+        "xrun": false,
+        "minObserved": 3168,
+        "minBound": 3168,
+        "maxSpanUs": 3010,
+        "maxWriteGapUs": 1,
+        "passed": 0,
+        "calibrated": 0,
+        "copies": [
+          {
+            "firstBlock": 5280,
+            "extraFrames": 155,
+            "elapsedUs": [
+              460858,
+              464089
+            ],
+            "adjacentUs": [
+              [
+                460694,
+                463553
+              ],
+              [
+                461479,
+                463703
+              ]
+            ]
+          },
+          {
+            "firstBlock": 33792,
+            "extraFrames": 0,
+            "elapsedUs": [
+              461568,
+              463728
+            ],
+            "adjacentUs": [
+              [
+                459567,
+                462626
+              ],
+              [
+                460885,
+                463314
+              ]
+            ]
+          }
+        ],
+        "fill66": 2,
+        "shifts": [
+          {
+            "block": 6336,
+            "frames": 23,
+            "lower": 3168,
+            "spanUs": 1106
+          },
+          {
+            "block": 9504,
+            "frames": 66,
+            "lower": 3168,
+            "spanUs": 1628
+          },
+          {
+            "block": 13728,
+            "frames": 66,
+            "lower": 3168,
+            "spanUs": 1426
+          }
+        ],
+        "cadence": {
+          "packets": 279,
+          "medianFrames": 271,
+          "medianIntervalUs": 5740.5
+        }
+      },
+      {
+        "name": "t200-3",
+        "samples": 1008,
+        "lastHw": 79200,
+        "xrun": false,
+        "minObserved": 3168,
+        "minBound": 3168,
+        "maxSpanUs": 2986,
+        "maxWriteGapUs": 1,
+        "passed": 0,
+        "calibrated": 0,
+        "copies": [
+          {
+            "firstBlock": 5280,
+            "extraFrames": 258,
+            "elapsedUs": [
+              460718,
+              464131
+            ],
+            "adjacentUs": [
+              [
+                460282,
+                463625
+              ],
+              [
+                462280,
+                465332
+              ]
+            ]
+          },
+          {
+            "firstBlock": 33792,
+            "extraFrames": 0,
+            "elapsedUs": [
+              461183,
+              465052
+            ],
+            "adjacentUs": [
+              [
+                459152,
+                461937
+              ],
+              [
+                461421,
+                464422
+              ]
+            ]
+          }
+        ],
+        "fill66": 3,
+        "shifts": [
+          {
+            "block": 6336,
+            "frames": 66,
+            "lower": 3168,
+            "spanUs": 1729
+          },
+          {
+            "block": 7392,
+            "frames": 10,
+            "lower": 3168,
+            "spanUs": 1654
+          },
+          {
+            "block": 9504,
+            "frames": 66,
+            "lower": 3168,
+            "spanUs": 1755
+          },
+          {
+            "block": 10560,
+            "frames": 50,
+            "lower": 3168,
+            "spanUs": 1428
+          },
+          {
+            "block": 13728,
+            "frames": 66,
+            "lower": 3168,
+            "spanUs": 1779
+          }
+        ],
+        "cadence": {
+          "packets": 256,
+          "medianFrames": 303.0,
+          "medianIntervalUs": 6366
+        }
+      },
+      {
+        "name": "t200-4",
+        "samples": 1063,
+        "lastHw": 79200,
+        "xrun": false,
+        "minObserved": 3168,
+        "minBound": 3168,
+        "maxSpanUs": 2761,
+        "maxWriteGapUs": 1,
+        "passed": 0,
+        "calibrated": 0,
+        "copies": [
+          {
+            "firstBlock": 5280,
+            "extraFrames": 167,
+            "elapsedUs": [
+              461307,
+              464470
+            ],
+            "adjacentUs": [
+              [
+                460014,
+                463045
+              ],
+              [
+                458750,
+                461962
+              ]
+            ]
+          },
+          {
+            "firstBlock": 33792,
+            "extraFrames": 0,
+            "elapsedUs": [
+              460171,
+              463260
+            ],
+            "adjacentUs": [
+              [
+                460825,
+                464115
+              ],
+              [
+                459622,
+                462683
+              ]
+            ]
+          }
+        ],
+        "fill66": 1,
+        "shifts": [
+          {
+            "block": 7392,
+            "frames": 66,
+            "lower": 3168,
+            "spanUs": 1573
+          },
+          {
+            "block": 8448,
+            "frames": 24,
+            "lower": 3168,
+            "spanUs": 1383
+          },
+          {
+            "block": 14784,
+            "frames": 39,
+            "lower": 3168,
+            "spanUs": 2045
+          },
+          {
+            "block": 16896,
+            "frames": 27,
+            "lower": 3168,
+            "spanUs": 1648
+          },
+          {
+            "block": 20064,
+            "frames": 11,
+            "lower": 3168,
+            "spanUs": 1787
+          }
+        ],
+        "cadence": {
+          "packets": 258,
+          "medianFrames": 301.0,
+          "medianIntervalUs": 6316
+        }
+      }
+    ]
+  },
+  "t50": {
+    "passed": 4,
+    "minBound": 3168,
+    "resolved": 4,
+    "shifts": 0,
+    "frames": 0,
+    "runs": [
+      {
+        "name": "t50-1",
+        "samples": 1229,
+        "lastHw": 80256,
+        "xrun": false,
+        "minObserved": 3168,
+        "minBound": 3168,
+        "maxSpanUs": 2812,
+        "maxWriteGapUs": 0,
+        "passed": 1,
+        "calibrated": 1,
+        "copies": [
+          {
+            "firstBlock": 5280,
+            "extraFrames": 0,
+            "elapsedUs": [
+              460418,
+              462926
+            ],
+            "adjacentUs": [
+              [
+                460273,
+                463167
+              ],
+              [
+                462552,
+                464839
+              ]
+            ]
+          },
+          {
+            "firstBlock": 33792,
+            "extraFrames": 0,
+            "elapsedUs": [
+              460134,
+              462589
+            ],
+            "adjacentUs": [
+              [
+                458610,
+                461357
+              ],
+              [
+                459866,
+                464230
+              ]
+            ]
+          }
+        ],
+        "fill66": 0,
+        "shifts": [],
+        "cadence": {
+          "packets": 76,
+          "medianFrames": 1011.0,
+          "medianIntervalUs": 21085
+        }
+      },
+      {
+        "name": "t50-2",
+        "samples": 1149,
+        "lastHw": 80256,
+        "xrun": false,
+        "minObserved": 3168,
+        "minBound": 3168,
+        "maxSpanUs": 3338,
+        "maxWriteGapUs": 1,
+        "passed": 1,
+        "calibrated": 1,
+        "copies": [
+          {
+            "firstBlock": 5280,
+            "extraFrames": 0,
+            "elapsedUs": [
+              459460,
+              462421
+            ],
+            "adjacentUs": [
+              [
+                460606,
+                463071
+              ],
+              [
+                465855,
+                468178
+              ]
+            ]
+          },
+          {
+            "firstBlock": 33792,
+            "extraFrames": 0,
+            "elapsedUs": [
+              461702,
+              464327
+            ],
+            "adjacentUs": [
+              [
+                465616,
+                468945
+              ],
+              [
+                460410,
+                463837
+              ]
+            ]
+          }
+        ],
+        "fill66": 0,
+        "shifts": [],
+        "cadence": {
+          "packets": 76,
+          "medianFrames": 1012.5,
+          "medianIntervalUs": 21143
+        }
+      },
+      {
+        "name": "t50-3",
+        "samples": 1031,
+        "lastHw": 79200,
+        "xrun": false,
+        "minObserved": 3168,
+        "minBound": 3168,
+        "maxSpanUs": 3607,
+        "maxWriteGapUs": 1,
+        "passed": 1,
+        "calibrated": 1,
+        "copies": [
+          {
+            "firstBlock": 5280,
+            "extraFrames": 0,
+            "elapsedUs": [
+              460670,
+              463407
+            ],
+            "adjacentUs": [
+              [
+                463630,
+                466903
+              ],
+              [
+                463355,
+                466187
+              ]
+            ]
+          },
+          {
+            "firstBlock": 33792,
+            "extraFrames": 0,
+            "elapsedUs": [
+              461423,
+              464596
+            ],
+            "adjacentUs": [
+              [
+                465841,
+                469443
+              ],
+              [
+                455268,
+                458828
+              ]
+            ]
+          }
+        ],
+        "fill66": 0,
+        "shifts": [],
+        "cadence": {
+          "packets": 75,
+          "medianFrames": 1034,
+          "medianIntervalUs": 21550.5
+        }
+      },
+      {
+        "name": "t50-4",
+        "samples": 1066,
+        "lastHw": 79200,
+        "xrun": false,
+        "minObserved": 3168,
+        "minBound": 3168,
+        "maxSpanUs": 3472,
+        "maxWriteGapUs": 1,
+        "passed": 1,
+        "calibrated": 1,
+        "copies": [
+          {
+            "firstBlock": 5280,
+            "extraFrames": 0,
+            "elapsedUs": [
+              456253,
+              459348
+            ],
+            "adjacentUs": [
+              [
+                461042,
+                463935
+              ],
+              [
+                462285,
+                465987
+              ]
+            ]
+          },
+          {
+            "firstBlock": 33792,
+            "extraFrames": 0,
+            "elapsedUs": [
+              462090,
+              465774
+            ],
+            "adjacentUs": [
+              [
+                458478,
+                463455
+              ],
+              [
+                460150,
+                462987
+              ]
+            ]
+          }
+        ],
+        "fill66": 0,
+        "shifts": [],
+        "cadence": {
+          "packets": 74,
+          "medianFrames": 1029.5,
+          "medianIntervalUs": 21477
+        }
+      }
+    ]
+  },
+  "t100b": {
+    "passed": 2,
+    "minBound": 3168,
+    "resolved": 4,
+    "shifts": 6,
+    "frames": 309,
+    "runs": [
+      {
+        "name": "t100b-1",
+        "samples": 1132,
+        "lastHw": 80256,
+        "xrun": false,
+        "minObserved": 3168,
+        "minBound": 3168,
+        "maxSpanUs": 10206,
+        "maxWriteGapUs": 0,
+        "passed": 0,
+        "calibrated": 0,
+        "copies": [
+          {
+            "firstBlock": 5280,
+            "extraFrames": 177,
+            "elapsedUs": [
+              463023,
+              465521
+            ],
+            "adjacentUs": [
+              [
+                460984,
+                463307
+              ],
+              [
+                459948,
+                462431
+              ]
+            ]
+          },
+          {
+            "firstBlock": 33792,
+            "extraFrames": 0,
+            "elapsedUs": [
+              462732,
+              465864
+            ],
+            "adjacentUs": [
+              [
+                461583,
+                464283
+              ],
+              [
+                456806,
+                460063
+              ]
+            ]
+          }
+        ],
+        "fill66": 1,
+        "shifts": [
+          {
+            "block": 10560,
+            "frames": 24,
+            "lower": 3168,
+            "spanUs": 1606
+          },
+          {
+            "block": 11616,
+            "frames": 66,
+            "lower": 3168,
+            "spanUs": 1466
+          },
+          {
+            "block": 12672,
+            "frames": 32,
+            "lower": 3168,
+            "spanUs": 1207
+          },
+          {
+            "block": 24288,
+            "frames": 55,
+            "lower": 3168,
+            "spanUs": 1104
+          }
+        ],
+        "cadence": {
+          "packets": 147,
+          "medianFrames": 529,
+          "medianIntervalUs": 11083.5
+        }
+      },
+      {
+        "name": "t100b-2",
+        "samples": 1158,
+        "lastHw": 80256,
+        "xrun": false,
+        "minObserved": 3168,
+        "minBound": 3168,
+        "maxSpanUs": 6019,
+        "maxWriteGapUs": 1,
+        "passed": 1,
+        "calibrated": 1,
+        "copies": [
+          {
+            "firstBlock": 5280,
+            "extraFrames": 0,
+            "elapsedUs": [
+              460646,
+              463045
+            ],
+            "adjacentUs": [
+              [
+                459584,
+                462180
+              ],
+              [
+                463941,
+                466574
+              ]
+            ]
+          },
+          {
+            "firstBlock": 33792,
+            "extraFrames": 0,
+            "elapsedUs": [
+              460619,
+              463459
+            ],
+            "adjacentUs": [
+              [
+                460127,
+                463434
+              ],
+              [
+                457368,
+                460087
+              ]
+            ]
+          }
+        ],
+        "fill66": 0,
+        "shifts": [],
+        "cadence": {
+          "packets": 147,
+          "medianFrames": 511,
+          "medianIntervalUs": 10715.5
+        }
+      },
+      {
+        "name": "t100b-3",
+        "samples": 1010,
+        "lastHw": 79200,
+        "xrun": false,
+        "minObserved": 3168,
+        "minBound": 3168,
+        "maxSpanUs": 3053,
+        "maxWriteGapUs": 1,
+        "passed": 1,
+        "calibrated": 1,
+        "copies": [
+          {
+            "firstBlock": 5280,
+            "extraFrames": 0,
+            "elapsedUs": [
+              459568,
+              462868
+            ],
+            "adjacentUs": [
+              [
+                460815,
+                463297
+              ],
+              [
+                461467,
+                465101
+              ]
+            ]
+          },
+          {
+            "firstBlock": 33792,
+            "extraFrames": 0,
+            "elapsedUs": [
+              462700,
+              465908
+            ],
+            "adjacentUs": [
+              [
+                457892,
+                461026
+              ],
+              [
+                461791,
+                466439
+              ]
+            ]
+          }
+        ],
+        "fill66": 0,
+        "shifts": [],
+        "cadence": {
+          "packets": 139,
+          "medianFrames": 549,
+          "medianIntervalUs": 11524.0
+        }
+      },
+      {
+        "name": "t100b-4",
+        "samples": 992,
+        "lastHw": 79200,
+        "xrun": false,
+        "minObserved": 3168,
+        "minBound": 3168,
+        "maxSpanUs": 3175,
+        "maxWriteGapUs": 1,
+        "passed": 0,
+        "calibrated": 0,
+        "copies": [
+          {
+            "firstBlock": 5280,
+            "extraFrames": 132,
+            "elapsedUs": [
+              461478,
+              464968
+            ],
+            "adjacentUs": [
+              [
+                461089,
+                464450
+              ],
+              [
+                464631,
+                467708
+              ]
+            ]
+          },
+          {
+            "firstBlock": 33792,
+            "extraFrames": 0,
+            "elapsedUs": [
+              457986,
+              462019
+            ],
+            "adjacentUs": [
+              [
+                459217,
+                462683
+              ],
+              [
+                457568,
+                460843
+              ]
+            ]
+          }
+        ],
+        "fill66": 2,
+        "shifts": [
+          {
+            "block": 6336,
+            "frames": 66,
+            "lower": 3168,
+            "spanUs": 1292
+          },
+          {
+            "block": 13728,
+            "frames": 66,
+            "lower": 3168,
+            "spanUs": 1791
+          }
+        ],
+        "cadence": {
+          "packets": 140,
+          "medianFrames": 545.0,
+          "medianIntervalUs": 11392
+        }
+      }
+    ]
+  }
+}

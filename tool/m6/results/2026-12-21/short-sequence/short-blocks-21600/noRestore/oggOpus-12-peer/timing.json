@@ -1,0 +1,89 @@
+{
+  "batches": 1800,
+  "stallMs": 0,
+  "gaps": 1,
+  "details": [
+    {
+      "positionUs": 14820000,
+      "previousPlayingPositionUs": 14808000,
+      "previousPlayingMainToEmptyUs": -8560,
+      "epochUs": 1797852025070140,
+      "withinSegmentUs": 0,
+      "duringPlannedStall": false,
+      "lastAdmissionToEmptyUs": 18791,
+      "emptyToMainUs": 8615,
+      "mainToDartUs": 76,
+      "emptyToPlayingUs": 10709,
+      "lastReplyRelativeToEmptyUs": -18666,
+      "lastAckRelativeToEmptyUs": -18613,
+      "lastBlockRelativeToEmptyUs": -19154,
+      "pendingBlocks": 0,
+      "tickAgeUs": 175,
+      "lastDelayUs": 0,
+      "delayEndRelativeToEmptyUs": null,
+      "previousDartToEmptyUs": -8670,
+      "previousBufferedUs": 12000,
+      "previousNativeToEmptyUs": 10665,
+      "previousNativeToMainUs": 19225,
+      "previousMainToDartUs": 110,
+      "waitingAtDelivery": false,
+      "nextBlock": {
+        "segment": 1236,
+        "codec": "oggOpus",
+        "offsetBytes": 0,
+        "phase": "beforeReady",
+        "readyUs": 9163,
+        "mainUs": 9186,
+        "readUs": 9266,
+        "admittedUs": 9305
+      },
+      "overlapUs": {
+        "observer": [],
+        "pcm": [],
+        "main": [
+          [
+            -21698,
+            8532
+          ]
+        ]
+      }
+    }
+  ],
+  "playbackFailed": true,
+  "blocks": 1800,
+  "maxReadIntervals": {
+    "boundaryUs": 56675,
+    "insideUs": 0,
+    "toReadyUs": 0,
+    "toMainUs": 0,
+    "toReadUs": 0,
+    "readToAdmitUs": 13600
+  },
+  "longReadIntervals": [],
+  "admissions": {
+    "count": 1796,
+    "outsideInterval": 0,
+    "byMillisecond": {
+      "0": 61,
+      "1": 1048,
+      "2": 618,
+      "3": 64,
+      "4": 3,
+      "5": 2
+    }
+  },
+  "scheduler": {
+    "observer": 0,
+    "pcm": 0,
+    "main": 1,
+    "mainWithBlockActivity": [
+      {
+        "beginUs": 1797852025048442,
+        "endUs": 1797852025078672,
+        "samples": 2,
+        "firstUs": 1797852025050875,
+        "lastUs": 1797852025051087
+      }
+    ]
+  }
+}

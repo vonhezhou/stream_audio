@@ -1,0 +1,982 @@
+{
+  "1000": {
+    "historical": {
+      "referenceReports": 0,
+      "verifiedInside": 0,
+      "emptyBeforeAtLeastOneMatch": 0,
+      "combinations": 3802,
+      "allReported": 5,
+      "allDeliveredInside": 2,
+      "allEmptyInside": null,
+      "selected": [
+        {
+          "startUs": 16384,
+          "endUs": 551533,
+          "lowerUs": 535149,
+          "segments": [
+            2,
+            2,
+            2
+          ],
+          "startup": true,
+          "reports": [
+            [],
+            [],
+            []
+          ],
+          "allDeliveredInside": false
+        },
+        {
+          "startUs": 91319527,
+          "endUs": 91883660,
+          "lowerUs": 564133,
+          "segments": [
+            239,
+            239,
+            238
+          ],
+          "startup": false,
+          "reports": [
+            [
+              {
+                "codec": "adts",
+                "playedUs": 42666,
+                "marked": false,
+                "successorRequested": true,
+                "deliveryUs": [
+                  91765502,
+                  91778700
+                ]
+              }
+            ],
+            [
+              {
+                "codec": "adts",
+                "playedUs": 42666,
+                "marked": false,
+                "successorRequested": true,
+                "deliveryUs": [
+                  91870389,
+                  91881555
+                ]
+              },
+              {
+                "codec": "adts",
+                "playedUs": 384000,
+                "marked": false,
+                "successorRequested": true,
+                "deliveryUs": [
+                  92361791,
+                  92372957
+                ]
+              }
+            ],
+            [
+              {
+                "codec": "mp3",
+                "playedUs": 180979,
+                "marked": false,
+                "successorRequested": true,
+                "deliveryUs": [
+                  91851802,
+                  91881036
+                ]
+              }
+            ]
+          ],
+          "allDeliveredInside": true
+        },
+        {
+          "startUs": 91882953,
+          "endUs": 91883660,
+          "lowerUs": 707,
+          "segments": [
+            239,
+            239,
+            239
+          ],
+          "startup": false,
+          "reports": [
+            [
+              {
+                "codec": "adts",
+                "playedUs": 42666,
+                "marked": false,
+                "successorRequested": true,
+                "deliveryUs": [
+                  91765502,
+                  91778700
+                ]
+              }
+            ],
+            [
+              {
+                "codec": "adts",
+                "playedUs": 42666,
+                "marked": false,
+                "successorRequested": true,
+                "deliveryUs": [
+                  91870389,
+                  91881555
+                ]
+              },
+              {
+                "codec": "adts",
+                "playedUs": 384000,
+                "marked": false,
+                "successorRequested": true,
+                "deliveryUs": [
+                  92361791,
+                  92372957
+                ]
+              }
+            ],
+            [
+              {
+                "codec": "adts",
+                "playedUs": 149333,
+                "marked": false,
+                "successorRequested": true,
+                "deliveryUs": [
+                  92339288,
+                  92368522
+                ]
+              },
+              {
+                "codec": "adts",
+                "playedUs": 384000,
+                "marked": false,
+                "successorRequested": true,
+                "deliveryUs": [
+                  93011696,
+                  93040930
+                ]
+              }
+            ]
+          ],
+          "allDeliveredInside": false
+        },
+        {
+          "startUs": 92202935,
+          "endUs": 92362478,
+          "lowerUs": 159543,
+          "segments": [
+            241,
+            239,
+            239
+          ],
+          "startup": false,
+          "reports": [
+            [
+              {
+                "codec": "mp3",
+                "playedUs": 36979,
+                "marked": false,
+                "successorRequested": true,
+                "deliveryUs": [
+                  92917264,
+                  92930462
+                ]
+              }
+            ],
+            [
+              {
+                "codec": "adts",
+                "playedUs": 42666,
+                "marked": false,
+                "successorRequested": true,
+                "deliveryUs": [
+                  91870389,
+                  91881555
+                ]
+              },
+              {
+                "codec": "adts",
+                "playedUs": 384000,
+                "marked": false,
+                "successorRequested": true,
+                "deliveryUs": [
+                  92361791,
+                  92372957
+                ]
+              }
+            ],
+            [
+              {
+                "codec": "adts",
+                "playedUs": 149333,
+                "marked": false,
+                "successorRequested": true,
+                "deliveryUs": [
+                  92339288,
+                  92368522
+                ]
+              },
+              {
+                "codec": "adts",
+                "playedUs": 384000,
+                "marked": false,
+                "successorRequested": true,
+                "deliveryUs": [
+                  93011696,
+                  93040930
+                ]
+              }
+            ]
+          ],
+          "allDeliveredInside": false
+        },
+        {
+          "startUs": 103730942,
+          "endUs": 104443418,
+          "lowerUs": 712476,
+          "segments": [
+            268,
+            269,
+            268
+          ],
+          "startup": false,
+          "reports": [
+            [
+              {
+                "codec": "mp3",
+                "playedUs": 384000,
+                "marked": false,
+                "successorRequested": true,
+                "deliveryUs": [
+                  104596687,
+                  104609885
+                ]
+              }
+            ],
+            [
+              {
+                "codec": "adts",
+                "playedUs": 362666,
+                "marked": false,
+                "successorRequested": true,
+                "deliveryUs": [
+                  104436886,
+                  104448052
+                ]
+              }
+            ],
+            [
+              {
+                "codec": "mp3",
+                "playedUs": 384000,
+                "marked": false,
+                "successorRequested": true,
+                "deliveryUs": [
+                  104501929,
+                  104531163
+                ]
+              }
+            ]
+          ],
+          "allDeliveredInside": false
+        },
+        {
+          "startUs": 363526823,
+          "endUs": 364095431,
+          "lowerUs": 568608,
+          "segments": [
+            940,
+            941,
+            938
+          ],
+          "startup": false,
+          "reports": [
+            [
+              {
+                "codec": "mp3",
+                "playedUs": 36979,
+                "marked": false,
+                "successorRequested": true,
+                "deliveryUs": [
+                  363764776,
+                  363777974
+                ]
+              }
+            ],
+            [],
+            [
+              {
+                "codec": "adts",
+                "playedUs": 42666,
+                "marked": false,
+                "successorRequested": true,
+                "deliveryUs": [
+                  363777730,
+                  363806964
+                ]
+              }
+            ]
+          ],
+          "allDeliveredInside": false
+        },
+        {
+          "startUs": 507746020,
+          "endUs": 508680773,
+          "lowerUs": 934753,
+          "segments": [
+            1313,
+            1315,
+            1309
+          ],
+          "startup": false,
+          "reports": [
+            [
+              {
+                "codec": "adts",
+                "playedUs": 256000,
+                "marked": false,
+                "successorRequested": true,
+                "deliveryUs": [
+                  508601324,
+                  508614522
+                ]
+              }
+            ],
+            [
+              {
+                "codec": "mp3",
+                "playedUs": 36979,
+                "marked": false,
+                "successorRequested": false,
+                "deliveryUs": [
+                  508549788,
+                  508560954
+                ]
+              }
+            ],
+            [
+              {
+                "codec": "mp3",
+                "playedUs": 228979,
+                "marked": false,
+                "successorRequested": true,
+                "deliveryUs": [
+                  508319936,
+                  508349170
+                ]
+              }
+            ]
+          ],
+          "allDeliveredInside": true
+        }
+      ]
+    },
+    "timing": {
+      "referenceReports": 12,
+      "verifiedInside": 3,
+      "emptyBeforeAtLeastOneMatch": 3,
+      "combinations": 908,
+      "allReported": 0,
+      "allDeliveredInside": 0,
+      "allEmptyInside": 0,
+      "selected": [
+        {
+          "startUs": 1797821653625930,
+          "endUs": 1797821653771948,
+          "lowerUs": 146018,
+          "segments": [
+            488,
+            488,
+            485
+          ],
+          "startup": false,
+          "reports": [
+            [],
+            [],
+            [
+              {
+                "codec": "adts",
+                "playedUs": 213333,
+                "marked": false,
+                "successorRequested": true,
+                "deliveryUs": [
+                  1797821653721935,
+                  1797821653766979
+                ],
+                "emptyUs": 1797821653601429,
+                "observedUs": 1797821653762309
+              }
+            ]
+          ],
+          "allDeliveredInside": false
+        },
+        {
+          "startUs": 1797821776889578,
+          "endUs": 1797821777024029,
+          "lowerUs": 134451,
+          "segments": [
+            809,
+            809,
+            805
+          ],
+          "startup": false,
+          "reports": [
+            [],
+            [],
+            [
+              {
+                "codec": "mp3",
+                "playedUs": 228979,
+                "marked": false,
+                "successorRequested": true,
+                "deliveryUs": [
+                  1797821776972134,
+                  1797821777017178
+                ],
+                "emptyUs": 1797821776875202,
+                "observedUs": 1797821777012303
+              }
+            ]
+          ],
+          "allDeliveredInside": false
+        },
+        {
+          "startUs": 1797821961975949,
+          "endUs": 1797821962036722,
+          "lowerUs": 60773,
+          "segments": [
+            1291,
+            1291,
+            1285
+          ],
+          "startup": false,
+          "reports": [
+            [],
+            [],
+            [
+              {
+                "codec": "mp3",
+                "playedUs": 228979,
+                "marked": false,
+                "successorRequested": true,
+                "deliveryUs": [
+                  1797821961986773,
+                  1797821962031817
+                ],
+                "emptyUs": 1797821961812445,
+                "observedUs": 1797821962026621
+              }
+            ]
+          ],
+          "allDeliveredInside": false
+        }
+      ]
+    },
+    "wake": {
+      "referenceReports": 21,
+      "verifiedInside": 6,
+      "emptyBeforeAtLeastOneMatch": 5,
+      "combinations": 2094,
+      "allReported": 0,
+      "allDeliveredInside": 0,
+      "allEmptyInside": 0,
+      "selected": [
+        {
+          "startUs": 1797824525741049,
+          "endUs": 1797824525812341,
+          "lowerUs": 71292,
+          "segments": [
+            328,
+            328,
+            325
+          ],
+          "startup": false,
+          "reports": [
+            [],
+            [],
+            [
+              {
+                "codec": "mp3",
+                "playedUs": 228979,
+                "marked": false,
+                "successorRequested": true,
+                "deliveryUs": [
+                  1797824525761002,
+                  1797824525805789
+                ],
+                "emptyUs": 1797824525590293,
+                "observedUs": 1797824525804867
+              }
+            ]
+          ],
+          "allDeliveredInside": false
+        },
+        {
+          "startUs": 1797824895916509,
+          "endUs": 1797824896039191,
+          "lowerUs": 122682,
+          "segments": [
+            1292,
+            1292,
+            1285
+          ],
+          "startup": false,
+          "reports": [
+            [],
+            [],
+            [
+              {
+                "codec": "mp3",
+                "playedUs": 228979,
+                "marked": false,
+                "successorRequested": true,
+                "deliveryUs": [
+                  1797824895991459,
+                  1797824896036246
+                ],
+                "emptyUs": 1797824895743816,
+                "observedUs": 1797824896035077
+              }
+            ]
+          ],
+          "allDeliveredInside": false
+        },
+        {
+          "startUs": 1797824957738901,
+          "endUs": 1797824957810179,
+          "lowerUs": 71278,
+          "segments": [
+            1453,
+            1453,
+            1445
+          ],
+          "startup": false,
+          "reports": [
+            [],
+            [],
+            [
+              {
+                "codec": "adts",
+                "playedUs": 213333,
+                "marked": false,
+                "successorRequested": true,
+                "deliveryUs": [
+                  1797824957756408,
+                  1797824957801195
+                ],
+                "emptyUs": 1797824957480994,
+                "observedUs": 1797824957799979
+              }
+            ]
+          ],
+          "allDeliveredInside": false
+        },
+        {
+          "startUs": 1797825327912641,
+          "endUs": 1797825328122781,
+          "lowerUs": 210140,
+          "segments": [
+            2417,
+            2417,
+            2405
+          ],
+          "startup": false,
+          "reports": [
+            [],
+            [],
+            [
+              {
+                "codec": "adts",
+                "playedUs": 213333,
+                "marked": false,
+                "successorRequested": true,
+                "deliveryUs": [
+                  1797825328072477,
+                  1797825328117264
+                ],
+                "emptyUs": 1797825327932218,
+                "observedUs": 1797825328115799
+              }
+            ]
+          ],
+          "allDeliveredInside": false
+        },
+        {
+          "startUs": 1797825513000759,
+          "endUs": 1797825513092193,
+          "lowerUs": 91434,
+          "segments": [
+            2899,
+            2899,
+            2885
+          ],
+          "startup": false,
+          "reports": [
+            [],
+            [],
+            [
+              {
+                "codec": "adts",
+                "playedUs": 213333,
+                "marked": false,
+                "successorRequested": true,
+                "deliveryUs": [
+                  1797825513040361,
+                  1797825513085148
+                ],
+                "emptyUs": 1797825512902241,
+                "observedUs": 1797825513083954
+              }
+            ]
+          ],
+          "allDeliveredInside": false
+        },
+        {
+          "startUs": 1797825636263466,
+          "endUs": 1797825636387599,
+          "lowerUs": 124133,
+          "segments": [
+            3220,
+            3220,
+            3205
+          ],
+          "startup": false,
+          "reports": [
+            [],
+            [],
+            [
+              {
+                "codec": "mp3",
+                "playedUs": 228979,
+                "marked": false,
+                "successorRequested": true,
+                "deliveryUs": [
+                  1797825636336320,
+                  1797825636381107
+                ],
+                "emptyUs": 1797825636229527,
+                "observedUs": 1797825636379837
+              }
+            ]
+          ],
+          "allDeliveredInside": false
+        }
+      ]
+    }
+  },
+  "10000": {
+    "historical": {
+      "referenceReports": 0,
+      "verifiedInside": 0,
+      "emptyBeforeAtLeastOneMatch": 0,
+      "combinations": 3449,
+      "allReported": 4,
+      "allDeliveredInside": 1,
+      "allEmptyInside": null,
+      "selected": [
+        {
+          "startUs": 25384,
+          "endUs": 542533,
+          "lowerUs": 517149,
+          "segments": [
+            2,
+            2,
+            2
+          ],
+          "startup": true,
+          "reports": [
+            [],
+            [],
+            []
+          ],
+          "allDeliveredInside": false
+        },
+        {
+          "startUs": 91328527,
+          "endUs": 91874660,
+          "lowerUs": 546133,
+          "segments": [
+            239,
+            239,
+            238
+          ],
+          "startup": false,
+          "reports": [
+            [
+              {
+                "codec": "adts",
+                "playedUs": 42666,
+                "marked": false,
+                "successorRequested": true,
+                "deliveryUs": [
+                  91756502,
+                  91787700
+                ]
+              }
+            ],
+            [
+              {
+                "codec": "adts",
+                "playedUs": 42666,
+                "marked": false,
+                "successorRequested": true,
+                "deliveryUs": [
+                  91861389,
+                  91890555
+                ]
+              },
+              {
+                "codec": "adts",
+                "playedUs": 384000,
+                "marked": false,
+                "successorRequested": true,
+                "deliveryUs": [
+                  92352791,
+                  92381957
+                ]
+              }
+            ],
+            [
+              {
+                "codec": "mp3",
+                "playedUs": 180979,
+                "marked": false,
+                "successorRequested": true,
+                "deliveryUs": [
+                  91842802,
+                  91890036
+                ]
+              }
+            ]
+          ],
+          "allDeliveredInside": false
+        },
+        {
+          "startUs": 92211935,
+          "endUs": 92353478,
+          "lowerUs": 141543,
+          "segments": [
+            241,
+            239,
+            239
+          ],
+          "startup": false,
+          "reports": [
+            [
+              {
+                "codec": "mp3",
+                "playedUs": 36979,
+                "marked": false,
+                "successorRequested": true,
+                "deliveryUs": [
+                  92908264,
+                  92939462
+                ]
+              }
+            ],
+            [
+              {
+                "codec": "adts",
+                "playedUs": 42666,
+                "marked": false,
+                "successorRequested": true,
+                "deliveryUs": [
+                  91861389,
+                  91890555
+                ]
+              },
+              {
+                "codec": "adts",
+                "playedUs": 384000,
+                "marked": false,
+                "successorRequested": true,
+                "deliveryUs": [
+                  92352791,
+                  92381957
+                ]
+              }
+            ],
+            [
+              {
+                "codec": "adts",
+                "playedUs": 149333,
+                "marked": false,
+                "successorRequested": true,
+                "deliveryUs": [
+                  92330288,
+                  92377522
+                ]
+              },
+              {
+                "codec": "adts",
+                "playedUs": 384000,
+                "marked": false,
+                "successorRequested": true,
+                "deliveryUs": [
+                  93002696,
+                  93049930
+                ]
+              }
+            ]
+          ],
+          "allDeliveredInside": false
+        },
+        {
+          "startUs": 103739942,
+          "endUs": 104434418,
+          "lowerUs": 694476,
+          "segments": [
+            268,
+            269,
+            268
+          ],
+          "startup": false,
+          "reports": [
+            [
+              {
+                "codec": "mp3",
+                "playedUs": 384000,
+                "marked": false,
+                "successorRequested": true,
+                "deliveryUs": [
+                  104587687,
+                  104618885
+                ]
+              }
+            ],
+            [
+              {
+                "codec": "adts",
+                "playedUs": 362666,
+                "marked": false,
+                "successorRequested": true,
+                "deliveryUs": [
+                  104427886,
+                  104457052
+                ]
+              }
+            ],
+            [
+              {
+                "codec": "mp3",
+                "playedUs": 384000,
+                "marked": false,
+                "successorRequested": true,
+                "deliveryUs": [
+                  104492929,
+                  104540163
+                ]
+              }
+            ]
+          ],
+          "allDeliveredInside": false
+        },
+        {
+          "startUs": 363535823,
+          "endUs": 364086431,
+          "lowerUs": 550608,
+          "segments": [
+            940,
+            941,
+            938
+          ],
+          "startup": false,
+          "reports": [
+            [
+              {
+                "codec": "mp3",
+                "playedUs": 36979,
+                "marked": false,
+                "successorRequested": true,
+                "deliveryUs": [
+                  363755776,
+                  363786974
+                ]
+              }
+            ],
+            [],
+            [
+              {
+                "codec": "adts",
+                "playedUs": 42666,
+                "marked": false,
+                "successorRequested": true,
+                "deliveryUs": [
+                  363768730,
+                  363815964
+                ]
+              }
+            ]
+          ],
+          "allDeliveredInside": false
+        },
+        {
+          "startUs": 507755020,
+          "endUs": 508671773,
+          "lowerUs": 916753,
+          "segments": [
+            1313,
+            1315,
+            1309
+          ],
+          "startup": false,
+          "reports": [
+            [
+              {
+                "codec": "adts",
+                "playedUs": 256000,
+                "marked": false,
+                "successorRequested": true,
+                "deliveryUs": [
+                  508592324,
+                  508623522
+                ]
+              }
+            ],
+            [
+              {
+                "codec": "mp3",
+                "playedUs": 36979,
+                "marked": false,
+                "successorRequested": false,
+                "deliveryUs": [
+                  508540788,
+                  508569954
+                ]
+              }
+            ],
+            [
+              {
+                "codec": "mp3",
+                "playedUs": 228979,
+                "marked": false,
+                "successorRequested": true,
+                "deliveryUs": [
+                  508310936,
+                  508358170
+                ]
+              }
+            ]
+          ],
+          "allDeliveredInside": true
+        }
+      ]
+    },
+    "timing": {
+      "referenceReports": 12,
+      "verifiedInside": 0,
+      "emptyBeforeAtLeastOneMatch": 0,
+      "combinations": 873,
+      "allReported": 0,
+      "allDeliveredInside": 0,
+      "allEmptyInside": 0,
+      "selected": []
+    },
+    "wake": {
+      "referenceReports": 21,
+      "verifiedInside": 0,
+      "emptyBeforeAtLeastOneMatch": 0,
+      "combinations": 1779,
+      "allReported": 0,
+      "allDeliveredInside": 0,
+      "allEmptyInside": 0,
+      "selected": []
+    }
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "start": 183840,
+  "frames": 110592,
+  "covered": 128160,
+  "different": [
+    0,
+    0
+  ],
+  "maxError": [
+    1,
+    1
+  ],
+  "first": null,
+  "passed": true
+}

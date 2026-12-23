@@ -1,0 +1,163 @@
+{
+  "checked-single": {
+    "boundary": 2112,
+    "earlierOffset": 1173,
+    "laterOffset": 990,
+    "start": 3102,
+    "frames": 183,
+    "channels": [
+      {
+        "before": 0.978101,
+        "after": 0.988856,
+        "earlierOnly": 0.793564,
+        "laterOnly": 0.80626,
+        "summed": 0.992216,
+        "secondCopy": {
+          "offsets": [
+            31713,
+            31713
+          ],
+          "anchors": [
+            0.988286,
+            0.989015
+          ],
+          "earlierOnly": 0.798339,
+          "laterOnly": 0.816314,
+          "summed": 0.995134,
+          "relativeError": 0.098557
+        }
+      },
+      {
+        "before": 0.978088,
+        "after": 0.988856,
+        "earlierOnly": 0.793564,
+        "laterOnly": 0.80626,
+        "summed": 0.992216,
+        "secondCopy": {
+          "offsets": [
+            31713,
+            31713
+          ],
+          "anchors": [
+            0.988286,
+            0.989015
+          ],
+          "earlierOnly": 0.798339,
+          "laterOnly": 0.816314,
+          "summed": 0.995134,
+          "relativeError": 0.098557
+        }
+      }
+    ]
+  },
+  "p960-n4": {
+    "boundary": 1920,
+    "earlierOffset": 5171,
+    "laterOffset": 5160,
+    "start": 7080,
+    "frames": 11,
+    "channels": [
+      {
+        "before": 0.982703,
+        "after": 0.988017,
+        "earlierOnly": 0.744657,
+        "laterOnly": 0.952943,
+        "summed": 0.993341,
+        "secondCopy": {
+          "offsets": [
+            34320,
+            34363
+          ],
+          "anchors": [
+            0.987377,
+            0.987988
+          ],
+          "earlierOnly": 0.769287,
+          "laterOnly": 0.960577,
+          "summed": 0.99541,
+          "relativeError": 0.105838
+        }
+      },
+      {
+        "before": 0.982704,
+        "after": 0.988017,
+        "earlierOnly": 0.744657,
+        "laterOnly": 0.952943,
+        "summed": 0.993341,
+        "secondCopy": {
+          "offsets": [
+            34320,
+            34363
+          ],
+          "anchors": [
+            0.987377,
+            0.987988
+          ],
+          "earlierOnly": 0.769287,
+          "laterOnly": 0.960577,
+          "summed": 0.99541,
+          "relativeError": 0.105838
+        }
+      }
+    ]
+  },
+  "p1056-n12": {
+    "boundary": 480,
+    "earlierOffset": 5592,
+    "laterOffset": 5196,
+    "start": 5676,
+    "frames": 396,
+    "channels": [
+      {
+        "before": 0.981386,
+        "after": 0.988889,
+        "earlierOnly": 0.757754,
+        "laterOnly": 0.642721,
+        "summed": 0.973593,
+        "secondCopy": {
+          "offsets": [
+            34661,
+            34661
+          ],
+          "anchors": [
+            0.99177,
+            0.988792
+          ],
+          "earlierOnly": 0.767939,
+          "laterOnly": 0.650556,
+          "summed": 0.984595,
+          "relativeError": 0.177907
+        }
+      },
+      {
+        "before": 0.981392,
+        "after": 0.988889,
+        "earlierOnly": 0.757754,
+        "laterOnly": 0.642721,
+        "summed": 0.973593,
+        "secondCopy": {
+          "offsets": [
+            34661,
+            34661
+          ],
+          "anchors": [
+            0.99177,
+            0.988792
+          ],
+          "earlierOnly": 0.767939,
+          "laterOnly": 0.650556,
+          "summed": 0.984595,
+          "relativeError": 0.177907
+        }
+      }
+    ]
+  },
+  "tiny1056": {
+    "offset": 34834,
+    "missingFrames": 1435,
+    "final128": [
+      0.990816,
+      0.990816
+    ]
+  }
+}

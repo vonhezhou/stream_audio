@@ -1,0 +1,47 @@
+ring-decoded_sequence.log
+00:21 +24: All tests passed!
+ring-engine.log
+PASS startup and scoped engine notifications, blocked write cancelled once, peer and replacement completed 50000 us
+PASS silent channel change blocked before play and cancelled pending write
+PASS silent rate change during continuous playback at 950000 us
+PASS drain change=true, state=failed
+PASS drain change=false, state=completed
+PASS boundary change=true state=failed positions=[]
+PASS boundary change=false state=completed positions=[25000, 50000]
+PASS queued notification and open error: one nativeFailure, no snapshot, stereo replacement completed 50000 us
+PASS startup and scoped engine notifications, blocked write cancelled once, peer and replacement completed 50000 us
+PASS silent channel change blocked before play and cancelled pending write
+PASS silent rate change during continuous playback at 950000 us
+PASS drain change=true, state=failed
+PASS drain change=false, state=completed
+PASS boundary change=true state=failed positions=[]
+PASS boundary change=false state=completed positions=[25000, 50000]
+PASS queued notification and open error: one nativeFailure, no snapshot, stereo replacement completed 50000 us
+ring-freeze-notification.log
+PASS engine late=false
+PASS engine late=true
+PASS endInput stable
+PASS markPcm stable
+PASS lateEOF stable
+PASS endInput engine
+PASS markPcm engine
+PASS lateEOF engine
+ring-pcm_sequence.log
+00:03 +6: All tests passed!
+ring-recovery.log
+recovery freezeRate failed once at 12000 us and discarded held PCM
+recovery freezeDevice failed once at 12000 us and discarded held PCM
+recovery freezeRead failed once at 12000 us and discarded held PCM
+recovery freezeRateRead failed once at 12000 us and discarded held PCM
+recovery pause 24000 us
+recovery freezePcm 24000 us
+recovery pressure 36000 us
+recovery route failed once at 12000 us and discarded held PCM
+recovery silentRate failed once at 12000 us and discarded held PCM
+recovery queuedRate failed once at 12000 us and discarded held PCM
+recovery expiredRate failed once at 12000 us and discarded held PCM
+recovery stableRate 24000 us
+recovery expired 24000 us
+recovery cancel released held PCM
+ring-route_contract.log
+00:02 +4: All tests passed!

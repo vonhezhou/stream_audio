@@ -1,0 +1,20 @@
+[
+  {
+    "mode": "stable",
+    "result": 0,
+    "seconds": 0.0015502089518122375,
+    "passed": true
+  },
+  {
+    "mode": "default",
+    "result": -2,
+    "seconds": 5.4750009439885616e-05,
+    "passed": true
+  },
+  {
+    "mode": "timeout",
+    "result": -3,
+    "seconds": 0.25100370799191296,
+    "passed": true
+  }
+]

@@ -1,0 +1,23 @@
+[
+  {
+    "playback": "split",
+    "periods": 23,
+    "firstToLastEndUs": 444052,
+    "shifts": [
+      {
+        "block": 1056,
+        "delta": 66,
+        "sincePreviousStartUs": 850,
+        "writeUs": 358,
+        "endFromFirstStartUs": 1208,
+        "sourceOffsetUs": 22000
+      }
+    ]
+  },
+  {
+    "playback": "single",
+    "periods": 23,
+    "firstToLastEndUs": 503177,
+    "shifts": []
+  }
+]

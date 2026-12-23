@@ -1,0 +1,10 @@
++                   !   : |     4 __45-[NSPersistentUIFlushScheduler scheduleTimer]_block_invoke
++                   !   : |       4 -[NSPersistentUIFlushScheduler _performFlush]
++                   !   : |         4 -[NSPersistentUIManager flushAllChanges]
++                   !   : |           4 recursivelyEncodeInvalidPersistentState
++                   !   : |             4 -[NSApplication encodeRestorableStateWithCoder:]
++                   !   : |               4 +[NSWindow _windowNumbersWithOptions:onSpace:]
++                   !   : |                 4 +[NSCGSWindow(NSCGSWindowOrdering) windowsWithOptions:onSpacesMatching:forConnectionID:]
++                   !   : |                   4 -[_NSCGSWindowOrdering _windowsWithOptions:onSpaces:xorSpacesMatching:forConnectionID:]
++                   !   : |                     4 run_query(unsigned int, _SLSTransactionWriteStream*, unsigned long)
++                   !   : |                       4 mach_msg

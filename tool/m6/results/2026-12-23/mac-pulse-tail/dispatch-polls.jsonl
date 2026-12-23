@@ -1,0 +1,7 @@
+{"extraPolls": 0, "monitorBytes": 42240, "beforePoll": false, "exact": true, "returned": 3840}
+{"extraPolls": 1, "monitorBytes": 48000, "beforePoll": true, "exact": true, "returned": 3840}
+{"extraPolls": 2, "monitorBytes": 49920, "beforePoll": true, "exact": true, "returned": 3840}
+{"extraPolls": 3, "monitorBytes": 46080, "beforePoll": true, "exact": true, "returned": 3840}
+{"extraPolls": 4, "monitorBytes": 42240, "beforePoll": true, "exact": true, "returned": 3840}
+{"extraPolls": 8, "monitorBytes": 40320, "beforePoll": true, "exact": true, "returned": 3840}
+{"extraPolls": 20, "monitorBytes": 51840, "beforePoll": true, "exact": true, "returned": 3840}

@@ -1,0 +1,31 @@
+[
+  {
+    "playback": "single",
+    "periods": 23,
+    "firstToLastEndUs": 445823,
+    "shifts": [
+      {
+        "block": 1056,
+        "delta": 66,
+        "sincePreviousStartUs": 575,
+        "writeUs": 219,
+        "endFromFirstStartUs": 794,
+        "sourceOffsetUs": 22000
+      },
+      {
+        "block": 2112,
+        "delta": 66,
+        "sincePreviousStartUs": 13328,
+        "writeUs": 139,
+        "endFromFirstStartUs": 14042,
+        "sourceOffsetUs": 44000
+      }
+    ]
+  },
+  {
+    "playback": "split",
+    "periods": 23,
+    "firstToLastEndUs": 507893,
+    "shifts": []
+  }
+]

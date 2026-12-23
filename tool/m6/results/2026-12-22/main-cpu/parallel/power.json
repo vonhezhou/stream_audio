@@ -1,0 +1,114 @@
+{
+  "offsetMinutes": 480,
+  "nap": [
+    {
+      "pid": 8728,
+      "active": false,
+      "tier": 0,
+      "epochUs": 1797930112412000
+    },
+    {
+      "pid": 8727,
+      "active": false,
+      "tier": 0,
+      "epochUs": 1797930112424000
+    },
+    {
+      "pid": 8729,
+      "active": false,
+      "tier": 0,
+      "epochUs": 1797930112454000
+    },
+    {
+      "pid": 8727,
+      "active": false,
+      "tier": 0,
+      "epochUs": 1797930185678000
+    },
+    {
+      "pid": 8729,
+      "active": false,
+      "tier": 0,
+      "epochUs": 1797930185678000
+    },
+    {
+      "pid": 8728,
+      "active": false,
+      "tier": 0,
+      "epochUs": 1797930680850000
+    },
+    {
+      "pid": 8728,
+      "active": false,
+      "tier": 0,
+      "epochUs": 1797930680941000
+    },
+    {
+      "pid": 8728,
+      "active": false,
+      "tier": 0,
+      "epochUs": 1797930725703000
+    },
+    {
+      "pid": 8728,
+      "active": false,
+      "tier": 0,
+      "epochUs": 1797931148494000
+    },
+    {
+      "pid": 8729,
+      "active": false,
+      "tier": 0,
+      "epochUs": 1797931148495000
+    },
+    {
+      "pid": 8727,
+      "active": false,
+      "tier": 0,
+      "epochUs": 1797931148499000
+    },
+    {
+      "pid": 8729,
+      "active": false,
+      "tier": 0,
+      "epochUs": 1797931206905000
+    },
+    {
+      "pid": 8728,
+      "active": false,
+      "tier": 0,
+      "epochUs": 1797931206905000
+    },
+    {
+      "pid": 8727,
+      "active": false,
+      "tier": 0,
+      "epochUs": 1797931206905000
+    },
+    {
+      "pid": 8727,
+      "active": true,
+      "tier": 4,
+      "epochUs": 1797932324657000
+    },
+    {
+      "pid": 8728,
+      "active": true,
+      "tier": 4,
+      "epochUs": 1797932324657000
+    },
+    {
+      "pid": 8729,
+      "active": true,
+      "tier": 4,
+      "epochUs": 1797932334369000
+    },
+    {
+      "pid": 8729,
+      "active": false,
+      "tier": 0,
+      "epochUs": 1797932359583000
+    }
+  ],
+  "overloadUs": []
+}

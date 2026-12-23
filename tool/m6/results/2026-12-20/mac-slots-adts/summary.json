@@ -1,0 +1,60 @@
+{
+  "mode": "adts",
+  "batches": 9600,
+  "playbackPassed": true,
+  "disposalObserved": true,
+  "pid": 50766,
+  "samples": 124,
+  "steadySamples": 110,
+  "completed": 9600,
+  "decoders": 9600,
+  "opens": 1,
+  "marks": 9600,
+  "wallSeconds": 3686.753,
+  "mediaSeconds": 3686.4,
+  "lastDevicePositionUs": 3686400000,
+  "backwards": false,
+  "gaps": 0,
+  "maxBufferedUs": 500000,
+  "rssMiB": {
+    "steadyMin": 101.031,
+    "steadyMax": 112.828,
+    "fiveMinuteMediansFromMinute5": [
+      112.828,
+      112.828,
+      112.828,
+      112.828,
+      112.828,
+      101.047,
+      101.047,
+      101.047,
+      101.047,
+      101.047,
+      101.047
+    ],
+    "lastMinusFirstMedian": -11.781,
+    "linearSlopePerHour": -19.095,
+    "atDrain": 101.266,
+    "after35s": 101.219
+  },
+  "footprintMiB": {
+    "steadyMin": 40.376,
+    "steadyMax": 41.173,
+    "fiveMinuteMediansFromMinute5": [
+      40.376,
+      40.376,
+      40.376,
+      40.376,
+      40.376,
+      41.126,
+      41.126,
+      41.126,
+      41.126,
+      41.126,
+      41.126
+    ],
+    "lastMinusFirstMedian": 0.75,
+    "linearSlopePerHour": 1.216
+  },
+  "peakLoad1m": 12.88
+}

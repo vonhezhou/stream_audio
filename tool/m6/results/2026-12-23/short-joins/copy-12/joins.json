@@ -1,0 +1,218 @@
+[
+  {
+    "name": "oggOpus-12",
+    "recovery": {
+      "mode": 0,
+      "warm": 0,
+      "expired": null
+    },
+    "seams": 9599,
+    "atOrAfterCallback": 4,
+    "scheduleReturns": false,
+    "silentAtOrAfter": 4,
+    "silentBefore": 2,
+    "latestContinuousUs": -2017,
+    "callbackWindowsUnder1ms": 1,
+    "minCallbackWindowUs": 24,
+    "silent": [
+      {
+        "frame": 728064,
+        "relativeUs": 24709,
+        "zeros": 2560,
+        "reported": true,
+        "callbackToQueueUs": 16,
+        "callbackWindowUs": 10584,
+        "previousCallbackToSubmitUs": 35293
+      },
+      {
+        "frame": 1531008,
+        "relativeUs": -23,
+        "zeros": 384,
+        "reported": false,
+        "callbackToQueueUs": 5,
+        "callbackWindowUs": 6895,
+        "previousCallbackToSubmitUs": 6872
+      },
+      {
+        "frame": 1882368,
+        "relativeUs": -99,
+        "zeros": 384,
+        "reported": false,
+        "callbackToQueueUs": 28,
+        "callbackWindowUs": 3716,
+        "previousCallbackToSubmitUs": 3617
+      },
+      {
+        "frame": 2224512,
+        "relativeUs": 62837,
+        "zeros": 4992,
+        "reported": true,
+        "callbackToQueueUs": 35,
+        "callbackWindowUs": 15153,
+        "previousCallbackToSubmitUs": 77990
+      },
+      {
+        "frame": 2269440,
+        "relativeUs": 6519,
+        "zeros": 1664,
+        "reported": true,
+        "callbackToQueueUs": 37,
+        "callbackWindowUs": 10902,
+        "previousCallbackToSubmitUs": 17421
+      },
+      {
+        "frame": 3727296,
+        "relativeUs": 7746,
+        "zeros": 1856,
+        "reported": true,
+        "callbackToQueueUs": 148,
+        "callbackWindowUs": 24,
+        "previousCallbackToSubmitUs": 7770
+      }
+    ]
+  },
+  {
+    "name": "oggOpus-12-peer",
+    "recovery": {
+      "mode": 0,
+      "warm": 0,
+      "expired": null
+    },
+    "seams": 9599,
+    "atOrAfterCallback": 4,
+    "scheduleReturns": false,
+    "silentAtOrAfter": 4,
+    "silentBefore": 2,
+    "latestContinuousUs": -908,
+    "callbackWindowsUnder1ms": 1,
+    "minCallbackWindowUs": 116,
+    "silent": [
+      {
+        "frame": 727488,
+        "relativeUs": 26615,
+        "zeros": 2624,
+        "reported": true,
+        "callbackToQueueUs": 15,
+        "callbackWindowUs": 10628,
+        "previousCallbackToSubmitUs": 37243
+      },
+      {
+        "frame": 1738368,
+        "relativeUs": -78,
+        "zeros": 320,
+        "reported": false,
+        "callbackToQueueUs": 25,
+        "callbackWindowUs": 4010,
+        "previousCallbackToSubmitUs": 3932
+      },
+      {
+        "frame": 2080512,
+        "relativeUs": 66754,
+        "zeros": 4992,
+        "reported": true,
+        "callbackToQueueUs": 403,
+        "callbackWindowUs": 9936,
+        "previousCallbackToSubmitUs": 76690
+      },
+      {
+        "frame": 2125440,
+        "relativeUs": 6857,
+        "zeros": 1664,
+        "reported": true,
+        "callbackToQueueUs": 65,
+        "callbackWindowUs": 10293,
+        "previousCallbackToSubmitUs": 17150
+      },
+      {
+        "frame": 3583296,
+        "relativeUs": 7308,
+        "zeros": 1856,
+        "reported": true,
+        "callbackToQueueUs": 162,
+        "callbackWindowUs": 116,
+        "previousCallbackToSubmitUs": 7424
+      },
+      {
+        "frame": 4812480,
+        "relativeUs": -101,
+        "zeros": 128,
+        "reported": false,
+        "callbackToQueueUs": 31,
+        "callbackWindowUs": 11322,
+        "previousCallbackToSubmitUs": 11221
+      }
+    ]
+  },
+  {
+    "name": "pcm-12",
+    "recovery": {
+      "mode": 0,
+      "warm": 0,
+      "expired": null
+    },
+    "seams": 9599,
+    "atOrAfterCallback": 3,
+    "scheduleReturns": false,
+    "silentAtOrAfter": 3,
+    "silentBefore": 3,
+    "latestContinuousUs": -2192,
+    "callbackWindowsUnder1ms": 2,
+    "minCallbackWindowUs": 10,
+    "silent": [
+      {
+        "frame": 726912,
+        "relativeUs": 22966,
+        "zeros": 2688,
+        "reported": true,
+        "callbackToQueueUs": 14,
+        "callbackWindowUs": 10781,
+        "previousCallbackToSubmitUs": 33747
+      },
+      {
+        "frame": 2352384,
+        "relativeUs": -133,
+        "zeros": 1152,
+        "reported": false,
+        "callbackToQueueUs": 37,
+        "callbackWindowUs": 29001,
+        "previousCallbackToSubmitUs": 28868
+      },
+      {
+        "frame": 2353536,
+        "relativeUs": 2173,
+        "zeros": 1920,
+        "reported": true,
+        "callbackToQueueUs": 60,
+        "callbackWindowUs": 10,
+        "previousCallbackToSubmitUs": 2183
+      },
+      {
+        "frame": 2398464,
+        "relativeUs": -75,
+        "zeros": 128,
+        "reported": false,
+        "callbackToQueueUs": 42,
+        "callbackWindowUs": 10881,
+        "previousCallbackToSubmitUs": 10806
+      },
+      {
+        "frame": 3367872,
+        "relativeUs": -8,
+        "zeros": 320,
+        "reported": false,
+        "callbackToQueueUs": 28,
+        "callbackWindowUs": 12475,
+        "previousCallbackToSubmitUs": 12467
+      },
+      {
+        "frame": 3857472,
+        "relativeUs": 6913,
+        "zeros": 1920,
+        "reported": true,
+        "callbackToQueueUs": 248,
+        "callbackWindowUs": 173,
+        "previousCallbackToSubmitUs": 7086
+      }
+    ]
+  }
+]

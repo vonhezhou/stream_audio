@@ -1,0 +1,1481 @@
+{
+  "calibration": {
+    "pairs": 12,
+    "fromStartUs": [
+      5.875,
+      112.375
+    ],
+    "fromEndUs": [
+      0.6666666666666666,
+      55.208333333333336
+    ]
+  },
+  "comparisons": [
+    {
+      "toleranceUs": 1000,
+      "originsUs": {
+        "0": [
+          -139556,
+          -126358
+        ],
+        "200": [
+          -136282,
+          -125116
+        ],
+        "650": [
+          -155293,
+          -126059
+        ]
+      },
+      "pairs": [
+        {
+          "gapUs": 91905058,
+          "near200Us": 116053,
+          "near650Us": 115534
+        },
+        {
+          "gapUs": 92567079,
+          "near200Us": 78930,
+          "near650Us": 101433
+        },
+        {
+          "gapUs": 93056820,
+          "near200Us": 568671,
+          "near650Us": 123666
+        },
+        {
+          "gapUs": 102793038,
+          "near200Us": 1794570,
+          "near650Us": 1877681
+        },
+        {
+          "gapUs": 104736243,
+          "near200Us": 172999,
+          "near650Us": 107956
+        },
+        {
+          "gapUs": 148476912,
+          "near200Us": 14700,
+          "near650Us": 26061
+        },
+        {
+          "gapUs": 219209981,
+          "near200Us": 19016,
+          "near650Us": 30066890
+        },
+        {
+          "gapUs": 259468397,
+          "near200Us": 14239,
+          "near650Us": 8608536
+        },
+        {
+          "gapUs": 340242606,
+          "near200Us": 14010,
+          "near650Us": 28739
+        },
+        {
+          "gapUs": 363904332,
+          "near200Us": 33659,
+          "near650Us": 42188
+        },
+        {
+          "gapUs": 395306042,
+          "near200Us": 549231,
+          "near650Us": 31031
+        },
+        {
+          "gapUs": 395856227,
+          "near200Us": 25318,
+          "near650Us": 165117
+        },
+        {
+          "gapUs": 420483364,
+          "near200Us": 21051,
+          "near650Us": 24616
+        },
+        {
+          "gapUs": 508740880,
+          "near200Us": 64734,
+          "near650Us": 294586
+        }
+      ],
+      "phases": {
+        "0": [
+          {
+            "gapUs": 91905058,
+            "segment": 239,
+            "codec": "adts",
+            "playedUs": 42666,
+            "atBoundary": false,
+            "marked": false,
+            "successorRequested": true,
+            "startRelativeUs": [
+              -461173,
+              -445975
+            ],
+            "noticeRelativeUs": [
+              104960,
+              120158
+            ]
+          },
+          {
+            "gapUs": 92567079,
+            "segment": 240,
+            "codec": "oggOpus",
+            "playedUs": 293500,
+            "atBoundary": false,
+            "marked": false,
+            "successorRequested": true,
+            "nextStartRelativeUs": [
+              -239786,
+              -224588
+            ]
+          },
+          {
+            "gapUs": 93056820,
+            "segment": 241,
+            "codec": "mp3",
+            "playedUs": 36979,
+            "atBoundary": false,
+            "marked": false,
+            "successorRequested": true,
+            "startRelativeUs": [
+              -729527,
+              -714329
+            ],
+            "noticeRelativeUs": [
+              650377,
+              665575
+            ],
+            "nextStartRelativeUs": [
+              -60214,
+              -45016
+            ]
+          },
+          {
+            "gapUs": 102793038,
+            "segment": 265,
+            "codec": "mp3",
+            "playedUs": 84979,
+            "atBoundary": false,
+            "marked": false,
+            "successorRequested": true,
+            "startRelativeUs": [
+              -437108,
+              -421910
+            ],
+            "noticeRelativeUs": [
+              383887,
+              399085
+            ],
+            "nextStartRelativeUs": [
+              -3657,
+              11541
+            ]
+          },
+          {
+            "gapUs": 104736243,
+            "segment": 268,
+            "codec": "mp3",
+            "playedUs": 384000,
+            "atBoundary": true,
+            "marked": false,
+            "successorRequested": true,
+            "startRelativeUs": [
+              -881392,
+              -866194
+            ],
+            "noticeRelativeUs": [
+              -164169,
+              -148971
+            ],
+            "nextStartRelativeUs": [
+              -295417,
+              -280219
+            ]
+          },
+          {
+            "gapUs": 148476912,
+            "segment": 381,
+            "codec": "oggOpus",
+            "playedUs": 13500,
+            "atBoundary": false,
+            "marked": false,
+            "successorRequested": false,
+            "nextStartRelativeUs": [
+              106372,
+              121570
+            ]
+          },
+          {
+            "gapUs": 219209981,
+            "segment": 564,
+            "codec": "oggOpus",
+            "playedUs": 293500,
+            "atBoundary": false,
+            "marked": false,
+            "successorRequested": true,
+            "nextStartRelativeUs": [
+              -237564,
+              -222366
+            ]
+          },
+          {
+            "gapUs": 259468397,
+            "segment": 669,
+            "codec": "oggOpus",
+            "playedUs": 133500,
+            "atBoundary": false,
+            "marked": false,
+            "successorRequested": true,
+            "nextStartRelativeUs": [
+              -8546,
+              6652
+            ]
+          },
+          {
+            "gapUs": 340242606,
+            "segment": 878,
+            "codec": "adts",
+            "playedUs": 384000,
+            "atBoundary": true,
+            "marked": true,
+            "successorRequested": true,
+            "startRelativeUs": [
+              -1006618,
+              -991420
+            ],
+            "noticeRelativeUs": [
+              -743125,
+              -727927
+            ]
+          },
+          {
+            "gapUs": 363904332,
+            "segment": 940,
+            "codec": "mp3",
+            "playedUs": 36979,
+            "atBoundary": false,
+            "marked": false,
+            "successorRequested": true,
+            "startRelativeUs": [
+              -394464,
+              -379266
+            ],
+            "noticeRelativeUs": [
+              317457,
+              332655
+            ],
+            "nextStartRelativeUs": [
+              21477,
+              36675
+            ]
+          },
+          {
+            "gapUs": 395306042,
+            "segment": 1020,
+            "codec": "oggOpus",
+            "playedUs": 273500,
+            "atBoundary": false,
+            "marked": false,
+            "successorRequested": true,
+            "nextStartRelativeUs": [
+              -122878,
+              -107680
+            ]
+          },
+          {
+            "gapUs": 395856227,
+            "segment": 1021,
+            "codec": "mp3",
+            "playedUs": 300979,
+            "atBoundary": false,
+            "marked": false,
+            "successorRequested": true,
+            "startRelativeUs": [
+              -673063,
+              -657865
+            ],
+            "noticeRelativeUs": [
+              3038,
+              18236
+            ],
+            "nextStartRelativeUs": [
+              -40237,
+              -25039
+            ]
+          },
+          {
+            "gapUs": 420483364,
+            "segment": 1085,
+            "codec": "adts",
+            "playedUs": 42666,
+            "atBoundary": false,
+            "marked": false,
+            "successorRequested": false,
+            "startRelativeUs": [
+              -565801,
+              -550603
+            ],
+            "noticeRelativeUs": [
+              22576,
+              37774
+            ]
+          },
+          {
+            "gapUs": 508740880,
+            "segment": 1313,
+            "codec": "adts",
+            "playedUs": 256000,
+            "atBoundary": false,
+            "marked": false,
+            "successorRequested": true,
+            "startRelativeUs": [
+              -1120837,
+              -1105639
+            ],
+            "noticeRelativeUs": [
+              66251,
+              81449
+            ]
+          }
+        ],
+        "200": [
+          {
+            "gapUs": 92006671,
+            "segment": 239,
+            "codec": "adts",
+            "playedUs": 42666,
+            "atBoundary": false,
+            "marked": false,
+            "successorRequested": true,
+            "startRelativeUs": [
+              -564498,
+              -551332
+            ],
+            "noticeRelativeUs": [
+              480923,
+              494089
+            ]
+          },
+          {
+            "gapUs": 92498073,
+            "segment": 239,
+            "codec": "adts",
+            "playedUs": 384000,
+            "atBoundary": true,
+            "marked": false,
+            "successorRequested": true,
+            "startRelativeUs": [
+              -1055900,
+              -1042734
+            ],
+            "noticeRelativeUs": [
+              -10479,
+              2687
+            ]
+          },
+          {
+            "gapUs": 104573168,
+            "segment": 269,
+            "codec": "adts",
+            "playedUs": 362666,
+            "atBoundary": false,
+            "marked": false,
+            "successorRequested": true,
+            "startRelativeUs": [
+              -826100,
+              -812934
+            ],
+            "noticeRelativeUs": [
+              79193,
+              92359
+            ]
+          },
+          {
+            "gapUs": 105067560,
+            "segment": 270,
+            "codec": "oggOpus",
+            "playedUs": 53500,
+            "atBoundary": false,
+            "marked": false,
+            "successorRequested": true,
+            "nextStartRelativeUs": [
+              -86287,
+              -73121
+            ]
+          },
+          {
+            "gapUs": 148477172,
+            "segment": 382,
+            "codec": "mp3",
+            "playedUs": 36979,
+            "atBoundary": false,
+            "marked": false,
+            "successorRequested": true,
+            "startRelativeUs": [
+              -329286,
+              -316120
+            ],
+            "noticeRelativeUs": [
+              117295,
+              130461
+            ],
+            "nextStartRelativeUs": [
+              -1492,
+              11674
+            ]
+          },
+          {
+            "gapUs": 219214557,
+            "segment": 565,
+            "codec": "mp3",
+            "playedUs": 372979,
+            "atBoundary": false,
+            "marked": false,
+            "successorRequested": true,
+            "startRelativeUs": [
+              -502366,
+              -489200
+            ],
+            "noticeRelativeUs": [
+              -136982,
+              -123816
+            ],
+            "nextStartRelativeUs": [
+              -243657,
+              -230491
+            ]
+          },
+          {
+            "gapUs": 259468196,
+            "segment": 670,
+            "codec": "mp3",
+            "playedUs": 180979,
+            "atBoundary": false,
+            "marked": false,
+            "successorRequested": true,
+            "startRelativeUs": [
+              -646499,
+              -633333
+            ],
+            "noticeRelativeUs": [
+              132521,
+              145687
+            ],
+            "nextStartRelativeUs": [
+              -18126,
+              -4960
+            ]
+          },
+          {
+            "gapUs": 340242176,
+            "segment": 879,
+            "codec": "oggOpus",
+            "playedUs": 384000,
+            "atBoundary": true,
+            "marked": true,
+            "successorRequested": true,
+            "nextStartRelativeUs": [
+              -277146,
+              -263980
+            ]
+          },
+          {
+            "gapUs": 363923551,
+            "segment": 940,
+            "codec": "mp3",
+            "playedUs": 384000,
+            "atBoundary": true,
+            "marked": true,
+            "successorRequested": true,
+            "startRelativeUs": [
+              -978799,
+              -965633
+            ],
+            "noticeRelativeUs": [
+              -733297,
+              -720131
+            ],
+            "nextStartRelativeUs": [
+              -273612,
+              -260446
+            ]
+          },
+          {
+            "gapUs": 395840833,
+            "segment": 1023,
+            "codec": "oggOpus",
+            "playedUs": 73500,
+            "atBoundary": false,
+            "marked": false,
+            "successorRequested": true,
+            "nextStartRelativeUs": [
+              -27473,
+              -14307
+            ]
+          },
+          {
+            "gapUs": 420489975,
+            "segment": 1086,
+            "codec": "oggOpus",
+            "playedUs": 273500,
+            "atBoundary": false,
+            "marked": false,
+            "successorRequested": true,
+            "nextStartRelativeUs": [
+              -369169,
+              -356003
+            ]
+          },
+          {
+            "gapUs": 508686070,
+            "segment": 1315,
+            "codec": "mp3",
+            "playedUs": 36979,
+            "atBoundary": false,
+            "marked": false,
+            "successorRequested": false,
+            "startRelativeUs": [
+              -816934,
+              -803768
+            ],
+            "noticeRelativeUs": [
+              134537,
+              147703
+            ],
+            "nextStartRelativeUs": [
+              78174,
+              91340
+            ]
+          }
+        ]
+      },
+      "proximity": [
+        {
+          "limitUs": 50000,
+          "either": 8,
+          "both": 4
+        },
+        {
+          "limitUs": 100000,
+          "either": 10,
+          "both": 4
+        },
+        {
+          "limitUs": 200000,
+          "either": 13,
+          "both": 8
+        }
+      ],
+      "minimumDistanceToStallStartUs": 9229287,
+      "validation": [
+        {
+          "pid": 66400,
+          "observations": 20,
+          "widthUs": 46480,
+          "minimumMarginUs": 3676,
+          "delivery": {
+            "start": {
+              "before": 1,
+              "after": 0,
+              "ambiguous": 0,
+              "betweenEmptyAndDelivery": []
+            },
+            "notice": {
+              "before": 1,
+              "after": 0,
+              "ambiguous": 0,
+              "betweenEmptyAndDelivery": []
+            },
+            "nextStart": {
+              "before": 0,
+              "after": 0,
+              "ambiguous": 0,
+              "betweenEmptyAndDelivery": []
+            }
+          }
+        },
+        {
+          "pid": 66401,
+          "observations": 29,
+          "widthUs": 30066,
+          "minimumMarginUs": 3682,
+          "delivery": {
+            "start": {
+              "before": 1,
+              "after": 0,
+              "ambiguous": 0,
+              "betweenEmptyAndDelivery": []
+            },
+            "notice": {
+              "before": 1,
+              "after": 0,
+              "ambiguous": 0,
+              "betweenEmptyAndDelivery": []
+            },
+            "nextStart": {
+              "before": 0,
+              "after": 0,
+              "ambiguous": 0,
+              "betweenEmptyAndDelivery": []
+            }
+          }
+        },
+        {
+          "pid": 66402,
+          "observations": 38,
+          "widthUs": 45044,
+          "minimumMarginUs": 4520,
+          "delivery": {
+            "start": {
+              "before": 6,
+              "after": 0,
+              "ambiguous": 0,
+              "betweenEmptyAndDelivery": []
+            },
+            "notice": {
+              "before": 0,
+              "after": 6,
+              "ambiguous": 0,
+              "betweenEmptyAndDelivery": []
+            },
+            "nextStart": {
+              "before": 0,
+              "after": 0,
+              "ambiguous": 7,
+              "betweenEmptyAndDelivery": []
+            }
+          }
+        },
+        {
+          "pid": 75265,
+          "observations": 44,
+          "widthUs": 61037,
+          "minimumMarginUs": 18100,
+          "delivery": {
+            "start": {
+              "before": 0,
+              "after": 0,
+              "ambiguous": 0,
+              "betweenEmptyAndDelivery": []
+            },
+            "notice": {
+              "before": 0,
+              "after": 0,
+              "ambiguous": 0,
+              "betweenEmptyAndDelivery": []
+            },
+            "nextStart": {
+              "before": 0,
+              "after": 0,
+              "ambiguous": 0,
+              "betweenEmptyAndDelivery": []
+            }
+          }
+        },
+        {
+          "pid": 75266,
+          "observations": 86,
+          "widthUs": 27102,
+          "minimumMarginUs": 16,
+          "delivery": {
+            "start": {
+              "before": 0,
+              "after": 0,
+              "ambiguous": 0,
+              "betweenEmptyAndDelivery": []
+            },
+            "notice": {
+              "before": 0,
+              "after": 0,
+              "ambiguous": 0,
+              "betweenEmptyAndDelivery": []
+            },
+            "nextStart": {
+              "before": 0,
+              "after": 0,
+              "ambiguous": 0,
+              "betweenEmptyAndDelivery": []
+            }
+          }
+        },
+        {
+          "pid": 75267,
+          "observations": 107,
+          "widthUs": 44787,
+          "minimumMarginUs": 922,
+          "delivery": {
+            "start": {
+              "before": 14,
+              "after": 0,
+              "ambiguous": 0,
+              "betweenEmptyAndDelivery": []
+            },
+            "notice": {
+              "before": 0,
+              "after": 13,
+              "ambiguous": 1,
+              "betweenEmptyAndDelivery": []
+            },
+            "nextStart": {
+              "before": 0,
+              "after": 1,
+              "ambiguous": 13,
+              "betweenEmptyAndDelivery": [
+                {
+                  "segment": 805,
+                  "afterEmptyUs": 213568,
+                  "beforeDeliveryUs": 288
+                },
+                {
+                  "segment": 2085,
+                  "afterEmptyUs": 214021,
+                  "beforeDeliveryUs": 284
+                },
+                {
+                  "segment": 3045,
+                  "afterEmptyUs": 181780,
+                  "beforeDeliveryUs": 23
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "toleranceUs": 10000,
+      "originsUs": {
+        "0": [
+          -148556,
+          -117358
+        ],
+        "200": [
+          -145282,
+          -116116
+        ],
+        "650": [
+          -164293,
+          -117059
+        ]
+      },
+      "pairs": [
+        {
+          "gapUs": 91905058,
+          "near200Us": 134053,
+          "near650Us": 133534
+        },
+        {
+          "gapUs": 92567079,
+          "near200Us": 96930,
+          "near650Us": 119433
+        },
+        {
+          "gapUs": 93056820,
+          "near200Us": 586671,
+          "near650Us": 141666
+        },
+        {
+          "gapUs": 102793038,
+          "near200Us": 1812570,
+          "near650Us": 1895681
+        },
+        {
+          "gapUs": 104736243,
+          "near200Us": 190999,
+          "near650Us": 125956
+        },
+        {
+          "gapUs": 148476912,
+          "near200Us": 32700,
+          "near650Us": 44061
+        },
+        {
+          "gapUs": 219209981,
+          "near200Us": 37016,
+          "near650Us": 30084890
+        },
+        {
+          "gapUs": 259468397,
+          "near200Us": 32239,
+          "near650Us": 8626536
+        },
+        {
+          "gapUs": 340242606,
+          "near200Us": 32010,
+          "near650Us": 46739
+        },
+        {
+          "gapUs": 363904332,
+          "near200Us": 51659,
+          "near650Us": 60188
+        },
+        {
+          "gapUs": 395306042,
+          "near200Us": 567231,
+          "near650Us": 49031
+        },
+        {
+          "gapUs": 395856227,
+          "near200Us": 43318,
+          "near650Us": 183117
+        },
+        {
+          "gapUs": 420483364,
+          "near200Us": 39051,
+          "near650Us": 42616
+        },
+        {
+          "gapUs": 508740880,
+          "near200Us": 82734,
+          "near650Us": 312586
+        }
+      ],
+      "phases": {
+        "0": [
+          {
+            "gapUs": 91905058,
+            "segment": 239,
+            "codec": "adts",
+            "playedUs": 42666,
+            "atBoundary": false,
+            "marked": false,
+            "successorRequested": true,
+            "startRelativeUs": [
+              -479173,
+              -427975
+            ],
+            "noticeRelativeUs": [
+              86960,
+              138158
+            ]
+          },
+          {
+            "gapUs": 92567079,
+            "segment": 240,
+            "codec": "oggOpus",
+            "playedUs": 293500,
+            "atBoundary": false,
+            "marked": false,
+            "successorRequested": true,
+            "nextStartRelativeUs": [
+              -257786,
+              -206588
+            ]
+          },
+          {
+            "gapUs": 93056820,
+            "segment": 241,
+            "codec": "mp3",
+            "playedUs": 36979,
+            "atBoundary": false,
+            "marked": false,
+            "successorRequested": true,
+            "startRelativeUs": [
+              -747527,
+              -696329
+            ],
+            "noticeRelativeUs": [
+              632377,
+              683575
+            ],
+            "nextStartRelativeUs": [
+              -78214,
+              -27016
+            ]
+          },
+          {
+            "gapUs": 102793038,
+            "segment": 265,
+            "codec": "mp3",
+            "playedUs": 84979,
+            "atBoundary": false,
+            "marked": false,
+            "successorRequested": true,
+            "startRelativeUs": [
+              -455108,
+              -403910
+            ],
+            "noticeRelativeUs": [
+              365887,
+              417085
+            ],
+            "nextStartRelativeUs": [
+              -21657,
+              29541
+            ]
+          },
+          {
+            "gapUs": 104736243,
+            "segment": 268,
+            "codec": "mp3",
+            "playedUs": 384000,
+            "atBoundary": true,
+            "marked": false,
+            "successorRequested": true,
+            "startRelativeUs": [
+              -899392,
+              -848194
+            ],
+            "noticeRelativeUs": [
+              -182169,
+              -130971
+            ],
+            "nextStartRelativeUs": [
+              -313417,
+              -262219
+            ]
+          },
+          {
+            "gapUs": 148476912,
+            "segment": 381,
+            "codec": "oggOpus",
+            "playedUs": 13500,
+            "atBoundary": false,
+            "marked": false,
+            "successorRequested": false,
+            "nextStartRelativeUs": [
+              88372,
+              139570
+            ]
+          },
+          {
+            "gapUs": 219209981,
+            "segment": 564,
+            "codec": "oggOpus",
+            "playedUs": 293500,
+            "atBoundary": false,
+            "marked": false,
+            "successorRequested": true,
+            "nextStartRelativeUs": [
+              -255564,
+              -204366
+            ]
+          },
+          {
+            "gapUs": 259468397,
+            "segment": 669,
+            "codec": "oggOpus",
+            "playedUs": 133500,
+            "atBoundary": false,
+            "marked": false,
+            "successorRequested": true,
+            "nextStartRelativeUs": [
+              -26546,
+              24652
+            ]
+          },
+          {
+            "gapUs": 340242606,
+            "segment": 878,
+            "codec": "adts",
+            "playedUs": 384000,
+            "atBoundary": true,
+            "marked": true,
+            "successorRequested": true,
+            "startRelativeUs": [
+              -1024618,
+              -973420
+            ],
+            "noticeRelativeUs": [
+              -761125,
+              -709927
+            ]
+          },
+          {
+            "gapUs": 363904332,
+            "segment": 940,
+            "codec": "mp3",
+            "playedUs": 36979,
+            "atBoundary": false,
+            "marked": false,
+            "successorRequested": true,
+            "startRelativeUs": [
+              -412464,
+              -361266
+            ],
+            "noticeRelativeUs": [
+              299457,
+              350655
+            ],
+            "nextStartRelativeUs": [
+              3477,
+              54675
+            ]
+          },
+          {
+            "gapUs": 395306042,
+            "segment": 1020,
+            "codec": "oggOpus",
+            "playedUs": 273500,
+            "atBoundary": false,
+            "marked": false,
+            "successorRequested": true,
+            "nextStartRelativeUs": [
+              -140878,
+              -89680
+            ]
+          },
+          {
+            "gapUs": 395856227,
+            "segment": 1021,
+            "codec": "mp3",
+            "playedUs": 300979,
+            "atBoundary": false,
+            "marked": false,
+            "successorRequested": true,
+            "startRelativeUs": [
+              -691063,
+              -639865
+            ],
+            "noticeRelativeUs": [
+              -14962,
+              36236
+            ],
+            "nextStartRelativeUs": [
+              -58237,
+              -7039
+            ]
+          },
+          {
+            "gapUs": 420483364,
+            "segment": 1085,
+            "codec": "adts",
+            "playedUs": 42666,
+            "atBoundary": false,
+            "marked": false,
+            "successorRequested": false,
+            "startRelativeUs": [
+              -583801,
+              -532603
+            ],
+            "noticeRelativeUs": [
+              4576,
+              55774
+            ]
+          },
+          {
+            "gapUs": 508740880,
+            "segment": 1313,
+            "codec": "adts",
+            "playedUs": 256000,
+            "atBoundary": false,
+            "marked": false,
+            "successorRequested": true,
+            "startRelativeUs": [
+              -1138837,
+              -1087639
+            ],
+            "noticeRelativeUs": [
+              48251,
+              99449
+            ]
+          }
+        ],
+        "200": [
+          {
+            "gapUs": 92006671,
+            "segment": 239,
+            "codec": "adts",
+            "playedUs": 42666,
+            "atBoundary": false,
+            "marked": false,
+            "successorRequested": true,
+            "startRelativeUs": [
+              -582498,
+              -533332
+            ],
+            "noticeRelativeUs": [
+              462923,
+              512089
+            ]
+          },
+          {
+            "gapUs": 92498073,
+            "segment": 239,
+            "codec": "adts",
+            "playedUs": 384000,
+            "atBoundary": true,
+            "marked": false,
+            "successorRequested": true,
+            "startRelativeUs": [
+              -1073900,
+              -1024734
+            ],
+            "noticeRelativeUs": [
+              -28479,
+              20687
+            ]
+          },
+          {
+            "gapUs": 104573168,
+            "segment": 269,
+            "codec": "adts",
+            "playedUs": 362666,
+            "atBoundary": false,
+            "marked": false,
+            "successorRequested": true,
+            "startRelativeUs": [
+              -844100,
+              -794934
+            ],
+            "noticeRelativeUs": [
+              61193,
+              110359
+            ]
+          },
+          {
+            "gapUs": 105067560,
+            "segment": 270,
+            "codec": "oggOpus",
+            "playedUs": 53500,
+            "atBoundary": false,
+            "marked": false,
+            "successorRequested": true,
+            "nextStartRelativeUs": [
+              -104287,
+              -55121
+            ]
+          },
+          {
+            "gapUs": 148477172,
+            "segment": 382,
+            "codec": "mp3",
+            "playedUs": 36979,
+            "atBoundary": false,
+            "marked": false,
+            "successorRequested": true,
+            "startRelativeUs": [
+              -347286,
+              -298120
+            ],
+            "noticeRelativeUs": [
+              99295,
+              148461
+            ],
+            "nextStartRelativeUs": [
+              -19492,
+              29674
+            ]
+          },
+          {
+            "gapUs": 219214557,
+            "segment": 565,
+            "codec": "mp3",
+            "playedUs": 372979,
+            "atBoundary": false,
+            "marked": false,
+            "successorRequested": true,
+            "startRelativeUs": [
+              -520366,
+              -471200
+            ],
+            "noticeRelativeUs": [
+              -154982,
+              -105816
+            ],
+            "nextStartRelativeUs": [
+              -261657,
+              -212491
+            ]
+          },
+          {
+            "gapUs": 259468196,
+            "segment": 670,
+            "codec": "mp3",
+            "playedUs": 180979,
+            "atBoundary": false,
+            "marked": false,
+            "successorRequested": true,
+            "startRelativeUs": [
+              -664499,
+              -615333
+            ],
+            "noticeRelativeUs": [
+              114521,
+              163687
+            ],
+            "nextStartRelativeUs": [
+              -36126,
+              13040
+            ]
+          },
+          {
+            "gapUs": 340242176,
+            "segment": 879,
+            "codec": "oggOpus",
+            "playedUs": 384000,
+            "atBoundary": true,
+            "marked": true,
+            "successorRequested": true,
+            "nextStartRelativeUs": [
+              -295146,
+              -245980
+            ]
+          },
+          {
+            "gapUs": 363923551,
+            "segment": 940,
+            "codec": "mp3",
+            "playedUs": 384000,
+            "atBoundary": true,
+            "marked": true,
+            "successorRequested": true,
+            "startRelativeUs": [
+              -996799,
+              -947633
+            ],
+            "noticeRelativeUs": [
+              -751297,
+              -702131
+            ],
+            "nextStartRelativeUs": [
+              -291612,
+              -242446
+            ]
+          },
+          {
+            "gapUs": 395840833,
+            "segment": 1023,
+            "codec": "oggOpus",
+            "playedUs": 73500,
+            "atBoundary": false,
+            "marked": false,
+            "successorRequested": true,
+            "nextStartRelativeUs": [
+              -45473,
+              3693
+            ]
+          },
+          {
+            "gapUs": 420489975,
+            "segment": 1086,
+            "codec": "oggOpus",
+            "playedUs": 273500,
+            "atBoundary": false,
+            "marked": false,
+            "successorRequested": true,
+            "nextStartRelativeUs": [
+              -387169,
+              -338003
+            ]
+          },
+          {
+            "gapUs": 508686070,
+            "segment": 1315,
+            "codec": "mp3",
+            "playedUs": 36979,
+            "atBoundary": false,
+            "marked": false,
+            "successorRequested": false,
+            "startRelativeUs": [
+              -834934,
+              -785768
+            ],
+            "noticeRelativeUs": [
+              116537,
+              165703
+            ],
+            "nextStartRelativeUs": [
+              60174,
+              109340
+            ]
+          }
+        ]
+      },
+      "proximity": [
+        {
+          "limitUs": 50000,
+          "either": 7,
+          "both": 3
+        },
+        {
+          "limitUs": 100000,
+          "either": 10,
+          "both": 4
+        },
+        {
+          "limitUs": 200000,
+          "either": 13,
+          "both": 8
+        }
+      ],
+      "minimumDistanceToStallStartUs": 9211287,
+      "validation": [
+        {
+          "pid": 66400,
+          "observations": 20,
+          "widthUs": 64480,
+          "minimumMarginUs": 12676,
+          "delivery": {
+            "start": {
+              "before": 1,
+              "after": 0,
+              "ambiguous": 0,
+              "betweenEmptyAndDelivery": []
+            },
+            "notice": {
+              "before": 1,
+              "after": 0,
+              "ambiguous": 0,
+              "betweenEmptyAndDelivery": []
+            },
+            "nextStart": {
+              "before": 0,
+              "after": 0,
+              "ambiguous": 0,
+              "betweenEmptyAndDelivery": []
+            }
+          }
+        },
+        {
+          "pid": 66401,
+          "observations": 29,
+          "widthUs": 48066,
+          "minimumMarginUs": 12682,
+          "delivery": {
+            "start": {
+              "before": 1,
+              "after": 0,
+              "ambiguous": 0,
+              "betweenEmptyAndDelivery": []
+            },
+            "notice": {
+              "before": 1,
+              "after": 0,
+              "ambiguous": 0,
+              "betweenEmptyAndDelivery": []
+            },
+            "nextStart": {
+              "before": 0,
+              "after": 0,
+              "ambiguous": 0,
+              "betweenEmptyAndDelivery": []
+            }
+          }
+        },
+        {
+          "pid": 66402,
+          "observations": 38,
+          "widthUs": 63044,
+          "minimumMarginUs": 13520,
+          "delivery": {
+            "start": {
+              "before": 6,
+              "after": 0,
+              "ambiguous": 0,
+              "betweenEmptyAndDelivery": []
+            },
+            "notice": {
+              "before": 0,
+              "after": 0,
+              "ambiguous": 6,
+              "betweenEmptyAndDelivery": []
+            },
+            "nextStart": {
+              "before": 0,
+              "after": 0,
+              "ambiguous": 7,
+              "betweenEmptyAndDelivery": []
+            }
+          }
+        },
+        {
+          "pid": 75265,
+          "observations": 44,
+          "widthUs": 79037,
+          "minimumMarginUs": 27100,
+          "delivery": {
+            "start": {
+              "before": 0,
+              "after": 0,
+              "ambiguous": 0,
+              "betweenEmptyAndDelivery": []
+            },
+            "notice": {
+              "before": 0,
+              "after": 0,
+              "ambiguous": 0,
+              "betweenEmptyAndDelivery": []
+            },
+            "nextStart": {
+              "before": 0,
+              "after": 0,
+              "ambiguous": 0,
+              "betweenEmptyAndDelivery": []
+            }
+          }
+        },
+        {
+          "pid": 75266,
+          "observations": 86,
+          "widthUs": 45102,
+          "minimumMarginUs": 9016,
+          "delivery": {
+            "start": {
+              "before": 0,
+              "after": 0,
+              "ambiguous": 0,
+              "betweenEmptyAndDelivery": []
+            },
+            "notice": {
+              "before": 0,
+              "after": 0,
+              "ambiguous": 0,
+              "betweenEmptyAndDelivery": []
+            },
+            "nextStart": {
+              "before": 0,
+              "after": 0,
+              "ambiguous": 0,
+              "betweenEmptyAndDelivery": []
+            }
+          }
+        },
+        {
+          "pid": 75267,
+          "observations": 107,
+          "widthUs": 62787,
+          "minimumMarginUs": 9922,
+          "delivery": {
+            "start": {
+              "before": 14,
+              "after": 0,
+              "ambiguous": 0,
+              "betweenEmptyAndDelivery": []
+            },
+            "notice": {
+              "before": 0,
+              "after": 0,
+              "ambiguous": 14,
+              "betweenEmptyAndDelivery": []
+            },
+            "nextStart": {
+              "before": 0,
+              "after": 0,
+              "ambiguous": 14,
+              "betweenEmptyAndDelivery": [
+                {
+                  "segment": 805,
+                  "afterEmptyUs": 213568,
+                  "beforeDeliveryUs": 288
+                },
+                {
+                  "segment": 2085,
+                  "afterEmptyUs": 214021,
+                  "beforeDeliveryUs": 284
+                },
+                {
+                  "segment": 3045,
+                  "afterEmptyUs": 181780,
+                  "beforeDeliveryUs": 23
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,5688 @@
+{
+  "timer": {
+    "counts": {
+      "steady": 647,
+      "steadyCandidate": 79,
+      "partial": 15,
+      "partialCandidate": 15,
+      "matched": 15,
+      "full": 10
+    },
+    "recordings": {
+      "t100-2": {
+        "counts": {
+          "steady": 42,
+          "steadyCandidate": 5
+        },
+        "cases": [
+          {
+            "kind": "steady",
+            "block": 15840,
+            "start": 16046,
+            "delta": 0,
+            "candidates": {
+              "28": [
+                56,
+                57
+              ]
+            },
+            "matched": []
+          },
+          {
+            "kind": "steady",
+            "block": 20064,
+            "start": 20270,
+            "delta": 0,
+            "candidates": {
+              "35": [
+                10,
+                11
+              ]
+            },
+            "matched": []
+          },
+          {
+            "kind": "steady",
+            "block": 40128,
+            "start": 40334,
+            "delta": 0,
+            "candidates": {
+              "70": [
+                38,
+                39
+              ]
+            },
+            "matched": []
+          },
+          {
+            "kind": "steady",
+            "block": 44352,
+            "start": 44558,
+            "delta": 0,
+            "candidates": {
+              "77": [
+                28,
+                29
+              ]
+            },
+            "matched": []
+          },
+          {
+            "kind": "steady",
+            "block": 54912,
+            "start": 55118,
+            "delta": 0,
+            "candidates": {
+              "95": [
+                20,
+                21
+              ]
+            },
+            "matched": []
+          }
+        ]
+      },
+      "t100-3": {
+        "counts": {
+          "partial": 3,
+          "partialCandidate": 3,
+          "matched": 3,
+          "steady": 39,
+          "steadyCandidate": 2
+        },
+        "cases": [
+          {
+            "kind": "partial",
+            "block": 6336,
+            "start": 6468,
+            "delta": 42,
+            "candidates": {
+              "10": [
+                41,
+                42
+              ]
+            },
+            "matched": [
+              10
+            ]
+          },
+          {
+            "kind": "partial",
+            "block": 16896,
+            "start": 17070,
+            "delta": 14,
+            "candidates": {
+              "28": [
+                14,
+                15
+              ]
+            },
+            "matched": [
+              28
+            ]
+          },
+          {
+            "kind": "partial",
+            "block": 27456,
+            "start": 27644,
+            "delta": 5,
+            "candidates": {
+              "47": [
+                4,
+                5
+              ]
+            },
+            "matched": [
+              47
+            ]
+          },
+          {
+            "kind": "steady",
+            "block": 38016,
+            "start": 38209,
+            "delta": 0,
+            "candidates": {
+              "65": [
+                10,
+                11
+              ]
+            },
+            "matched": []
+          },
+          {
+            "kind": "steady",
+            "block": 42240,
+            "start": 42433,
+            "delta": 0,
+            "candidates": {
+              "72": [
+                53,
+                54
+              ]
+            },
+            "matched": []
+          }
+        ]
+      },
+      "t100-4": {
+        "counts": {
+          "steady": 41,
+          "steadyCandidate": 7,
+          "partial": 1,
+          "partialCandidate": 1,
+          "matched": 1
+        },
+        "cases": [
+          {
+            "kind": "steady",
+            "block": 8448,
+            "start": 8618,
+            "delta": 0,
+            "candidates": {
+              "13": [
+                3,
+                4
+              ]
+            },
+            "matched": []
+          },
+          {
+            "kind": "steady",
+            "block": 9504,
+            "start": 9674,
+            "delta": 0,
+            "candidates": {
+              "15": [
+                30,
+                31
+              ]
+            },
+            "matched": []
+          },
+          {
+            "kind": "partial",
+            "block": 14784,
+            "start": 14954,
+            "delta": 7,
+            "candidates": {
+              "24": [
+                6,
+                7
+              ]
+            },
+            "matched": [
+              24
+            ]
+          },
+          {
+            "kind": "steady",
+            "block": 35904,
+            "start": 36081,
+            "delta": 0,
+            "candidates": {
+              "62": [
+                61,
+                62
+              ]
+            },
+            "matched": []
+          },
+          {
+            "kind": "steady",
+            "block": 36960,
+            "start": 37137,
+            "delta": 0,
+            "candidates": {
+              "64": [
+                65
+              ]
+            },
+            "matched": []
+          },
+          {
+            "kind": "steady",
+            "block": 41184,
+            "start": 41361,
+            "delta": 0,
+            "candidates": {
+              "71": [
+                40,
+                41
+              ]
+            },
+            "matched": []
+          },
+          {
+            "kind": "steady",
+            "block": 46464,
+            "start": 46641,
+            "delta": 0,
+            "candidates": {
+              "79": [
+                43,
+                44
+              ]
+            },
+            "matched": []
+          },
+          {
+            "kind": "steady",
+            "block": 52800,
+            "start": 52977,
+            "delta": 0,
+            "candidates": {
+              "90": [
+                41,
+                42
+              ]
+            },
+            "matched": []
+          }
+        ]
+      },
+      "t100-5": {
+        "counts": {
+          "steady": 42,
+          "steadyCandidate": 6
+        },
+        "cases": [
+          {
+            "kind": "steady",
+            "block": 13728,
+            "start": 13926,
+            "delta": 0,
+            "candidates": {
+              "23": [
+                33,
+                34
+              ]
+            },
+            "matched": []
+          },
+          {
+            "kind": "steady",
+            "block": 19008,
+            "start": 19206,
+            "delta": 0,
+            "candidates": {
+              "32": [
+                46,
+                47
+              ]
+            },
+            "matched": []
+          },
+          {
+            "kind": "steady",
+            "block": 35904,
+            "start": 36102,
+            "delta": 0,
+            "candidates": {
+              "61": [
+                13,
+                14
+              ]
+            },
+            "matched": []
+          },
+          {
+            "kind": "steady",
+            "block": 36960,
+            "start": 37158,
+            "delta": 0,
+            "candidates": {
+              "63": [
+                16,
+                17
+              ]
+            },
+            "matched": []
+          },
+          {
+            "kind": "steady",
+            "block": 46464,
+            "start": 46662,
+            "delta": 0,
+            "candidates": {
+              "80": [
+                7,
+                8
+              ]
+            },
+            "matched": []
+          },
+          {
+            "kind": "steady",
+            "block": 50688,
+            "start": 50886,
+            "delta": 0,
+            "candidates": {
+              "87": [
+                51,
+                52
+              ]
+            },
+            "matched": []
+          }
+        ]
+      },
+      "t100b-1": {
+        "counts": {
+          "steady": 38,
+          "partial": 3,
+          "partialCandidate": 3,
+          "matched": 3,
+          "full": 1,
+          "steadyCandidate": 6
+        },
+        "cases": [
+          {
+            "kind": "partial",
+            "block": 10560,
+            "start": 10758,
+            "delta": 24,
+            "candidates": {
+              "19": [
+                24,
+                25
+              ]
+            },
+            "matched": [
+              19
+            ]
+          },
+          {
+            "kind": "partial",
+            "block": 12672,
+            "start": 12960,
+            "delta": 32,
+            "candidates": {
+              "23": [
+                31,
+                32
+              ]
+            },
+            "matched": [
+              23
+            ]
+          },
+          {
+            "kind": "steady",
+            "block": 15840,
+            "start": 16160,
+            "delta": 0,
+            "candidates": {
+              "29": [
+                59,
+                60
+              ]
+            },
+            "matched": []
+          },
+          {
+            "kind": "steady",
+            "block": 17952,
+            "start": 18272,
+            "delta": 0,
+            "candidates": {
+              "33": [
+                10,
+                11
+              ]
+            },
+            "matched": []
+          },
+          {
+            "kind": "steady",
+            "block": 19008,
+            "start": 19328,
+            "delta": 0,
+            "candidates": {
+              "35": [
+                54,
+                55
+              ]
+            },
+            "matched": []
+          },
+          {
+            "kind": "steady",
+            "block": 20064,
+            "start": 20384,
+            "delta": 0,
+            "candidates": {
+              "37": [
+                48,
+                49
+              ]
+            },
+            "matched": []
+          },
+          {
+            "kind": "steady",
+            "block": 23232,
+            "start": 23552,
+            "delta": 0,
+            "candidates": {
+              "43": [
+                61,
+                62
+              ]
+            },
+            "matched": []
+          },
+          {
+            "kind": "partial",
+            "block": 24288,
+            "start": 24608,
+            "delta": 55,
+            "candidates": {
+              "45": [
+                54,
+                55
+              ]
+            },
+            "matched": [
+              45
+            ]
+          },
+          {
+            "kind": "steady",
+            "block": 25344,
+            "start": 25719,
+            "delta": 0,
+            "candidates": {
+              "47": [
+                18,
+                19
+              ]
+            },
+            "matched": []
+          }
+        ]
+      },
+      "t100b-2": {
+        "counts": {
+          "steady": 42,
+          "steadyCandidate": 4
+        },
+        "cases": [
+          {
+            "kind": "steady",
+            "block": 11616,
+            "start": 11748,
+            "delta": 0,
+            "candidates": {
+              "22": [
+                31,
+                32
+              ]
+            },
+            "matched": []
+          },
+          {
+            "kind": "steady",
+            "block": 20064,
+            "start": 20196,
+            "delta": 0,
+            "candidates": {
+              "39": [
+                8,
+                9
+              ]
+            },
+            "matched": []
+          },
+          {
+            "kind": "steady",
+            "block": 26400,
+            "start": 26532,
+            "delta": 0,
+            "candidates": {
+              "52": [
+                34,
+                35
+              ]
+            },
+            "matched": []
+          },
+          {
+            "kind": "steady",
+            "block": 46464,
+            "start": 46596,
+            "delta": 0,
+            "candidates": {
+              "86": [
+                41,
+                42
+              ]
+            },
+            "matched": []
+          }
+        ]
+      },
+      "t100b-3": {
+        "counts": {
+          "steady": 42,
+          "steadyCandidate": 7
+        },
+        "cases": [
+          {
+            "kind": "steady",
+            "block": 14784,
+            "start": 15048,
+            "delta": 0,
+            "candidates": {
+              "25": [
+                36,
+                37
+              ]
+            },
+            "matched": []
+          },
+          {
+            "kind": "steady",
+            "block": 20064,
+            "start": 20328,
+            "delta": 0,
+            "candidates": {
+              "34": [
+                45,
+                46
+              ]
+            },
+            "matched": []
+          },
+          {
+            "kind": "steady",
+            "block": 27456,
+            "start": 27720,
+            "delta": 0,
+            "candidates": {
+              "47": [
+                27,
+                28
+              ]
+            },
+            "matched": []
+          },
+          {
+            "kind": "steady",
+            "block": 40128,
+            "start": 40392,
+            "delta": 0,
+            "candidates": {
+              "69": [
+                14,
+                15
+              ]
+            },
+            "matched": []
+          },
+          {
+            "kind": "steady",
+            "block": 41184,
+            "start": 41448,
+            "delta": 0,
+            "candidates": {
+              "71": [
+                39,
+                40
+              ]
+            },
+            "matched": []
+          },
+          {
+            "kind": "steady",
+            "block": 48576,
+            "start": 48840,
+            "delta": 0,
+            "candidates": {
+              "84": [
+                24,
+                25
+              ]
+            },
+            "matched": []
+          },
+          {
+            "kind": "steady",
+            "block": 53856,
+            "start": 54120,
+            "delta": 0,
+            "candidates": {
+              "93": [
+                59,
+                60
+              ]
+            },
+            "matched": []
+          }
+        ]
+      },
+      "t100b-4": {
+        "counts": {
+          "full": 2,
+          "steady": 40,
+          "steadyCandidate": 4
+        },
+        "cases": [
+          {
+            "kind": "steady",
+            "block": 7392,
+            "start": 7838,
+            "delta": 0,
+            "candidates": {
+              "12": [
+                61,
+                62
+              ]
+            },
+            "matched": []
+          },
+          {
+            "kind": "steady",
+            "block": 19008,
+            "start": 19520,
+            "delta": 0,
+            "candidates": {
+              "32": [
+                35,
+                36
+              ]
+            },
+            "matched": []
+          },
+          {
+            "kind": "steady",
+            "block": 47520,
+            "start": 48032,
+            "delta": 0,
+            "candidates": {
+              "85": [
+                9,
+                10
+              ]
+            },
+            "matched": []
+          },
+          {
+            "kind": "steady",
+            "block": 53856,
+            "start": 54368,
+            "delta": 0,
+            "candidates": {
+              "96": [
+                62,
+                63
+              ]
+            },
+            "matched": []
+          }
+        ]
+      },
+      "t200-1": {
+        "counts": {
+          "full": 1,
+          "steady": 40,
+          "partial": 1,
+          "partialCandidate": 1,
+          "matched": 1,
+          "steadyCandidate": 5
+        },
+        "cases": [
+          {
+            "kind": "partial",
+            "block": 10560,
+            "start": 11545,
+            "delta": 48,
+            "candidates": {
+              "37": [
+                47,
+                48
+              ]
+            },
+            "matched": [
+              37
+            ]
+          },
+          {
+            "kind": "steady",
+            "block": 13728,
+            "start": 14761,
+            "delta": 0,
+            "candidates": {
+              "48": [
+                23,
+                24
+              ]
+            },
+            "matched": []
+          },
+          {
+            "kind": "steady",
+            "block": 16896,
+            "start": 17929,
+            "delta": 0,
+            "candidates": {
+              "61": [
+                46,
+                47
+              ]
+            },
+            "matched": []
+          },
+          {
+            "kind": "steady",
+            "block": 21120,
+            "start": 22153,
+            "delta": 0,
+            "candidates": {
+              "78": [
+                64,
+                65
+              ]
+            },
+            "matched": []
+          },
+          {
+            "kind": "steady",
+            "block": 22176,
+            "start": 23209,
+            "delta": 0,
+            "candidates": {
+              "82": [
+                19,
+                20
+              ]
+            },
+            "matched": []
+          },
+          {
+            "kind": "steady",
+            "block": 35904,
+            "start": 36937,
+            "delta": 0,
+            "candidates": {
+              "135": [
+                18,
+                19
+              ]
+            },
+            "matched": []
+          }
+        ]
+      },
+      "t200-2": {
+        "counts": {
+          "partial": 1,
+          "partialCandidate": 1,
+          "matched": 1,
+          "steady": 39,
+          "full": 2,
+          "steadyCandidate": 5
+        },
+        "cases": [
+          {
+            "kind": "partial",
+            "block": 6336,
+            "start": 7062,
+            "delta": 23,
+            "candidates": {
+              "20": [
+                22,
+                23
+              ]
+            },
+            "matched": [
+              20
+            ]
+          },
+          {
+            "kind": "steady",
+            "block": 16896,
+            "start": 17777,
+            "delta": 0,
+            "candidates": {
+              "54": [
+                26,
+                27
+              ]
+            },
+            "matched": []
+          },
+          {
+            "kind": "steady",
+            "block": 23232,
+            "start": 24113,
+            "delta": 0,
+            "candidates": {
+              "74": [
+                59,
+                60
+              ]
+            },
+            "matched": []
+          },
+          {
+            "kind": "steady",
+            "block": 24288,
+            "start": 25169,
+            "delta": 0,
+            "candidates": {
+              "78": [
+                3,
+                4
+              ]
+            },
+            "matched": []
+          },
+          {
+            "kind": "steady",
+            "block": 42240,
+            "start": 43127,
+            "delta": 0,
+            "candidates": {
+              "145": [
+                50,
+                51
+              ]
+            },
+            "matched": []
+          },
+          {
+            "kind": "steady",
+            "block": 46464,
+            "start": 47351,
+            "delta": 0,
+            "candidates": {
+              "162": [
+                63,
+                64
+              ]
+            },
+            "matched": []
+          }
+        ]
+      },
+      "t200-3": {
+        "counts": {
+          "full": 3,
+          "partial": 2,
+          "partialCandidate": 2,
+          "matched": 2,
+          "steady": 37,
+          "steadyCandidate": 6
+        },
+        "cases": [
+          {
+            "kind": "partial",
+            "block": 7392,
+            "start": 8144,
+            "delta": 10,
+            "candidates": {
+              "24": [
+                9,
+                10
+              ]
+            },
+            "matched": [
+              24
+            ]
+          },
+          {
+            "kind": "partial",
+            "block": 10560,
+            "start": 11388,
+            "delta": 50,
+            "candidates": {
+              "34": [
+                50,
+                51
+              ]
+            },
+            "matched": [
+              34
+            ]
+          },
+          {
+            "kind": "steady",
+            "block": 21120,
+            "start": 22064,
+            "delta": 0,
+            "candidates": {
+              "67": [
+                29,
+                30
+              ]
+            },
+            "matched": []
+          },
+          {
+            "kind": "steady",
+            "block": 38016,
+            "start": 38960,
+            "delta": 0,
+            "candidates": {
+              "122": [
+                34,
+                35
+              ]
+            },
+            "matched": []
+          },
+          {
+            "kind": "steady",
+            "block": 42240,
+            "start": 43184,
+            "delta": 0,
+            "candidates": {
+              "136": [
+                62,
+                63
+              ]
+            },
+            "matched": []
+          },
+          {
+            "kind": "steady",
+            "block": 43296,
+            "start": 44240,
+            "delta": 0,
+            "candidates": {
+              "139": [
+                7,
+                8
+              ]
+            },
+            "matched": []
+          },
+          {
+            "kind": "steady",
+            "block": 46464,
+            "start": 47408,
+            "delta": 0,
+            "candidates": {
+              "149": [
+                8,
+                9
+              ]
+            },
+            "matched": []
+          },
+          {
+            "kind": "steady",
+            "block": 49632,
+            "start": 50576,
+            "delta": 0,
+            "candidates": {
+              "159": [
+                31,
+                32
+              ]
+            },
+            "matched": []
+          }
+        ]
+      },
+      "t200-4": {
+        "counts": {
+          "steady": 37,
+          "full": 1,
+          "partial": 4,
+          "partialCandidate": 4,
+          "matched": 4,
+          "steadyCandidate": 5
+        },
+        "cases": [
+          {
+            "kind": "partial",
+            "block": 8448,
+            "start": 9211,
+            "delta": 24,
+            "candidates": {
+              "27": [
+                24,
+                25
+              ]
+            },
+            "matched": [
+              27
+            ]
+          },
+          {
+            "kind": "partial",
+            "block": 14784,
+            "start": 15571,
+            "delta": 39,
+            "candidates": {
+              "48": [
+                39,
+                40
+              ]
+            },
+            "matched": [
+              48
+            ]
+          },
+          {
+            "kind": "partial",
+            "block": 16896,
+            "start": 17722,
+            "delta": 27,
+            "candidates": {
+              "55": [
+                27,
+                28
+              ]
+            },
+            "matched": [
+              55
+            ]
+          },
+          {
+            "kind": "partial",
+            "block": 20064,
+            "start": 20917,
+            "delta": 11,
+            "candidates": {
+              "65": [
+                11,
+                12
+              ]
+            },
+            "matched": [
+              65
+            ]
+          },
+          {
+            "kind": "steady",
+            "block": 40128,
+            "start": 40992,
+            "delta": 0,
+            "candidates": {
+              "131": [
+                18,
+                19
+              ]
+            },
+            "matched": []
+          },
+          {
+            "kind": "steady",
+            "block": 42240,
+            "start": 43104,
+            "delta": 0,
+            "candidates": {
+              "138": [
+                34,
+                35
+              ]
+            },
+            "matched": []
+          },
+          {
+            "kind": "steady",
+            "block": 49632,
+            "start": 50496,
+            "delta": 0,
+            "candidates": {
+              "162": [
+                32,
+                33
+              ]
+            },
+            "matched": []
+          },
+          {
+            "kind": "steady",
+            "block": 53856,
+            "start": 54720,
+            "delta": 0,
+            "candidates": {
+              "176": [
+                65
+              ]
+            },
+            "matched": []
+          },
+          {
+            "kind": "steady",
+            "block": 55968,
+            "start": 56832,
+            "delta": 0,
+            "candidates": {
+              "183": [
+                17,
+                18
+              ]
+            },
+            "matched": []
+          }
+        ]
+      },
+      "t50-1": {
+        "counts": {
+          "steady": 42,
+          "steadyCandidate": 1
+        },
+        "cases": [
+          {
+            "kind": "steady",
+            "block": 45408,
+            "start": 45474,
+            "delta": 0,
+            "candidates": {
+              "43": [
+                41,
+                42
+              ]
+            },
+            "matched": []
+          }
+        ]
+      },
+      "t50-2": {
+        "counts": {
+          "steady": 42,
+          "steadyCandidate": 4
+        },
+        "cases": [
+          {
+            "kind": "steady",
+            "block": 14784,
+            "start": 14850,
+            "delta": 0,
+            "candidates": {
+              "14": [
+                34,
+                35
+              ]
+            },
+            "matched": []
+          },
+          {
+            "kind": "steady",
+            "block": 38016,
+            "start": 38082,
+            "delta": 0,
+            "candidates": {
+              "37": [
+                62,
+                63
+              ]
+            },
+            "matched": []
+          },
+          {
+            "kind": "steady",
+            "block": 40128,
+            "start": 40194,
+            "delta": 0,
+            "candidates": {
+              "39": [
+                58,
+                59
+              ]
+            },
+            "matched": []
+          },
+          {
+            "kind": "steady",
+            "block": 41184,
+            "start": 41250,
+            "delta": 0,
+            "candidates": {
+              "40": [
+                13,
+                14
+              ]
+            },
+            "matched": []
+          }
+        ]
+      },
+      "t50-3": {
+        "counts": {
+          "steady": 42,
+          "steadyCandidate": 7
+        },
+        "cases": [
+          {
+            "kind": "steady",
+            "block": 6336,
+            "start": 6402,
+            "delta": 0,
+            "candidates": {
+              "5": [
+                64,
+                65
+              ]
+            },
+            "matched": []
+          },
+          {
+            "kind": "steady",
+            "block": 8448,
+            "start": 8514,
+            "delta": 0,
+            "candidates": {
+              "7": [
+                40,
+                41
+              ]
+            },
+            "matched": []
+          },
+          {
+            "kind": "steady",
+            "block": 9504,
+            "start": 9570,
+            "delta": 0,
+            "candidates": {
+              "8": [
+                18,
+                19
+              ]
+            },
+            "matched": []
+          },
+          {
+            "kind": "steady",
+            "block": 10560,
+            "start": 10626,
+            "delta": 0,
+            "candidates": {
+              "9": [
+                14,
+                15
+              ]
+            },
+            "matched": []
+          },
+          {
+            "kind": "steady",
+            "block": 11616,
+            "start": 11682,
+            "delta": 0,
+            "candidates": {
+              "10": [
+                1,
+                2
+              ]
+            },
+            "matched": []
+          },
+          {
+            "kind": "steady",
+            "block": 12672,
+            "start": 12738,
+            "delta": 0,
+            "candidates": {
+              "11": [
+                35,
+                36
+              ]
+            },
+            "matched": []
+          },
+          {
+            "kind": "steady",
+            "block": 23232,
+            "start": 23298,
+            "delta": 0,
+            "candidates": {
+              "21": [
+                1,
+                2
+              ]
+            },
+            "matched": []
+          }
+        ]
+      },
+      "t50-4": {
+        "counts": {
+          "steady": 42,
+          "steadyCandidate": 5
+        },
+        "cases": [
+          {
+            "kind": "steady",
+            "block": 11616,
+            "start": 11682,
+            "delta": 0,
+            "candidates": {
+              "10": [
+                38,
+                39
+              ]
+            },
+            "matched": []
+          },
+          {
+            "kind": "steady",
+            "block": 12672,
+            "start": 12738,
+            "delta": 0,
+            "candidates": {
+              "11": [
+                16,
+                17
+              ]
+            },
+            "matched": []
+          },
+          {
+            "kind": "steady",
+            "block": 35904,
+            "start": 35970,
+            "delta": 0,
+            "candidates": {
+              "33": [
+                50,
+                51
+              ]
+            },
+            "matched": []
+          },
+          {
+            "kind": "steady",
+            "block": 39072,
+            "start": 39138,
+            "delta": 0,
+            "candidates": {
+              "36": [
+                23,
+                24
+              ]
+            },
+            "matched": []
+          },
+          {
+            "kind": "steady",
+            "block": 40128,
+            "start": 40194,
+            "delta": 0,
+            "candidates": {
+              "37": [
+                5,
+                6
+              ]
+            },
+            "matched": []
+          }
+        ]
+      }
+    }
+  },
+  "clock": {
+    "counts": {
+      "steady": 482,
+      "steadyCandidate": 58,
+      "steadyBetweenCausal": 9,
+      "steadyBetweenOffset": 54,
+      "full": 7,
+      "partial": 15,
+      "partialCandidate": 15,
+      "matched": 14,
+      "partialBetweenOffset": 15,
+      "partialBetweenCausal": 4
+    },
+    "recordings": {
+      "normal-1": {
+        "counts": {
+          "steady": 42,
+          "steadyCandidate": 3,
+          "steadyBetweenCausal": 1,
+          "steadyBetweenOffset": 3
+        },
+        "cases": [
+          {
+            "kind": "steady",
+            "block": 38016,
+            "start": 38301,
+            "delta": 0,
+            "candidates": {
+              "69": [
+                27,
+                28
+              ]
+            },
+            "matched": [],
+            "causalUs": [
+              [
+                6076,
+                24031
+              ],
+              [
+                -18721,
+                -4056
+              ]
+            ],
+            "offsetModelUs": [
+              [
+                11064,
+                12976
+              ],
+              [
+                -8992,
+                -6782
+              ]
+            ]
+          },
+          {
+            "kind": "steady",
+            "block": 40128,
+            "start": 40413,
+            "delta": 0,
+            "candidates": {
+              "73": [
+                57,
+                58
+              ]
+            },
+            "matched": [],
+            "causalUs": [
+              [
+                -801,
+                27738
+              ],
+              [
+                -13703,
+                1399
+              ]
+            ],
+            "offsetModelUs": [
+              [
+                13418,
+                15420
+              ],
+              [
+                -10365,
+                -8263
+              ]
+            ]
+          },
+          {
+            "kind": "steady",
+            "block": 54912,
+            "start": 55197,
+            "delta": 0,
+            "candidates": {
+              "100": [
+                29,
+                30
+              ]
+            },
+            "matched": [],
+            "causalUs": [
+              [
+                -5261,
+                27080
+              ],
+              [
+                -20749,
+                -2880
+              ]
+            ],
+            "offsetModelUs": [
+              [
+                12699,
+                14666
+              ],
+              [
+                -9740,
+                -7516
+              ]
+            ]
+          }
+        ]
+      },
+      "normal-2": {
+        "counts": {
+          "steady": 41,
+          "steadyCandidate": 6,
+          "full": 1,
+          "steadyBetweenOffset": 6
+        },
+        "cases": [
+          {
+            "kind": "steady",
+            "block": 13728,
+            "start": 14058,
+            "delta": 0,
+            "candidates": {
+              "24": [
+                12,
+                13
+              ]
+            },
+            "matched": [],
+            "causalUs": [
+              [
+                6389,
+                23197
+              ],
+              [
+                -24931,
+                8667
+              ]
+            ],
+            "offsetModelUs": [
+              [
+                10063,
+                12092
+              ],
+              [
+                -10611,
+                -8735
+              ]
+            ]
+          },
+          {
+            "kind": "steady",
+            "block": 14784,
+            "start": 15114,
+            "delta": 0,
+            "candidates": {
+              "26": [
+                1
+              ]
+            },
+            "matched": [],
+            "causalUs": [
+              [
+                -3171,
+                30427
+              ],
+              [
+                -17548,
+                -721
+              ]
+            ],
+            "offsetModelUs": [
+              [
+                11149,
+                13025
+              ],
+              [
+                -11863,
+                -9667
+              ]
+            ]
+          },
+          {
+            "kind": "steady",
+            "block": 15840,
+            "start": 16170,
+            "delta": 0,
+            "candidates": {
+              "28": [
+                11,
+                12
+              ]
+            },
+            "matched": [],
+            "causalUs": [
+              [
+                4751,
+                21578
+              ],
+              [
+                -12443,
+                7347
+              ]
+            ],
+            "offsetModelUs": [
+              [
+                10436,
+                12632
+              ],
+              [
+                -11017,
+                -8984
+              ]
+            ]
+          },
+          {
+            "kind": "steady",
+            "block": 51744,
+            "start": 52140,
+            "delta": 0,
+            "candidates": {
+              "95": [
+                5,
+                6
+              ]
+            },
+            "matched": [],
+            "causalUs": [
+              [
+                5725,
+                27679
+              ],
+              [
+                -24891,
+                9404
+              ]
+            ],
+            "offsetModelUs": [
+              [
+                13213,
+                15484
+              ],
+              [
+                -9077,
+                -7037
+              ]
+            ]
+          },
+          {
+            "kind": "steady",
+            "block": 52800,
+            "start": 53196,
+            "delta": 0,
+            "candidates": {
+              "97": [
+                1
+              ]
+            },
+            "matched": [],
+            "causalUs": [
+              [
+                -2993,
+                31302
+              ],
+              [
+                -18061,
+                545
+              ]
+            ],
+            "offsetModelUs": [
+              [
+                12821,
+                14861
+              ],
+              [
+                -9931,
+                -7447
+              ]
+            ]
+          },
+          {
+            "kind": "steady",
+            "block": 53856,
+            "start": 54252,
+            "delta": 0,
+            "candidates": {
+              "99": [
+                33,
+                34
+              ]
+            },
+            "matched": [],
+            "causalUs": [
+              [
+                4685,
+                23291
+              ],
+              [
+                -11745,
+                7953
+              ]
+            ],
+            "offsetModelUs": [
+              [
+                12815,
+                15299
+              ],
+              [
+                -8214,
+                -5679
+              ]
+            ]
+          }
+        ]
+      },
+      "normal-3": {
+        "counts": {
+          "partial": 2,
+          "partialCandidate": 2,
+          "matched": 2,
+          "steady": 40,
+          "steadyCandidate": 9,
+          "partialBetweenOffset": 2,
+          "steadyBetweenCausal": 3,
+          "steadyBetweenOffset": 9
+        },
+        "cases": [
+          {
+            "kind": "partial",
+            "block": 6336,
+            "start": 6666,
+            "delta": 44,
+            "candidates": {
+              "11": [
+                44,
+                45
+              ]
+            },
+            "matched": [
+              11
+            ],
+            "causalUs": [
+              [
+                -2347,
+                17073
+              ],
+              [
+                -19421,
+                327
+              ]
+            ],
+            "offsetModelUs": [
+              [
+                12277,
+                14684
+              ],
+              [
+                -12805,
+                -10494
+              ]
+            ]
+          },
+          {
+            "kind": "steady",
+            "block": 8448,
+            "start": 8822,
+            "delta": 0,
+            "candidates": {
+              "15": [
+                29,
+                30
+              ]
+            },
+            "matched": [],
+            "causalUs": [
+              [
+                8321,
+                27279
+              ],
+              [
+                -20084,
+                -2543
+              ]
+            ],
+            "offsetModelUs": [
+              [
+                10005,
+                12251
+              ],
+              [
+                -10255,
+                -7834
+              ]
+            ]
+          },
+          {
+            "kind": "steady",
+            "block": 9504,
+            "start": 9878,
+            "delta": 0,
+            "candidates": {
+              "17": [
+                56,
+                57
+              ]
+            },
+            "matched": [],
+            "causalUs": [
+              [
+                2498,
+                20039
+              ],
+              [
+                -13688,
+                5978
+              ]
+            ],
+            "offsetModelUs": [
+              [
+                12327,
+                14748
+              ],
+              [
+                -10660,
+                -8032
+              ]
+            ]
+          },
+          {
+            "kind": "steady",
+            "block": 10560,
+            "start": 10934,
+            "delta": 0,
+            "candidates": {
+              "19": [
+                61,
+                62
+              ]
+            },
+            "matched": [],
+            "causalUs": [
+              [
+                8446,
+                28112
+              ],
+              [
+                -24300,
+                -3002
+              ]
+            ],
+            "offsetModelUs": [
+              [
+                11474,
+                14102
+              ],
+              [
+                -9632,
+                -7224
+              ]
+            ]
+          },
+          {
+            "kind": "steady",
+            "block": 12672,
+            "start": 13046,
+            "delta": 0,
+            "candidates": {
+              "23": [
+                17,
+                18
+              ]
+            },
+            "matched": [],
+            "causalUs": [
+              [
+                168,
+                22427
+              ],
+              [
+                -13785,
+                4033
+              ]
+            ],
+            "offsetModelUs": [
+              [
+                10284,
+                12722
+              ],
+              [
+                -9860,
+                -7306
+              ]
+            ]
+          },
+          {
+            "kind": "steady",
+            "block": 13728,
+            "start": 14102,
+            "delta": 0,
+            "candidates": {
+              "25": [
+                43,
+                44
+              ]
+            },
+            "matched": [],
+            "causalUs": [
+              [
+                8756,
+                26574
+              ],
+              [
+                -23767,
+                -6283
+              ]
+            ],
+            "offsetModelUs": [
+              [
+                12681,
+                15235
+              ],
+              [
+                -9329,
+                -7072
+              ]
+            ]
+          },
+          {
+            "kind": "partial",
+            "block": 14784,
+            "start": 15158,
+            "delta": 38,
+            "candidates": {
+              "27": [
+                37,
+                38
+              ]
+            },
+            "matched": [
+              27
+            ],
+            "causalUs": [
+              [
+                -1874,
+                15610
+              ],
+              [
+                -15396,
+                318
+              ]
+            ],
+            "offsetModelUs": [
+              [
+                12564,
+                14821
+              ],
+              [
+                -12871,
+                -10404
+              ]
+            ]
+          },
+          {
+            "kind": "steady",
+            "block": 46464,
+            "start": 46876,
+            "delta": 0,
+            "candidates": {
+              "84": [
+                17,
+                18
+              ]
+            },
+            "matched": [],
+            "causalUs": [
+              [
+                11939,
+                26492
+              ],
+              [
+                -17062,
+                267
+              ]
+            ],
+            "offsetModelUs": [
+              [
+                13512,
+                15836
+              ],
+              [
+                -8597,
+                -5945
+              ]
+            ]
+          },
+          {
+            "kind": "steady",
+            "block": 47520,
+            "start": 47932,
+            "delta": 0,
+            "candidates": {
+              "86": [
+                38,
+                39
+              ]
+            },
+            "matched": [],
+            "causalUs": [
+              [
+                5400,
+                22729
+              ],
+              [
+                -13311,
+                7729
+              ]
+            ],
+            "offsetModelUs": [
+              [
+                13865,
+                16517
+              ],
+              [
+                -9148,
+                -6782
+              ]
+            ]
+          },
+          {
+            "kind": "steady",
+            "block": 48576,
+            "start": 48988,
+            "delta": 0,
+            "candidates": {
+              "88": [
+                9,
+                10
+              ]
+            },
+            "matched": [],
+            "causalUs": [
+              [
+                8117,
+                29157
+              ],
+              [
+                -8359,
+                11798
+              ]
+            ],
+            "offsetModelUs": [
+              [
+                12280,
+                14646
+              ],
+              [
+                -7830,
+                -5823
+              ]
+            ]
+          },
+          {
+            "kind": "steady",
+            "block": 55968,
+            "start": 56380,
+            "delta": 0,
+            "candidates": {
+              "102": [
+                3,
+                4
+              ]
+            },
+            "matched": [],
+            "causalUs": [
+              [
+                -5626,
+                28497
+              ],
+              [
+                -19594,
+                -3455
+              ]
+            ],
+            "offsetModelUs": [
+              [
+                9965,
+                12326
+              ],
+              [
+                -8162,
+                -5779
+              ]
+            ]
+          }
+        ]
+      },
+      "normal-4": {
+        "counts": {
+          "steady": 42,
+          "steadyCandidate": 4,
+          "steadyBetweenOffset": 4,
+          "steadyBetweenCausal": 2
+        },
+        "cases": [
+          {
+            "kind": "steady",
+            "block": 23232,
+            "start": 23430,
+            "delta": 0,
+            "candidates": {
+              "41": [
+                16,
+                17
+              ]
+            },
+            "matched": [],
+            "causalUs": [
+              [
+                1656,
+                20738
+              ],
+              [
+                -14300,
+                3721
+              ]
+            ],
+            "offsetModelUs": [
+              [
+                10898,
+                13311
+              ],
+              [
+                -9956,
+                -7744
+              ]
+            ]
+          },
+          {
+            "kind": "steady",
+            "block": 24288,
+            "start": 24486,
+            "delta": 0,
+            "candidates": {
+              "43": [
+                50,
+                51
+              ]
+            },
+            "matched": [],
+            "causalUs": [
+              [
+                8440,
+                26461
+              ],
+              [
+                -20928,
+                -4181
+              ]
+            ],
+            "offsetModelUs": [
+              [
+                12784,
+                14996
+              ],
+              [
+                -8787,
+                -6586
+              ]
+            ]
+          },
+          {
+            "kind": "steady",
+            "block": 36960,
+            "start": 37158,
+            "delta": 0,
+            "candidates": {
+              "66": [
+                54,
+                55
+              ]
+            },
+            "matched": [],
+            "causalUs": [
+              [
+                10736,
+                32567
+              ],
+              [
+                -18968,
+                -838
+              ]
+            ],
+            "offsetModelUs": [
+              [
+                12639,
+                15363
+              ],
+              [
+                -8970,
+                -6560
+              ]
+            ]
+          },
+          {
+            "kind": "steady",
+            "block": 38016,
+            "start": 38214,
+            "delta": 0,
+            "candidates": {
+              "68": [
+                23,
+                24
+              ]
+            },
+            "matched": [],
+            "causalUs": [
+              [
+                2397,
+                20527
+              ],
+              [
+                -12086,
+                5282
+              ]
+            ],
+            "offsetModelUs": [
+              [
+                12395,
+                14805
+              ],
+              [
+                -9644,
+                -7341
+              ]
+            ]
+          }
+        ]
+      },
+      "hz50-1": {
+        "counts": {
+          "steady": 42,
+          "steadyCandidate": 1,
+          "steadyBetweenOffset": 1
+        },
+        "cases": [
+          {
+            "kind": "steady",
+            "block": 21120,
+            "start": 21186,
+            "delta": 0,
+            "candidates": {
+              "20": [
+                34,
+                35
+              ]
+            },
+            "matched": [],
+            "causalUs": [
+              [
+                3753,
+                20697
+              ],
+              [
+                -11327,
+                4428
+              ]
+            ],
+            "offsetModelUs": [
+              [
+                17860,
+                19421
+              ],
+              [
+                -4790,
+                -3138
+              ]
+            ]
+          }
+        ]
+      },
+      "hz50-2": {
+        "counts": {
+          "steady": 42,
+          "steadyCandidate": 7,
+          "steadyBetweenCausal": 1,
+          "steadyBetweenOffset": 7
+        },
+        "cases": [
+          {
+            "kind": "steady",
+            "block": 13728,
+            "start": 13794,
+            "delta": 0,
+            "candidates": {
+              "13": [
+                31,
+                32
+              ]
+            },
+            "matched": [],
+            "causalUs": [
+              [
+                10132,
+                27280
+              ],
+              [
+                -16325,
+                -832
+              ]
+            ],
+            "offsetModelUs": [
+              [
+                16476,
+                18546
+              ],
+              [
+                -5277,
+                -3703
+              ]
+            ]
+          },
+          {
+            "kind": "steady",
+            "block": 25344,
+            "start": 25410,
+            "delta": 0,
+            "candidates": {
+              "25": [
+                61,
+                62
+              ]
+            },
+            "matched": [],
+            "causalUs": [
+              [
+                9973,
+                24056
+              ],
+              [
+                -5160,
+                12078
+              ]
+            ],
+            "offsetModelUs": [
+              [
+                17798,
+                19378
+              ],
+              [
+                -4009,
+                -2456
+              ]
+            ]
+          },
+          {
+            "kind": "steady",
+            "block": 38016,
+            "start": 38082,
+            "delta": 0,
+            "candidates": {
+              "38": [
+                41,
+                42
+              ]
+            },
+            "matched": [],
+            "causalUs": [
+              [
+                11872,
+                24856
+              ],
+              [
+                -3535,
+                12745
+              ]
+            ],
+            "offsetModelUs": [
+              [
+                18585,
+                20504
+              ],
+              [
+                -3064,
+                -1442
+              ]
+            ]
+          },
+          {
+            "kind": "steady",
+            "block": 39072,
+            "start": 39138,
+            "delta": 0,
+            "candidates": {
+              "39": [
+                15,
+                16
+              ]
+            },
+            "matched": [],
+            "causalUs": [
+              [
+                17934,
+                34214
+              ],
+              [
+                -12090,
+                4540
+              ]
+            ],
+            "offsetModelUs": [
+              [
+                18405,
+                20027
+              ],
+              [
+                -4996,
+                -2946
+              ]
+            ]
+          },
+          {
+            "kind": "steady",
+            "block": 40128,
+            "start": 40194,
+            "delta": 0,
+            "candidates": {
+              "40": [
+                29,
+                30
+              ]
+            },
+            "matched": [],
+            "causalUs": [
+              [
+                10209,
+                26839
+              ],
+              [
+                -3213,
+                11026
+              ]
+            ],
+            "offsetModelUs": [
+              [
+                17303,
+                19353
+              ],
+              [
+                -2462,
+                -329
+              ]
+            ]
+          },
+          {
+            "kind": "steady",
+            "block": 41184,
+            "start": 41250,
+            "delta": 0,
+            "candidates": {
+              "41": [
+                6,
+                7
+              ]
+            },
+            "matched": [],
+            "causalUs": [
+              [
+                18329,
+                32568
+              ],
+              [
+                -10137,
+                7470
+              ]
+            ],
+            "offsetModelUs": [
+              [
+                19080,
+                21213
+              ],
+              [
+                -3350,
+                -1295
+              ]
+            ]
+          },
+          {
+            "kind": "steady",
+            "block": 42240,
+            "start": 42306,
+            "delta": 0,
+            "candidates": {
+              "42": [
+                32,
+                33
+              ]
+            },
+            "matched": [],
+            "causalUs": [
+              [
+                12438,
+                30045
+              ],
+              [
+                -17381,
+                13723
+              ]
+            ],
+            "offsetModelUs": [
+              [
+                19225,
+                21280
+              ],
+              [
+                -2627,
+                -538
+              ]
+            ]
+          }
+        ]
+      },
+      "hz50-3": {
+        "counts": {
+          "steady": 42,
+          "steadyCandidate": 1
+        },
+        "cases": [
+          {
+            "kind": "steady",
+            "block": 21120,
+            "start": 21186,
+            "delta": 0,
+            "candidates": {
+              "20": [
+                9,
+                10
+              ]
+            },
+            "matched": [],
+            "causalUs": [
+              [
+                11381,
+                26631
+              ],
+              [
+                -15342,
+                14212
+              ]
+            ],
+            "offsetModelUs": [
+              [
+                19179,
+                21134
+              ],
+              [
+                -1601,
+                639
+              ]
+            ]
+          }
+        ]
+      },
+      "hz50-4": {
+        "counts": {
+          "steady": 42,
+          "steadyCandidate": 2,
+          "steadyBetweenOffset": 1
+        },
+        "cases": [
+          {
+            "kind": "steady",
+            "block": 6336,
+            "start": 6402,
+            "delta": 0,
+            "candidates": {
+              "5": [
+                36,
+                37
+              ]
+            },
+            "matched": [],
+            "causalUs": [
+              [
+                4301,
+                34555
+              ],
+              [
+                -10038,
+                5181
+              ]
+            ],
+            "offsetModelUs": [
+              [
+                19715,
+                21534
+              ],
+              [
+                -3547,
+                -1512
+              ]
+            ]
+          },
+          {
+            "kind": "steady",
+            "block": 54912,
+            "start": 54978,
+            "delta": 0,
+            "candidates": {
+              "52": [
+                63,
+                64
+              ]
+            },
+            "matched": [],
+            "causalUs": [
+              [
+                15253,
+                30766
+              ],
+              [
+                -13176,
+                4960
+              ]
+            ],
+            "offsetModelUs": [
+              [
+                20455,
+                22600
+              ],
+              [
+                -344,
+                1532
+              ]
+            ]
+          }
+        ]
+      },
+      "hz200-1": {
+        "counts": {
+          "full": 1,
+          "steady": 37,
+          "partial": 4,
+          "partialCandidate": 4,
+          "matched": 3,
+          "steadyCandidate": 7,
+          "partialBetweenOffset": 4,
+          "steadyBetweenOffset": 6
+        },
+        "cases": [
+          {
+            "kind": "partial",
+            "block": 10560,
+            "start": 11399,
+            "delta": 17,
+            "candidates": {
+              "37": [
+                16,
+                17
+              ]
+            },
+            "matched": [
+              37
+            ],
+            "causalUs": [
+              [
+                13377,
+                31305
+              ],
+              [
+                -12451,
+                2777
+              ]
+            ],
+            "offsetModelUs": [
+              [
+                15039,
+                16745
+              ],
+              [
+                -7302,
+                -5681
+              ]
+            ]
+          },
+          {
+            "kind": "partial",
+            "block": 11616,
+            "start": 12472,
+            "delta": 28,
+            "candidates": {
+              "41": [
+                28,
+                29
+              ]
+            },
+            "matched": [
+              41
+            ],
+            "causalUs": [
+              [
+                10200,
+                25428
+              ],
+              [
+                -18088,
+                10925
+              ]
+            ],
+            "offsetModelUs": [
+              [
+                15349,
+                16970
+              ],
+              [
+                -5845,
+                -4229
+              ]
+            ]
+          },
+          {
+            "kind": "partial",
+            "block": 15840,
+            "start": 16724,
+            "delta": 51,
+            "candidates": {
+              "55": [
+                51,
+                52
+              ]
+            },
+            "matched": [
+              55
+            ],
+            "causalUs": [
+              [
+                1431,
+                32987
+              ],
+              [
+                -12595,
+                2368
+              ]
+            ],
+            "offsetModelUs": [
+              [
+                17340,
+                19022
+              ],
+              [
+                -5640,
+                -3567
+              ]
+            ]
+          },
+          {
+            "kind": "partial",
+            "block": 20064,
+            "start": 20999,
+            "delta": 21,
+            "candidates": {
+              "69": [
+                22,
+                23
+              ]
+            },
+            "matched": [],
+            "causalUs": [
+              [
+                3386,
+                20456
+              ],
+              [
+                -12872,
+                4429
+              ]
+            ],
+            "offsetModelUs": [
+              [
+                16813,
+                18937
+              ],
+              [
+                -6487,
+                -4401
+              ]
+            ]
+          },
+          {
+            "kind": "steady",
+            "block": 26400,
+            "start": 27356,
+            "delta": 0,
+            "candidates": {
+              "91": [
+                54,
+                55
+              ]
+            },
+            "matched": [],
+            "causalUs": [
+              [
+                12522,
+                27658
+              ],
+              [
+                -15860,
+                11
+              ]
+            ],
+            "offsetModelUs": [
+              [
+                18041,
+                19814
+              ],
+              [
+                -3894,
+                -2104
+              ]
+            ]
+          },
+          {
+            "kind": "steady",
+            "block": 35904,
+            "start": 36860,
+            "delta": 0,
+            "candidates": {
+              "124": [
+                31,
+                32
+              ]
+            },
+            "matched": [],
+            "causalUs": [
+              [
+                8814,
+                26822
+              ],
+              [
+                -15060,
+                10242
+              ]
+            ],
+            "offsetModelUs": [
+              [
+                16874,
+                18502
+              ],
+              [
+                -3123,
+                -1238
+              ]
+            ]
+          },
+          {
+            "kind": "steady",
+            "block": 40128,
+            "start": 41084,
+            "delta": 0,
+            "candidates": {
+              "138": [
+                52,
+                53
+              ]
+            },
+            "matched": [],
+            "causalUs": [
+              [
+                6205,
+                36910
+              ],
+              [
+                -5774,
+                8187
+              ]
+            ],
+            "offsetModelUs": [
+              [
+                18707,
+                20544
+              ],
+              [
+                -4241,
+                -2087
+              ]
+            ]
+          },
+          {
+            "kind": "steady",
+            "block": 42240,
+            "start": 43196,
+            "delta": 0,
+            "candidates": {
+              "145": [
+                56,
+                57
+              ]
+            },
+            "matched": [],
+            "causalUs": [
+              [
+                8518,
+                27768
+              ],
+              [
+                -8410,
+                10886
+              ]
+            ],
+            "offsetModelUs": [
+              [
+                17701,
+                19436
+              ],
+              [
+                -5029,
+                -2924
+              ]
+            ]
+          },
+          {
+            "kind": "steady",
+            "block": 47520,
+            "start": 48476,
+            "delta": 0,
+            "candidates": {
+              "162": [
+                5,
+                6
+              ]
+            },
+            "matched": [],
+            "causalUs": [
+              [
+                15172,
+                30359
+              ],
+              [
+                -17756,
+                142
+              ]
+            ],
+            "offsetModelUs": [
+              [
+                17581,
+                19999
+              ],
+              [
+                -4454,
+                -2291
+              ]
+            ]
+          },
+          {
+            "kind": "steady",
+            "block": 48576,
+            "start": 49532,
+            "delta": 0,
+            "candidates": {
+              "166": [
+                31,
+                32
+              ]
+            },
+            "matched": [],
+            "causalUs": [
+              [
+                4848,
+                22746
+              ],
+              [
+                -7035,
+                7324
+              ]
+            ],
+            "offsetModelUs": [
+              [
+                18150,
+                20313
+              ],
+              [
+                -2281,
+                69
+              ]
+            ]
+          },
+          {
+            "kind": "steady",
+            "block": 52800,
+            "start": 53756,
+            "delta": 0,
+            "candidates": {
+              "181": [
+                29,
+                30
+              ]
+            },
+            "matched": [],
+            "causalUs": [
+              [
+                14036,
+                27315
+              ],
+              [
+                -10651,
+                2780
+              ]
+            ],
+            "offsetModelUs": [
+              [
+                17160,
+                19192
+              ],
+              [
+                -3652,
+                -1554
+              ]
+            ]
+          }
+        ]
+      },
+      "hz200-2": {
+        "counts": {
+          "full": 1,
+          "steady": 38,
+          "partial": 3,
+          "partialCandidate": 3,
+          "matched": 3,
+          "steadyCandidate": 4,
+          "partialBetweenCausal": 2,
+          "partialBetweenOffset": 3,
+          "steadyBetweenOffset": 4,
+          "steadyBetweenCausal": 2
+        },
+        "cases": [
+          {
+            "kind": "partial",
+            "block": 8448,
+            "start": 9430,
+            "delta": 60,
+            "candidates": {
+              "30": [
+                60,
+                61
+              ]
+            },
+            "matched": [
+              30
+            ],
+            "causalUs": [
+              [
+                9110,
+                24971
+              ],
+              [
+                -19770,
+                -3739
+              ]
+            ],
+            "offsetModelUs": [
+              [
+                14651,
+                16727
+              ],
+              [
+                -8173,
+                -6160
+              ]
+            ]
+          },
+          {
+            "kind": "partial",
+            "block": 20064,
+            "start": 21106,
+            "delta": 12,
+            "candidates": {
+              "70": [
+                11,
+                12
+              ]
+            },
+            "matched": [
+              70
+            ],
+            "causalUs": [
+              [
+                12455,
+                31147
+              ],
+              [
+                -14304,
+                -53
+              ]
+            ],
+            "offsetModelUs": [
+              [
+                13557,
+                15622
+              ],
+              [
+                -8980,
+                -6833
+              ]
+            ]
+          },
+          {
+            "kind": "partial",
+            "block": 22176,
+            "start": 23230,
+            "delta": 53,
+            "candidates": {
+              "77": [
+                53,
+                54
+              ]
+            },
+            "matched": [
+              77
+            ],
+            "causalUs": [
+              [
+                15873,
+                33079
+              ],
+              [
+                -16318,
+                837
+              ]
+            ],
+            "offsetModelUs": [
+              [
+                16508,
+                18621
+              ],
+              [
+                -5895,
+                -3770
+              ]
+            ]
+          },
+          {
+            "kind": "steady",
+            "block": 25344,
+            "start": 26451,
+            "delta": 0,
+            "candidates": {
+              "88": [
+                51,
+                52
+              ]
+            },
+            "matched": [],
+            "causalUs": [
+              [
+                5939,
+                21003
+              ],
+              [
+                -8099,
+                8132
+              ]
+            ],
+            "offsetModelUs": [
+              [
+                17652,
+                19295
+              ],
+              [
+                -4906,
+                -2962
+              ]
+            ]
+          },
+          {
+            "kind": "steady",
+            "block": 27456,
+            "start": 28563,
+            "delta": 0,
+            "candidates": {
+              "95": [
+                44,
+                45
+              ]
+            },
+            "matched": [],
+            "causalUs": [
+              [
+                7719,
+                25258
+              ],
+              [
+                -5204,
+                9602
+              ]
+            ],
+            "offsetModelUs": [
+              [
+                17132,
+                19692
+              ],
+              [
+                -3970,
+                -2047
+              ]
+            ]
+          },
+          {
+            "kind": "steady",
+            "block": 43296,
+            "start": 44403,
+            "delta": 0,
+            "candidates": {
+              "149": [
+                8,
+                9
+              ]
+            },
+            "matched": [],
+            "causalUs": [
+              [
+                9911,
+                24257
+              ],
+              [
+                -22346,
+                -2681
+              ]
+            ],
+            "offsetModelUs": [
+              [
+                17348,
+                19447
+              ],
+              [
+                -5502,
+                -3561
+              ]
+            ]
+          },
+          {
+            "kind": "steady",
+            "block": 55968,
+            "start": 57075,
+            "delta": 0,
+            "candidates": {
+              "193": [
+                21,
+                22
+              ]
+            },
+            "matched": [],
+            "causalUs": [
+              [
+                12680,
+                28267
+              ],
+              [
+                -19233,
+                -88
+              ]
+            ],
+            "offsetModelUs": [
+              [
+                18012,
+                19615
+              ],
+              [
+                -3654,
+                -1856
+              ]
+            ]
+          }
+        ]
+      },
+      "hz200-3": {
+        "counts": {
+          "full": 2,
+          "steady": 37,
+          "partial": 3,
+          "partialCandidate": 3,
+          "matched": 3,
+          "steadyCandidate": 8,
+          "partialBetweenOffset": 3,
+          "partialBetweenCausal": 1,
+          "steadyBetweenOffset": 8
+        },
+        "cases": [
+          {
+            "kind": "partial",
+            "block": 13728,
+            "start": 14709,
+            "delta": 40,
+            "candidates": {
+              "46": [
+                40,
+                41
+              ]
+            },
+            "matched": [
+              46
+            ],
+            "causalUs": [
+              [
+                6119,
+                19803
+              ],
+              [
+                -19710,
+                7280
+              ]
+            ],
+            "offsetModelUs": [
+              [
+                15158,
+                17246
+              ],
+              [
+                -6547,
+                -4624
+              ]
+            ]
+          },
+          {
+            "kind": "partial",
+            "block": 15840,
+            "start": 16861,
+            "delta": 4,
+            "candidates": {
+              "53": [
+                4,
+                5
+              ]
+            },
+            "matched": [
+              53
+            ],
+            "causalUs": [
+              [
+                7631,
+                25800
+              ],
+              [
+                -16715,
+                -2542
+              ]
+            ],
+            "offsetModelUs": [
+              [
+                15003,
+                17385
+              ],
+              [
+                -7131,
+                -5078
+              ]
+            ]
+          },
+          {
+            "kind": "partial",
+            "block": 19008,
+            "start": 20033,
+            "delta": 48,
+            "candidates": {
+              "63": [
+                48,
+                49
+              ]
+            },
+            "matched": [
+              63
+            ],
+            "causalUs": [
+              [
+                4763,
+                20125
+              ],
+              [
+                -8525,
+                7141
+              ]
+            ],
+            "offsetModelUs": [
+              [
+                16675,
+                18616
+              ],
+              [
+                -7067,
+                -5229
+              ]
+            ]
+          },
+          {
+            "kind": "steady",
+            "block": 23232,
+            "start": 24305,
+            "delta": 0,
+            "candidates": {
+              "77": [
+                60,
+                61
+              ]
+            },
+            "matched": [],
+            "causalUs": [
+              [
+                10365,
+                24833
+              ],
+              [
+                -6348,
+                12206
+              ]
+            ],
+            "offsetModelUs": [
+              [
+                16761,
+                19130
+              ],
+              [
+                -4283,
+                -1627
+              ]
+            ]
+          },
+          {
+            "kind": "steady",
+            "block": 24288,
+            "start": 25361,
+            "delta": 0,
+            "candidates": {
+              "81": [
+                65
+              ]
+            },
+            "matched": [],
+            "causalUs": [
+              [
+                15843,
+                34397
+              ],
+              [
+                -12631,
+                4198
+              ]
+            ],
+            "offsetModelUs": [
+              [
+                17908,
+                20564
+              ],
+              [
+                -4997,
+                -2965
+              ]
+            ]
+          },
+          {
+            "kind": "steady",
+            "block": 34848,
+            "start": 35921,
+            "delta": 0,
+            "candidates": {
+              "116": [
+                22,
+                23
+              ]
+            },
+            "matched": [],
+            "causalUs": [
+              [
+                8935,
+                28586
+              ],
+              [
+                -7137,
+                11621
+              ]
+            ],
+            "offsetModelUs": [
+              [
+                17523,
+                19743
+              ],
+              [
+                -5175,
+                -2897
+              ]
+            ]
+          },
+          {
+            "kind": "steady",
+            "block": 38016,
+            "start": 39089,
+            "delta": 0,
+            "candidates": {
+              "127": [
+                12,
+                13
+              ]
+            },
+            "matched": [],
+            "causalUs": [
+              [
+                6160,
+                32123
+              ],
+              [
+                -9212,
+                7228
+              ]
+            ],
+            "offsetModelUs": [
+              [
+                18031,
+                19896
+              ],
+              [
+                -3825,
+                -1405
+              ]
+            ]
+          },
+          {
+            "kind": "steady",
+            "block": 43296,
+            "start": 44369,
+            "delta": 0,
+            "candidates": {
+              "144": [
+                18,
+                19
+              ]
+            },
+            "matched": [],
+            "causalUs": [
+              [
+                9517,
+                23405
+              ],
+              [
+                -5648,
+                10510
+              ]
+            ],
+            "offsetModelUs": [
+              [
+                18972,
+                20815
+              ],
+              [
+                -5026,
+                -2867
+              ]
+            ]
+          },
+          {
+            "kind": "steady",
+            "block": 45408,
+            "start": 46481,
+            "delta": 0,
+            "candidates": {
+              "151": [
+                20,
+                21
+              ]
+            },
+            "matched": [],
+            "causalUs": [
+              [
+                6231,
+                23437
+              ],
+              [
+                -7244,
+                7283
+              ]
+            ],
+            "offsetModelUs": [
+              [
+                18623,
+                20993
+              ],
+              [
+                -5128,
+                -2860
+              ]
+            ]
+          },
+          {
+            "kind": "steady",
+            "block": 47520,
+            "start": 48593,
+            "delta": 0,
+            "candidates": {
+              "158": [
+                16,
+                17
+              ]
+            },
+            "matched": [],
+            "causalUs": [
+              [
+                1522,
+                23190
+              ],
+              [
+                -14452,
+                7241
+              ]
+            ],
+            "offsetModelUs": [
+              [
+                16879,
+                19159
+              ],
+              [
+                -3666,
+                -1308
+              ]
+            ]
+          },
+          {
+            "kind": "steady",
+            "block": 53856,
+            "start": 54929,
+            "delta": 0,
+            "candidates": {
+              "179": [
+                16,
+                17
+              ]
+            },
+            "matched": [],
+            "causalUs": [
+              [
+                12598,
+                28061
+              ],
+              [
+                -15649,
+                591
+              ]
+            ],
+            "offsetModelUs": [
+              [
+                19238,
+                21365
+              ],
+              [
+                -4023,
+                -2006
+              ]
+            ]
+          }
+        ]
+      },
+      "hz200-4": {
+        "counts": {
+          "partial": 3,
+          "partialCandidate": 3,
+          "matched": 3,
+          "steady": 37,
+          "full": 2,
+          "steadyCandidate": 6,
+          "partialBetweenCausal": 1,
+          "partialBetweenOffset": 3,
+          "steadyBetweenOffset": 5
+        },
+        "cases": [
+          {
+            "kind": "partial",
+            "block": 6336,
+            "start": 7019,
+            "delta": 20,
+            "candidates": {
+              "23": [
+                19,
+                20
+              ]
+            },
+            "matched": [
+              23
+            ],
+            "causalUs": [
+              [
+                8653,
+                24619
+              ],
+              [
+                -16735,
+                -3310
+              ]
+            ],
+            "offsetModelUs": [
+              [
+                11836,
+                13399
+              ],
+              [
+                -9175,
+                -7171
+              ]
+            ]
+          },
+          {
+            "kind": "partial",
+            "block": 9504,
+            "start": 10273,
+            "delta": 50,
+            "candidates": {
+              "33": [
+                50,
+                51
+              ]
+            },
+            "matched": [
+              33
+            ],
+            "causalUs": [
+              [
+                -3058,
+                29314
+              ],
+              [
+                -17808,
+                -1781
+              ]
+            ],
+            "offsetModelUs": [
+              [
+                13300,
+                14832
+              ],
+              [
+                -7661,
+                -5809
+              ]
+            ]
+          },
+          {
+            "kind": "steady",
+            "block": 12672,
+            "start": 13557,
+            "delta": 0,
+            "candidates": {
+              "44": [
+                2,
+                3
+              ]
+            },
+            "matched": [],
+            "causalUs": [
+              [
+                12558,
+                25981
+              ],
+              [
+                -14157,
+                108
+              ]
+            ],
+            "offsetModelUs": [
+              [
+                17493,
+                19471
+              ],
+              [
+                -5736,
+                -3768
+              ]
+            ]
+          },
+          {
+            "kind": "partial",
+            "block": 19008,
+            "start": 19893,
+            "delta": 7,
+            "candidates": {
+              "65": [
+                6,
+                7
+              ]
+            },
+            "matched": [
+              65
+            ],
+            "causalUs": [
+              [
+                6123,
+                33153
+              ],
+              [
+                -8409,
+                7416
+              ]
+            ],
+            "offsetModelUs": [
+              [
+                17665,
+                19141
+              ],
+              [
+                -7467,
+                -5413
+              ]
+            ]
+          },
+          {
+            "kind": "steady",
+            "block": 27456,
+            "start": 28348,
+            "delta": 0,
+            "candidates": {
+              "93": [
+                54,
+                55
+              ]
+            },
+            "matched": [],
+            "causalUs": [
+              [
+                7953,
+                24889
+              ],
+              [
+                -5636,
+                9109
+              ]
+            ],
+            "offsetModelUs": [
+              [
+                18409,
+                20502
+              ],
+              [
+                -2736,
+                -1253
+              ]
+            ]
+          },
+          {
+            "kind": "steady",
+            "block": 34848,
+            "start": 35740,
+            "delta": 0,
+            "candidates": {
+              "118": [
+                42,
+                43
+              ]
+            },
+            "matched": [],
+            "causalUs": [
+              [
+                8426,
+                37058
+              ],
+              [
+                -3147,
+                9398
+              ]
+            ],
+            "offsetModelUs": [
+              [
+                19720,
+                21260
+              ],
+              [
+                -2062,
+                -597
+              ]
+            ]
+          },
+          {
+            "kind": "steady",
+            "block": 35904,
+            "start": 36796,
+            "delta": 0,
+            "candidates": {
+              "122": [
+                10,
+                11
+              ]
+            },
+            "matched": [],
+            "causalUs": [
+              [
+                18284,
+                30829
+              ],
+              [
+                -10166,
+                5820
+              ]
+            ],
+            "offsetModelUs": [
+              [
+                19369,
+                20834
+              ],
+              [
+                -4798,
+                -3261
+              ]
+            ]
+          },
+          {
+            "kind": "steady",
+            "block": 50688,
+            "start": 51580,
+            "delta": 0,
+            "candidates": {
+              "172": [
+                18,
+                19
+              ]
+            },
+            "matched": [],
+            "causalUs": [
+              [
+                -2086,
+                29520
+              ],
+              [
+                -19788,
+                73
+              ]
+            ],
+            "offsetModelUs": [
+              [
+                15810,
+                18016
+              ],
+              [
+                -2800,
+                -1153
+              ]
+            ]
+          },
+          {
+            "kind": "steady",
+            "block": 55968,
+            "start": 56860,
+            "delta": 0,
+            "candidates": {
+              "190": [
+                20,
+                21
+              ]
+            },
+            "matched": [],
+            "causalUs": [
+              [
+                14098,
+                30134
+              ],
+              [
+                -3252,
+                16932
+              ]
+            ],
+            "offsetModelUs": [
+              [
+                18159,
+                20246
+              ],
+              [
+                -2115,
+                85
+              ]
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "tinyplay": {
+    "counts": {
+      "steady": 324,
+      "steadyCandidate": 48,
+      "partial": 9,
+      "partialCandidate": 9,
+      "matched": 8,
+      "full": 3
+    },
+    "recordings": {
+      "silent-1": {
+        "counts": {
+          "steady": 41,
+          "steadyCandidate": 8,
+          "partial": 1,
+          "partialCandidate": 1,
+          "matched": 1
+        },
+        "cases": [
+          {
+            "kind": "steady",
+            "block": 6336,
+            "start": 6534,
+            "delta": 0,
+            "candidates": {
+              "10": [
+                23,
+                24
+              ]
+            },
+            "matched": []
+          },
+          {
+            "kind": "partial",
+            "block": 11616,
+            "start": 11814,
+            "delta": 20,
+            "candidates": {
+              "19": [
+                19,
+                20
+              ]
+            },
+            "matched": [
+              19
+            ]
+          },
+          {
+            "kind": "steady",
+            "block": 12672,
+            "start": 12890,
+            "delta": 0,
+            "candidates": {
+              "21": [
+                9,
+                10
+              ]
+            },
+            "matched": []
+          },
+          {
+            "kind": "steady",
+            "block": 16896,
+            "start": 17114,
+            "delta": 0,
+            "candidates": {
+              "28": [
+                32,
+                33
+              ]
+            },
+            "matched": []
+          },
+          {
+            "kind": "steady",
+            "block": 27456,
+            "start": 27674,
+            "delta": 0,
+            "candidates": {
+              "46": [
+                44,
+                45
+              ]
+            },
+            "matched": []
+          },
+          {
+            "kind": "steady",
+            "block": 41184,
+            "start": 41402,
+            "delta": 0,
+            "candidates": {
+              "70": [
+                30,
+                31
+              ]
+            },
+            "matched": []
+          },
+          {
+            "kind": "steady",
+            "block": 44352,
+            "start": 44570,
+            "delta": 0,
+            "candidates": {
+              "75": [
+                1
+              ]
+            },
+            "matched": []
+          },
+          {
+            "kind": "steady",
+            "block": 49632,
+            "start": 49850,
+            "delta": 0,
+            "candidates": {
+              "84": [
+                2,
+                3
+              ]
+            },
+            "matched": []
+          },
+          {
+            "kind": "steady",
+            "block": 55968,
+            "start": 56186,
+            "delta": 0,
+            "candidates": {
+              "95": [
+                17,
+                18
+              ]
+            },
+            "matched": []
+          }
+        ]
+      },
+      "silent-2": {
+        "counts": {
+          "steady": 42,
+          "steadyCandidate": 5
+        },
+        "cases": [
+          {
+            "kind": "steady",
+            "block": 9504,
+            "start": 9702,
+            "delta": 0,
+            "candidates": {
+              "15": [
+                30,
+                31
+              ]
+            },
+            "matched": []
+          },
+          {
+            "kind": "steady",
+            "block": 19008,
+            "start": 19206,
+            "delta": 0,
+            "candidates": {
+              "31": [
+                23,
+                24
+              ]
+            },
+            "matched": []
+          },
+          {
+            "kind": "steady",
+            "block": 24288,
+            "start": 24486,
+            "delta": 0,
+            "candidates": {
+              "40": [
+                22,
+                23
+              ]
+            },
+            "matched": []
+          },
+          {
+            "kind": "steady",
+            "block": 38016,
+            "start": 38214,
+            "delta": 0,
+            "candidates": {
+              "64": [
+                63,
+                64
+              ]
+            },
+            "matched": []
+          },
+          {
+            "kind": "steady",
+            "block": 55968,
+            "start": 56166,
+            "delta": 0,
+            "candidates": {
+              "96": [
+                51,
+                52
+              ]
+            },
+            "matched": []
+          }
+        ]
+      },
+      "silent-3": {
+        "counts": {
+          "steady": 41,
+          "steadyCandidate": 11,
+          "partial": 1,
+          "partialCandidate": 1,
+          "matched": 1
+        },
+        "cases": [
+          {
+            "kind": "steady",
+            "block": 7392,
+            "start": 7590,
+            "delta": 0,
+            "candidates": {
+              "11": [
+                23,
+                24
+              ]
+            },
+            "matched": []
+          },
+          {
+            "kind": "partial",
+            "block": 21120,
+            "start": 21318,
+            "delta": 47,
+            "candidates": {
+              "34": [
+                46,
+                47
+              ]
+            },
+            "matched": [
+              34
+            ]
+          },
+          {
+            "kind": "steady",
+            "block": 22176,
+            "start": 22421,
+            "delta": 0,
+            "candidates": {
+              "36": [
+                62,
+                63
+              ]
+            },
+            "matched": []
+          },
+          {
+            "kind": "steady",
+            "block": 23232,
+            "start": 23477,
+            "delta": 0,
+            "candidates": {
+              "38": [
+                15,
+                16
+              ]
+            },
+            "matched": []
+          },
+          {
+            "kind": "steady",
+            "block": 24288,
+            "start": 24533,
+            "delta": 0,
+            "candidates": {
+              "40": [
+                56,
+                57
+              ]
+            },
+            "matched": []
+          },
+          {
+            "kind": "steady",
+            "block": 34848,
+            "start": 35093,
+            "delta": 0,
+            "candidates": {
+              "59": [
+                62,
+                63
+              ]
+            },
+            "matched": []
+          },
+          {
+            "kind": "steady",
+            "block": 41184,
+            "start": 41429,
+            "delta": 0,
+            "candidates": {
+              "70": [
+                64,
+                65
+              ]
+            },
+            "matched": []
+          },
+          {
+            "kind": "steady",
+            "block": 42240,
+            "start": 42485,
+            "delta": 0,
+            "candidates": {
+              "72": [
+                19,
+                20
+              ]
+            },
+            "matched": []
+          },
+          {
+            "kind": "steady",
+            "block": 46464,
+            "start": 46709,
+            "delta": 0,
+            "candidates": {
+              "79": [
+                15,
+                16
+              ]
+            },
+            "matched": []
+          },
+          {
+            "kind": "steady",
+            "block": 47520,
+            "start": 47765,
+            "delta": 0,
+            "candidates": {
+              "81": [
+                42,
+                43
+              ]
+            },
+            "matched": []
+          },
+          {
+            "kind": "steady",
+            "block": 51744,
+            "start": 51989,
+            "delta": 0,
+            "candidates": {
+              "88": [
+                1
+              ]
+            },
+            "matched": []
+          },
+          {
+            "kind": "steady",
+            "block": 52800,
+            "start": 53045,
+            "delta": 0,
+            "candidates": {
+              "90": [
+                61,
+                62
+              ]
+            },
+            "matched": []
+          }
+        ]
+      },
+      "silent-4": {
+        "counts": {
+          "steady": 42,
+          "steadyCandidate": 5
+        },
+        "cases": [
+          {
+            "kind": "steady",
+            "block": 13728,
+            "start": 13933,
+            "delta": 0,
+            "candidates": {
+              "24": [
+                55,
+                56
+              ]
+            },
+            "matched": []
+          },
+          {
+            "kind": "steady",
+            "block": 17952,
+            "start": 18157,
+            "delta": 0,
+            "candidates": {
+              "31": [
+                32,
+                33
+              ]
+            },
+            "matched": []
+          },
+          {
+            "kind": "steady",
+            "block": 38016,
+            "start": 38221,
+            "delta": 0,
+            "candidates": {
+              "68": [
+                59,
+                60
+              ]
+            },
+            "matched": []
+          },
+          {
+            "kind": "steady",
+            "block": 47520,
+            "start": 47725,
+            "delta": 0,
+            "candidates": {
+              "84": [
+                53,
+                54
+              ]
+            },
+            "matched": []
+          },
+          {
+            "kind": "steady",
+            "block": 50688,
+            "start": 50893,
+            "delta": 0,
+            "candidates": {
+              "89": [
+                25,
+                26
+              ]
+            },
+            "matched": []
+          }
+        ]
+      },
+      "back-1": {
+        "counts": {
+          "steady": 38,
+          "full": 1,
+          "partial": 3,
+          "partialCandidate": 3,
+          "matched": 3,
+          "steadyCandidate": 2
+        },
+        "cases": [
+          {
+            "kind": "partial",
+            "block": 8448,
+            "start": 8739,
+            "delta": 49,
+            "candidates": {
+              "16": [
+                49,
+                50
+              ]
+            },
+            "matched": [
+              16
+            ]
+          },
+          {
+            "kind": "partial",
+            "block": 14784,
+            "start": 15124,
+            "delta": 60,
+            "candidates": {
+              "29": [
+                59,
+                60
+              ]
+            },
+            "matched": [
+              29
+            ]
+          },
+          {
+            "kind": "partial",
+            "block": 27456,
+            "start": 27856,
+            "delta": 32,
+            "candidates": {
+              "53": [
+                31,
+                32
+              ]
+            },
+            "matched": [
+              53
+            ]
+          },
+          {
+            "kind": "steady",
+            "block": 38016,
+            "start": 38448,
+            "delta": 0,
+            "candidates": {
+              "72": [
+                2,
+                3
+              ]
+            },
+            "matched": []
+          },
+          {
+            "kind": "steady",
+            "block": 44352,
+            "start": 44784,
+            "delta": 0,
+            "candidates": {
+              "83": [
+                56,
+                57
+              ]
+            },
+            "matched": []
+          }
+        ]
+      },
+      "back-2": {
+        "counts": {
+          "steady": 37,
+          "full": 2,
+          "partial": 3,
+          "partialCandidate": 3,
+          "matched": 2,
+          "steadyCandidate": 5
+        },
+        "cases": [
+          {
+            "kind": "partial",
+            "block": 8448,
+            "start": 8740,
+            "delta": 50,
+            "candidates": {
+              "16": [
+                50,
+                51
+              ]
+            },
+            "matched": [
+              16
+            ]
+          },
+          {
+            "kind": "partial",
+            "block": 20064,
+            "start": 20472,
+            "delta": 9,
+            "candidates": {
+              "40": [
+                10,
+                11
+              ]
+            },
+            "matched": []
+          },
+          {
+            "kind": "steady",
+            "block": 25344,
+            "start": 25761,
+            "delta": 0,
+            "candidates": {
+              "51": [
+                34,
+                35
+              ]
+            },
+            "matched": []
+          },
+          {
+            "kind": "steady",
+            "block": 41184,
+            "start": 41601,
+            "delta": 0,
+            "candidates": {
+              "83": [
+                25,
+                26
+              ]
+            },
+            "matched": []
+          },
+          {
+            "kind": "steady",
+            "block": 48576,
+            "start": 48993,
+            "delta": 0,
+            "candidates": {
+              "98": [
+                11,
+                12
+              ]
+            },
+            "matched": []
+          },
+          {
+            "kind": "partial",
+            "block": 50688,
+            "start": 51105,
+            "delta": 54,
+            "candidates": {
+              "102": [
+                53,
+                54
+              ]
+            },
+            "matched": [
+              102
+            ]
+          },
+          {
+            "kind": "steady",
+            "block": 51744,
+            "start": 52215,
+            "delta": 0,
+            "candidates": {
+              "104": [
+                14,
+                15
+              ]
+            },
+            "matched": []
+          },
+          {
+            "kind": "steady",
+            "block": 52800,
+            "start": 53271,
+            "delta": 0,
+            "candidates": {
+              "106": [
+                1
+              ]
+            },
+            "matched": []
+          }
+        ]
+      },
+      "back-3": {
+        "counts": {
+          "partial": 1,
+          "partialCandidate": 1,
+          "matched": 1,
+          "steady": 41,
+          "steadyCandidate": 7
+        },
+        "cases": [
+          {
+            "kind": "partial",
+            "block": 6336,
+            "start": 6654,
+            "delta": 63,
+            "candidates": {
+              "11": [
+                62,
+                63
+              ]
+            },
+            "matched": [
+              11
+            ]
+          },
+          {
+            "kind": "steady",
+            "block": 7392,
+            "start": 7773,
+            "delta": 0,
+            "candidates": {
+              "13": [
+                65
+              ]
+            },
+            "matched": []
+          },
+          {
+            "kind": "steady",
+            "block": 8448,
+            "start": 8829,
+            "delta": 0,
+            "candidates": {
+              "15": [
+                5,
+                6
+              ]
+            },
+            "matched": []
+          },
+          {
+            "kind": "steady",
+            "block": 14784,
+            "start": 15165,
+            "delta": 0,
+            "candidates": {
+              "26": [
+                25,
+                26
+              ]
+            },
+            "matched": []
+          },
+          {
+            "kind": "steady",
+            "block": 20064,
+            "start": 20445,
+            "delta": 0,
+            "candidates": {
+              "36": [
+                58,
+                59
+              ]
+            },
+            "matched": []
+          },
+          {
+            "kind": "steady",
+            "block": 21120,
+            "start": 21501,
+            "delta": 0,
+            "candidates": {
+              "38": [
+                20,
+                21
+              ]
+            },
+            "matched": []
+          },
+          {
+            "kind": "steady",
+            "block": 22176,
+            "start": 22557,
+            "delta": 0,
+            "candidates": {
+              "40": [
+                54,
+                55
+              ]
+            },
+            "matched": []
+          },
+          {
+            "kind": "steady",
+            "block": 43296,
+            "start": 43677,
+            "delta": 0,
+            "candidates": {
+              "77": [
+                10,
+                11
+              ]
+            },
+            "matched": []
+          }
+        ]
+      },
+      "back-4": {
+        "counts": {
+          "steady": 42,
+          "steadyCandidate": 5
+        },
+        "cases": [
+          {
+            "kind": "steady",
+            "block": 9504,
+            "start": 9636,
+            "delta": 0,
+            "candidates": {
+              "15": [
+                40,
+                41
+              ]
+            },
+            "matched": []
+          },
+          {
+            "kind": "steady",
+            "block": 25344,
+            "start": 25476,
+            "delta": 0,
+            "candidates": {
+              "42": [
+                14,
+                15
+              ]
+            },
+            "matched": []
+          },
+          {
+            "kind": "steady",
+            "block": 26400,
+            "start": 26532,
+            "delta": 0,
+            "candidates": {
+              "44": [
+                56,
+                57
+              ]
+            },
+            "matched": []
+          },
+          {
+            "kind": "steady",
+            "block": 38016,
+            "start": 38148,
+            "delta": 0,
+            "candidates": {
+              "65": [
+                16,
+                17
+              ]
+            },
+            "matched": []
+          },
+          {
+            "kind": "steady",
+            "block": 55968,
+            "start": 56100,
+            "delta": 0,
+            "candidates": {
+              "97": [
+                57,
+                58
+              ]
+            },
+            "matched": []
+          }
+        ]
+      }
+    }
+  },
+  "alsa": {
+    "counts": {
+      "full": 4,
+      "steady": 157,
+      "steadyCandidate": 11,
+      "partial": 7,
+      "partialCandidate": 7,
+      "matched": 7
+    },
+    "recordings": {
+      "alsa-silent-1": {
+        "counts": {
+          "full": 2,
+          "steady": 40,
+          "steadyCandidate": 3
+        },
+        "cases": [
+          {
+            "kind": "steady",
+            "block": 25344,
+            "start": 25740,
+            "delta": 0,
+            "candidates": {
+              "50": [
+                35,
+                36
+              ]
+            },
+            "matched": []
+          },
+          {
+            "kind": "steady",
+            "block": 44352,
+            "start": 44748,
+            "delta": 0,
+            "candidates": {
+              "88": [
+                50,
+                51
+              ]
+            },
+            "matched": []
+          },
+          {
+            "kind": "steady",
+            "block": 50688,
+            "start": 51084,
+            "delta": 0,
+            "candidates": {
+              "101": [
+                52,
+                53
+              ]
+            },
+            "matched": []
+          }
+        ]
+      },
+      "alsa-silent-2": {
+        "counts": {
+          "full": 2,
+          "partial": 4,
+          "partialCandidate": 4,
+          "matched": 4,
+          "steady": 36
+        },
+        "cases": [
+          {
+            "kind": "partial",
+            "block": 7392,
+            "start": 7656,
+            "delta": 58,
+            "candidates": {
+              "14": [
+                57,
+                58
+              ]
+            },
+            "matched": [
+              14
+            ]
+          },
+          {
+            "kind": "partial",
+            "block": 26400,
+            "start": 26788,
+            "delta": 1,
+            "candidates": {
+              "50": [
+                1
+              ]
+            },
+            "matched": [
+              50
+            ]
+          },
+          {
+            "kind": "partial",
+            "block": 27456,
+            "start": 27845,
+            "delta": 1,
+            "candidates": {
+              "52": [
+                1
+              ]
+            },
+            "matched": [
+              52
+            ]
+          },
+          {
+            "kind": "partial",
+            "block": 38016,
+            "start": 38406,
+            "delta": 56,
+            "candidates": {
+              "73": [
+                56,
+                57
+              ]
+            },
+            "matched": [
+              73
+            ]
+          }
+        ]
+      },
+      "alsa-silent-3": {
+        "counts": {
+          "partial": 1,
+          "partialCandidate": 1,
+          "matched": 1,
+          "steady": 41,
+          "steadyCandidate": 4
+        },
+        "cases": [
+          {
+            "kind": "partial",
+            "block": 6336,
+            "start": 6468,
+            "delta": 52,
+            "candidates": {
+              "10": [
+                51,
+                52
+              ]
+            },
+            "matched": [
+              10
+            ]
+          },
+          {
+            "kind": "steady",
+            "block": 35904,
+            "start": 36088,
+            "delta": 0,
+            "candidates": {
+              "67": [
+                61,
+                62
+              ]
+            },
+            "matched": []
+          },
+          {
+            "kind": "steady",
+            "block": 42240,
+            "start": 42424,
+            "delta": 0,
+            "candidates": {
+              "80": [
+                60,
+                61
+              ]
+            },
+            "matched": []
+          },
+          {
+            "kind": "steady",
+            "block": 49632,
+            "start": 49816,
+            "delta": 0,
+            "candidates": {
+              "95": [
+                62,
+                63
+              ]
+            },
+            "matched": []
+          },
+          {
+            "kind": "steady",
+            "block": 50688,
+            "start": 50872,
+            "delta": 0,
+            "candidates": {
+              "97": [
+                16,
+                17
+              ]
+            },
+            "matched": []
+          }
+        ]
+      },
+      "alsa-silent-4": {
+        "counts": {
+          "steady": 40,
+          "partial": 2,
+          "partialCandidate": 2,
+          "matched": 2,
+          "steadyCandidate": 4
+        },
+        "cases": [
+          {
+            "kind": "partial",
+            "block": 9504,
+            "start": 9702,
+            "delta": 3,
+            "candidates": {
+              "16": [
+                2,
+                3
+              ]
+            },
+            "matched": [
+              16
+            ]
+          },
+          {
+            "kind": "partial",
+            "block": 10560,
+            "start": 10761,
+            "delta": 6,
+            "candidates": {
+              "18": [
+                5,
+                6
+              ]
+            },
+            "matched": [
+              18
+            ]
+          },
+          {
+            "kind": "steady",
+            "block": 14784,
+            "start": 14991,
+            "delta": 0,
+            "candidates": {
+              "25": [
+                42,
+                43
+              ]
+            },
+            "matched": []
+          },
+          {
+            "kind": "steady",
+            "block": 20064,
+            "start": 20271,
+            "delta": 0,
+            "candidates": {
+              "35": [
+                59,
+                60
+              ]
+            },
+            "matched": []
+          },
+          {
+            "kind": "steady",
+            "block": 27456,
+            "start": 27663,
+            "delta": 0,
+            "candidates": {
+              "48": [
+                33,
+                34
+              ]
+            },
+            "matched": []
+          },
+          {
+            "kind": "steady",
+            "block": 55968,
+            "start": 56175,
+            "delta": 0,
+            "candidates": {
+              "98": [
+                12,
+                13
+              ]
+            },
+            "matched": []
+          }
+        ]
+      }
+    }
+  },
+  "playback": {
+    "counts": {
+      "full": 44,
+      "fullCandidate": 16,
+      "partial": 23,
+      "partialCandidate": 23,
+      "matched": 23,
+      "steady": 812,
+      "steadyCandidate": 101,
+      "ambiguous": 1
+    },
+    "recordings": {
+      "android-order/forward/single": {
+        "counts": {
+          "full": 2,
+          "fullCandidate": 1,
+          "partial": 1,
+          "partialCandidate": 1,
+          "matched": 1,
+          "steady": 19,
+          "steadyCandidate": 1
+        },
+        "cases": [
+          {
+            "block": 2112,
+            "low": 3906,
+            "high": 3906,
+            "delta": 12,
+            "matched": true
+          }
+        ]
+      },
+      "android-order/forward/split": {
+        "counts": {
+          "steady": 22,
+          "steadyCandidate": 3
+        },
+        "cases": []
+      },
+      "android-order/reverse/split": {
+        "counts": {
+          "full": 3,
+          "fullCandidate": 1,
+          "partial": 2,
+          "partialCandidate": 2,
+          "matched": 2,
+          "steady": 17
+        },
+        "cases": [
+          {
+            "block": 3168,
+            "low": 4335,
+            "high": 4335,
+            "delta": 45,
+            "matched": true
+          },
+          {
+            "block": 8448,
+            "low": 9684,
+            "high": 9684,
+            "delta": 3,
+            "matched": true
+          }
+        ]
+      },
+      "android-order/reverse/single": {
+        "counts": {
+          "steady": 22,
+          "steadyCandidate": 8
+        },
+        "cases": []
+      },
+      "android-order/warm-forward/single": {
+        "counts": {
+          "steady": 22,
+          "steadyCandidate": 1
+        },
+        "cases": []
+      },
+      "android-order/warm-forward/split": {
+        "counts": {
+          "steady": 22,
+          "steadyCandidate": 2
+        },
+        "cases": []
+      },
+      "android-order/warm-reverse/split": {
+        "counts": {
+          "steady": 22,
+          "steadyCandidate": 1
+        },
+        "cases": []
+      },
+      "android-order/warm-reverse/single": {
+        "counts": {
+          "steady": 22,
+          "steadyCandidate": 3
+        },
+        "cases": []
+      },
+      "android-frame/default-forward/single": {
+        "counts": {
+          "full": 5,
+          "fullCandidate": 1,
+          "partial": 2,
+          "partialCandidate": 2,
+          "matched": 2,
+          "steady": 15,
+          "steadyCandidate": 2
+        },
+        "cases": [
+          {
+            "block": 2112,
+            "low": 2312,
+            "high": 2312,
+            "delta": 2,
+            "matched": true
+          },
+          {
+            "block": 20064,
+            "low": 20560,
+            "high": 20560,
+            "delta": 32,
+            "matched": true
+          }
+        ]
+      },
+      "android-frame/default-forward/split": {
+        "counts": {
+          "steady": 22,
+          "steadyCandidate": 2
+        },
+        "cases": []
+      },
+      "android-frame/default-idle-forward/single": {
+        "counts": {
+          "full": 1,
+          "fullCandidate": 1,
+          "steady": 20,
+          "partial": 1,
+          "partialCandidate": 1,
+          "matched": 1,
+          "steadyCandidate": 5
+        },
+        "cases": [
+          {
+            "block": 3168,
+            "low": 4048,
+            "high": 4048,
+            "delta": 22,
+            "matched": true
+          }
+        ]
+      },
+      "android-frame/default-idle-forward/split": {
+        "counts": {
+          "steady": 22,
+          "steadyCandidate": 6
+        },
+        "cases": []
+      },
+      "android-frame/default-idle-reverse/split": {
+        "counts": {
+          "steady": 22,
+          "steadyCandidate": 5
+        },
+        "cases": []
+      },
+      "android-frame/default-idle-reverse/single": {
+        "counts": {
+          "steady": 22,
+          "steadyCandidate": 6
+        },
+        "cases": []
+      },
+      "android-frame/default-reverse/split": {
+        "counts": {
+          "full": 4,
+          "fullCandidate": 1,
+          "steady": 18,
+          "steadyCandidate": 3
+        },
+        "cases": []
+      },
+      "android-frame/default-reverse/single": {
+        "counts": {
+          "steady": 22,
+          "steadyCandidate": 1
+        },
+        "cases": []
+      },
+      "android-frame/deferred-idle-forward/single": {
+        "counts": {
+          "full": 2,
+          "fullCandidate": 1,
+          "steady": 19,
+          "steadyCandidate": 9,
+          "partial": 1,
+          "partialCandidate": 1,
+          "matched": 1
+        },
+        "cases": [
+          {
+            "block": 21120,
+            "low": 21988,
+            "high": 21988,
+            "delta": 10,
+            "matched": true
+          }
+        ]
+      },
+      "android-frame/deferred-idle-forward/split": {
+        "counts": {
+          "steady": 22,
+          "steadyCandidate": 1
+        },
+        "cases": []
+      },
+      "android-frame/deferred-idle-reverse/split": {
+        "counts": {
+          "full": 2,
+          "fullCandidate": 1,
+          "steady": 20,
+          "steadyCandidate": 2
+        },
+        "cases": []
+      },
+      "android-frame/deferred-idle-reverse/single": {
+        "counts": {
+          "steady": 22,
+          "steadyCandidate": 1
+        },
+        "cases": []
+      },
+      "android-frame/drawn-forward/single": {
+        "counts": {
+          "full": 5,
+          "fullCandidate": 1,
+          "steady": 16,
+          "steadyCandidate": 1,
+          "partial": 1,
+          "partialCandidate": 1,
+          "matched": 1
+        },
+        "cases": [
+          {
+            "block": 16896,
+            "low": 18213,
+            "high": 18213,
+            "delta": 63,
+            "matched": true
+          }
+        ]
+      },
+      "android-frame/drawn-forward/split": {
+        "counts": {
+          "steady": 22,
+          "steadyCandidate": 1
+        },
+        "cases": []
+      },
+      "android-frame/drawn-idle-forward/single": {
+        "counts": {
+          "full": 2,
+          "fullCandidate": 1,
+          "steady": 20,
+          "steadyCandidate": 2
+        },
+        "cases": []
+      },
+      "android-frame/drawn-idle-forward/split": {
+        "counts": {
+          "steady": 22,
+          "steadyCandidate": 3
+        },
+        "cases": []
+      },
+      "android-frame/drawn-idle-reverse/split": {
+        "counts": {
+          "full": 3,
+          "fullCandidate": 1,
+          "partial": 5,
+          "partialCandidate": 5,
+          "matched": 5,
+          "steady": 14,
+          "steadyCandidate": 1
+        },
+        "cases": [
+          {
+            "block": 2112,
+            "low": 2817,
+            "high": 2817,
+            "delta": 45,
+            "matched": true
+          },
+          {
+            "block": 3168,
+            "low": 3936,
+            "high": 3936,
+            "delta": 63,
+            "matched": true
+          },
+          {
+            "block": 4224,
+            "low": 5013,
+            "high": 5013,
+            "delta": 21,
+            "matched": true
+          },
+          {
+            "block": 5280,
+            "low": 6111,
+            "high": 6111,
+            "delta": 42,
+            "matched": true
+          },
+          {
+            "block": 7392,
+            "low": 8303,
+            "high": 8303,
+            "delta": 14,
+            "matched": true
+          }
+        ]
+      },
+      "android-frame/drawn-idle-reverse/single": {
+        "counts": {
+          "steady": 22,
+          "steadyCandidate": 2
+        },
+        "cases": []
+      },
+      "android-frame/drawn-reverse/split": {
+        "counts": {
+          "full": 5,
+          "fullCandidate": 1,
+          "partial": 7,
+          "partialCandidate": 7,
+          "matched": 7,
+          "steady": 10,
+          "steadyCandidate": 3
+        },
+        "cases": [
+          {
+            "block": 4224,
+            "low": 5155,
+            "high": 5155,
+            "delta": 7,
+            "matched": true
+          },
+          {
+            "block": 5280,
+            "low": 6218,
+            "high": 6218,
+            "delta": 7,
+            "matched": true
+          },
+          {
+            "block": 6336,
+            "low": 7278,
+            "high": 7278,
+            "delta": 4,
+            "matched": true
+          },
+          {
+            "block": 7392,
+            "low": 8357,
+            "high": 8357,
+            "delta": 23,
+            "matched": true
+          },
+          {
+            "block": 9504,
+            "low": 10544,
+            "high": 10544,
+            "delta": 9,
+            "matched": true
+          },
+          {
+            "block": 11616,
+            "low": 12757,
+            "high": 12757,
+            "delta": 35,
+            "matched": true
+          },
+          {
+            "block": 21120,
+            "low": 22287,
+            "high": 22287,
+            "delta": 26,
+            "matched": true
+          }
+        ]
+      },
+      "android-frame/drawn-reverse/single": {
+        "counts": {
+          "steady": 22,
+          "steadyCandidate": 1
+        },
+        "cases": []
+      },
+      "android-frame/immediate-forward/single": {
+        "counts": {
+          "full": 1,
+          "fullCandidate": 1,
+          "steady": 19,
+          "steadyCandidate": 2,
+          "partial": 2,
+          "partialCandidate": 2,
+          "matched": 2
+        },
+        "cases": [
+          {
+            "block": 5280,
+            "low": 6215,
+            "high": 6215,
+            "delta": 11,
+            "matched": true
+          },
+          {
+            "block": 20064,
+            "low": 21015,
+            "high": 21015,
+            "delta": 16,
+            "matched": true
+          }
+        ]
+      },
+      "android-frame/immediate-forward/split": {
+        "counts": {
+          "steady": 22,
+          "steadyCandidate": 1
+        },
+        "cases": []
+      },
+      "android-frame/immediate-reverse/split": {
+        "counts": {
+          "steady": 22,
+          "steadyCandidate": 2
+        },
+        "cases": []
+      },
+      "android-frame/immediate-reverse/single": {
+        "counts": {
+          "steady": 22
+        },
+        "cases": []
+      },
+      "android-standby/adjacent-forward/single": {
+        "counts": {
+          "full": 2,
+          "fullCandidate": 1,
+          "steady": 20
+        },
+        "cases": []
+      },
+      "android-standby/adjacent-forward/split": {
+        "counts": {
+          "steady": 22,
+          "steadyCandidate": 2
+        },
+        "cases": []
+      },
+      "android-standby/adjacent-reverse/split": {
+        "counts": {
+          "full": 1,
+          "fullCandidate": 1,
+          "steady": 21,
+          "steadyCandidate": 2
+        },
+        "cases": []
+      },
+      "android-standby/adjacent-reverse/single": {
+        "counts": {
+          "steady": 22,
+          "steadyCandidate": 5
+        },
+        "cases": []
+      },
+      "android-standby/idle8-forward/single": {
+        "counts": {
+          "full": 2,
+          "fullCandidate": 1,
+          "steady": 20,
+          "steadyCandidate": 4
+        },
+        "cases": []
+      },
+      "android-standby/idle8-forward/split": {
+        "counts": {
+          "steady": 20,
+          "steadyCandidate": 1,
+          "full": 1,
+          "ambiguous": 1
+        },
+        "cases": [
+          {
+            "block": 11616,
+            "low": 180103,
+            "high": 180104,
+            "delta": 0,
+            "matched": null
+          }
+        ]
+      },
+      "android-standby/idle8-reverse/split": {
+        "counts": {
+          "full": 3,
+          "fullCandidate": 1,
+          "partial": 1,
+          "partialCandidate": 1,
+          "matched": 1,
+          "steady": 18
+        },
+        "cases": [
+          {
+            "block": 2112,
+            "low": 2960,
+            "high": 2960,
+            "delta": 56,
+            "matched": true
+          }
+        ]
+      },
+      "android-standby/idle8-reverse/single": {
+        "counts": {
+          "steady": 22,
+          "steadyCandidate": 6
+        },
+        "cases": []
+      }
+    }
+  }
+}

@@ -1,0 +1,4 @@
+00:00 +0: AudioTrack single write control
+WAVE_IDLE
+00:05 +1: (tearDownAll)
+00:05 +1: All tests passed!

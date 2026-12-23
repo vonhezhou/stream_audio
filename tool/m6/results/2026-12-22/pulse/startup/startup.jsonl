@@ -1,0 +1,10 @@
+{"mode": "linux", "delayMs": 0, "idleUs": 1830460, "configuredUs": 2000000, "firstCollectMs": 1629.36, "drainedBytes": 36864, "totalMs": 2023.68}
+{"mode": "pacat", "delayMs": 0, "idleUs": 1857996, "configuredUs": 2000000, "totalMs": 2282.64}
+{"mode": "linux", "delayMs": 500, "idleUs": 1308514, "configuredUs": 2000000, "firstCollectMs": 1107.17, "drainedBytes": 36864, "totalMs": 1501.05}
+{"mode": "pacat", "delayMs": 500, "idleUs": 1314723, "configuredUs": 2000000, "totalMs": 1737.15}
+{"mode": "linux", "delayMs": 1000, "idleUs": 810814, "configuredUs": 2000000, "firstCollectMs": 612.32, "drainedBytes": 36864, "totalMs": 1005.72}
+{"mode": "pacat", "delayMs": 1000, "idleUs": 776100, "configuredUs": 2000000, "totalMs": 1191.81}
+{"mode": "linux", "delayMs": 1500, "idleUs": 308418, "configuredUs": 2000000, "firstCollectMs": 102.38, "drainedBytes": 36864, "totalMs": 507.97}
+{"mode": "pacat", "delayMs": 1500, "idleUs": 297386, "configuredUs": 2000000, "totalMs": 715.37}
+{"mode": "linux", "delayMs": 2000, "idleUs": 1812488, "configuredUs": 2000000, "firstCollectMs": 1605.53, "drainedBytes": 36864, "totalMs": 2009.43}
+{"mode": "pacat", "delayMs": 2000, "idleUs": 1813811, "configuredUs": 2000000, "totalMs": 2222.06}

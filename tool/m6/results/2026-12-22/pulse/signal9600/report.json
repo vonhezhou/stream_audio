@@ -1,0 +1,113 @@
+{
+  "elapsedMs": 3686443,
+  "outputs": 1,
+  "decoders": 9600,
+  "marks": 9600,
+  "samples": 367,
+  "windows": [
+    {
+      "startSeconds": 300,
+      "samples": 30,
+      "medianRssMiB": 163.023,
+      "medianFootprintMiB": 115.063,
+      "minFootprintMiB": 106.688,
+      "maxFootprintMiB": 115.642
+    },
+    {
+      "startSeconds": 600,
+      "samples": 30,
+      "medianRssMiB": 164.641,
+      "medianFootprintMiB": 115.267,
+      "minFootprintMiB": 115.001,
+      "maxFootprintMiB": 115.61
+    },
+    {
+      "startSeconds": 900,
+      "samples": 30,
+      "medianRssMiB": 164.617,
+      "medianFootprintMiB": 115.485,
+      "minFootprintMiB": 115.063,
+      "maxFootprintMiB": 116.376
+    },
+    {
+      "startSeconds": 1200,
+      "samples": 30,
+      "medianRssMiB": 172.016,
+      "medianFootprintMiB": 116.11,
+      "minFootprintMiB": 115.813,
+      "maxFootprintMiB": 116.454
+    },
+    {
+      "startSeconds": 1500,
+      "samples": 30,
+      "medianRssMiB": 171.406,
+      "medianFootprintMiB": 116.173,
+      "minFootprintMiB": 115.876,
+      "maxFootprintMiB": 116.517
+    },
+    {
+      "startSeconds": 1800,
+      "samples": 30,
+      "medianRssMiB": 171.422,
+      "medianFootprintMiB": 116.196,
+      "minFootprintMiB": 115.892,
+      "maxFootprintMiB": 116.485
+    },
+    {
+      "startSeconds": 2100,
+      "samples": 30,
+      "medianRssMiB": 171.195,
+      "medianFootprintMiB": 116.024,
+      "minFootprintMiB": 115.688,
+      "maxFootprintMiB": 116.485
+    },
+    {
+      "startSeconds": 2400,
+      "samples": 29,
+      "medianRssMiB": 165.625,
+      "medianFootprintMiB": 116.048,
+      "minFootprintMiB": 115.767,
+      "maxFootprintMiB": 116.345
+    },
+    {
+      "startSeconds": 2700,
+      "samples": 30,
+      "medianRssMiB": 165.898,
+      "medianFootprintMiB": 116.087,
+      "minFootprintMiB": 115.829,
+      "maxFootprintMiB": 116.423
+    },
+    {
+      "startSeconds": 3000,
+      "samples": 30,
+      "medianRssMiB": 165.93,
+      "medianFootprintMiB": 116.118,
+      "minFootprintMiB": 115.86,
+      "maxFootprintMiB": 116.438
+    },
+    {
+      "startSeconds": 3300,
+      "samples": 30,
+      "medianRssMiB": 165.969,
+      "medianFootprintMiB": 116.157,
+      "minFootprintMiB": 115.86,
+      "maxFootprintMiB": 116.47
+    }
+  ],
+  "cpuPercentOfCore": 12.66,
+  "signal": {
+    "start": 179520,
+    "frames": 176947200,
+    "covered": 176970640,
+    "different": [
+      0,
+      0
+    ],
+    "maxError": [
+      1,
+      1
+    ],
+    "first": null,
+    "passed": true
+  }
+}

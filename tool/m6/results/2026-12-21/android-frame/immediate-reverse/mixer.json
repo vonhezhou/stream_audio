@@ -1,0 +1,14 @@
+[
+  {
+    "playback": "split",
+    "periods": 23,
+    "firstToLastEndUs": 442646,
+    "shifts": []
+  },
+  {
+    "playback": "single",
+    "periods": 23,
+    "firstToLastEndUs": 509957,
+    "shifts": []
+  }
+]

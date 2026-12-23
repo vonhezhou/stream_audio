@@ -1,0 +1,194 @@
+{
+  "maxErrorVsApi24": [
+    0,
+    0,
+    1,
+    1,
+    0,
+    0,
+    0,
+    1
+  ],
+  "timer50": [
+    {
+      "fullPeriods": 26,
+      "uncertain": [],
+      "changes": []
+    },
+    {
+      "fullPeriods": 25,
+      "uncertain": [
+        {
+          "block": 0,
+          "hits": [
+            [
+              35408,
+              0.916069
+            ],
+            [
+              35408,
+              0.916069
+            ]
+          ]
+        }
+      ],
+      "changes": []
+    },
+    {
+      "fullPeriods": 23,
+      "uncertain": [],
+      "changes": []
+    },
+    {
+      "fullPeriods": 25,
+      "uncertain": [
+        {
+          "block": 13728,
+          "hits": [
+            [
+              120944,
+              0.935345
+            ],
+            [
+              120944,
+              0.935345
+            ]
+          ]
+        }
+      ],
+      "changes": []
+    }
+  ],
+  "default": [
+    {
+      "fullPeriods": 26,
+      "uncertain": [],
+      "changes": [
+        {
+          "block": 1056,
+          "delta": 66,
+          "signature": {
+            "peak": 2.0,
+            "amplitudes": [
+              2.0029,
+              2.0882
+            ],
+            "phaseRad": 0.8028,
+            "matched": true
+          }
+        },
+        {
+          "block": 2112,
+          "delta": 29,
+          "signature": null
+        },
+        {
+          "block": 4224,
+          "delta": 47,
+          "signature": {
+            "peak": 2.0,
+            "amplitudes": [
+              2.0547,
+              2.047
+            ],
+            "phaseRad": 0.6844,
+            "matched": true
+          }
+        },
+        {
+          "block": 5280,
+          "delta": 33,
+          "signature": null
+        },
+        {
+          "block": 6336,
+          "delta": 66,
+          "signature": {
+            "peak": 2.0,
+            "amplitudes": [
+              2.0415,
+              2.0973
+            ],
+            "phaseRad": 0.754,
+            "matched": true
+          }
+        },
+        {
+          "block": 7392,
+          "delta": 66,
+          "signature": {
+            "peak": 2.0,
+            "amplitudes": [
+              2.0223,
+              2.028
+            ],
+            "phaseRad": 0.7596,
+            "matched": true
+          }
+        },
+        {
+          "block": 8448,
+          "delta": 2,
+          "signature": null
+        }
+      ]
+    },
+    {
+      "fullPeriods": 25,
+      "uncertain": [
+        {
+          "block": 0,
+          "hits": [
+            [
+              37961,
+              0.913806
+            ],
+            [
+              37961,
+              0.913806
+            ]
+          ]
+        }
+      ],
+      "changes": [
+        {
+          "block": 4224,
+          "delta": 50,
+          "signature": {
+            "peak": 2.0,
+            "amplitudes": [
+              1.958,
+              2.1353
+            ],
+            "phaseRad": 0.758,
+            "matched": true
+          }
+        }
+      ]
+    },
+    {
+      "fullPeriods": 23,
+      "uncertain": [],
+      "changes": []
+    },
+    {
+      "fullPeriods": 25,
+      "uncertain": [
+        {
+          "block": 13728,
+          "hits": [
+            [
+              121435,
+              0.935487
+            ],
+            [
+              121435,
+              0.935487
+            ]
+          ]
+        }
+      ],
+      "changes": []
+    }
+  ]
+}

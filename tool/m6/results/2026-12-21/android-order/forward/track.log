@@ -1,0 +1,5 @@
+00:00 +0: single and split waveform controls
+WAVE_TRACK requests=1 head=20064 underruns=0
+WAVE_TRACK requests=2 head=20064 underruns=0
+00:01 +1: (tearDownAll)
+00:02 +1: All tests passed!

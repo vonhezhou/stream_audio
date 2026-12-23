@@ -1,0 +1,14 @@
+00:00 +0: real paused default sink change to s16le 2ch 44100Hz during two Ogg decoders with same-format recovery
+PULSE_RECOVERY endpoints=[sequence, replacement] inputs=[s16le 1ch 48000Hz, s16le 2ch 44100Hz]
+00:02 +1: real paused default sink change to s16le 2ch 48000Hz during two Ogg decoders with same-format recovery
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: 's16le 2ch 48000Hz'
+  Actual: 's16le 2ch 44100Hz'
+   Which: is different.
+          Expected: ... 16le 2ch 48000Hz
+            Actual: ... 16le 2ch 44100Hz
+                                  ^
+           Differ at offset 11
+
+When the exception was thrown, this was the stack:

@@ -1,0 +1,12 @@
+{
+  "batches": 1440,
+  "stallMs": 200,
+  "gaps": 0,
+  "details": [],
+  "playbackFailed": false,
+  "scheduler": {
+    "observer": 0,
+    "pcm": 0,
+    "main": 9
+  }
+}

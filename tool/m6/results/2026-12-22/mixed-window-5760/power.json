@@ -1,0 +1,241 @@
+{
+  "offsetMinutes": 480,
+  "nap": [
+    {
+      "pid": 32457,
+      "active": false,
+      "tier": 0,
+      "epochUs": 1797912202816000
+    },
+    {
+      "pid": 32459,
+      "active": false,
+      "tier": 0,
+      "epochUs": 1797912202816000
+    },
+    {
+      "pid": 32458,
+      "active": false,
+      "tier": 0,
+      "epochUs": 1797912202816000
+    },
+    {
+      "pid": 32457,
+      "active": false,
+      "tier": 0,
+      "epochUs": 1797912232552000
+    },
+    {
+      "pid": 32458,
+      "active": false,
+      "tier": 0,
+      "epochUs": 1797912232552000
+    },
+    {
+      "pid": 32459,
+      "active": false,
+      "tier": 0,
+      "epochUs": 1797912232552000
+    },
+    {
+      "pid": 32457,
+      "active": false,
+      "tier": 0,
+      "epochUs": 1797912493602000
+    },
+    {
+      "pid": 32459,
+      "active": false,
+      "tier": 0,
+      "epochUs": 1797912493605000
+    },
+    {
+      "pid": 32458,
+      "active": false,
+      "tier": 0,
+      "epochUs": 1797912493606000
+    },
+    {
+      "pid": 32458,
+      "active": false,
+      "tier": 0,
+      "epochUs": 1797912551886000
+    },
+    {
+      "pid": 32457,
+      "active": false,
+      "tier": 0,
+      "epochUs": 1797912551886000
+    },
+    {
+      "pid": 32459,
+      "active": false,
+      "tier": 0,
+      "epochUs": 1797912551886000
+    },
+    {
+      "pid": 32459,
+      "active": false,
+      "tier": 0,
+      "epochUs": 1797912593858000
+    },
+    {
+      "pid": 32458,
+      "active": false,
+      "tier": 0,
+      "epochUs": 1797912593860000
+    },
+    {
+      "pid": 32457,
+      "active": false,
+      "tier": 0,
+      "epochUs": 1797912593860000
+    },
+    {
+      "pid": 32458,
+      "active": false,
+      "tier": 0,
+      "epochUs": 1797912593966000
+    },
+    {
+      "pid": 32459,
+      "active": false,
+      "tier": 0,
+      "epochUs": 1797912593966000
+    },
+    {
+      "pid": 32457,
+      "active": false,
+      "tier": 0,
+      "epochUs": 1797912593966000
+    },
+    {
+      "pid": 32458,
+      "active": false,
+      "tier": 0,
+      "epochUs": 1797912593976000
+    },
+    {
+      "pid": 32459,
+      "active": false,
+      "tier": 0,
+      "epochUs": 1797912593976000
+    },
+    {
+      "pid": 32457,
+      "active": false,
+      "tier": 0,
+      "epochUs": 1797912593976000
+    },
+    {
+      "pid": 32458,
+      "active": false,
+      "tier": 0,
+      "epochUs": 1797912594084000
+    },
+    {
+      "pid": 32457,
+      "active": false,
+      "tier": 0,
+      "epochUs": 1797912594085000
+    },
+    {
+      "pid": 32459,
+      "active": false,
+      "tier": 0,
+      "epochUs": 1797912594085000
+    },
+    {
+      "pid": 32457,
+      "active": false,
+      "tier": 0,
+      "epochUs": 1797912913325000
+    },
+    {
+      "pid": 32459,
+      "active": false,
+      "tier": 0,
+      "epochUs": 1797912913325000
+    },
+    {
+      "pid": 32458,
+      "active": false,
+      "tier": 0,
+      "epochUs": 1797912913326000
+    },
+    {
+      "pid": 32458,
+      "active": false,
+      "tier": 0,
+      "epochUs": 1797912971910000
+    },
+    {
+      "pid": 32457,
+      "active": false,
+      "tier": 0,
+      "epochUs": 1797912971910000
+    },
+    {
+      "pid": 32459,
+      "active": false,
+      "tier": 0,
+      "epochUs": 1797912971910000
+    },
+    {
+      "pid": 32457,
+      "active": true,
+      "tier": 5,
+      "epochUs": 1797913370822000
+    },
+    {
+      "pid": 32457,
+      "active": false,
+      "tier": 0,
+      "epochUs": 1797913371188000
+    },
+    {
+      "pid": 32457,
+      "active": true,
+      "tier": 5,
+      "epochUs": 1797913407677000
+    },
+    {
+      "pid": 32459,
+      "active": true,
+      "tier": 5,
+      "epochUs": 1797913408102000
+    },
+    {
+      "pid": 32458,
+      "active": true,
+      "tier": 5,
+      "epochUs": 1797914445697000
+    }
+  ],
+  "overloadUs": [
+    1797913056605000,
+    1797913056605000,
+    1797913056606000,
+    1797913056607000,
+    1797913056609000,
+    1797913056613000,
+    1797913282306000,
+    1797913282312000,
+    1797913304713000,
+    1797913304715000,
+    1797913389556000,
+    1797913389560000,
+    1797913389565000,
+    1797913389566000,
+    1797913649949000,
+    1797913649950000,
+    1797913649951000,
+    1797913649952000,
+    1797913649962000,
+    1797913649973000,
+    1797913767766000,
+    1797913767770000,
+    1797913767780000,
+    1797913767788000
+  ]
+}

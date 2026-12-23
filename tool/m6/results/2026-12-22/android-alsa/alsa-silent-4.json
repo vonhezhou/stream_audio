@@ -1,0 +1,191 @@
+{
+  "period": 1056,
+  "frames": 78218,
+  "channels": [
+    {
+      "calibration": {
+        "first": [
+          5007,
+          0.733603
+        ],
+        "second": [
+          33807,
+          0.990561
+        ],
+        "spacing": 28800,
+        "passed": false
+      },
+      "windows": {
+        "6000": {
+          "before": [
+            [
+              5007,
+              0.990546
+            ],
+            [
+              33807,
+              0.990546
+            ]
+          ],
+          "after": [
+            [
+              5007,
+              0.991491
+            ],
+            [
+              33807,
+              0.991491
+            ]
+          ],
+          "shift": [
+            0,
+            0
+          ]
+        },
+        "240": {
+          "before": [
+            [
+              5007,
+              0.985434
+            ],
+            [
+              33807,
+              0.985435
+            ]
+          ],
+          "after": [
+            [
+              5007,
+              0.991449
+            ],
+            [
+              33807,
+              0.991449
+            ]
+          ],
+          "shift": [
+            0,
+            0
+          ]
+        }
+      },
+      "trace": {
+        "periods": 46,
+        "minimumScore": 0.98831,
+        "initialOffset": 198,
+        "changes": [
+          {
+            "previousBlock": 8448,
+            "block": 9504,
+            "delta": 3
+          },
+          {
+            "previousBlock": 9504,
+            "block": 10560,
+            "delta": 6
+          }
+        ]
+      }
+    },
+    {
+      "calibration": {
+        "first": [
+          5007,
+          0.733603
+        ],
+        "second": [
+          33807,
+          0.990561
+        ],
+        "spacing": 28800,
+        "passed": false
+      },
+      "windows": {
+        "6000": {
+          "before": [
+            [
+              5007,
+              0.990546
+            ],
+            [
+              33807,
+              0.990546
+            ]
+          ],
+          "after": [
+            [
+              5007,
+              0.991491
+            ],
+            [
+              33807,
+              0.991491
+            ]
+          ],
+          "shift": [
+            0,
+            0
+          ]
+        },
+        "240": {
+          "before": [
+            [
+              5007,
+              0.985434
+            ],
+            [
+              33807,
+              0.985435
+            ]
+          ],
+          "after": [
+            [
+              5007,
+              0.991449
+            ],
+            [
+              33807,
+              0.991449
+            ]
+          ],
+          "shift": [
+            0,
+            0
+          ]
+        }
+      },
+      "trace": {
+        "periods": 46,
+        "minimumScore": 0.98831,
+        "initialOffset": 198,
+        "changes": [
+          {
+            "previousBlock": 8448,
+            "block": 9504,
+            "delta": 3
+          },
+          {
+            "previousBlock": 9504,
+            "block": 10560,
+            "delta": 6
+          }
+        ]
+      }
+    }
+  ],
+  "candidates": [],
+  "otherShifts": [
+    {
+      "block": 9504,
+      "start": 9702,
+      "frames": 3,
+      "signature": null
+    },
+    {
+      "block": 10560,
+      "start": 10761,
+      "frames": 6,
+      "signature": null
+    }
+  ]
+}

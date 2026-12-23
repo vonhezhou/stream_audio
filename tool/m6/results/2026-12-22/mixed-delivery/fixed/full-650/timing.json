@@ -1,0 +1,936 @@
+{
+  "batches": 33,
+  "stallMs": 650,
+  "gaps": 6,
+  "details": [
+    {
+      "positionUs": 1728000,
+      "previousPlayingPositionUs": 1536000,
+      "previousPlayingMainToEmptyUs": -187067,
+      "epochUs": 1797905912276667,
+      "withinSegmentUs": 192000,
+      "duringPlannedStall": true,
+      "lastAdmissionToEmptyUs": 458673,
+      "emptyToMainUs": 187425,
+      "mainToDartUs": 1096,
+      "emptyToPlayingUs": 202528,
+      "lastReplyRelativeToEmptyUs": 186382,
+      "lastAckRelativeToEmptyUs": 187972,
+      "lastBlockRelativeToEmptyUs": -567960,
+      "pendingBlocks": 0,
+      "tickAgeUs": 2197,
+      "lastDelayUs": 647247,
+      "delayEndRelativeToEmptyUs": 186325,
+      "previousDartToEmptyUs": -188417,
+      "previousBufferedUs": 120666,
+      "previousNativeToEmptyUs": null,
+      "previousNativeToMainUs": null,
+      "previousMainToDartUs": null,
+      "waitingAtDelivery": true,
+      "boundaryDelivery": {
+        "segment": 4,
+        "requestedSegment": 6,
+        "nativeToMainUs": 379219,
+        "mainToSendUs": 78,
+        "sinkUs": 68,
+        "sendToReceiveUs": 47,
+        "handlerUs": 6,
+        "toListenerUs": 1052,
+        "nativeToListenerUs": 380402,
+        "nativeToSubmitUs": 382361,
+        "listenerToRequestUs": 261,
+        "requestToAllocationUs": 722,
+        "allocationToSubmitUs": 976,
+        "listenerRelativeUs": 188250,
+        "requestRelativeUs": 188511,
+        "submitRelativeUs": 190209
+      },
+      "nextBlock": {
+        "segment": 5,
+        "codec": "adts",
+        "offsetBytes": 18432,
+        "phase": "beforeReady",
+        "readyUs": 189125,
+        "mainUs": 189388,
+        "readUs": 189644
+      },
+      "duringObservedStall": true
+    },
+    {
+      "positionUs": 3756979,
+      "previousPlayingPositionUs": 3456000,
+      "previousPlayingMainToEmptyUs": -64514,
+      "epochUs": 1797905914538034,
+      "withinSegmentUs": 300979,
+      "duringPlannedStall": true,
+      "lastAdmissionToEmptyUs": 501351,
+      "emptyToMainUs": 64828,
+      "mainToDartUs": 566,
+      "emptyToPlayingUs": 74548,
+      "lastReplyRelativeToEmptyUs": 64198,
+      "lastAckRelativeToEmptyUs": 65010,
+      "lastBlockRelativeToEmptyUs": -595762,
+      "pendingBlocks": 0,
+      "tickAgeUs": 1362,
+      "lastDelayUs": 646751,
+      "delayEndRelativeToEmptyUs": 64033,
+      "previousDartToEmptyUs": -65338,
+      "previousBufferedUs": 111479,
+      "previousNativeToEmptyUs": null,
+      "previousNativeToMainUs": null,
+      "previousMainToDartUs": null,
+      "waitingAtDelivery": true,
+      "boundaryDelivery": {
+        "segment": 9,
+        "requestedSegment": 11,
+        "nativeToMainUs": 373932,
+        "mainToSendUs": 49,
+        "sinkUs": 27,
+        "sendToReceiveUs": 19,
+        "handlerUs": 2,
+        "toListenerUs": 586,
+        "nativeToListenerUs": 374588,
+        "nativeToSubmitUs": 375953,
+        "listenerToRequestUs": 162,
+        "requestToAllocationUs": 531,
+        "allocationToSubmitUs": 672,
+        "listenerRelativeUs": 65170,
+        "requestRelativeUs": 65332,
+        "submitRelativeUs": 66535
+      },
+      "nextBlock": {
+        "segment": 10,
+        "codec": "mp3",
+        "offsetBytes": 28894,
+        "phase": "beforeReady",
+        "readyUs": 65898,
+        "mainUs": 65957,
+        "readUs": 66109
+      },
+      "duringObservedStall": true
+    },
+    {
+      "positionUs": 5569500,
+      "previousPlayingPositionUs": 5376000,
+      "previousPlayingMainToEmptyUs": -184959,
+      "epochUs": 1797905916447542,
+      "withinSegmentUs": 193500,
+      "duringPlannedStall": true,
+      "lastAdmissionToEmptyUs": 469634,
+      "emptyToMainUs": 185396,
+      "mainToDartUs": 1400,
+      "emptyToPlayingUs": 202272,
+      "lastReplyRelativeToEmptyUs": -469592,
+      "lastAckRelativeToEmptyUs": -469131,
+      "lastBlockRelativeToEmptyUs": 186071,
+      "pendingBlocks": 1,
+      "tickAgeUs": 2715,
+      "lastDelayUs": 636134,
+      "delayEndRelativeToEmptyUs": 184082,
+      "previousDartToEmptyUs": -186615,
+      "previousBufferedUs": 100000,
+      "previousNativeToEmptyUs": null,
+      "previousNativeToMainUs": null,
+      "previousMainToDartUs": null,
+      "waitingAtDelivery": true,
+      "boundaryDelivery": {
+        "segment": 14,
+        "requestedSegment": 16,
+        "nativeToMainUs": 377178,
+        "mainToSendUs": 86,
+        "sinkUs": 81,
+        "sendToReceiveUs": 54,
+        "handlerUs": 7,
+        "toListenerUs": 1334,
+        "nativeToListenerUs": 378659,
+        "nativeToSubmitUs": 381325,
+        "listenerToRequestUs": 341,
+        "requestToAllocationUs": 1135,
+        "allocationToSubmitUs": 1190,
+        "listenerRelativeUs": 186440,
+        "requestRelativeUs": 186781,
+        "submitRelativeUs": 189106
+      },
+      "nextBlock": {
+        "segment": 15,
+        "codec": "oggOpus",
+        "offsetBytes": 18576,
+        "phase": "beforeReady",
+        "readyUs": 184109,
+        "mainUs": 185882,
+        "readUs": 187408
+      },
+      "duringObservedStall": true
+    },
+    {
+      "positionUs": 7488000,
+      "previousPlayingPositionUs": 7296000,
+      "previousPlayingMainToEmptyUs": -183131,
+      "epochUs": 1797905918591110,
+      "withinSegmentUs": 192000,
+      "duringPlannedStall": true,
+      "lastAdmissionToEmptyUs": 458503,
+      "emptyToMainUs": 183449,
+      "mainToDartUs": 924,
+      "emptyToPlayingUs": 192038,
+      "lastReplyRelativeToEmptyUs": 182400,
+      "lastAckRelativeToEmptyUs": 183899,
+      "lastBlockRelativeToEmptyUs": -570165,
+      "pendingBlocks": 0,
+      "tickAgeUs": 2041,
+      "lastDelayUs": 637313,
+      "delayEndRelativeToEmptyUs": 182334,
+      "previousDartToEmptyUs": -184258,
+      "previousBufferedUs": 85333,
+      "previousNativeToEmptyUs": null,
+      "previousNativeToMainUs": null,
+      "previousMainToDartUs": null,
+      "waitingAtDelivery": true,
+      "boundaryDelivery": {
+        "segment": 19,
+        "requestedSegment": 21,
+        "nativeToMainUs": 375084,
+        "mainToSendUs": 60,
+        "sinkUs": 69,
+        "sendToReceiveUs": 48,
+        "handlerUs": 6,
+        "toListenerUs": 888,
+        "nativeToListenerUs": 376086,
+        "nativeToSubmitUs": 377660,
+        "listenerToRequestUs": 226,
+        "requestToAllocationUs": 756,
+        "allocationToSubmitUs": 592,
+        "listenerRelativeUs": 184133,
+        "requestRelativeUs": 184359,
+        "submitRelativeUs": 185707
+      },
+      "nextBlock": {
+        "segment": 20,
+        "codec": "adts",
+        "offsetBytes": 18432,
+        "phase": "beforeReady",
+        "readyUs": 185098,
+        "mainUs": 185209,
+        "readUs": 185358
+      },
+      "duringObservedStall": true
+    },
+    {
+      "positionUs": 9516979,
+      "previousPlayingPositionUs": 9216000,
+      "previousPlayingMainToEmptyUs": -60145,
+      "epochUs": 1797905920841998,
+      "withinSegmentUs": 300979,
+      "duringPlannedStall": true,
+      "lastAdmissionToEmptyUs": 501481,
+      "emptyToMainUs": 60816,
+      "mainToDartUs": 1009,
+      "emptyToPlayingUs": 74482,
+      "lastReplyRelativeToEmptyUs": 59546,
+      "lastAckRelativeToEmptyUs": 61134,
+      "lastBlockRelativeToEmptyUs": -596541,
+      "pendingBlocks": 0,
+      "tickAgeUs": 2523,
+      "lastDelayUs": 645607,
+      "delayEndRelativeToEmptyUs": 59302,
+      "previousDartToEmptyUs": -61757,
+      "previousBufferedUs": 11479,
+      "previousNativeToEmptyUs": null,
+      "previousNativeToMainUs": null,
+      "previousMainToDartUs": null,
+      "waitingAtDelivery": true,
+      "boundaryDelivery": {
+        "segment": 24,
+        "requestedSegment": 26,
+        "nativeToMainUs": 369564,
+        "mainToSendUs": 69,
+        "sinkUs": 80,
+        "sendToReceiveUs": 55,
+        "handlerUs": 7,
+        "toListenerUs": 1122,
+        "nativeToListenerUs": 370817,
+        "nativeToSubmitUs": 373690,
+        "listenerToRequestUs": 262,
+        "requestToAllocationUs": 1071,
+        "allocationToSubmitUs": 1540,
+        "listenerRelativeUs": 61398,
+        "requestRelativeUs": 61660,
+        "submitRelativeUs": 64271
+      },
+      "nextBlock": {
+        "segment": 25,
+        "codec": "mp3",
+        "offsetBytes": 28894,
+        "phase": "beforeReady",
+        "readyUs": 62791,
+        "mainUs": 62957,
+        "readUs": 63330
+      },
+      "duringObservedStall": true
+    },
+    {
+      "positionUs": 11329500,
+      "previousPlayingPositionUs": 11136000,
+      "previousPlayingMainToEmptyUs": -181922,
+      "epochUs": 1797905922751458,
+      "withinSegmentUs": 193500,
+      "duringPlannedStall": true,
+      "lastAdmissionToEmptyUs": 469493,
+      "emptyToMainUs": 182292,
+      "mainToDartUs": 1142,
+      "emptyToPlayingUs": 191660,
+      "lastReplyRelativeToEmptyUs": 181185,
+      "lastAckRelativeToEmptyUs": 182780,
+      "lastBlockRelativeToEmptyUs": -499714,
+      "pendingBlocks": 0,
+      "tickAgeUs": 2318,
+      "lastDelayUs": 636476,
+      "delayEndRelativeToEmptyUs": 181117,
+      "previousDartToEmptyUs": -183178,
+      "previousBufferedUs": 100000,
+      "previousNativeToEmptyUs": null,
+      "previousNativeToMainUs": null,
+      "previousMainToDartUs": null,
+      "waitingAtDelivery": true,
+      "boundaryDelivery": {
+        "segment": 29,
+        "requestedSegment": 31,
+        "nativeToMainUs": 374190,
+        "mainToSendUs": 73,
+        "sinkUs": 73,
+        "sendToReceiveUs": 50,
+        "handlerUs": 7,
+        "toListenerUs": 987,
+        "nativeToListenerUs": 375307,
+        "nativeToSubmitUs": 377354,
+        "listenerToRequestUs": 381,
+        "requestToAllocationUs": 1022,
+        "allocationToSubmitUs": 644,
+        "listenerRelativeUs": 183039,
+        "requestRelativeUs": 183420,
+        "submitRelativeUs": 185086
+      },
+      "nextBlock": {
+        "segment": 30,
+        "codec": "oggOpus",
+        "offsetBytes": 18576,
+        "phase": "beforeReady",
+        "readyUs": 184037,
+        "mainUs": 184067,
+        "readUs": 184255
+      },
+      "duringObservedStall": true
+    }
+  ],
+  "playbackFailed": true,
+  "delivery": {
+    "snapshots": 154,
+    "maxima": {
+      "sinkUs": 263,
+      "sendToReceiveUs": 197,
+      "handlerUs": 57,
+      "toListenerUs": 1613
+    },
+    "boundaries": {
+      "count": 31,
+      "maxima": {
+        "nativeToMainUs": 379219,
+        "mainToSendUs": 332,
+        "sinkUs": 209,
+        "sendToReceiveUs": 173,
+        "handlerUs": 23,
+        "toListenerUs": 1334,
+        "nativeToListenerUs": 380402,
+        "nativeToSubmitUs": 382361,
+        "listenerToRequestUs": 449,
+        "requestToAllocationUs": 1135,
+        "allocationToSubmitUs": 1540
+      },
+      "slow": [
+        {
+          "segment": 4,
+          "observedUs": 1797905912084515,
+          "stallOverlapUs": 377472,
+          "nativeToMainUs": 379219,
+          "mainToSendUs": 78,
+          "sinkUs": 68,
+          "sendToReceiveUs": 47,
+          "handlerUs": 6,
+          "toListenerUs": 1052,
+          "nativeToListenerUs": 380402,
+          "nativeToSubmitUs": 382361,
+          "listenerToRequestUs": 261,
+          "requestToAllocationUs": 722,
+          "allocationToSubmitUs": 976
+        },
+        {
+          "segment": 9,
+          "observedUs": 1797905914228616,
+          "stallOverlapUs": 373049,
+          "nativeToMainUs": 373932,
+          "mainToSendUs": 49,
+          "sinkUs": 27,
+          "sendToReceiveUs": 19,
+          "handlerUs": 2,
+          "toListenerUs": 586,
+          "nativeToListenerUs": 374588,
+          "nativeToSubmitUs": 375953,
+          "listenerToRequestUs": 162,
+          "requestToAllocationUs": 531,
+          "allocationToSubmitUs": 672
+        },
+        {
+          "segment": 14,
+          "observedUs": 1797905916255323,
+          "stallOverlapUs": 375463,
+          "nativeToMainUs": 377178,
+          "mainToSendUs": 86,
+          "sinkUs": 81,
+          "sendToReceiveUs": 54,
+          "handlerUs": 7,
+          "toListenerUs": 1334,
+          "nativeToListenerUs": 378659,
+          "nativeToSubmitUs": 381325,
+          "listenerToRequestUs": 341,
+          "requestToAllocationUs": 1135,
+          "allocationToSubmitUs": 1190
+        },
+        {
+          "segment": 19,
+          "observedUs": 1797905918399157,
+          "stallOverlapUs": 373074,
+          "nativeToMainUs": 375084,
+          "mainToSendUs": 60,
+          "sinkUs": 69,
+          "sendToReceiveUs": 48,
+          "handlerUs": 6,
+          "toListenerUs": 888,
+          "nativeToListenerUs": 376086,
+          "nativeToSubmitUs": 377660,
+          "listenerToRequestUs": 226,
+          "requestToAllocationUs": 756,
+          "allocationToSubmitUs": 592
+        },
+        {
+          "segment": 24,
+          "observedUs": 1797905920532579,
+          "stallOverlapUs": 368172,
+          "nativeToMainUs": 369564,
+          "mainToSendUs": 69,
+          "sinkUs": 80,
+          "sendToReceiveUs": 55,
+          "handlerUs": 7,
+          "toListenerUs": 1122,
+          "nativeToListenerUs": 370817,
+          "nativeToSubmitUs": 373690,
+          "listenerToRequestUs": 262,
+          "requestToAllocationUs": 1071,
+          "allocationToSubmitUs": 1540
+        },
+        {
+          "segment": 29,
+          "observedUs": 1797905922559190,
+          "stallOverlapUs": 372815,
+          "nativeToMainUs": 374190,
+          "mainToSendUs": 73,
+          "sinkUs": 73,
+          "sendToReceiveUs": 50,
+          "handlerUs": 7,
+          "toListenerUs": 987,
+          "nativeToListenerUs": 375307,
+          "nativeToSubmitUs": 377354,
+          "listenerToRequestUs": 381,
+          "requestToAllocationUs": 1022,
+          "allocationToSubmitUs": 644
+        }
+      ],
+      "outsideCount": 25,
+      "outsideMaxima": {
+        "nativeToMainUs": 387,
+        "mainToSendUs": 332,
+        "sinkUs": 209,
+        "sendToReceiveUs": 173,
+        "handlerUs": 23,
+        "toListenerUs": 391,
+        "nativeToListenerUs": 923,
+        "nativeToSubmitUs": 3047,
+        "listenerToRequestUs": 449,
+        "requestToAllocationUs": 698,
+        "allocationToSubmitUs": 1273
+      }
+    }
+  },
+  "blocks": 341,
+  "maxReadIntervals": {
+    "boundaryUs": 214124,
+    "insideUs": 757510,
+    "toReadyUs": 756991,
+    "toMainUs": 1773,
+    "toReadUs": 1526
+  },
+  "longReadIntervals": [
+    {
+      "segment": 2,
+      "codec": "adts",
+      "offsetBytes": 18432,
+      "startUs": 1797905910528841,
+      "durationUs": 137259,
+      "stallOverlapUs": 0,
+      "toReadyUs": 137159,
+      "toMainUs": 10,
+      "toReadUs": 90
+    },
+    {
+      "segment": 3,
+      "codec": "oggOpus",
+      "offsetBytes": 0,
+      "startUs": 1797905910806164,
+      "durationUs": 130795,
+      "stallOverlapUs": 0
+    },
+    {
+      "segment": 4,
+      "codec": "mp3",
+      "offsetBytes": 0,
+      "startUs": 1797905911212463,
+      "durationUs": 108746,
+      "stallOverlapUs": 0
+    },
+    {
+      "segment": 5,
+      "codec": "adts",
+      "offsetBytes": 0,
+      "startUs": 1797905911509923,
+      "durationUs": 196442,
+      "stallOverlapUs": 0
+    },
+    {
+      "segment": 5,
+      "codec": "adts",
+      "offsetBytes": 18432,
+      "startUs": 1797905911708801,
+      "durationUs": 757510,
+      "stallOverlapUs": 652168,
+      "toReadyUs": 756991,
+      "toMainUs": 263,
+      "toReadUs": 256
+    },
+    {
+      "segment": 7,
+      "codec": "mp3",
+      "offsetBytes": 0,
+      "startUs": 1797905912587456,
+      "durationUs": 111034,
+      "stallOverlapUs": 0
+    },
+    {
+      "segment": 7,
+      "codec": "mp3",
+      "offsetBytes": 28894,
+      "startUs": 1797905912789600,
+      "durationUs": 106475,
+      "stallOverlapUs": 0,
+      "toReadyUs": 106248,
+      "toMainUs": 49,
+      "toReadUs": 178
+    },
+    {
+      "segment": 8,
+      "codec": "adts",
+      "offsetBytes": 0,
+      "startUs": 1797905912896075,
+      "durationUs": 186247,
+      "stallOverlapUs": 0
+    },
+    {
+      "segment": 8,
+      "codec": "adts",
+      "offsetBytes": 18432,
+      "startUs": 1797905913084395,
+      "durationUs": 110979,
+      "stallOverlapUs": 0,
+      "toReadyUs": 110599,
+      "toMainUs": 73,
+      "toReadUs": 307
+    },
+    {
+      "segment": 9,
+      "codec": "oggOpus",
+      "offsetBytes": 0,
+      "startUs": 1797905913334183,
+      "durationUs": 129008,
+      "stallOverlapUs": 0
+    },
+    {
+      "segment": 10,
+      "codec": "mp3",
+      "offsetBytes": 0,
+      "startUs": 1797905913728278,
+      "durationUs": 121474,
+      "stallOverlapUs": 0
+    },
+    {
+      "segment": 10,
+      "codec": "mp3",
+      "offsetBytes": 28894,
+      "startUs": 1797905913942452,
+      "durationUs": 661691,
+      "stallOverlapUs": 652078,
+      "toReadyUs": 661480,
+      "toMainUs": 59,
+      "toReadUs": 152
+    },
+    {
+      "segment": 12,
+      "codec": "oggOpus",
+      "offsetBytes": 0,
+      "startUs": 1797905914615707,
+      "durationUs": 106990,
+      "stallOverlapUs": 0
+    },
+    {
+      "segment": 13,
+      "codec": "mp3",
+      "offsetBytes": 0,
+      "startUs": 1797905914997671,
+      "durationUs": 110980,
+      "stallOverlapUs": 0
+    },
+    {
+      "segment": 14,
+      "codec": "adts",
+      "offsetBytes": 0,
+      "startUs": 1797905915296721,
+      "durationUs": 195591,
+      "stallOverlapUs": 0
+    },
+    {
+      "segment": 14,
+      "codec": "adts",
+      "offsetBytes": 18432,
+      "startUs": 1797905915494339,
+      "durationUs": 100545,
+      "stallOverlapUs": 0,
+      "toReadyUs": 100157,
+      "toMainUs": 37,
+      "toReadUs": 351
+    },
+    {
+      "segment": 15,
+      "codec": "oggOpus",
+      "offsetBytes": 0,
+      "startUs": 1797905915744228,
+      "durationUs": 129440,
+      "stallOverlapUs": 0
+    },
+    {
+      "segment": 15,
+      "codec": "oggOpus",
+      "offsetBytes": 18576,
+      "startUs": 1797905915948214,
+      "durationUs": 686736,
+      "stallOverlapUs": 652224,
+      "toReadyUs": 683437,
+      "toMainUs": 1773,
+      "toReadUs": 1526
+    },
+    {
+      "segment": 17,
+      "codec": "adts",
+      "offsetBytes": 0,
+      "startUs": 1797905916655258,
+      "durationUs": 210888,
+      "stallOverlapUs": 0
+    },
+    {
+      "segment": 17,
+      "codec": "adts",
+      "offsetBytes": 18432,
+      "startUs": 1797905916866933,
+      "durationUs": 114941,
+      "stallOverlapUs": 0,
+      "toReadyUs": 114506,
+      "toMainUs": 48,
+      "toReadUs": 387
+    },
+    {
+      "segment": 18,
+      "codec": "oggOpus",
+      "offsetBytes": 0,
+      "startUs": 1797905917120200,
+      "durationUs": 129054,
+      "stallOverlapUs": 0
+    },
+    {
+      "segment": 18,
+      "codec": "oggOpus",
+      "offsetBytes": 33936,
+      "startUs": 1797905917473265,
+      "durationUs": 105708,
+      "stallOverlapUs": 0,
+      "toReadyUs": 105243,
+      "toMainUs": 142,
+      "toReadUs": 323
+    },
+    {
+      "segment": 20,
+      "codec": "adts",
+      "offsetBytes": 0,
+      "startUs": 1797905917824868,
+      "durationUs": 194385,
+      "stallOverlapUs": 0
+    },
+    {
+      "segment": 20,
+      "codec": "adts",
+      "offsetBytes": 18432,
+      "startUs": 1797905918021014,
+      "durationUs": 755454,
+      "stallOverlapUs": 652431,
+      "toReadyUs": 755194,
+      "toMainUs": 111,
+      "toReadUs": 149
+    },
+    {
+      "segment": 22,
+      "codec": "mp3",
+      "offsetBytes": 0,
+      "startUs": 1797905918890838,
+      "durationUs": 109616,
+      "stallOverlapUs": 0
+    },
+    {
+      "segment": 22,
+      "codec": "mp3",
+      "offsetBytes": 28894,
+      "startUs": 1797905919093480,
+      "durationUs": 107534,
+      "stallOverlapUs": 0,
+      "toReadyUs": 107136,
+      "toMainUs": 69,
+      "toReadUs": 329
+    },
+    {
+      "segment": 23,
+      "codec": "adts",
+      "offsetBytes": 0,
+      "startUs": 1797905919201014,
+      "durationUs": 184617,
+      "stallOverlapUs": 0
+    },
+    {
+      "segment": 23,
+      "codec": "adts",
+      "offsetBytes": 18432,
+      "startUs": 1797905919387644,
+      "durationUs": 110896,
+      "stallOverlapUs": 0,
+      "toReadyUs": 110689,
+      "toMainUs": 39,
+      "toReadUs": 168
+    },
+    {
+      "segment": 24,
+      "codec": "oggOpus",
+      "offsetBytes": 0,
+      "startUs": 1797905919637766,
+      "durationUs": 130321,
+      "stallOverlapUs": 0
+    },
+    {
+      "segment": 25,
+      "codec": "mp3",
+      "offsetBytes": 0,
+      "startUs": 1797905920032223,
+      "durationUs": 120761,
+      "stallOverlapUs": 0
+    },
+    {
+      "segment": 25,
+      "codec": "mp3",
+      "offsetBytes": 28894,
+      "startUs": 1797905920245539,
+      "durationUs": 659789,
+      "stallOverlapUs": 651222,
+      "toReadyUs": 659250,
+      "toMainUs": 166,
+      "toReadUs": 373
+    },
+    {
+      "segment": 27,
+      "codec": "oggOpus",
+      "offsetBytes": 0,
+      "startUs": 1797905920922055,
+      "durationUs": 104104,
+      "stallOverlapUs": 0
+    },
+    {
+      "segment": 28,
+      "codec": "mp3",
+      "offsetBytes": 0,
+      "startUs": 1797905921301028,
+      "durationUs": 111940,
+      "stallOverlapUs": 0
+    },
+    {
+      "segment": 29,
+      "codec": "adts",
+      "offsetBytes": 0,
+      "startUs": 1797905921600747,
+      "durationUs": 194479,
+      "stallOverlapUs": 0
+    },
+    {
+      "segment": 29,
+      "codec": "adts",
+      "offsetBytes": 18432,
+      "startUs": 1797905921796936,
+      "durationUs": 102348,
+      "stallOverlapUs": 0,
+      "toReadyUs": 101661,
+      "toMainUs": 342,
+      "toReadUs": 345
+    },
+    {
+      "segment": 30,
+      "codec": "oggOpus",
+      "offsetBytes": 0,
+      "startUs": 1797905922048290,
+      "durationUs": 128877,
+      "stallOverlapUs": 0
+    },
+    {
+      "segment": 30,
+      "codec": "oggOpus",
+      "offsetBytes": 18576,
+      "startUs": 1797905922251891,
+      "durationUs": 683822,
+      "stallOverlapUs": 652260,
+      "toReadyUs": 683604,
+      "toMainUs": 30,
+      "toReadUs": 188
+    },
+    {
+      "segment": 32,
+      "codec": "adts",
+      "offsetBytes": 0,
+      "startUs": 1797905922947308,
+      "durationUs": 214124,
+      "stallOverlapUs": 0
+    },
+    {
+      "segment": 32,
+      "codec": "adts",
+      "offsetBytes": 18432,
+      "startUs": 1797905923162811,
+      "durationUs": 112273,
+      "stallOverlapUs": 0,
+      "toReadyUs": 111843,
+      "toMainUs": 58,
+      "toReadUs": 372
+    },
+    {
+      "segment": 33,
+      "codec": "oggOpus",
+      "offsetBytes": 0,
+      "startUs": 1797905923413978,
+      "durationUs": 128539,
+      "stallOverlapUs": 0
+    }
+  ],
+  "observedStalls": [
+    {
+      "startUs": 1797905911809819,
+      "endUs": 1797905912461987,
+      "durationUs": 652189
+    },
+    {
+      "startUs": 1797905913949587,
+      "endUs": 1797905914601665,
+      "durationUs": 652086
+    },
+    {
+      "startUs": 1797905915978562,
+      "endUs": 1797905916630786,
+      "durationUs": 652239
+    },
+    {
+      "startUs": 1797905918119800,
+      "endUs": 1797905918772231,
+      "durationUs": 652476
+    },
+    {
+      "startUs": 1797905920249529,
+      "endUs": 1797905920900751,
+      "durationUs": 651236
+    },
+    {
+      "startUs": 1797905922279745,
+      "endUs": 1797905922932005,
+      "durationUs": 652268
+    }
+  ],
+  "trigger": "full",
+  "trials": [
+    {
+      "positionUs": 1214979,
+      "bufferedUs": 500000,
+      "durationUs": 652189,
+      "marks": 4,
+      "decoders": 5,
+      "emptyPositionsUs": [
+        1728000
+      ]
+    },
+    {
+      "positionUs": 3165500,
+      "bufferedUs": 500000,
+      "durationUs": 652086,
+      "marks": 9,
+      "decoders": 10,
+      "emptyPositionsUs": [
+        3756979
+      ]
+    },
+    {
+      "positionUs": 5098666,
+      "bufferedUs": 470833,
+      "durationUs": 652239,
+      "marks": 14,
+      "decoders": 15,
+      "emptyPositionsUs": [
+        5569500
+      ]
+    },
+    {
+      "positionUs": 6974979,
+      "bufferedUs": 500000,
+      "durationUs": 652476,
+      "marks": 19,
+      "decoders": 20,
+      "emptyPositionsUs": [
+        7488000
+      ]
+    },
+    {
+      "positionUs": 8925500,
+      "bufferedUs": 500000,
+      "durationUs": 651236,
+      "marks": 24,
+      "decoders": 25,
+      "emptyPositionsUs": [
+        9516979
+      ]
+    },
+    {
+      "positionUs": 10823333,
+      "bufferedUs": 500000,
+      "durationUs": 652268,
+      "marks": 29,
+      "decoders": 30,
+      "emptyPositionsUs": [
+        11329500
+      ]
+    }
+  ]
+}

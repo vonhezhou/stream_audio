@@ -1,0 +1,36 @@
+00:00 +0: PCM sequence adjacent PCM splits maintain exact segment clocks
+00:02 +1: PCM sequence sub-batch PCM tail reports starvation and recovers
+00:05 +2: PCM sequence short tail below startup drains after pause and resume
+00:07 +3: PCM sequence incomplete successor frame leaves paused head intact
+00:09 +4: PCM sequence cancel a submitted successor during pause
+00:11 +5: PCM sequence successor sees the same paused PCM capacity and can be withdrawn
+00:13 +6: PulseAudio output withdraw a submitted Ogg successor during playback
+00:21 +7: PulseAudio output desktop submits exact PCM across frame 11999
+00:23 +8: PulseAudio output desktop submits independent PCM for tone.mp3 + tone.mp3
+00:30 +9: PulseAudio output desktop submits independent PCM for tone.aac + tone.aac
+00:37 +10: PulseAudio output desktop submits independent PCM for opus_mono.ogg + opus_mono.ogg
+00:43 +11: PulseAudio output desktop submits independent PCM for tone.mp3 + tone.aac
+00:50 +12: PulseAudio output desktop submits independent PCM for opus_independent_first.ogg + opus_independent_second.ogg
+01:00 +13: route change before Ogg headers complete
+01:04 +14: suspended Ogg output isolates attached streams (outputStalled, shared=false)
+01:15 +15: suspended Ogg output isolates attached streams (outputStalled, shared=true)
+01:27 +16: suspended Ogg output isolates attached streams (routeChanged, shared=false)
+01:30 +17: suspended Ogg output isolates attached streams (routeChanged, shared=true)
+01:32 +18: real active stream move to s16le 2ch 44100Hz during two Ogg decoders
+01:36 +19: real active stream move to s16le 1ch 48000Hz during two Ogg decoders
+01:40 +20: real paused default sink change to s16le 2ch 44100Hz during two Ogg decoders
+01:42 +21: real paused default sink change to s16le 1ch 48000Hz during two Ogg decoders
+01:44 +22: (tearDownAll)
+Warning: integration_test plugin was not detected.
+
+If you're running the tests with `flutter drive`, please make sure your tests
+are in the `integration_test/` directory of your package and use
+`flutter test $path_to_test` to run it instead.
+
+If you're running the tests with Android instrumentation or XCTest, this means
+that you are not capturing test results properly! See the following link for
+how to set up the integration_test plugin:
+
+https://docs.flutter.dev/testing/integration-tests
+
+01:44 +22: All tests passed!

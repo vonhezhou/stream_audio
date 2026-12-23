@@ -1,0 +1,1115 @@
+[
+  {
+    "startUs": 1797913397889916,
+    "endUs": 1797913399216616,
+    "durationUs": 1326700,
+    "stallModes": [],
+    "nextDartGapAfterUs": {
+      "0": 270943,
+      "200": 270279,
+      "650": 270705
+    }
+  },
+  {
+    "startUs": 1797913369571737,
+    "endUs": 1797913369970261,
+    "durationUs": 398524,
+    "stallModes": [],
+    "nextDartGapAfterUs": {
+      "0": 270635,
+      "200": 271420,
+      "650": 274118
+    }
+  },
+  {
+    "startUs": 1797913405459087,
+    "endUs": 1797913405767812,
+    "durationUs": 308725,
+    "stallModes": [],
+    "nextDartGapAfterUs": {
+      "0": null,
+      "200": 318104,
+      "650": 876512
+    }
+  },
+  {
+    "startUs": 1797913372165186,
+    "endUs": 1797913372466950,
+    "durationUs": 301764,
+    "stallModes": [],
+    "nextDartGapAfterUs": {
+      "0": 2115277,
+      "200": 801434,
+      "650": 2115817
+    }
+  },
+  {
+    "startUs": 1797913399487278,
+    "endUs": 1797913399777226,
+    "durationUs": 289948,
+    "stallModes": [],
+    "nextDartGapAfterUs": {
+      "0": 779233,
+      "200": 1481332,
+      "650": 916192
+    }
+  },
+  {
+    "startUs": 1797913401495942,
+    "endUs": 1797913401781035,
+    "durationUs": 285093,
+    "stallModes": [],
+    "nextDartGapAfterUs": {
+      "0": 2045917,
+      "200": 1709100,
+      "650": 1545365
+    }
+  },
+  {
+    "startUs": 1797913391488802,
+    "endUs": 1797913391764625,
+    "durationUs": 275823,
+    "stallModes": [],
+    "nextDartGapAfterUs": {
+      "0": 1146809,
+      "200": 1146781,
+      "650": 1146707
+    }
+  },
+  {
+    "startUs": 1797913297574416,
+    "endUs": 1797913297834297,
+    "durationUs": 259881,
+    "stallModes": [],
+    "nextDartGapAfterUs": {
+      "0": 1328746,
+      "200": 72970,
+      "650": 1327875
+    }
+  },
+  {
+    "startUs": 1797913376741375,
+    "endUs": 1797913377001236,
+    "durationUs": 259861,
+    "stallModes": [],
+    "nextDartGapAfterUs": {
+      "0": 2199166,
+      "200": 384816,
+      "650": 2199577
+    }
+  },
+  {
+    "startUs": 1797913376372555,
+    "endUs": 1797913376630123,
+    "durationUs": 257568,
+    "stallModes": [],
+    "nextDartGapAfterUs": {
+      "0": 2570279,
+      "200": 111449,
+      "650": 2570690
+    }
+  },
+  {
+    "startUs": 1797913375808887,
+    "endUs": 1797913376064626,
+    "durationUs": 255739,
+    "stallModes": [],
+    "nextDartGapAfterUs": {
+      "0": 29409,
+      "200": 676946,
+      "650": 29237
+    }
+  },
+  {
+    "startUs": 1797913274101677,
+    "endUs": 1797913274351942,
+    "durationUs": 250265,
+    "stallModes": [],
+    "nextDartGapAfterUs": {
+      "0": 239302,
+      "200": 1367,
+      "650": 350045
+    }
+  },
+  {
+    "startUs": 1797913296538245,
+    "endUs": 1797913296787342,
+    "durationUs": 249097,
+    "stallModes": [],
+    "nextDartGapAfterUs": {
+      "0": 785242,
+      "200": 435,
+      "650": 583
+    }
+  },
+  {
+    "startUs": 1797913405821340,
+    "endUs": 1797913406070005,
+    "durationUs": 248665,
+    "stallModes": [],
+    "nextDartGapAfterUs": {
+      "0": null,
+      "200": 15911,
+      "650": 574319
+    }
+  },
+  {
+    "startUs": 1797913375567477,
+    "endUs": 1797913375808887,
+    "durationUs": 241410,
+    "stallModes": [],
+    "nextDartGapAfterUs": {
+      "0": 285148,
+      "200": 932685,
+      "650": 284976
+    }
+  },
+  {
+    "startUs": 1797913367372106,
+    "endUs": 1797913367611675,
+    "durationUs": 239569,
+    "stallModes": [],
+    "nextDartGapAfterUs": {
+      "0": 465880,
+      "200": 7137,
+      "650": 2632704
+    }
+  },
+  {
+    "startUs": 1797913401949562,
+    "endUs": 1797913402182664,
+    "durationUs": 233102,
+    "stallModes": [],
+    "nextDartGapAfterUs": {
+      "0": 1644288,
+      "200": 1307471,
+      "650": 1143736
+    }
+  },
+  {
+    "startUs": 1797913390055324,
+    "endUs": 1797913390274895,
+    "durationUs": 219571,
+    "stallModes": [],
+    "nextDartGapAfterUs": {
+      "0": 1204856,
+      "200": 2636511,
+      "650": 929714
+    }
+  },
+  {
+    "startUs": 1797913327122528,
+    "endUs": 1797913327341773,
+    "durationUs": 219245,
+    "stallModes": [],
+    "nextDartGapAfterUs": {
+      "0": 255326,
+      "200": 256210,
+      "650": 323963
+    }
+  },
+  {
+    "startUs": 1797913374038074,
+    "endUs": 1797913374256876,
+    "durationUs": 218802,
+    "stallModes": [],
+    "nextDartGapAfterUs": {
+      "0": 325351,
+      "200": 2484696,
+      "650": 325891
+    }
+  },
+  {
+    "startUs": 1797913291723432,
+    "endUs": 1797913291937121,
+    "durationUs": 213689,
+    "stallModes": [],
+    "nextDartGapAfterUs": {
+      "0": 470525,
+      "200": 1056530,
+      "650": 299028
+    }
+  },
+  {
+    "startUs": 1797913372478059,
+    "endUs": 1797913372688717,
+    "durationUs": 210658,
+    "stallModes": [],
+    "nextDartGapAfterUs": {
+      "0": 1893510,
+      "200": 579667,
+      "650": 1894050
+    }
+  },
+  {
+    "startUs": 1797913389173850,
+    "endUs": 1797913389380714,
+    "durationUs": 206864,
+    "stallModes": [],
+    "nextDartGapAfterUs": {
+      "0": 420191,
+      "200": 511468,
+      "650": 422129
+    }
+  },
+  {
+    "startUs": 1797913405252325,
+    "endUs": 1797913405459087,
+    "durationUs": 206762,
+    "stallModes": [],
+    "nextDartGapAfterUs": {
+      "0": null,
+      "200": 626829,
+      "650": 1185237
+    }
+  },
+  {
+    "startUs": 1797913377182311,
+    "endUs": 1797913377384204,
+    "durationUs": 201893,
+    "stallModes": [],
+    "nextDartGapAfterUs": {
+      "0": 1816198,
+      "200": 1848,
+      "650": 1816609
+    }
+  },
+  {
+    "startUs": 1797913371962515,
+    "endUs": 1797913372160590,
+    "durationUs": 198075,
+    "stallModes": [],
+    "nextDartGapAfterUs": {
+      "0": 2421637,
+      "200": 1107794,
+      "650": 2422177
+    }
+  },
+  {
+    "startUs": 1797913368295786,
+    "endUs": 1797913368493770,
+    "durationUs": 197984,
+    "stallModes": [],
+    "nextDartGapAfterUs": {
+      "0": 1747126,
+      "200": 1747911,
+      "650": 1750609
+    }
+  },
+  {
+    "startUs": 1797913287953006,
+    "endUs": 1797913288144176,
+    "durationUs": 191170,
+    "stallModes": [],
+    "nextDartGapAfterUs": {
+      "0": 226393,
+      "200": 1915176,
+      "650": 1997097
+    }
+  },
+  {
+    "startUs": 1797913274355129,
+    "endUs": 1797913274538395,
+    "durationUs": 183266,
+    "stallModes": [],
+    "nextDartGapAfterUs": {
+      "0": 52849,
+      "200": 7291489,
+      "650": 163592
+    }
+  },
+  {
+    "startUs": 1797913294842947,
+    "endUs": 1797913295024689,
+    "durationUs": 181742,
+    "stallModes": [],
+    "nextDartGapAfterUs": {
+      "0": 2547895,
+      "200": 1763088,
+      "650": 1763236
+    }
+  },
+  {
+    "startUs": 1797913370335369,
+    "endUs": 1797913370515514,
+    "durationUs": 180145,
+    "stallModes": [],
+    "nextDartGapAfterUs": {
+      "0": 4066713,
+      "200": 1480601,
+      "650": 1317689
+    }
+  },
+  {
+    "startUs": 1797913338583899,
+    "endUs": 1797913338763885,
+    "durationUs": 179986,
+    "stallModes": [],
+    "nextDartGapAfterUs": {
+      "0": 20367161,
+      "200": 6896060,
+      "650": 6895326
+    }
+  },
+  {
+    "startUs": 1797913406449707,
+    "endUs": 1797913406629268,
+    "durationUs": 179561,
+    "stallModes": [],
+    "nextDartGapAfterUs": {
+      "0": null,
+      "200": 1098064,
+      "650": 15056
+    }
+  },
+  {
+    "startUs": 1797913404902480,
+    "endUs": 1797913405079297,
+    "durationUs": 176817,
+    "stallModes": [],
+    "nextDartGapAfterUs": {
+      "0": null,
+      "200": 1006619,
+      "650": 1565027
+    }
+  },
+  {
+    "startUs": 1797913406800927,
+    "endUs": 1797913406977062,
+    "durationUs": 176135,
+    "stallModes": [],
+    "nextDartGapAfterUs": {
+      "0": null,
+      "200": 750270,
+      "650": null
+    }
+  },
+  {
+    "startUs": 1797913391006158,
+    "endUs": 1797913391179216,
+    "durationUs": 173058,
+    "stallModes": [
+      650
+    ],
+    "nextDartGapAfterUs": {
+      "0": 300535,
+      "200": 1732190,
+      "650": 25393
+    }
+  },
+  {
+    "startUs": 1797913401782413,
+    "endUs": 1797913401949046,
+    "durationUs": 166633,
+    "stallModes": [],
+    "nextDartGapAfterUs": {
+      "0": 1877906,
+      "200": 1541089,
+      "650": 1377354
+    }
+  },
+  {
+    "startUs": 1797913291524202,
+    "endUs": 1797913291689375,
+    "durationUs": 165173,
+    "stallModes": [],
+    "nextDartGapAfterUs": {
+      "0": 718271,
+      "200": 1304276,
+      "650": 546774
+    }
+  },
+  {
+    "startUs": 1797913297394220,
+    "endUs": 1797913297557242,
+    "durationUs": 163022,
+    "stallModes": [],
+    "nextDartGapAfterUs": {
+      "0": 15342,
+      "200": 350025,
+      "650": 14197
+    }
+  },
+  {
+    "startUs": 1797913375137707,
+    "endUs": 1797913375300005,
+    "durationUs": 162298,
+    "stallModes": [],
+    "nextDartGapAfterUs": {
+      "0": 794030,
+      "200": 1441567,
+      "650": 793858
+    }
+  },
+  {
+    "startUs": 1797913404550922,
+    "endUs": 1797913404712364,
+    "durationUs": 161442,
+    "stallModes": [],
+    "nextDartGapAfterUs": {
+      "0": null,
+      "200": 1373552,
+      "650": 1931960
+    }
+  },
+  {
+    "startUs": 1797913378827119,
+    "endUs": 1797913378985960,
+    "durationUs": 158841,
+    "stallModes": [],
+    "nextDartGapAfterUs": {
+      "0": 214442,
+      "200": 203672,
+      "650": 214853
+    }
+  },
+  {
+    "startUs": 1797913403925586,
+    "endUs": 1797913404083396,
+    "durationUs": 157810,
+    "stallModes": [],
+    "nextDartGapAfterUs": {
+      "0": null,
+      "200": 2002520,
+      "650": 2560928
+    }
+  },
+  {
+    "startUs": 1797913376185679,
+    "endUs": 1797913376343256,
+    "durationUs": 157577,
+    "stallModes": [],
+    "nextDartGapAfterUs": {
+      "0": 2857146,
+      "200": 398316,
+      "650": 2857557
+    }
+  },
+  {
+    "startUs": 1797913296788298,
+    "endUs": 1797913296943423,
+    "durationUs": 155125,
+    "stallModes": [],
+    "nextDartGapAfterUs": {
+      "0": 629161,
+      "200": 963844,
+      "650": 628016
+    }
+  },
+  {
+    "startUs": 1797913289821426,
+    "endUs": 1797913289975913,
+    "durationUs": 154487,
+    "stallModes": [],
+    "nextDartGapAfterUs": {
+      "0": 162568,
+      "200": 83439,
+      "650": 165360
+    }
+  },
+  {
+    "startUs": 1797913391204342,
+    "endUs": 1797913391356658,
+    "durationUs": 152316,
+    "stallModes": [],
+    "nextDartGapAfterUs": {
+      "0": 123093,
+      "200": 1554748,
+      "650": 1554674
+    }
+  },
+  {
+    "startUs": 1797913404083497,
+    "endUs": 1797913404234887,
+    "durationUs": 151390,
+    "stallModes": [],
+    "nextDartGapAfterUs": {
+      "0": null,
+      "200": 1851029,
+      "650": 2409437
+    }
+  },
+  {
+    "startUs": 1797913298321173,
+    "endUs": 1797913298472527,
+    "durationUs": 151354,
+    "stallModes": [],
+    "nextDartGapAfterUs": {
+      "0": 690516,
+      "200": 1287208,
+      "650": 689645
+    }
+  },
+  {
+    "startUs": 1797913291045591,
+    "endUs": 1797913291194683,
+    "durationUs": 149092,
+    "stallModes": [],
+    "nextDartGapAfterUs": {
+      "0": 329520,
+      "200": 329603,
+      "650": 167740
+    }
+  },
+  {
+    "startUs": 1797913396267742,
+    "endUs": 1797913396416525,
+    "durationUs": 148783,
+    "stallModes": [],
+    "nextDartGapAfterUs": {
+      "0": 3071034,
+      "200": 487602,
+      "650": 387789
+    }
+  },
+  {
+    "startUs": 1797913281345151,
+    "endUs": 1797913281493510,
+    "durationUs": 148359,
+    "stallModes": [],
+    "nextDartGapAfterUs": {
+      "0": 1206292,
+      "200": 336374,
+      "650": 511243
+    }
+  },
+  {
+    "startUs": 1797913394520855,
+    "endUs": 1797913394668731,
+    "durationUs": 147876,
+    "stallModes": [],
+    "nextDartGapAfterUs": {
+      "0": 296241,
+      "200": 377565,
+      "650": 82159
+    }
+  },
+  {
+    "startUs": 1797913389546648,
+    "endUs": 1797913389691626,
+    "durationUs": 144978,
+    "stallModes": [],
+    "nextDartGapAfterUs": {
+      "0": 109279,
+      "200": 200556,
+      "650": 111217
+    }
+  },
+  {
+    "startUs": 1797913401270318,
+    "endUs": 1797913401414367,
+    "durationUs": 144049,
+    "stallModes": [],
+    "nextDartGapAfterUs": {
+      "0": 1103,
+      "200": 2075768,
+      "650": 826
+    }
+  },
+  {
+    "startUs": 1797913394076825,
+    "endUs": 1797913394215858,
+    "durationUs": 139033,
+    "stallModes": [],
+    "nextDartGapAfterUs": {
+      "0": 749114,
+      "200": 830438,
+      "650": 535032
+    }
+  },
+  {
+    "startUs": 1797913336501769,
+    "endUs": 1797913336639926,
+    "durationUs": 138157,
+    "stallModes": [],
+    "nextDartGapAfterUs": {
+      "0": 328287,
+      "200": 9020019,
+      "650": 9019285
+    }
+  },
+  {
+    "startUs": 1797913218446093,
+    "endUs": 1797913218582333,
+    "durationUs": 136240,
+    "stallModes": [],
+    "nextDartGapAfterUs": {
+      "0": 6052115,
+      "200": 6091283,
+      "650": 34743837
+    }
+  },
+  {
+    "startUs": 1797913362075392,
+    "endUs": 1797913362210542,
+    "durationUs": 135150,
+    "stallModes": [],
+    "nextDartGapAfterUs": {
+      "0": 56719,
+      "200": 4417234,
+      "650": 4409802
+    }
+  },
+  {
+    "startUs": 1797913366693440,
+    "endUs": 1797913366826497,
+    "durationUs": 133057,
+    "stallModes": [],
+    "nextDartGapAfterUs": {
+      "0": 133767,
+      "200": 792315,
+      "650": 545231
+    }
+  },
+  {
+    "startUs": 1797913399945355,
+    "endUs": 1797913400078095,
+    "durationUs": 132740,
+    "stallModes": [],
+    "nextDartGapAfterUs": {
+      "0": 478364,
+      "200": 1180463,
+      "650": 615323
+    }
+  },
+  {
+    "startUs": 1797913290469141,
+    "endUs": 1797913290601878,
+    "durationUs": 132737,
+    "stallModes": [],
+    "nextDartGapAfterUs": {
+      "0": 922325,
+      "200": 138946,
+      "650": 196610
+    }
+  },
+  {
+    "startUs": 1797913380198551,
+    "endUs": 1797913380331125,
+    "durationUs": 132574,
+    "stallModes": [],
+    "nextDartGapAfterUs": {
+      "0": 9469780,
+      "200": 9561057,
+      "650": 9471718
+    }
+  },
+  {
+    "startUs": 1797913366827703,
+    "endUs": 1797913366959927,
+    "durationUs": 132224,
+    "stallModes": [],
+    "nextDartGapAfterUs": {
+      "0": 337,
+      "200": 658885,
+      "650": 411801
+    }
+  },
+  {
+    "startUs": 1797913298063096,
+    "endUs": 1797913298194055,
+    "durationUs": 130959,
+    "stallModes": [],
+    "nextDartGapAfterUs": {
+      "0": 968988,
+      "200": 1565680,
+      "650": 968117
+    }
+  },
+  {
+    "startUs": 1797913374662737,
+    "endUs": 1797913374793357,
+    "durationUs": 130620,
+    "stallModes": [],
+    "nextDartGapAfterUs": {
+      "0": 1300678,
+      "200": 1948215,
+      "650": 1300506
+    }
+  },
+  {
+    "startUs": 1797913378469541,
+    "endUs": 1797913378598923,
+    "durationUs": 129382,
+    "stallModes": [],
+    "nextDartGapAfterUs": {
+      "0": 601479,
+      "200": 590709,
+      "650": 601890
+    }
+  },
+  {
+    "startUs": 1797913366311224,
+    "endUs": 1797913366435766,
+    "durationUs": 124542,
+    "stallModes": [],
+    "nextDartGapAfterUs": {
+      "0": 524498,
+      "200": 192010,
+      "650": 184578
+    }
+  },
+  {
+    "startUs": 1797913399281962,
+    "endUs": 1797913399405373,
+    "durationUs": 123411,
+    "stallModes": [],
+    "nextDartGapAfterUs": {
+      "0": 82186,
+      "200": 81522,
+      "650": 81948
+    }
+  },
+  {
+    "startUs": 1797913293715023,
+    "endUs": 1797913293838431,
+    "durationUs": 123408,
+    "stallModes": [],
+    "nextDartGapAfterUs": {
+      "0": 532544,
+      "200": 2949346,
+      "650": 458597
+    }
+  },
+  {
+    "startUs": 1797913380049571,
+    "endUs": 1797913380168609,
+    "durationUs": 119038,
+    "stallModes": [],
+    "nextDartGapAfterUs": {
+      "0": 9632296,
+      "200": 9723573,
+      "650": 9634234
+    }
+  },
+  {
+    "startUs": 1797913299433483,
+    "endUs": 1797913299552496,
+    "durationUs": 119013,
+    "stallModes": [],
+    "nextDartGapAfterUs": {
+      "0": 255013,
+      "200": 207239,
+      "650": 262478
+    }
+  },
+  {
+    "startUs": 1797913367145138,
+    "endUs": 1797913367263573,
+    "durationUs": 118435,
+    "stallModes": [],
+    "nextDartGapAfterUs": {
+      "0": 813982,
+      "200": 355239,
+      "650": 108155
+    }
+  },
+  {
+    "startUs": 1797913327479566,
+    "endUs": 1797913327596813,
+    "durationUs": 117247,
+    "stallModes": [],
+    "nextDartGapAfterUs": {
+      "0": 286,
+      "200": 1170,
+      "650": 68923
+    }
+  },
+  {
+    "startUs": 1797913208772582,
+    "endUs": 1797913208889687,
+    "durationUs": 117105,
+    "stallModes": [],
+    "nextDartGapAfterUs": {
+      "0": 15744761,
+      "200": 15783929,
+      "650": 44436483
+    }
+  },
+  {
+    "startUs": 1797913299978557,
+    "endUs": 1797913300095252,
+    "durationUs": 116695,
+    "stallModes": [],
+    "nextDartGapAfterUs": {
+      "0": 27501847,
+      "200": 27502731,
+      "650": 21298578
+    }
+  },
+  {
+    "startUs": 1797913299552923,
+    "endUs": 1797913299668213,
+    "durationUs": 115290,
+    "stallModes": [],
+    "nextDartGapAfterUs": {
+      "0": 139296,
+      "200": 91522,
+      "650": 146761
+    }
+  },
+  {
+    "startUs": 1797913369203766,
+    "endUs": 1797913369318938,
+    "durationUs": 115172,
+    "stallModes": [],
+    "nextDartGapAfterUs": {
+      "0": 921958,
+      "200": 922743,
+      "650": 925441
+    }
+  },
+  {
+    "startUs": 1797913340445353,
+    "endUs": 1797913340560180,
+    "durationUs": 114827,
+    "stallModes": [],
+    "nextDartGapAfterUs": {
+      "0": 18570866,
+      "200": 5099765,
+      "650": 5099031
+    }
+  },
+  {
+    "startUs": 1797913295136627,
+    "endUs": 1797913295251100,
+    "durationUs": 114473,
+    "stallModes": [],
+    "nextDartGapAfterUs": {
+      "0": 2321484,
+      "200": 1536677,
+      "650": 1536825
+    }
+  },
+  {
+    "startUs": 1797913216123148,
+    "endUs": 1797913216236811,
+    "durationUs": 113663,
+    "stallModes": [],
+    "nextDartGapAfterUs": {
+      "0": 8397637,
+      "200": 8436805,
+      "650": 37089359
+    }
+  },
+  {
+    "startUs": 1797913406166282,
+    "endUs": 1797913406277289,
+    "durationUs": 111007,
+    "stallModes": [],
+    "nextDartGapAfterUs": {
+      "0": null,
+      "200": 1450043,
+      "650": 367035
+    }
+  },
+  {
+    "startUs": 1797913406663663,
+    "endUs": 1797913406774461,
+    "durationUs": 110798,
+    "stallModes": [],
+    "nextDartGapAfterUs": {
+      "0": null,
+      "200": 952871,
+      "650": null
+    }
+  },
+  {
+    "startUs": 1797913345184214,
+    "endUs": 1797913345294969,
+    "durationUs": 110755,
+    "stallModes": [],
+    "nextDartGapAfterUs": {
+      "0": 13836077,
+      "200": 364976,
+      "650": 364242
+    }
+  },
+  {
+    "startUs": 1797913367622110,
+    "endUs": 1797913367732853,
+    "durationUs": 110743,
+    "stallModes": [],
+    "nextDartGapAfterUs": {
+      "0": 344702,
+      "200": 2508828,
+      "650": 2511526
+    }
+  },
+  {
+    "startUs": 1797913285527447,
+    "endUs": 1797913285637117,
+    "durationUs": 109670,
+    "stallModes": [],
+    "nextDartGapAfterUs": {
+      "0": 2733452,
+      "200": 4422235,
+      "650": 4504156
+    }
+  },
+  {
+    "startUs": 1797913224174434,
+    "endUs": 1797913224283537,
+    "durationUs": 109103,
+    "stallModes": [],
+    "nextDartGapAfterUs": {
+      "0": 350911,
+      "200": 390079,
+      "650": 29042633
+    }
+  },
+  {
+    "startUs": 1797913275189079,
+    "endUs": 1797913275297032,
+    "durationUs": 107953,
+    "stallModes": [],
+    "nextDartGapAfterUs": {
+      "0": 7402770,
+      "200": 6532852,
+      "650": 6707721
+    }
+  },
+  {
+    "startUs": 1797913361799458,
+    "endUs": 1797913361906938,
+    "durationUs": 107480,
+    "stallModes": [],
+    "nextDartGapAfterUs": {
+      "0": 360323,
+      "200": 4720838,
+      "650": 4713406
+    }
+  },
+  {
+    "startUs": 1797913285993053,
+    "endUs": 1797913286099391,
+    "durationUs": 106338,
+    "stallModes": [],
+    "nextDartGapAfterUs": {
+      "0": 2271178,
+      "200": 3959961,
+      "650": 4041882
+    }
+  },
+  {
+    "startUs": 1797913392316630,
+    "endUs": 1797913392422940,
+    "durationUs": 106310,
+    "stallModes": [],
+    "nextDartGapAfterUs": {
+      "0": 488494,
+      "200": 488466,
+      "650": 488392
+    }
+  },
+  {
+    "startUs": 1797913296199622,
+    "endUs": 1797913296305902,
+    "durationUs": 106280,
+    "stallModes": [],
+    "nextDartGapAfterUs": {
+      "0": 1266682,
+      "200": 481875,
+      "650": 482023
+    }
+  },
+  {
+    "startUs": 1797913354866821,
+    "endUs": 1797913354972962,
+    "durationUs": 106141,
+    "stallModes": [],
+    "nextDartGapAfterUs": {
+      "0": 4158084,
+      "200": 4122868,
+      "650": 4119791
+    }
+  },
+  {
+    "startUs": 1797913285088790,
+    "endUs": 1797913285194033,
+    "durationUs": 105243,
+    "stallModes": [],
+    "nextDartGapAfterUs": {
+      "0": 193068,
+      "200": 84868,
+      "650": 8334
+    }
+  },
+  {
+    "startUs": 1797913336240586,
+    "endUs": 1797913336345611,
+    "durationUs": 105025,
+    "stallModes": [],
+    "nextDartGapAfterUs": {
+      "0": 622602,
+      "200": 9314334,
+      "650": 9313600
+    }
+  },
+  {
+    "startUs": 1797913362749207,
+    "endUs": 1797913362853568,
+    "durationUs": 104361,
+    "stallModes": [],
+    "nextDartGapAfterUs": {
+      "0": 4106696,
+      "200": 3774208,
+      "650": 3766776
+    }
+  },
+  {
+    "startUs": 1797913395939249,
+    "endUs": 1797913396043239,
+    "durationUs": 103990,
+    "stallModes": [],
+    "nextDartGapAfterUs": {
+      "0": 3444320,
+      "200": 397,
+      "650": 223804
+    }
+  },
+  {
+    "startUs": 1797913284423683,
+    "endUs": 1797913284527542,
+    "durationUs": 103859,
+    "stallModes": [],
+    "nextDartGapAfterUs": {
+      "0": 859559,
+      "200": 751359,
+      "650": 674825
+    }
+  },
+  {
+    "startUs": 1797913298194296,
+    "endUs": 1797913298297649,
+    "durationUs": 103353,
+    "stallModes": [],
+    "nextDartGapAfterUs": {
+      "0": 865394,
+      "200": 1462086,
+      "650": 864523
+    }
+  },
+  {
+    "startUs": 1797913336641363,
+    "endUs": 1797913336744689,
+    "durationUs": 103326,
+    "stallModes": [],
+    "nextDartGapAfterUs": {
+      "0": 223524,
+      "200": 8915256,
+      "650": 8914522
+    }
+  },
+  {
+    "startUs": 1797913402633450,
+    "endUs": 1797913402736534,
+    "durationUs": 103084,
+    "stallModes": [],
+    "nextDartGapAfterUs": {
+      "0": 1090418,
+      "200": 753601,
+      "650": 589866
+    }
+  }
+]

@@ -1,0 +1,1330 @@
+{
+  "trace-starve": {
+    "samples": 466,
+    "lastHw": 33792,
+    "xrun": true,
+    "minObserved": 0,
+    "minBound": 0,
+    "maxSpanUs": 3033,
+    "maxWriteGapUs": 1
+  },
+  "silent-starve": {
+    "samples": 624,
+    "lastHw": 33792,
+    "xrun": true,
+    "minObserved": 0,
+    "minBound": 0,
+    "maxSpanUs": 5153,
+    "maxWriteGapUs": 0
+  },
+  "alsa-trace-1": {
+    "samples": 993,
+    "lastHw": 79200,
+    "xrun": false,
+    "minObserved": 3168,
+    "minBound": 3168,
+    "maxSpanUs": 5326,
+    "maxWriteGapUs": 1,
+    "passed": 0,
+    "calibrated": 0,
+    "copies": [
+      {
+        "firstBlock": 5280,
+        "extraFrames": 1002,
+        "elapsedUs": [
+          458960,
+          462690
+        ],
+        "adjacentUs": [
+          [
+            457555,
+            460713
+          ],
+          [
+            459329,
+            462598
+          ]
+        ]
+      },
+      {
+        "firstBlock": 33792,
+        "extraFrames": 99,
+        "elapsedUs": [
+          456979,
+          460214
+        ],
+        "adjacentUs": [
+          [
+            457676,
+            461362
+          ],
+          [
+            461332,
+            463865
+          ]
+        ]
+      }
+    ],
+    "fill66": 12,
+    "shifts": [
+      {
+        "block": 6336,
+        "frames": 66,
+        "lower": 3168,
+        "spanUs": 1500
+      },
+      {
+        "block": 7392,
+        "frames": 66,
+        "lower": 3168,
+        "spanUs": 1570
+      },
+      {
+        "block": 8448,
+        "frames": 66,
+        "lower": 3168,
+        "spanUs": 1850
+      },
+      {
+        "block": 10560,
+        "frames": 66,
+        "lower": 3168,
+        "spanUs": 1620
+      },
+      {
+        "block": 11616,
+        "frames": 66,
+        "lower": 3168,
+        "spanUs": 1712
+      },
+      {
+        "block": 12672,
+        "frames": 66,
+        "lower": 3168,
+        "spanUs": 1384
+      },
+      {
+        "block": 13728,
+        "frames": 35,
+        "lower": 3168,
+        "spanUs": 1398
+      },
+      {
+        "block": 14784,
+        "frames": 58,
+        "lower": 3168,
+        "spanUs": 1799
+      },
+      {
+        "block": 15840,
+        "frames": 59,
+        "lower": 3168,
+        "spanUs": 1750
+      },
+      {
+        "block": 16896,
+        "frames": 58,
+        "lower": 3168,
+        "spanUs": 1658
+      },
+      {
+        "block": 19008,
+        "frames": 66,
+        "lower": 3168,
+        "spanUs": 1230
+      },
+      {
+        "block": 20064,
+        "frames": 66,
+        "lower": 3168,
+        "spanUs": 1932
+      },
+      {
+        "block": 21120,
+        "frames": 66,
+        "lower": 3168,
+        "spanUs": 1694
+      },
+      {
+        "block": 22176,
+        "frames": 66,
+        "lower": 3168,
+        "spanUs": 1993
+      },
+      {
+        "block": 26400,
+        "frames": 66,
+        "lower": 3168,
+        "spanUs": 1790
+      },
+      {
+        "block": 27456,
+        "frames": 66,
+        "lower": 3168,
+        "spanUs": 2305
+      },
+      {
+        "block": 44352,
+        "frames": 12,
+        "lower": 3168,
+        "spanUs": 1679
+      },
+      {
+        "block": 45408,
+        "frames": 59,
+        "lower": 3168,
+        "spanUs": 1777
+      },
+      {
+        "block": 55968,
+        "frames": 28,
+        "lower": 3168,
+        "spanUs": 1484
+      }
+    ]
+  },
+  "alsa-trace-2": {
+    "samples": 999,
+    "lastHw": 79200,
+    "xrun": false,
+    "minObserved": 3168,
+    "minBound": 3168,
+    "maxSpanUs": 3262,
+    "maxWriteGapUs": 1,
+    "passed": 0,
+    "calibrated": 0,
+    "copies": [
+      {
+        "firstBlock": 5280,
+        "extraFrames": 980,
+        "elapsedUs": [
+          458653,
+          462453
+        ],
+        "adjacentUs": [
+          [
+            460881,
+            464644
+          ],
+          [
+            455794,
+            459637
+          ]
+        ]
+      },
+      {
+        "firstBlock": 33792,
+        "extraFrames": 198,
+        "elapsedUs": [
+          463163,
+          467014
+        ],
+        "adjacentUs": [
+          [
+            460688,
+            464523
+          ],
+          [
+            461283,
+            464717
+          ]
+        ]
+      }
+    ],
+    "fill66": 14,
+    "shifts": [
+      {
+        "block": 6336,
+        "frames": 66,
+        "lower": 3168,
+        "spanUs": 1662
+      },
+      {
+        "block": 7392,
+        "frames": 66,
+        "lower": 3168,
+        "spanUs": 1678
+      },
+      {
+        "block": 8448,
+        "frames": 66,
+        "lower": 3168,
+        "spanUs": 1772
+      },
+      {
+        "block": 10560,
+        "frames": 132,
+        "lower": 3168,
+        "spanUs": 1455
+      },
+      {
+        "block": 11616,
+        "frames": 66,
+        "lower": 3168,
+        "spanUs": 1920
+      },
+      {
+        "block": 13728,
+        "frames": 66,
+        "lower": 3168,
+        "spanUs": 1760
+      },
+      {
+        "block": 14784,
+        "frames": 66,
+        "lower": 3168,
+        "spanUs": 1710
+      },
+      {
+        "block": 15840,
+        "frames": 66,
+        "lower": 3168,
+        "spanUs": 1810
+      },
+      {
+        "block": 16896,
+        "frames": 66,
+        "lower": 3168,
+        "spanUs": 1823
+      },
+      {
+        "block": 17952,
+        "frames": 66,
+        "lower": 3168,
+        "spanUs": 1485
+      },
+      {
+        "block": 19008,
+        "frames": 63,
+        "lower": 3168,
+        "spanUs": 1500
+      },
+      {
+        "block": 20064,
+        "frames": 59,
+        "lower": 3168,
+        "spanUs": 1405
+      },
+      {
+        "block": 24288,
+        "frames": 66,
+        "lower": 3168,
+        "spanUs": 1957
+      },
+      {
+        "block": 26400,
+        "frames": 66,
+        "lower": 3168,
+        "spanUs": 2093
+      },
+      {
+        "block": 36960,
+        "frames": 66,
+        "lower": 3168,
+        "spanUs": 2399
+      },
+      {
+        "block": 48576,
+        "frames": 66,
+        "lower": 3168,
+        "spanUs": 1687
+      },
+      {
+        "block": 49632,
+        "frames": 66,
+        "lower": 3168,
+        "spanUs": 1671
+      }
+    ]
+  },
+  "alsa-trace-3": {
+    "samples": 1031,
+    "lastHw": 79200,
+    "xrun": false,
+    "minObserved": 3168,
+    "minBound": 3168,
+    "maxSpanUs": 2535,
+    "maxWriteGapUs": 1,
+    "passed": 0,
+    "calibrated": 0,
+    "unresolved": true
+  },
+  "alsa-trace-4": {
+    "samples": 972,
+    "lastHw": 79200,
+    "xrun": false,
+    "minObserved": 3168,
+    "minBound": 3168,
+    "maxSpanUs": 3102,
+    "maxWriteGapUs": 1,
+    "passed": 0,
+    "calibrated": 0,
+    "copies": [
+      {
+        "firstBlock": 5280,
+        "extraFrames": 783,
+        "elapsedUs": [
+          458164,
+          461588
+        ],
+        "adjacentUs": [
+          [
+            461697,
+            466482
+          ],
+          [
+            457024,
+            461012
+          ]
+        ]
+      },
+      {
+        "firstBlock": 33792,
+        "extraFrames": 66,
+        "elapsedUs": [
+          455296,
+          459665
+        ],
+        "adjacentUs": [
+          [
+            461195,
+            465448
+          ],
+          [
+            459498,
+            463098
+          ]
+        ]
+      }
+    ],
+    "fill66": 11,
+    "shifts": [
+      {
+        "block": 7392,
+        "frames": 66,
+        "lower": 3168,
+        "spanUs": 1655
+      },
+      {
+        "block": 8448,
+        "frames": 6,
+        "lower": 3168,
+        "spanUs": 1715
+      },
+      {
+        "block": 9504,
+        "frames": 58,
+        "lower": 3168,
+        "spanUs": 1760
+      },
+      {
+        "block": 10560,
+        "frames": 59,
+        "lower": 3168,
+        "spanUs": 1770
+      },
+      {
+        "block": 12672,
+        "frames": 66,
+        "lower": 3168,
+        "spanUs": 1572
+      },
+      {
+        "block": 13728,
+        "frames": 66,
+        "lower": 3168,
+        "spanUs": 2580
+      },
+      {
+        "block": 14784,
+        "frames": 66,
+        "lower": 3168,
+        "spanUs": 1847
+      },
+      {
+        "block": 16896,
+        "frames": 66,
+        "lower": 3168,
+        "spanUs": 1661
+      },
+      {
+        "block": 17952,
+        "frames": 66,
+        "lower": 3168,
+        "spanUs": 2347
+      },
+      {
+        "block": 19008,
+        "frames": 66,
+        "lower": 3168,
+        "spanUs": 1936
+      },
+      {
+        "block": 20064,
+        "frames": 66,
+        "lower": 3168,
+        "spanUs": 2075
+      },
+      {
+        "block": 21120,
+        "frames": 66,
+        "lower": 3168,
+        "spanUs": 2207
+      },
+      {
+        "block": 22176,
+        "frames": 66,
+        "lower": 3168,
+        "spanUs": 1719
+      },
+      {
+        "block": 35904,
+        "frames": 66,
+        "lower": 3168,
+        "spanUs": 1679
+      }
+    ]
+  },
+  "alsa-wav-1": {
+    "samples": 974,
+    "lastHw": 79200,
+    "xrun": false,
+    "minObserved": 3168,
+    "minBound": 3168,
+    "maxSpanUs": 3709,
+    "maxWriteGapUs": 1,
+    "passed": 0,
+    "calibrated": 0,
+    "copies": [
+      {
+        "firstBlock": 5280,
+        "extraFrames": 356,
+        "elapsedUs": [
+          455788,
+          459613
+        ],
+        "adjacentUs": [
+          [
+            466378,
+            469996
+          ],
+          [
+            457819,
+            461570
+          ]
+        ]
+      },
+      {
+        "firstBlock": 33792,
+        "extraFrames": 146,
+        "elapsedUs": [
+          456496,
+          459272
+        ],
+        "adjacentUs": [
+          [
+            459643,
+            463298
+          ],
+          [
+            460190,
+            464576
+          ]
+        ]
+      }
+    ],
+    "fill66": 5,
+    "shifts": [
+      {
+        "block": 7392,
+        "frames": 66,
+        "lower": 3168,
+        "spanUs": 1414
+      },
+      {
+        "block": 8448,
+        "frames": 66,
+        "lower": 3168,
+        "spanUs": 1679
+      },
+      {
+        "block": 11616,
+        "frames": 20,
+        "lower": 3168,
+        "spanUs": 1397
+      },
+      {
+        "block": 14784,
+        "frames": 66,
+        "lower": 3168,
+        "spanUs": 1211
+      },
+      {
+        "block": 17952,
+        "frames": 66,
+        "lower": 3168,
+        "spanUs": 2272
+      },
+      {
+        "block": 24288,
+        "frames": 66,
+        "lower": 3168,
+        "spanUs": 2145
+      },
+      {
+        "block": 25344,
+        "frames": 6,
+        "lower": 3168,
+        "spanUs": 1339
+      },
+      {
+        "block": 35904,
+        "frames": 29,
+        "lower": 3168,
+        "spanUs": 1760
+      },
+      {
+        "block": 36960,
+        "frames": 58,
+        "lower": 3168,
+        "spanUs": 1644
+      },
+      {
+        "block": 38016,
+        "frames": 59,
+        "lower": 3168,
+        "spanUs": 2636
+      }
+    ]
+  },
+  "alsa-wav-2": {
+    "samples": 995,
+    "lastHw": 79200,
+    "xrun": false,
+    "minObserved": 3168,
+    "minBound": 3168,
+    "maxSpanUs": 5074,
+    "maxWriteGapUs": 1,
+    "passed": 0,
+    "calibrated": 0,
+    "copies": [
+      {
+        "firstBlock": 5280,
+        "extraFrames": 660,
+        "elapsedUs": [
+          460312,
+          463093
+        ],
+        "adjacentUs": [
+          [
+            462689,
+            466218
+          ],
+          [
+            455383,
+            458070
+          ]
+        ]
+      },
+      {
+        "firstBlock": 33792,
+        "extraFrames": 239,
+        "elapsedUs": [
+          462070,
+          465495
+        ],
+        "adjacentUs": [
+          [
+            462303,
+            465167
+          ],
+          [
+            456507,
+            460346
+          ]
+        ]
+      }
+    ],
+    "fill66": 12,
+    "shifts": [
+      {
+        "block": 7392,
+        "frames": 66,
+        "lower": 3168,
+        "spanUs": 1336
+      },
+      {
+        "block": 9504,
+        "frames": 66,
+        "lower": 3168,
+        "spanUs": 1741
+      },
+      {
+        "block": 10560,
+        "frames": 66,
+        "lower": 3168,
+        "spanUs": 1881
+      },
+      {
+        "block": 11616,
+        "frames": 66,
+        "lower": 3168,
+        "spanUs": 1910
+      },
+      {
+        "block": 13728,
+        "frames": 66,
+        "lower": 3168,
+        "spanUs": 1678
+      },
+      {
+        "block": 14784,
+        "frames": 66,
+        "lower": 3168,
+        "spanUs": 1788
+      },
+      {
+        "block": 15840,
+        "frames": 66,
+        "lower": 3168,
+        "spanUs": 2272
+      },
+      {
+        "block": 17952,
+        "frames": 66,
+        "lower": 3168,
+        "spanUs": 1771
+      },
+      {
+        "block": 19008,
+        "frames": 66,
+        "lower": 3168,
+        "spanUs": 1965
+      },
+      {
+        "block": 23232,
+        "frames": 66,
+        "lower": 3168,
+        "spanUs": 1283
+      },
+      {
+        "block": 39072,
+        "frames": 35,
+        "lower": 3168,
+        "spanUs": 1749
+      },
+      {
+        "block": 40128,
+        "frames": 59,
+        "lower": 3168,
+        "spanUs": 1638
+      },
+      {
+        "block": 42240,
+        "frames": 66,
+        "lower": 3168,
+        "spanUs": 1799
+      },
+      {
+        "block": 43296,
+        "frames": 66,
+        "lower": 3168,
+        "spanUs": 1565
+      },
+      {
+        "block": 52800,
+        "frames": 13,
+        "lower": 3168,
+        "spanUs": 1695
+      }
+    ]
+  },
+  "alsa-wav-3": {
+    "samples": 973,
+    "lastHw": 80256,
+    "xrun": false,
+    "minObserved": 3168,
+    "minBound": 3168,
+    "maxSpanUs": 2636,
+    "maxWriteGapUs": 1,
+    "passed": 0,
+    "calibrated": 0,
+    "copies": [
+      {
+        "firstBlock": 5280,
+        "extraFrames": 792,
+        "elapsedUs": [
+          459898,
+          463482
+        ],
+        "adjacentUs": [
+          [
+            462771,
+            466294
+          ],
+          [
+            459666,
+            463267
+          ]
+        ]
+      },
+      {
+        "firstBlock": 33792,
+        "extraFrames": 204,
+        "elapsedUs": [
+          458741,
+          462482
+        ],
+        "adjacentUs": [
+          [
+            459884,
+            463608
+          ],
+          [
+            462820,
+            466453
+          ]
+        ]
+      }
+    ],
+    "fill66": 13,
+    "shifts": [
+      {
+        "block": 6336,
+        "frames": 66,
+        "lower": 3168,
+        "spanUs": 2066
+      },
+      {
+        "block": 7392,
+        "frames": 66,
+        "lower": 3168,
+        "spanUs": 2613
+      },
+      {
+        "block": 9504,
+        "frames": 66,
+        "lower": 3168,
+        "spanUs": 1828
+      },
+      {
+        "block": 10560,
+        "frames": 66,
+        "lower": 3168,
+        "spanUs": 1617
+      },
+      {
+        "block": 11616,
+        "frames": 66,
+        "lower": 3168,
+        "spanUs": 1752
+      },
+      {
+        "block": 12672,
+        "frames": 66,
+        "lower": 3168,
+        "spanUs": 2003
+      },
+      {
+        "block": 14784,
+        "frames": 66,
+        "lower": 3168,
+        "spanUs": 1710
+      },
+      {
+        "block": 15840,
+        "frames": 66,
+        "lower": 3168,
+        "spanUs": 1800
+      },
+      {
+        "block": 16896,
+        "frames": 66,
+        "lower": 3168,
+        "spanUs": 2071
+      },
+      {
+        "block": 17952,
+        "frames": 66,
+        "lower": 3168,
+        "spanUs": 1478
+      },
+      {
+        "block": 21120,
+        "frames": 66,
+        "lower": 3168,
+        "spanUs": 1730
+      },
+      {
+        "block": 26400,
+        "frames": 66,
+        "lower": 3168,
+        "spanUs": 1732
+      },
+      {
+        "block": 39072,
+        "frames": 66,
+        "lower": 3168,
+        "spanUs": 2268
+      },
+      {
+        "block": 44352,
+        "frames": 21,
+        "lower": 3168,
+        "spanUs": 2182
+      },
+      {
+        "block": 45408,
+        "frames": 59,
+        "lower": 3168,
+        "spanUs": 1765
+      },
+      {
+        "block": 46464,
+        "frames": 58,
+        "lower": 3168,
+        "spanUs": 1839
+      }
+    ]
+  },
+  "alsa-wav-4": {
+    "samples": 966,
+    "lastHw": 79200,
+    "xrun": false,
+    "minObserved": 3168,
+    "minBound": 3168,
+    "maxSpanUs": 2848,
+    "maxWriteGapUs": 1,
+    "passed": 0,
+    "calibrated": 0,
+    "copies": [
+      {
+        "firstBlock": 5280,
+        "extraFrames": 858,
+        "elapsedUs": [
+          461233,
+          464109
+        ],
+        "adjacentUs": [
+          [
+            459459,
+            462918
+          ],
+          [
+            458579,
+            462637
+          ]
+        ]
+      },
+      {
+        "firstBlock": 33792,
+        "extraFrames": 329,
+        "elapsedUs": [
+          458902,
+          463470
+        ],
+        "adjacentUs": [
+          [
+            463357,
+            466820
+          ],
+          [
+            461708,
+            465467
+          ]
+        ]
+      }
+    ],
+    "fill66": 14,
+    "shifts": [
+      {
+        "block": 6336,
+        "frames": 66,
+        "lower": 3168,
+        "spanUs": 1679
+      },
+      {
+        "block": 8448,
+        "frames": 66,
+        "lower": 3168,
+        "spanUs": 1784
+      },
+      {
+        "block": 9504,
+        "frames": 66,
+        "lower": 3168,
+        "spanUs": 1692
+      },
+      {
+        "block": 10560,
+        "frames": 66,
+        "lower": 3168,
+        "spanUs": 1779
+      },
+      {
+        "block": 11616,
+        "frames": 66,
+        "lower": 3168,
+        "spanUs": 1800
+      },
+      {
+        "block": 13728,
+        "frames": 66,
+        "lower": 3168,
+        "spanUs": 1825
+      },
+      {
+        "block": 14784,
+        "frames": 66,
+        "lower": 3168,
+        "spanUs": 1614
+      },
+      {
+        "block": 16896,
+        "frames": 66,
+        "lower": 3168,
+        "spanUs": 1655
+      },
+      {
+        "block": 17952,
+        "frames": 66,
+        "lower": 3168,
+        "spanUs": 1909
+      },
+      {
+        "block": 19008,
+        "frames": 66,
+        "lower": 3168,
+        "spanUs": 2144
+      },
+      {
+        "block": 20064,
+        "frames": 66,
+        "lower": 3168,
+        "spanUs": 1757
+      },
+      {
+        "block": 22176,
+        "frames": 66,
+        "lower": 3168,
+        "spanUs": 1801
+      },
+      {
+        "block": 27456,
+        "frames": 66,
+        "lower": 3168,
+        "spanUs": 1398
+      },
+      {
+        "block": 34848,
+        "frames": 59,
+        "lower": 3168,
+        "spanUs": 1786
+      },
+      {
+        "block": 45408,
+        "frames": 28,
+        "lower": 3168,
+        "spanUs": 1743
+      },
+      {
+        "block": 46464,
+        "frames": 58,
+        "lower": 3168,
+        "spanUs": 2008
+      },
+      {
+        "block": 47520,
+        "frames": 59,
+        "lower": 3168,
+        "spanUs": 1782
+      },
+      {
+        "block": 48576,
+        "frames": 59,
+        "lower": 3168,
+        "spanUs": 1951
+      },
+      {
+        "block": 51744,
+        "frames": 66,
+        "lower": 3168,
+        "spanUs": 1867
+      }
+    ]
+  },
+  "alsa-silent-1": {
+    "samples": 1398,
+    "lastHw": 79200,
+    "xrun": false,
+    "minObserved": 3168,
+    "minBound": 3168,
+    "maxSpanUs": 7426,
+    "maxWriteGapUs": 1,
+    "passed": 0,
+    "calibrated": 0,
+    "copies": [
+      {
+        "firstBlock": 5280,
+        "extraFrames": 132,
+        "elapsedUs": [
+          460325,
+          462640
+        ],
+        "adjacentUs": [
+          [
+            460706,
+            463030
+          ],
+          [
+            460140,
+            462582
+          ]
+        ]
+      },
+      {
+        "firstBlock": 33792,
+        "extraFrames": 0,
+        "elapsedUs": [
+          460807,
+          463174
+        ],
+        "adjacentUs": [
+          [
+            454616,
+            463462
+          ],
+          [
+            461761,
+            464076
+          ]
+        ]
+      }
+    ],
+    "fill66": 2,
+    "shifts": [
+      {
+        "block": 6336,
+        "frames": 66,
+        "lower": 3168,
+        "spanUs": 1350
+      },
+      {
+        "block": 12672,
+        "frames": 66,
+        "lower": 3168,
+        "spanUs": 1112
+      }
+    ]
+  },
+  "alsa-silent-2": {
+    "samples": 1299,
+    "lastHw": 79200,
+    "xrun": false,
+    "minObserved": 3168,
+    "minBound": 3168,
+    "maxSpanUs": 7820,
+    "maxWriteGapUs": 1,
+    "passed": 0,
+    "calibrated": 0,
+    "copies": [
+      {
+        "firstBlock": 5280,
+        "extraFrames": 192,
+        "elapsedUs": [
+          463258,
+          465615
+        ],
+        "adjacentUs": [
+          [
+            460923,
+            463627
+          ],
+          [
+            461104,
+            463644
+          ]
+        ]
+      },
+      {
+        "firstBlock": 33792,
+        "extraFrames": 56,
+        "elapsedUs": [
+          458260,
+          460583
+        ],
+        "adjacentUs": [
+          [
+            461385,
+            463796
+          ],
+          [
+            458863,
+            461092
+          ]
+        ]
+      }
+    ],
+    "fill66": 2,
+    "shifts": [
+      {
+        "block": 6336,
+        "frames": 66,
+        "lower": 3168,
+        "spanUs": 1421
+      },
+      {
+        "block": 7392,
+        "frames": 58,
+        "lower": 3168,
+        "spanUs": 1990
+      },
+      {
+        "block": 13728,
+        "frames": 66,
+        "lower": 3168,
+        "spanUs": 1123
+      },
+      {
+        "block": 26400,
+        "frames": 1,
+        "lower": 3168,
+        "spanUs": 1081
+      },
+      {
+        "block": 27456,
+        "frames": 1,
+        "lower": 3168,
+        "spanUs": 1217
+      },
+      {
+        "block": 38016,
+        "frames": 56,
+        "lower": 3168,
+        "spanUs": 1113
+      }
+    ]
+  },
+  "alsa-silent-3": {
+    "samples": 1258,
+    "lastHw": 79200,
+    "xrun": false,
+    "minObserved": 3168,
+    "minBound": 3168,
+    "maxSpanUs": 4710,
+    "maxWriteGapUs": 1,
+    "passed": 0,
+    "calibrated": 0,
+    "copies": [
+      {
+        "firstBlock": 5280,
+        "extraFrames": 52,
+        "elapsedUs": [
+          459870,
+          462631
+        ],
+        "adjacentUs": [
+          [
+            457123,
+            460017
+          ],
+          [
+            460265,
+            463251
+          ]
+        ]
+      },
+      {
+        "firstBlock": 33792,
+        "extraFrames": 0,
+        "elapsedUs": [
+          460930,
+          465304
+        ],
+        "adjacentUs": [
+          [
+            460995,
+            463690
+          ],
+          [
+            464655,
+            467159
+          ]
+        ]
+      }
+    ],
+    "fill66": 0,
+    "shifts": [
+      {
+        "block": 6336,
+        "frames": 52,
+        "lower": 3168,
+        "spanUs": 1641
+      }
+    ]
+  },
+  "alsa-silent-4": {
+    "samples": 1058,
+    "lastHw": 80256,
+    "xrun": false,
+    "minObserved": 3168,
+    "minBound": 3168,
+    "maxSpanUs": 3176,
+    "maxWriteGapUs": 1,
+    "passed": 0,
+    "calibrated": 0,
+    "copies": [
+      {
+        "firstBlock": 5280,
+        "extraFrames": 9,
+        "elapsedUs": [
+          461149,
+          464210
+        ],
+        "adjacentUs": [
+          [
+            457988,
+            460595
+          ],
+          [
+            462405,
+            465436
+          ]
+        ]
+      },
+      {
+        "firstBlock": 33792,
+        "extraFrames": 0,
+        "elapsedUs": [
+          462068,
+          465525
+        ],
+        "adjacentUs": [
+          [
+            461913,
+            465353
+          ],
+          [
+            460787,
+            463941
+          ]
+        ]
+      }
+    ],
+    "fill66": 0,
+    "shifts": [
+      {
+        "block": 9504,
+        "frames": 3,
+        "lower": 3168,
+        "spanUs": 1786
+      },
+      {
+        "block": 10560,
+        "frames": 6,
+        "lower": 3168,
+        "spanUs": 1639
+      }
+    ]
+  }
+}

@@ -1,0 +1,54 @@
+[
+  {
+    "channel": 0,
+    "round": 0,
+    "positionUs": 92833,
+    "frozen": null,
+    "start": 1,
+    "before": 4800,
+    "after": 4801,
+    "end": 24000,
+    "gapFrames": 0,
+    "contiguousRuns": true,
+    "passed": true
+  },
+  {
+    "channel": 0,
+    "round": 0,
+    "positionUs": 188708,
+    "frozen": 9131,
+    "start": 1,
+    "before": 9600,
+    "after": 9132,
+    "end": 24000,
+    "gapFrames": -469,
+    "contiguousRuns": true,
+    "passed": false
+  },
+  {
+    "channel": 1,
+    "round": 0,
+    "positionUs": 92833,
+    "frozen": null,
+    "start": 1,
+    "before": 4800,
+    "after": 4801,
+    "end": 24000,
+    "gapFrames": 0,
+    "contiguousRuns": true,
+    "passed": true
+  },
+  {
+    "channel": 1,
+    "round": 0,
+    "positionUs": 188708,
+    "frozen": 9131,
+    "start": 1,
+    "before": 9600,
+    "after": 9132,
+    "end": 24000,
+    "gapFrames": -469,
+    "contiguousRuns": true,
+    "passed": false
+  }
+]

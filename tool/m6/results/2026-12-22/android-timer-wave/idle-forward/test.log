@@ -1,0 +1,5 @@
+WAVE_IDLE
+WAVE_TRACK requests=1 head=19008 underruns=0
+WAVE_STANDBY
+WAVE_TRACK requests=2 head=19008 underruns=0
+00:13 +1: All tests passed!

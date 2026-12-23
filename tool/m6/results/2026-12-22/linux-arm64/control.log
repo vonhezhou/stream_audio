@@ -1,0 +1,136 @@
+Linux (none) 6.12.115-0-virt #1-Alpine SMP PREEMPT_DYNAMIC 2026-11-01 10:34:06 aarch64 Linux
+3.22.8
+pulseaudio 17.0
+{
+  "unrelated": 0,
+  "sinkIndices": [
+    0,
+    2
+  ],
+  "replaced": -2,
+  "replacementInputs": 0,
+  "pause": {
+    "status": 0,
+    "resumed": true,
+    "elapsedMs": 65.3
+  },
+  "pausedBytes": 1100,
+  "lateBytes": 0,
+  "resume": {
+    "status": 0,
+    "resumed": true,
+    "elapsedMs": 64.93
+  },
+  "totalBytes": 48000,
+  "stalled": {
+    "status": -3,
+    "resumed": false,
+    "elapsedMs": 250.63
+  },
+  "beforeFirstFrame": -2,
+  "staleInputs": 0,
+  "route": -2,
+  "reopened": 0
+}
+[
+  {
+    "mode": "default",
+    "timing": "after",
+    "resume": 0,
+    "status": -2,
+    "returnedBytes": 0,
+    "markerFrames": 0,
+    "passed": true
+  },
+  {
+    "mode": "move",
+    "timing": "after",
+    "resume": 0,
+    "status": -2,
+    "returnedBytes": 0,
+    "markerFrames": 0,
+    "passed": true
+  },
+  {
+    "mode": "resume",
+    "timing": "after",
+    "resume": 0,
+    "status": 0,
+    "returnedBytes": 9600,
+    "markerFrames": 0,
+    "passed": true
+  },
+  {
+    "mode": "pause",
+    "timing": "after",
+    "resume": 0,
+    "status": 0,
+    "returnedBytes": 9600,
+    "markerFrames": 0,
+    "passed": true
+  },
+  {
+    "mode": "idle",
+    "timing": "after",
+    "resume": 0,
+    "status": 0,
+    "returnedBytes": 9600,
+    "markerFrames": 0,
+    "passed": true
+  },
+  {
+    "mode": "default",
+    "timing": "before",
+    "resume": -2,
+    "status": -2,
+    "returnedBytes": 0,
+    "markerFrames": 0,
+    "passed": true
+  },
+  {
+    "mode": "move",
+    "timing": "before",
+    "resume": -2,
+    "status": -2,
+    "returnedBytes": 0,
+    "markerFrames": 0,
+    "passed": true
+  },
+  {
+    "mode": "default",
+    "timing": "during",
+    "resume": -2,
+    "status": -2,
+    "returnedBytes": 0,
+    "markerFrames": 0,
+    "passed": true
+  },
+  {
+    "mode": "move",
+    "timing": "during",
+    "resume": -2,
+    "status": -2,
+    "returnedBytes": 0,
+    "markerFrames": 0,
+    "passed": true
+  },
+  {
+    "mode": "default",
+    "timing": "wake",
+    "resume": -2,
+    "status": -2,
+    "returnedBytes": 0,
+    "markerFrames": 0,
+    "passed": true
+  },
+  {
+    "mode": "move",
+    "timing": "wake",
+    "resume": -2,
+    "status": -2,
+    "returnedBytes": 0,
+    "markerFrames": 0,
+    "passed": true
+  }
+]
+EXIT=0

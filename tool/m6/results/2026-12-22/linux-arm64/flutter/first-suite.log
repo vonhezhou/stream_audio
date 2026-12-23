@@ -1,0 +1,35 @@
+Linux (none) 6.12.115-0-virt #1-Alpine SMP PREEMPT_DYNAMIC 2026-11-01 10:34:06 aarch64 Linux
+3.22.8
+2
+3
+Linux flutter_tester: linux 3.13.4 (stable) (Tue Sep 15 01:01:15 2026 -0700) on "linux_arm64"
+00:00 +0: PCM sequence adjacent PCM splits maintain exact segment clocks
+00:02 +1: PCM sequence sub-batch PCM tail reports starvation and recovers
+00:05 +2: PCM sequence short tail below startup drains after pause and resume
+00:07 +3: PCM sequence incomplete successor frame leaves paused head intact
+00:09 +4: PCM sequence cancel a submitted successor during pause
+00:11 +5: PCM sequence successor sees the same paused PCM capacity and can be withdrawn
+00:13 +6: Decoded sequence mp3 independent decoders preserve both clocks on one output
+00:18 +7: Decoded sequence adts independent decoders preserve both clocks on one output
+00:23 +8: Decoded sequence oggOpus independent decoders preserve both clocks on one output
+00:28 +9: Decoded sequence same-rate MP3 channel changes reopen PCM in both directions
+00:39 +10: Decoded sequence cancel an unsealed short request after boundary starvation
+00:43 +11: Decoded sequence independent Ogg headers, pre-skip and final granules
+00:47 +12: Decoded sequence MP3 to ADTS shares matching PCM, Ogg rate change drains
+00:51 +13: Decoded sequence cancel decoder creation and reuse its slot without losing the head
+00:54 +14: Decoded sequence withdraw submitted decoder, stopFirst=true
+00:56 +15: Decoded sequence withdraw submitted decoder, stopFirst=false
+00:58 +16: Decoded sequence repeated withdrawal replays a sealed multi-block Ogg window
+01:02 +17: Decoded sequence stop before output open reply lets queued audio start
+01:04 +18: Decoded sequence withdraw MP3 while sealed PCM successor is being submitted
+01:06 +19: Decoded sequence malformed successor leaves first stream playable
+01:09 +20: PulseAudio output withdraw a submitted Ogg successor during playback
+01:17 +21: PulseAudio output desktop submits exact PCM across frame 11999
+01:19 +22: PulseAudio output desktop submits independent PCM for tone.mp3 + tone.mp3
+01:26 +23: PulseAudio output desktop submits independent PCM for tone.aac + tone.aac
+01:33 +24: PulseAudio output desktop submits independent PCM for opus_mono.ogg + opus_mono.ogg
+01:40 +25: PulseAudio output desktop submits independent PCM for tone.mp3 + tone.aac
+01:46 +26: PulseAudio output desktop submits independent PCM for opus_independent_first.ogg + opus_independent_second.ogg
+01:57 +27: route change before Ogg headers complete
+
+EXIT=1

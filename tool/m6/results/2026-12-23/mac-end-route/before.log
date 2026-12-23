@@ -1,0 +1,12 @@
+FAIL boundary=true mode=device state=playing us=12500 error=-
+FAIL boundary=true mode=rate state=playing us=12500 error=-
+FAIL boundary=true mode=channels state=playing us=12500 error=-
+FAIL boundary=true mode=read state=playing us=12500 error=-
+FAIL boundary=true mode=engine state=playing us=12500 error=-
+PASS boundary=true mode=stable state=playing us=12500 error=-
+FAIL boundary=false mode=device state=completed us=12500 error=-
+FAIL boundary=false mode=rate state=completed us=12500 error=-
+FAIL boundary=false mode=channels state=completed us=12500 error=-
+FAIL boundary=false mode=read state=completed us=12500 error=-
+FAIL boundary=false mode=engine state=completed us=12500 error=-
+PASS boundary=false mode=stable state=completed us=12500 error=-

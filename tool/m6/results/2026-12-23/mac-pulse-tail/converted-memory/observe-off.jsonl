@@ -1,0 +1,5 @@
+{"completed": 1200, "pid": 19776, "elapsedMs": 1951, "rssBytes": 190283776, "outputs": 1, "marks": 1200, "decoders": 1201, "observe": "off", "footprintBytes": 102515672}
+{"completed": 6000, "pid": 19776, "elapsedMs": 8633, "rssBytes": 193232896, "outputs": 1, "marks": 6000, "decoders": 6001, "observe": "off", "footprintBytes": 105153496}
+{"completed": 12000, "pid": 19776, "elapsedMs": 16866, "rssBytes": 196280320, "outputs": 1, "marks": 12000, "decoders": 12001, "observe": "off", "footprintBytes": 108200920}
+{"completed": 18000, "pid": 19776, "elapsedMs": 25076, "rssBytes": 199950336, "outputs": 1, "marks": 18000, "decoders": 18001, "observe": "off", "footprintBytes": 111920088}
+{"completed": 22800, "pid": 19776, "elapsedMs": 31612, "rssBytes": 202194944, "outputs": 1, "marks": 22800, "decoders": 22801, "observe": "off", "footprintBytes": 114148312}

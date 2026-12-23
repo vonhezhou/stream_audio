@@ -1,0 +1,79 @@
+[
+  {
+    "playback": "split",
+    "periods": 23,
+    "firstToLastEndUs": 449845,
+    "shifts": [
+      {
+        "block": 1056,
+        "delta": 66,
+        "sincePreviousStartUs": 350,
+        "writeUs": 112,
+        "endFromFirstStartUs": 462,
+        "sourceOffsetUs": 22000
+      },
+      {
+        "block": 2112,
+        "delta": 45,
+        "sincePreviousStartUs": 11912,
+        "writeUs": 135,
+        "endFromFirstStartUs": 12397,
+        "sourceOffsetUs": 44000
+      },
+      {
+        "block": 3168,
+        "delta": 63,
+        "sincePreviousStartUs": 11871,
+        "writeUs": 150,
+        "endFromFirstStartUs": 24283,
+        "sourceOffsetUs": 66000
+      },
+      {
+        "block": 4224,
+        "delta": 21,
+        "sincePreviousStartUs": 13112,
+        "writeUs": 8256,
+        "endFromFirstStartUs": 45501,
+        "sourceOffsetUs": 88000
+      },
+      {
+        "block": 5280,
+        "delta": 42,
+        "sincePreviousStartUs": 12343,
+        "writeUs": 18285,
+        "endFromFirstStartUs": 67873,
+        "sourceOffsetUs": 110000
+      },
+      {
+        "block": 6336,
+        "delta": 66,
+        "sincePreviousStartUs": 18460,
+        "writeUs": 21219,
+        "endFromFirstStartUs": 89267,
+        "sourceOffsetUs": 132000
+      },
+      {
+        "block": 7392,
+        "delta": 14,
+        "sincePreviousStartUs": 21350,
+        "writeUs": 23788,
+        "endFromFirstStartUs": 113186,
+        "sourceOffsetUs": 154000
+      },
+      {
+        "block": 8448,
+        "delta": 66,
+        "sincePreviousStartUs": 23950,
+        "writeUs": 19101,
+        "endFromFirstStartUs": 132449,
+        "sourceOffsetUs": 176000
+      }
+    ]
+  },
+  {
+    "playback": "single",
+    "periods": 23,
+    "firstToLastEndUs": 510717,
+    "shifts": []
+  }
+]

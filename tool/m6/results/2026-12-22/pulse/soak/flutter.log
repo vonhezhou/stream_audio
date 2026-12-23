@@ -1,0 +1,21 @@
+Shell: {"completed":30,"pid":36567,"elapsedMs":11587,"rssBytes":191053824,"outputs":1,"marks":31,"decoders":31}
+Shell: {"completed":60,"pid":36567,"elapsedMs":23099,"rssBytes":192495616,"outputs":1,"marks":61,"decoders":61}
+Shell: {"completed":90,"pid":36567,"elapsedMs":34615,"rssBytes":193282048,"outputs":1,"marks":91,"decoders":91}
+Shell: {"completed":120,"pid":36567,"elapsedMs":46142,"rssBytes":194625536,"outputs":1,"marks":121,"decoders":121}
+Shell: {"completed":150,"pid":36567,"elapsedMs":57671,"rssBytes":195215360,"outputs":1,"marks":151,"decoders":151}
+Shell: {"completed":180,"pid":36567,"elapsedMs":69174,"rssBytes":196542464,"outputs":1,"marks":181,"decoders":181}
+Shell: {"completed":210,"pid":36567,"elapsedMs":80700,"rssBytes":197820416,"outputs":1,"marks":211,"decoders":211}
+Shell: {"completed":240,"pid":36567,"elapsedMs":92216,"rssBytes":198344704,"outputs":1,"marks":241,"decoders":241}
+Shell: {"completed":270,"pid":36567,"elapsedMs":103738,"rssBytes":199213056,"outputs":1,"marks":271,"decoders":271}
+Shell: {"completed":300,"pid":36567,"elapsedMs":115260,"rssBytes":199294976,"outputs":1,"marks":301,"decoders":301}
+Shell: {"completed":330,"pid":36567,"elapsedMs":126781,"rssBytes":200146944,"outputs":1,"marks":331,"decoders":331}
+Shell: {"completed":360,"pid":36567,"elapsedMs":138301,"rssBytes":201048064,"outputs":1,"marks":361,"decoders":361}
+Shell: {"completed":390,"pid":36567,"elapsedMs":149815,"rssBytes":201031680,"outputs":1,"marks":391,"decoders":391}
+Shell: {"completed":420,"pid":36567,"elapsedMs":161332,"rssBytes":201900032,"outputs":1,"marks":421,"decoders":421}
+Shell: {"completed":450,"pid":36567,"elapsedMs":172866,"rssBytes":201965568,"outputs":1,"marks":451,"decoders":451}
+Shell: {"completed":480,"pid":36567,"elapsedMs":184382,"rssBytes":202883072,"outputs":1,"marks":481,"decoders":481}
+Shell: {"completed":510,"pid":36567,"elapsedMs":195908,"rssBytes":203767808,"outputs":1,"marks":511,"decoders":511}
+Shell: {"completed":540,"pid":36567,"elapsedMs":207419,"rssBytes":203767808,"outputs":1,"marks":541,"decoders":541}
+Shell: {"completed":570,"pid":36567,"elapsedMs":218938,"rssBytes":204668928,"outputs":1,"marks":571,"decoders":571}
+Shell: {"completed":600,"pid":36567,"elapsedMs":230473,"rssBytes":205062144,"outputs":1,"marks":600,"decoders":600}
+03:50 +1: All tests passed!

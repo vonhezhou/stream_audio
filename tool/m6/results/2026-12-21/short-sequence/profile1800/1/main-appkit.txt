@@ -1,0 +1,6 @@
++                   !   : |     17 __45-[NSPersistentUIFlushScheduler scheduleTimer]_block_invoke
++                   !   : |       17 -[NSPersistentUIFlushScheduler _performFlush]
++                   !   : |         17 -[NSPersistentUIManager flushAllChanges]
++                   !   : |           + 9 -[NSWindow encodeRestorableStateWithCoder:]
++                   !   : |           + 1 -[NSApplication encodeRestorableStateWithCoder:]
++                   !   : |           + 1 -[NSWindow encodeRestorableStateWithCoder:]

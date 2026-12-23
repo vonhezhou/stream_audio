@@ -1,0 +1,8 @@
+Linux (none) 6.12.115-0-virt #1-Alpine SMP PREEMPT_DYNAMIC 2026-11-01 10:34:06 aarch64 Linux
+3.22.8
+pulseaudio 17.0
+gcc (Alpine 14.2.0) 14.2.0
+Python 3.12.16
+91066f0494ccf1b1174c6bcc1308158f08bd67a4a200d7c5715f81bf5ea549f1  pulse.c
+6c4e54f3f4547ffca8043155ee773c723f705dc5d0292336b03b9544b2502071  tool/pcm_sequence/pulse_native_freeze.py
+a9a5dea8a0bf9ec29d8305b185ee9a72502c693642e11ac3743f5fcedb89c81d  tool/pcm_sequence/pulse_freeze.py

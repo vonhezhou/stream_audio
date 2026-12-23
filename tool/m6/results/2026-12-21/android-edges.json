@@ -1,0 +1,902 @@
+{
+  "android-order/forward": {
+    "single": {
+      "inside": 2977,
+      "contiguous": 19,
+      "strongInside": 714,
+      "gaps": [
+        {
+          "block": 1056,
+          "range": [
+            65.864329,
+            66.152646
+          ],
+          "nearest": 66,
+          "envelope": true
+        },
+        {
+          "block": 2112,
+          "range": [
+            11.853944,
+            12.140967
+          ],
+          "nearest": 12,
+          "envelope": true
+        },
+        {
+          "block": 7392,
+          "range": [
+            65.861442,
+            66.138182
+          ],
+          "nearest": 66,
+          "envelope": true
+        }
+      ]
+    },
+    "split": {
+      "inside": 2977,
+      "contiguous": 22,
+      "strongInside": 714,
+      "gaps": []
+    }
+  },
+  "android-order/reverse": {
+    "split": {
+      "inside": 2977,
+      "contiguous": 17,
+      "strongInside": 714,
+      "gaps": [
+        {
+          "block": 1056,
+          "range": [
+            131.862155,
+            132.143429
+          ],
+          "nearest": 132,
+          "envelope": true
+        },
+        {
+          "block": 2112,
+          "range": [
+            65.863185,
+            66.133437
+          ],
+          "nearest": 66,
+          "envelope": true
+        },
+        {
+          "block": 3168,
+          "range": [
+            44.86061,
+            45.130931
+          ],
+          "nearest": 45,
+          "envelope": true
+        },
+        {
+          "block": 7392,
+          "range": [
+            65.856554,
+            66.13951
+          ],
+          "nearest": 66,
+          "envelope": true
+        },
+        {
+          "block": 8448,
+          "range": [
+            2.847214,
+            3.147355
+          ],
+          "nearest": 3,
+          "envelope": null
+        }
+      ]
+    },
+    "single": {
+      "inside": 2977,
+      "contiguous": 22,
+      "strongInside": 714,
+      "gaps": []
+    }
+  },
+  "android-order/warm-forward": {
+    "single": {
+      "inside": 2977,
+      "contiguous": 22,
+      "strongInside": 714,
+      "gaps": []
+    },
+    "split": {
+      "inside": 2977,
+      "contiguous": 22,
+      "strongInside": 714,
+      "gaps": []
+    }
+  },
+  "android-order/warm-reverse": {
+    "split": {
+      "inside": 2977,
+      "contiguous": 22,
+      "strongInside": 714,
+      "gaps": []
+    },
+    "single": {
+      "inside": 2977,
+      "contiguous": 22,
+      "strongInside": 714,
+      "gaps": []
+    }
+  },
+  "android-frame/default-forward": {
+    "single": {
+      "inside": 2977,
+      "contiguous": 15,
+      "strongInside": 714,
+      "gaps": [
+        {
+          "block": 1056,
+          "range": [
+            65.853791,
+            66.141604
+          ],
+          "nearest": 66,
+          "envelope": true
+        },
+        {
+          "block": 2112,
+          "range": [
+            1.86266,
+            2.149168
+          ],
+          "nearest": 2,
+          "envelope": null
+        },
+        {
+          "block": 6336,
+          "range": [
+            65.866188,
+            66.127536
+          ],
+          "nearest": 66,
+          "envelope": true
+        },
+        {
+          "block": 7392,
+          "range": [
+            65.864368,
+            66.144802
+          ],
+          "nearest": 66,
+          "envelope": true
+        },
+        {
+          "block": 8448,
+          "range": [
+            65.851844,
+            66.143795
+          ],
+          "nearest": 66,
+          "envelope": true
+        },
+        {
+          "block": 10560,
+          "range": [
+            65.850394,
+            66.138301
+          ],
+          "nearest": 66,
+          "envelope": true
+        },
+        {
+          "block": 20064,
+          "range": [
+            31.864904,
+            32.134201
+          ],
+          "nearest": 32,
+          "envelope": true
+        }
+      ]
+    },
+    "split": {
+      "inside": 2977,
+      "contiguous": 22,
+      "strongInside": 714,
+      "gaps": []
+    }
+  },
+  "android-frame/default-idle-forward": {
+    "single": {
+      "inside": 2977,
+      "contiguous": 20,
+      "strongInside": 714,
+      "gaps": [
+        {
+          "block": 1056,
+          "range": [
+            65.854046,
+            66.140064
+          ],
+          "nearest": 66,
+          "envelope": true
+        },
+        {
+          "block": 3168,
+          "range": [
+            21.858827,
+            22.141042
+          ],
+          "nearest": 22,
+          "envelope": true
+        }
+      ]
+    },
+    "split": {
+      "inside": 2977,
+      "contiguous": 22,
+      "strongInside": 714,
+      "gaps": []
+    }
+  },
+  "android-frame/default-idle-reverse": {
+    "split": {
+      "inside": 2977,
+      "contiguous": 22,
+      "strongInside": 714,
+      "gaps": []
+    },
+    "single": {
+      "inside": 2977,
+      "contiguous": 22,
+      "strongInside": 714,
+      "gaps": []
+    }
+  },
+  "android-frame/default-reverse": {
+    "split": {
+      "inside": 2977,
+      "contiguous": 18,
+      "strongInside": 714,
+      "gaps": [
+        {
+          "block": 1056,
+          "range": [
+            65.848279,
+            66.150009
+          ],
+          "nearest": 66,
+          "envelope": true
+        },
+        {
+          "block": 2112,
+          "range": [
+            65.853436,
+            66.149523
+          ],
+          "nearest": 66,
+          "envelope": true
+        },
+        {
+          "block": 3168,
+          "range": [
+            65.863542,
+            66.14425
+          ],
+          "nearest": 66,
+          "envelope": true
+        },
+        {
+          "block": 11616,
+          "range": [
+            65.858291,
+            66.146234
+          ],
+          "nearest": 66,
+          "envelope": true
+        }
+      ]
+    },
+    "single": {
+      "inside": 2977,
+      "contiguous": 22,
+      "strongInside": 714,
+      "gaps": []
+    }
+  },
+  "android-frame/deferred-idle-forward": {
+    "single": {
+      "inside": 2977,
+      "contiguous": 19,
+      "strongInside": 714,
+      "gaps": [
+        {
+          "block": 1056,
+          "range": [
+            65.848279,
+            66.150009
+          ],
+          "nearest": 66,
+          "envelope": true
+        },
+        {
+          "block": 14784,
+          "range": [
+            65.872989,
+            66.139941
+          ],
+          "nearest": 66,
+          "envelope": true
+        },
+        {
+          "block": 21120,
+          "range": [
+            9.850846,
+            10.136297
+          ],
+          "nearest": 10,
+          "envelope": true
+        }
+      ]
+    },
+    "split": {
+      "inside": 2977,
+      "contiguous": 22,
+      "strongInside": 714,
+      "gaps": []
+    }
+  },
+  "android-frame/deferred-idle-reverse": {
+    "split": {
+      "inside": 2977,
+      "contiguous": 20,
+      "strongInside": 714,
+      "gaps": [
+        {
+          "block": 1056,
+          "range": [
+            65.857347,
+            66.133586
+          ],
+          "nearest": 66,
+          "envelope": true
+        },
+        {
+          "block": 14784,
+          "range": [
+            65.8545,
+            66.146368
+          ],
+          "nearest": 66,
+          "envelope": true
+        }
+      ]
+    },
+    "single": {
+      "inside": 2977,
+      "contiguous": 22,
+      "strongInside": 714,
+      "gaps": []
+    }
+  },
+  "android-frame/drawn-forward": {
+    "single": {
+      "inside": 2977,
+      "contiguous": 16,
+      "strongInside": 714,
+      "gaps": [
+        {
+          "block": 1056,
+          "range": [
+            65.847632,
+            66.149015
+          ],
+          "nearest": 66,
+          "envelope": true
+        },
+        {
+          "block": 2112,
+          "range": [
+            65.848794,
+            66.147961
+          ],
+          "nearest": 66,
+          "envelope": true
+        },
+        {
+          "block": 3168,
+          "range": [
+            65.86061,
+            66.144042
+          ],
+          "nearest": 66,
+          "envelope": true
+        },
+        {
+          "block": 4224,
+          "range": [
+            65.859265,
+            66.142351
+          ],
+          "nearest": 66,
+          "envelope": true
+        },
+        {
+          "block": 5280,
+          "range": [
+            65.856351,
+            66.144387
+          ],
+          "nearest": 66,
+          "envelope": true
+        },
+        {
+          "block": 16896,
+          "range": [
+            62.851077,
+            63.144093
+          ],
+          "nearest": 63,
+          "envelope": true
+        }
+      ]
+    },
+    "split": {
+      "inside": 2977,
+      "contiguous": 22,
+      "strongInside": 714,
+      "gaps": []
+    }
+  },
+  "android-frame/drawn-idle-forward": {
+    "single": {
+      "inside": 2977,
+      "contiguous": 20,
+      "strongInside": 714,
+      "gaps": [
+        {
+          "block": 1056,
+          "range": [
+            65.848279,
+            66.150009
+          ],
+          "nearest": 66,
+          "envelope": true
+        },
+        {
+          "block": 4224,
+          "range": [
+            65.868193,
+            66.145443
+          ],
+          "nearest": 66,
+          "envelope": true
+        }
+      ]
+    },
+    "split": {
+      "inside": 2977,
+      "contiguous": 22,
+      "strongInside": 714,
+      "gaps": []
+    }
+  },
+  "android-frame/drawn-idle-reverse": {
+    "split": {
+      "inside": 2977,
+      "contiguous": 14,
+      "strongInside": 714,
+      "gaps": [
+        {
+          "block": 1056,
+          "range": [
+            65.857347,
+            66.133586
+          ],
+          "nearest": 66,
+          "envelope": true
+        },
+        {
+          "block": 2112,
+          "range": [
+            44.853431,
+            45.138698
+          ],
+          "nearest": 45,
+          "envelope": true
+        },
+        {
+          "block": 3168,
+          "range": [
+            62.861233,
+            63.149254
+          ],
+          "nearest": 63,
+          "envelope": true
+        },
+        {
+          "block": 4224,
+          "range": [
+            20.856408,
+            21.120556
+          ],
+          "nearest": 21,
+          "envelope": true
+        },
+        {
+          "block": 5280,
+          "range": [
+            41.885496,
+            42.138531
+          ],
+          "nearest": 42,
+          "envelope": true
+        },
+        {
+          "block": 6336,
+          "range": [
+            65.868896,
+            66.148148
+          ],
+          "nearest": 66,
+          "envelope": true
+        },
+        {
+          "block": 7392,
+          "range": [
+            13.85303,
+            14.128703
+          ],
+          "nearest": 14,
+          "envelope": true
+        },
+        {
+          "block": 8448,
+          "range": [
+            65.86832,
+            66.146343
+          ],
+          "nearest": 66,
+          "envelope": true
+        }
+      ]
+    },
+    "single": {
+      "inside": 2977,
+      "contiguous": 22,
+      "strongInside": 714,
+      "gaps": []
+    }
+  },
+  "android-frame/drawn-reverse": {
+    "split": {
+      "inside": 2977,
+      "contiguous": 10,
+      "strongInside": 714,
+      "gaps": [
+        {
+          "block": 1056,
+          "range": [
+            65.848279,
+            66.150009
+          ],
+          "nearest": 66,
+          "envelope": true
+        },
+        {
+          "block": 2112,
+          "range": [
+            65.853436,
+            66.149523
+          ],
+          "nearest": 66,
+          "envelope": true
+        },
+        {
+          "block": 3168,
+          "range": [
+            65.863542,
+            66.14425
+          ],
+          "nearest": 66,
+          "envelope": true
+        },
+        {
+          "block": 4224,
+          "range": [
+            6.855926,
+            7.137539
+          ],
+          "nearest": 7,
+          "envelope": true
+        },
+        {
+          "block": 5280,
+          "range": [
+            6.868818,
+            7.143826
+          ],
+          "nearest": 7,
+          "envelope": true
+        },
+        {
+          "block": 6336,
+          "range": [
+            3.853447,
+            4.134944
+          ],
+          "nearest": 4,
+          "envelope": null
+        },
+        {
+          "block": 7392,
+          "range": [
+            22.856619,
+            23.137542
+          ],
+          "nearest": 23,
+          "envelope": true
+        },
+        {
+          "block": 8448,
+          "range": [
+            65.863243,
+            66.13638
+          ],
+          "nearest": 66,
+          "envelope": true
+        },
+        {
+          "block": 9504,
+          "range": [
+            8.864745,
+            9.137516
+          ],
+          "nearest": 9,
+          "envelope": true
+        },
+        {
+          "block": 10560,
+          "range": [
+            65.866757,
+            66.131174
+          ],
+          "nearest": 66,
+          "envelope": true
+        },
+        {
+          "block": 11616,
+          "range": [
+            34.868515,
+            35.133243
+          ],
+          "nearest": 35,
+          "envelope": true
+        },
+        {
+          "block": 21120,
+          "range": [
+            25.852828,
+            26.139612
+          ],
+          "nearest": 26,
+          "envelope": true
+        }
+      ]
+    },
+    "single": {
+      "inside": 2977,
+      "contiguous": 22,
+      "strongInside": 714,
+      "gaps": []
+    }
+  },
+  "android-frame/immediate-forward": {
+    "single": {
+      "inside": 2977,
+      "contiguous": 19,
+      "strongInside": 714,
+      "gaps": [
+        {
+          "block": 1056,
+          "range": [
+            65.857584,
+            66.141109
+          ],
+          "nearest": 66,
+          "envelope": true
+        },
+        {
+          "block": 5280,
+          "range": [
+            10.871273,
+            11.14262
+          ],
+          "nearest": 11,
+          "envelope": true
+        },
+        {
+          "block": 20064,
+          "range": [
+            15.859606,
+            16.12973
+          ],
+          "nearest": 16,
+          "envelope": true
+        }
+      ]
+    },
+    "split": {
+      "inside": 2977,
+      "contiguous": 22,
+      "strongInside": 714,
+      "gaps": []
+    }
+  },
+  "android-frame/immediate-reverse": {
+    "split": {
+      "inside": 2977,
+      "contiguous": 22,
+      "strongInside": 714,
+      "gaps": []
+    },
+    "single": {
+      "inside": 2977,
+      "contiguous": 22,
+      "strongInside": 714,
+      "gaps": []
+    }
+  },
+  "android-standby/adjacent-forward": {
+    "single": {
+      "inside": 2977,
+      "contiguous": 20,
+      "strongInside": 714,
+      "gaps": [
+        {
+          "block": 1056,
+          "range": [
+            65.848279,
+            66.150009
+          ],
+          "nearest": 66,
+          "envelope": true
+        },
+        {
+          "block": 2112,
+          "range": [
+            65.853436,
+            66.149523
+          ],
+          "nearest": 66,
+          "envelope": true
+        }
+      ]
+    },
+    "split": {
+      "inside": 2977,
+      "contiguous": 22,
+      "strongInside": 714,
+      "gaps": []
+    }
+  },
+  "android-standby/adjacent-reverse": {
+    "split": {
+      "inside": 2977,
+      "contiguous": 21,
+      "strongInside": 714,
+      "gaps": [
+        {
+          "block": 1056,
+          "range": [
+            65.848279,
+            66.150009
+          ],
+          "nearest": 66,
+          "envelope": true
+        }
+      ]
+    },
+    "single": {
+      "inside": 2977,
+      "contiguous": 22,
+      "strongInside": 714,
+      "gaps": []
+    }
+  },
+  "android-standby/idle8-forward": {
+    "single": {
+      "inside": 2977,
+      "contiguous": 20,
+      "strongInside": 714,
+      "gaps": [
+        {
+          "block": 1056,
+          "range": [
+            65.853791,
+            66.141604
+          ],
+          "nearest": 66,
+          "envelope": true
+        },
+        {
+          "block": 12672,
+          "range": [
+            65.845584,
+            66.135065
+          ],
+          "nearest": 66,
+          "envelope": true
+        }
+      ]
+    },
+    "split": {
+      "inside": 2977,
+      "contiguous": 21,
+      "strongInside": 714,
+      "gaps": [
+        {
+          "block": 7392,
+          "range": [
+            65.907754,
+            66.092949
+          ],
+          "nearest": 66,
+          "envelope": true
+        }
+      ]
+    }
+  },
+  "android-standby/idle8-reverse": {
+    "split": {
+      "inside": 2977,
+      "contiguous": 18,
+      "strongInside": 714,
+      "gaps": [
+        {
+          "block": 1056,
+          "range": [
+            65.848279,
+            66.150009
+          ],
+          "nearest": 66,
+          "envelope": true
+        },
+        {
+          "block": 2112,
+          "range": [
+            55.843611,
+            56.147777
+          ],
+          "nearest": 56,
+          "envelope": true
+        },
+        {
+          "block": 3168,
+          "range": [
+            65.865351,
+            66.147227
+          ],
+          "nearest": 66,
+          "envelope": true
+        },
+        {
+          "block": 4224,
+          "range": [
+            65.862773,
+            66.137477
+          ],
+          "nearest": 66,
+          "envelope": true
+        }
+      ]
+    },
+    "single": {
+      "inside": 2977,
+      "contiguous": 22,
+      "strongInside": 714,
+      "gaps": []
+    }
+  }
+}

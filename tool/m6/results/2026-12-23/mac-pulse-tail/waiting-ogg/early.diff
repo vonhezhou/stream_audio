@@ -1,0 +1,13 @@
+--- a/pulse.c
++++ b/pulse.c
+@@ -219,6 +219,10 @@
+     }
+     if (!o->refresh) {
+       o->refresh = pa_stream_update_timing_info(o->stream, NULL, NULL);
++      if (o->refresh && o->returned < pa_usec_to_bytes(10000, &o->spec)) {
++        int status = sa_check(o);
++        if (status) o->error = status;
++      }
+     }
+   }
+ }

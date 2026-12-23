@@ -1,0 +1,12 @@
+{"source": 1, "target": 1, "flush": 0, "flushMatches": false, "splitFrames": 1, "splitMatches": true, "blocks": 5, "firstOutputAt": null, "peakPendingSource": 1, "beforeEof": 0}
+{"source": 2, "target": 2, "flush": 0, "flushMatches": false, "splitFrames": 2, "splitMatches": true, "blocks": 5, "firstOutputAt": null, "peakPendingSource": 2, "beforeEof": 0}
+{"source": 16, "target": 15, "flush": 0, "flushMatches": false, "splitFrames": 15, "splitMatches": true, "blocks": 5, "firstOutputAt": null, "peakPendingSource": 16, "beforeEof": 0}
+{"source": 32, "target": 30, "flush": 28, "flushMatches": false, "splitFrames": 30, "splitMatches": true, "blocks": 5, "firstOutputAt": null, "peakPendingSource": 32, "beforeEof": 0}
+{"source": 48, "target": 45, "flush": 45, "flushMatches": false, "splitFrames": 45, "splitMatches": true, "blocks": 5, "firstOutputAt": 37, "peakPendingSource": 36, "beforeEof": 28}
+{"source": 3456, "target": 3176, "flush": 3176, "flushMatches": false, "splitFrames": 3177, "splitMatches": false, "blocks": 5, "firstOutputAt": 37, "peakPendingSource": 36, "beforeEof": 3159}
+{"source": 3457, "target": 3177, "flush": 3177, "flushMatches": false, "splitFrames": 3178, "splitMatches": false, "blocks": 5, "firstOutputAt": 37, "peakPendingSource": 36, "beforeEof": 3160}
+{"source": 48001, "target": 44101, "flush": 44101, "flushMatches": false, "splitFrames": 44123, "splitMatches": false, "blocks": 5, "firstOutputAt": 37, "peakPendingSource": 36, "beforeEof": 44085}
+{"method": "auto", "matchedFrames": 3176, "trailingFrames": 10143}
+{"method": "speex-float-0", "matchedFrames": 3176, "trailingFrames": 9725}
+{"method": "speex-float-1", "matchedFrames": 3176, "trailingFrames": 10143}
+{"method": "speex-float-2", "matchedFrames": 3176, "trailingFrames": 10644}

@@ -1,0 +1,20 @@
+ 0 [SoundCard      ]: virtio-snd - VirtIO SoundCard
+                      VirtIO SoundCard at pci/0000:00:01.0/virtio7
+00-00: virtio-snd : VirtIO PCM 0 : playback 4 : capture 2
+Info for card 0, device 0:
+
+PCM out:
+      Access:	0x000009
+   Format[0]:	0x000004
+   Format[1]:	00000000
+ Format Name:	S16_LE
+   Subformat:	0x000001
+        Rate:	min=8000Hz	max=48000Hz
+    Channels:	min=1		max=5
+ Sample bits:	min=16		max=16
+ Period size:	min=16		max=19200
+Period count:	min=2		max=16
+
+Pkg.Revision=37.1.11
+Pkg.BuildId=15917651
+UUID: 4C4C4413-5555-3144-A1C0-F083F71918D1 (arm64)

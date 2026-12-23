@@ -1,0 +1,168 @@
+{
+  "period": 1056,
+  "frames": 196287,
+  "channels": [
+    {
+      "windows": {
+        "6000": {
+          "before": [
+            [
+              262,
+              0.723234
+            ],
+            [
+              28886,
+              0.977292
+            ]
+          ],
+          "after": [
+            [
+              275,
+              0.990151
+            ],
+            [
+              28886,
+              0.990671
+            ]
+          ],
+          "shift": [
+            13,
+            0
+          ]
+        },
+        "240": {
+          "before": [
+            [
+              275,
+              0.988009
+            ],
+            [
+              28886,
+              0.986329
+            ]
+          ],
+          "after": [
+            [
+              275,
+              0.989939
+            ],
+            [
+              28886,
+              0.989472
+            ]
+          ],
+          "shift": [
+            0,
+            0
+          ]
+        }
+      },
+      "trace": {
+        "periods": 23,
+        "minimumScore": 0.98807,
+        "initialOffset": 28873,
+        "changes": [
+          {
+            "previousBlock": 2112,
+            "block": 3168,
+            "delta": 11
+          },
+          {
+            "previousBlock": 5280,
+            "block": 6336,
+            "delta": 2
+          }
+        ]
+      }
+    },
+    {
+      "windows": {
+        "6000": {
+          "before": [
+            [
+              262,
+              0.723229
+            ],
+            [
+              28886,
+              0.977292
+            ]
+          ],
+          "after": [
+            [
+              275,
+              0.990151
+            ],
+            [
+              28886,
+              0.990671
+            ]
+          ],
+          "shift": [
+            13,
+            0
+          ]
+        },
+        "240": {
+          "before": [
+            [
+              275,
+              0.988009
+            ],
+            [
+              28886,
+              0.986329
+            ]
+          ],
+          "after": [
+            [
+              275,
+              0.989939
+            ],
+            [
+              28886,
+              0.989472
+            ]
+          ],
+          "shift": [
+            0,
+            0
+          ]
+        }
+      },
+      "trace": {
+        "periods": 23,
+        "minimumScore": 0.98807,
+        "initialOffset": 28873,
+        "changes": [
+          {
+            "previousBlock": 2112,
+            "block": 3168,
+            "delta": 11
+          },
+          {
+            "previousBlock": 5280,
+            "block": 6336,
+            "delta": 2
+          }
+        ]
+      }
+    }
+  ],
+  "playback": "split",
+  "candidates": [],
+  "otherShifts": [
+    {
+      "block": 3168,
+      "start": 32041,
+      "frames": 11,
+      "signature": null
+    },
+    {
+      "block": 6336,
+      "start": 35220,
+      "frames": 2,
+      "signature": null
+    }
+  ]
+}

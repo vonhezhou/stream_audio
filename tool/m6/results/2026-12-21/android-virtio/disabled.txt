@@ -1,0 +1,6 @@
+VirtioSndCard disabled
+sys.boot_completed, /proc/asound/cards, /proc/asound/pcm, /dev/snd, init.svc.audioserver
+1
+--- no soundcards ---
+timer
+running

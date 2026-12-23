@@ -1,0 +1,61 @@
+{
+  "mode": "oggOpus",
+  "batches": 9600,
+  "playbackPassed": true,
+  "disposalObserved": true,
+  "pid": 90175,
+  "samples": 124,
+  "steadySamples": 110,
+  "completed": 9600,
+  "decoders": 9600,
+  "opens": 1,
+  "marks": 9600,
+  "wallSeconds": 3686.627,
+  "mediaSeconds": 3686.4,
+  "lastDevicePositionUs": 3686400000,
+  "backwards": false,
+  "gaps": 0,
+  "maxBufferedUs": 500000,
+  "rssMiB": {
+    "steadyMin": 70.359,
+    "steadyMax": 111.656,
+    "fiveMinuteMediansFromMinute5": [
+      111.609,
+      111.625,
+      93.344,
+      73.727,
+      71.547,
+      71.641,
+      72.266,
+      72.273,
+      72.281,
+      71.008,
+      70.383
+    ],
+    "lastMinusFirstMedian": -41.226,
+    "linearSlopePerHour": -43.759,
+    "atDrain": 70.797,
+    "after35s": 71.328
+  },
+  "platform": "macos",
+  "footprintMiB": {
+    "steadyMin": 40.079,
+    "steadyMax": 41.204,
+    "fiveMinuteMediansFromMinute5": [
+      40.095,
+      40.134,
+      40.642,
+      41.024,
+      41.079,
+      41.103,
+      41.11,
+      41.11,
+      41.11,
+      41.142,
+      41.142
+    ],
+    "lastMinusFirstMedian": 1.047,
+    "linearSlopePerHour": 1.129
+  },
+  "peakLoad1m": 8.47
+}
