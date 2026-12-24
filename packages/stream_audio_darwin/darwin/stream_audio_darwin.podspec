@@ -4,7 +4,7 @@
 #
 Pod::Spec.new do |s|
   s.name             = 'stream_audio_darwin'
-  s.version          = '0.1.0'
+  s.version          = '0.2.0'
   s.summary          = 'Native streaming audio playback for iOS and macOS.'
   s.homepage         = 'https://github.com/vonhezhou/stream_audio'
   s.author           = 'fenghezhou'

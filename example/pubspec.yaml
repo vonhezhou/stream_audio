@@ -8,7 +8,7 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
-  stream_audio: ^0.1.0
+  stream_audio: ^0.2.0
 flutter:
   uses-material-design: true
   assets:
@@ -22,10 +22,10 @@ flutter:
 
 dev_dependencies:
   ffi: ^2.1.4
-  stream_audio_desktop: ^0.1.0
-  stream_audio_linux: ^0.1.0
-  stream_audio_windows: ^0.1.0
-  stream_audio_platform_interface: ^0.1.0
+  stream_audio_desktop: ^0.2.0
+  stream_audio_linux: ^0.2.0
+  stream_audio_windows: ^0.2.0
+  stream_audio_platform_interface: ^0.2.0
   flutter_driver:
     sdk: flutter
   flutter_test:

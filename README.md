@@ -21,7 +21,7 @@ dependencies:
   stream_audio:
     git:
       url: https://github.com/vonhezhou/stream_audio.git
-      ref: v0.1.0
+      ref: v0.2.0
       path: packages/stream_audio
 ```
 
@@ -88,7 +88,7 @@ dart run tool/publish.dart --dry-run
 ```
 
 [发布脚本](tool/publish.dart)默认只预演。它在临时目录复制 Git 跟踪的工作区文件，
-排除 example，按各内部包的实际版本把路径依赖转换为版本约束（例如 `^0.1.0`），
+排除 example，按各内部包的实际版本把路径依赖转换为版本约束（例如 `^0.2.0`），
 合并项目许可与第三方声明，最后按依赖顺序运行 `flutter pub publish --dry-run`。
 临时 workspace 允许首发时解析尚未上架的包。预演无法确认线上包名、发布权限或服务端审核结果。
 
