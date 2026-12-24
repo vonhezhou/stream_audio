@@ -28,7 +28,7 @@ final class MethodChannelStreamAudioPlatform extends StreamAudioPlatform {
     final reply = await _invoke('create', {
       'protocol': 1,
       'nativeData': useNativeData,
-      if (decoder) 'reuseDecoderEvents': true,
+      if (decoder) 'reuseDecoderEvents': true else 'reusePlayerEvents': true,
     });
     final id = reply is Map ? reply['playerId'] : reply;
     if (id is! int || id < 1) {
@@ -39,18 +39,29 @@ final class MethodChannelStreamAudioPlatform extends StreamAudioPlatform {
       // 正整数 ID 表示原生实例已分配。后续协商失败也必须归还该实例。
       final owner = reply is Map ? reply['dataOwner'] : null;
       final slot = reply is Map ? reply['decoderSlot'] : null;
+      final playerSlot = reply is Map ? reply['playerSlot'] : null;
+      if (playerSlot != null &&
+          (decoder || playerSlot is! int || playerSlot < 0)) {
+        throw const AudioException('protocol', 'Invalid player slot');
+      }
       if (slot != null && (!decoder || slot is! int || slot < 0)) {
         throw const AudioException('protocol', 'Invalid decoder slot');
       }
       if (reply is Map &&
-          (owner != null || slot == null || useNativeData) &&
+          (owner != null ||
+              (slot == null && playerSlot == null) ||
+              useNativeData) &&
           (owner is! int || owner < 1)) {
         throw const AudioException('protocol', 'Invalid native data owner');
       }
       connection = _ChannelConnection(
         id,
         owner is int ? NativeAudioData(owner) : null,
-        slot as int?,
+        slot != null
+            ? 'decoder/$slot'
+            : playerSlot != null
+            ? 'player/$playerSlot'
+            : null,
       );
       await connection.connect();
       return connection;
@@ -137,7 +148,7 @@ final class _ChannelConnection extends AudioConnection
   }
 
   _ChannelConnection(this.id, this._data, this._slot);
-  final int? _slot;
+  final String? _slot;
   final int id;
   final NativeAudioData? _data;
   @override
@@ -153,8 +164,8 @@ final class _ChannelConnection extends AudioConnection
 
   Future<void> connect() async {
     // Flutter 的 ChannelBuffers 保留已取消订阅的名称。仅复用通道名，
-    // 每个独立解码器仍有新的 playerId 和原生解码状态。
-    final name = _slot == null ? 'events/$id' : 'decoder/$_slot';
+    // 每个播放器和独立解码器仍有新的 playerId 和独立原生状态。
+    final name = _slot ?? 'events/$id';
     _subscription = EventChannel('dev.streamaudio/$name')
         .receiveBroadcastStream()
         .listen(

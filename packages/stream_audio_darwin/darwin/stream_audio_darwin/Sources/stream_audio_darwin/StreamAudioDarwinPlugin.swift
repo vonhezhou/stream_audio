@@ -56,13 +56,15 @@ public class StreamAudioDarwinPlugin: NSObject, FlutterPlugin {
         result(FlutterError(code: "nativeFailure", message: "Native data owner allocation failed", details: nil)); return
       }
       var slot: Int?
-      if (args["reuseDecoderEvents"] as? Bool) == true {
-        let used = Set(players.values.compactMap { $0.decoderSlot })
+      let decoder = (args["reuseDecoderEvents"] as? Bool) == true
+      if decoder || (args["reusePlayerEvents"] as? Bool) == true {
+        let used = Set(players.values.compactMap { decoder ? $0.decoderSlot : $0.playerSlot })
         slot = (0...used.count).first { !used.contains($0) }
       }
-      players[id] = PlayerEvents(id: id, messenger: messenger, dataOwner: owner, decoderSlot: slot)
+      players[id] = PlayerEvents(id: id, messenger: messenger, dataOwner: owner,
+                                 decoderSlot: decoder ? slot : nil, playerSlot: decoder ? nil : slot)
       if let slot = slot {
-        var response: [String: Any] = ["playerId": id, "decoderSlot": slot]
+        var response: [String: Any] = ["playerId": id, (decoder ? "decoderSlot" : "playerSlot"): slot]
         if owner > 0 { response["dataOwner"] = owner }
         #if SEQUENCE_OPEN_TIMING
         players[id]?.createdUs = createdUs
@@ -214,11 +216,13 @@ private final class PlayerEvents: NSObject, FlutterStreamHandler {
   private var sink: FlutterEventSink?
 
   let decoderSlot: Int?
-  init(id: Int64, messenger: FlutterBinaryMessenger, dataOwner: Int64, decoderSlot: Int?) {
+  let playerSlot: Int?
+  init(id: Int64, messenger: FlutterBinaryMessenger, dataOwner: Int64, decoderSlot: Int?, playerSlot: Int?) {
+    self.playerSlot = playerSlot
     self.decoderSlot = decoderSlot
     self.id = id
     self.dataOwner = dataOwner
-    let path = decoderSlot.map { "decoder/\($0)" } ?? "events/\(id)"
+    let path = decoderSlot.map { "decoder/\($0)" } ?? playerSlot.map { "player/\($0)" } ?? "events/\(id)"
     channel = FlutterEventChannel(name: "dev.streamaudio/\(path)", binaryMessenger: messenger)
     super.init()
     channel.setStreamHandler(self)

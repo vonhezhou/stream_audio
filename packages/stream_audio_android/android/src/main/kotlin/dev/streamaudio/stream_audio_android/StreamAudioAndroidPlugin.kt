@@ -72,13 +72,14 @@ class StreamAudioAndroidPlugin : FlutterPlugin, MethodChannel.MethodCallHandler 
             if (args["nativeData"] == true && owner == 0L) {
                 result.error("nativeFailure", "Native data owner allocation failed", null); return
             }
-            val slot = if (args["reuseDecoderEvents"] == true) {
-                val used = players.values.mapNotNull { it.decoderSlot }.toSet()
+            val decoder = args["reuseDecoderEvents"] == true
+            val slot = if (decoder || args["reusePlayerEvents"] == true) {
+                val used = players.values.filter { it.decoder == decoder }.mapNotNull { it.slot }.toSet()
                 (0..used.size).first { it !in used }
             } else null
-            players[id] = PlayerEvents(id, currentMessenger, owner, slot)
+            players[id] = PlayerEvents(id, currentMessenger, owner, slot, decoder)
             if (slot != null) {
-                val response = mutableMapOf<String, Any>("playerId" to id, "decoderSlot" to slot)
+                val response = mutableMapOf<String, Any>("playerId" to id, (if (decoder) "decoderSlot" else "playerSlot") to slot)
                 if (owner > 0) response["dataOwner"] = owner
                 result.success(response)
                 return
@@ -151,14 +152,14 @@ class StreamAudioAndroidPlugin : FlutterPlugin, MethodChannel.MethodCallHandler 
         }
     }
 
-    private class PlayerEvents(id: Long, messenger: BinaryMessenger, val dataOwner: Long, val decoderSlot: Int?) : EventChannel.StreamHandler {
+    private class PlayerEvents(id: Long, messenger: BinaryMessenger, val dataOwner: Long, val slot: Int?, val decoder: Boolean) : EventChannel.StreamHandler {
         var output: NativeOutput? = null
         var generation = 0L
         fun emit(data: Map<String, Any>) {
             if (data["generation"] == generation) sink?.success(data + ("playerId" to playerId))
         }
         private val playerId = id
-        private val path = decoderSlot?.let { "decoder/$it" } ?: "events/$id"
+        private val path = slot?.let { if (decoder) "decoder/$it" else "player/$it" } ?: "events/$id"
         private val channel = EventChannel(messenger, "dev.streamaudio/$path")
         private var sink: EventChannel.EventSink? = null
         init { channel.setStreamHandler(this) }

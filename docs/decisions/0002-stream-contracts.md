@@ -93,14 +93,17 @@ completed/stopped/failed。snapshot 保存最新状态，snapshots 是不回放�
 
 ## 平台协议（内部）
 
-创建回复含正整数 playerId 时，Dart 负责释放该实例。后续 dataOwner 或 decoderSlot 协商校验失败，在订阅事件前按返回的 ID 调用 dispose。解码子实例创建失败只清理子实例。缺少可用 ID 时拒绝回复，不猜测待释放的实例。
+创建回复含正整数 playerId 时，Dart 负责释放该实例。后续 dataOwner、playerSlot 或 decoderSlot 协商校验失败，在订阅事件前按返回的 ID 调用 dispose。解码子实例创建失败只清理子实例。缺少可用 ID 时拒绝回复，不猜测待释放的实例。
 
-控制通道：`dev.streamaudio/control`；普通实例使用 `dev.streamaudio/events/<id>`。Android 和 Darwin 的独立解码器在 create 时可选传入 `reuseDecoderEvents: true`。支持时原生返回 `playerId` 和非负的 `decoderSlot`，事件通道为 `dev.streamaudio/decoder/<decoderSlot>`。使用原生数据通路时还包含 `dataOwner`。旧插件未返回槽号时仍按 playerId 订阅。
+控制通道为 `dev.streamaudio/control`。Android 和 Darwin 支持在 create 时协商复用事件通道名。普通播放器发送 `reusePlayerEvents: true`，使用返回的非负整数 `playerSlot` 订阅 `dev.streamaudio/player/<playerSlot>`。独立解码器发送 `reuseDecoderEvents: true`，使用 `decoderSlot` 订阅 `dev.streamaudio/decoder/<decoderSlot>`。未协商时沿用 `dev.streamaudio/events/<playerId>`，兼容旧插件。启用原生数据通路时仍要求正整数 `dataOwner`。
+
+Flutter 的 ChannelBuffers 会保留已取消订阅的通道名。原生按两类实例分别选择最小空闲槽，同类活跃实例不共用槽。每次创建仍分配新 playerId，Dart 丢弃复用通道中旧 ID 的迟到事件。销毁时先取消订阅，再释放原生实例。通道名数量随同时存活的实例峰值变化。
+
 生产平台包共用 interface 包的通道适配器；API 与 native 实现的替换不要求改变应用入口。
 
 | 控制请求 | 参数 | 成功应答 |
 | --- | --- | --- |
-| create | protocol=1，可选 nativeData、reuseDecoderEvents | 正整数 playerId 或包含 playerId 及协商字段的映射 |
+| create | protocol=1，可选 nativeData、reusePlayerEvents、reuseDecoderEvents | 正整数 playerId 或包含 playerId 及协商字段的映射 |
 | open | playerId, generation, config | null，事务式初始化成功 |
 | write | playerId, generation, bytes | null，接管本次输入 |
 | writePackets | playerId, generation, packets | null，保留 access unit 边界 |

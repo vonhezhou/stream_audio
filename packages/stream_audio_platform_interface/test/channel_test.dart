@@ -59,6 +59,7 @@ void main() {
         {'playerId': 0, 'dataOwner': 0},
         {'playerId': 8, 'dataOwner': 0},
         {'playerId': 9, 'decoderSlot': 0},
+        {'playerId': 10, 'playerSlot': -1},
       ];
       final released = <int>[];
       messenger.setMockMethodCallHandler(control, (call) async {
@@ -76,7 +77,7 @@ void main() {
           ),
         );
       }
-      expect(released, [8, 9]);
+      expect(released, [8, 9, 10]);
       expect(calls, isEmpty);
     },
   );
@@ -107,6 +108,50 @@ void main() {
       expect(released, [8, 7]);
     },
   );
+
+  test('普通播放器复用空闲通道，忽略上一实例迟到的事件', () async {
+    const slot = MethodChannel('dev.streamaudio/player/0');
+    var id = 7;
+    final released = <int>[];
+    messenger.setMockMethodCallHandler(control, (call) async {
+      if (call.method == 'create') {
+        expect(call.arguments['reusePlayerEvents'], true);
+        return {'playerId': ++id, 'playerSlot': 0};
+      }
+      if (call.method == 'dispose') {
+        released.add(call.arguments['playerId'] as int);
+      }
+      return null;
+    });
+    messenger.setMockMethodCallHandler(slot, (call) async {
+      if (call.method == 'listen') {
+        if (id == 9) {
+          await messenger.handlePlatformMessage(
+            slot.name,
+            codec.encodeSuccessEnvelope({'type': 'snapshot', 'playerId': 8}),
+            (_) {},
+          );
+        }
+        await messenger.handlePlatformMessage(
+          slot.name,
+          codec.encodeSuccessEnvelope({
+            'type': 'ready',
+            'playerId': id,
+            'pcmMarkers': true,
+          }),
+          (_) {},
+        );
+      }
+      return null;
+    });
+    addTearDown(() => messenger.setMockMethodCallHandler(slot, null));
+    final platform = MethodChannelStreamAudioPlatform(useNativeData: false);
+    for (var i = 0; i < 2; i++) {
+      final player = await platform.create();
+      await player.dispose();
+    }
+    expect(released, [8, 9]);
+  });
 
   group('decoded block acknowledgements', () {
     const slot = MethodChannel('dev.streamaudio/decoder/0');
@@ -339,7 +384,11 @@ void main() {
       await connection.dispose();
       await connection.dispose();
       expect(calls, ['create', 'listen', 'cancel', 'dispose']);
-      expect(controlCalls.first.arguments, {'protocol': 1, 'nativeData': true});
+      expect(controlCalls.first.arguments, {
+        'protocol': 1,
+        'nativeData': true,
+        'reusePlayerEvents': true,
+      });
     },
   );
 
