@@ -14,14 +14,14 @@ Windows 和 Linux 已接入 PCM、MP3、AAC-ADTS、裸 AAC、Ogg Opus 和裸 Opu
 
 ## 通过 Git 接入
 
-在应用的 `pubspec.yaml` 中添加一个依赖，构建机需要能通过 SSH 读取本仓库。
+在应用的 `pubspec.yaml` 中添加一个依赖。公开仓库支持匿名 HTTPS 读取。
 
 ```yaml
 dependencies:
   stream_audio:
     git:
-      url: git@github.com:vonhezhou/stream_audio.git
-      ref: main
+      url: https://github.com/vonhezhou/stream_audio.git
+      ref: 54bd1942ec37e1aa984730c22a8d1545ba001a24
       path: packages/stream_audio
 ```
 
@@ -29,8 +29,7 @@ dependencies:
 Flutter 自动选择 Android、iOS、macOS、Windows 和 Linux 的实现。仓库内 7 个包来自同一提交，
 无需逐个添加子包。若过去为这些包配置过 `dependency_overrides`，请移除对应覆盖。
 
-`main` 首次解析后会锁定到应用的 `pubspec.lock`。要更新到分支最新提交，执行
-`flutter pub upgrade stream_audio`。也可将 `ref` 换成包含此改动的完整提交号来固定版本。
+示例固定到与 tts_flow 联调的完整提交。升级时替换 `ref`，重新执行 `flutter pub get` 并核对应用的 `pubspec.lock`。
 各端仍需满足下文的 SDK 和系统音频依赖，Linux 安装命令见下方使用说明。
 
 ## 工程结构

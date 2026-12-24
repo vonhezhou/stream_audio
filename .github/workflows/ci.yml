@@ -1,0 +1,35 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2
+        with:
+          flutter-version: '3.47.8'
+          cache: true
+      - run: flutter pub get
+      - run: dart analyze --fatal-infos .
+      - name: Build native data test library
+        run: |
+          src=packages/stream_audio_android/android/src/main/cpp
+          cc -std=c11 -fPIC -shared -pthread -I "$src/include" "$src/stream_audio_data.c" -o "$RUNNER_TEMP/libdata.so"
+          echo "STREAM_AUDIO_DATA_TEST_LIBRARY=$RUNNER_TEMP/libdata.so" >> "$GITHUB_ENV"
+      - name: Test workspace and packages
+        run: |
+          flutter test --no-pub test
+          for suite in packages/*/test; do
+            (cd "$(dirname "$suite")" && flutter test --no-pub test)
+          done
