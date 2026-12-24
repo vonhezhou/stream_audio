@@ -106,7 +106,10 @@ dart run tool/publish.dart --dry-run
 创建中和释放中的解码器也占用两个解码名额。名额用满时，下一份压缩输入等待释放确认。
 并发 dispose 调用等待同一次清理，包括取消后迟到的解码器。
 
-默认保留一个当前流和一个后续流。可用 `AudioSequence.create(prefetchThirdPcm: true)` 允许第三个同格式裸 PCM 流提前写入。仅在后端声明支持三个边界且前两段已经共享同一输出时生效。目前 Linux、Windows 和新版 Android、iOS、macOS 输出支持。旧插件未声明容量时仍限两段。见 [Android 验证](docs/VALIDATION.md#android-第三段裸-pcm-预写)和 [Apple 验证](docs/VALIDATION.md#apple-第三段裸-pcm-预写)。第四个输入仍等待名额。
+默认保留当前流和一个后续流。对于共享输出的同格式裸 PCM，当前段剩余和后续已封口时长均低于 60 ms 时，`AudioSequence.create()` 可继续接收短段。上游可在封口后用 `sequence.canPrefetchPcm(input)` 查询是否建议额外供给，实际开流会重新检查。查询不占名额。以设备声明的边界容量为限，最多六段。macOS 支持六段，Linux、Windows 和新版 Android、iOS 支持三段，旧后端未声明额外容量时仍限两段。输入字节、解码帧水位及解码器上限不变。
+
+固定深度可用 `AudioSequence.create(buffers: AudioBufferLimits(maxPcmSegments: 2))`，可选 2 至 6。旧参数 `prefetchThirdPcm` 显式传 false 或 true 分别沿用双段或三段模式。若同时设置上限，true 至少允许三段，仍受设备容量限制。见 [Android 验证](docs/VALIDATION.md#android-第三段裸-pcm-预写)和 [Apple 验证](docs/VALIDATION.md#apple-第三段裸-pcm-预写)。
+
 `prefetchDecoderAfterPcm: true` 独立于 `prefetchThirdPcm`，默认关闭。前两条必须都是已封口、共用同一可接续输出的裸 PCM，且后端支持三个边界和独立解码。此时可提前接收一条压缩输入。首块格式匹配才共用输出，格式不同则等前两条完成后另开输出。空文件按顺序完成。第四条仍等待，解码器上限不变。
 
 PCM、MP3、AAC-LC ADTS 和 Ogg Opus 可以混排。

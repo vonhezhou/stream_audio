@@ -112,14 +112,17 @@ final class AudioBufferLimits {
     this.maxWriteBytes = 65536,
     this.inputCapacityBytes = 262144,
     this.maxPacketsPerWrite = 64,
+    int? maxPcmSegments,
     this.decodedCapacity = const Duration(milliseconds: 500),
     this.startupWatermark = const Duration(milliseconds: 60),
     this.resumeWatermark = const Duration(milliseconds: 120),
-  }) {
+  }) : maxPcmSegments = maxPcmSegments {
     if (maxWriteBytes < 1 ||
         maxWriteBytes > 1048576 ||
         inputCapacityBytes < maxWriteBytes ||
         inputCapacityBytes > 16777216 ||
+        (maxPcmSegments != null &&
+            (maxPcmSegments < 2 || maxPcmSegments > 6)) ||
         maxPacketsPerWrite < 1 ||
         maxPacketsPerWrite > 1024 ||
         decodedCapacity <= Duration.zero ||
@@ -134,6 +137,11 @@ final class AudioBufferLimits {
   final int maxWriteBytes;
   final int inputCapacityBytes;
   final int maxPacketsPerWrite;
+
+  /// Fixed raw PCM queue depth (2–6). Omit to adapt to queued duration.
+  /// A device may support fewer boundaries. Explicit third-slot prefetch
+  /// still permits three when this value is left at two.
+  final int? maxPcmSegments;
   final Duration decodedCapacity;
   final Duration startupWatermark;
   final Duration resumeWatermark;

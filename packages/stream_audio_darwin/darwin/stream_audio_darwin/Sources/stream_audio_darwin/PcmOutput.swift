@@ -118,7 +118,12 @@ final class PcmOutput: NativeOutput {
   private var timer: DispatchSourceTimer?
   private var paused: Bool
   // 独立于设备 EOF。每个标记都是当前代内的绝对内容帧。
+  #if os(macOS)
+  // 段末复核设备可能与其他引擎启动竞争。允许短 PCM 提前调度，字节和帧水位不变。
+  static let maxPendingPcmBoundaries = 6
+  #else
   static let maxPendingPcmBoundaries = 3
+  #endif
   private var boundaries: [Int64] = []
   #if MP3_EXPORT_PROBE
   private(set) var peakBoundaries = 0

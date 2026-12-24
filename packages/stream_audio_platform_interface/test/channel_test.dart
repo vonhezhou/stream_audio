@@ -315,12 +315,14 @@ void main() {
     'third PCM slot needs markers and an explicit integer capacity',
     () async {
       sendReady = false;
-      for (final (markers, capacity, enabled) in [
-        (false, 3, false),
-        (true, null, false),
-        (true, 3.0, false),
-        (true, 2, false),
-        (true, 3, true),
+      for (final (markers, capacity, expected) in [
+        (false, 3, 0),
+        (true, null, 2),
+        (true, 3.0, 2),
+        (true, 2, 2),
+        (true, 3, 3),
+        (true, 5, 5),
+        (true, 999, 6),
       ]) {
         final pending = MethodChannelStreamAudioPlatform().create();
         await Future<void>.delayed(Duration.zero);
@@ -337,13 +339,11 @@ void main() {
             'type': 'ready',
             'playerId': 7,
             'pcmMarkers': true,
-            'maxPendingPcmBoundaries': enabled ? 2 : 3,
+            'maxPendingPcmBoundaries': expected >= 3 ? 2 : 3,
           });
           expect(
-            connection is PcmBoundaryCapacity &&
-                (connection as PcmBoundaryCapacity).maxPendingPcmBoundaries >=
-                    3,
-            enabled,
+            (connection as PcmBoundaryCapacity).maxPendingPcmBoundaries,
+            expected,
           );
         } finally {
           await connection.dispose();

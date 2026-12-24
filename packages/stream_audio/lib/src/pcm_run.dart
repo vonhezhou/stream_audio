@@ -63,6 +63,16 @@ final class _PcmRun {
   int bytes(Duration time) =>
       ((time.inMicroseconds * input.sampleRate + 999999) ~/ 1000000) * frame;
 
+  // 仅在封口且同代时检查。当前段可能随时结束，余量只计其后的完整帧。
+  // 长段仍有充足时间时不抢先请求。每次跨段重新准入，避免依赖节流的 UI 进度。
+  bool get needsLookahead {
+    final end = members.first._boundary;
+    if (end == null) return false;
+    final targetFrames = (input.sampleRate * 60 + 999) ~/ 1000;
+    return (written - end) ~/ frame < targetFrames &&
+        (end - bytes(native.snapshot.position)) ~/ frame < targetFrames;
+  }
+
   bool get acceptingNext =>
       members.last._boundary != null &&
       !draining &&
@@ -171,8 +181,8 @@ final class _PcmRun {
       return;
     }
     owner._schedule();
-    // 恢复的两段都重建边界后，第三段才可以接入。
-    if (owner._prefetchThirdPcm || owner._prefetchDecoderAfterPcm) {
+    // 恢复段重建边界后再检查后继能否接入。
+    if (owner._pcmSlots > 2 || owner._prefetchDecoderAfterPcm) {
       owner._wakeSlot();
     }
     update(native.snapshot, sealing: true);
@@ -295,16 +305,15 @@ final class _PcmRun {
     }
   }
 
-  (SequenceStream, AudioResult)? _alsoRemoving;
+  final _alsoRemoving = <SequenceStream, AudioResult>{};
 
   Future<void> remove(SequenceStream item, AudioResult result) async {
     final retained = members.where((s) => s != item).toList();
     if (rebuilding &&
         !owner._clearing &&
-        retained.length == 2 &&
-        _alsoRemoving == null) {
-      // 两次指定撤销共享一次冻结，不能停止仍需恢复的第三段。
-      _alsoRemoving = (item, result);
+        retained.length > _alsoRemoving.length + 1) {
+      // 仍有保留段时共享本次冻结。全部撤销则直接停止设备，不等游标。
+      _alsoRemoving[item] = result;
       await item.done;
       return;
     }
@@ -348,14 +357,14 @@ final class _PcmRun {
       // 源游标恰好落在段界时，只有撤销紧邻的前段才需要丢弃它的滤波历史。
       // 正常播完的前段仍属于连续波形，升采样甚至可能已播出后段的首帧。
       final resetPhase =
-          item._boundary == cursor || _alsoRemoving?.$1._boundary == cursor;
+          item._boundary == cursor ||
+          _alsoRemoving.keys.any((entry) => entry._boundary == cursor);
       // 冻结游标可能已跨过段界，不能用上次广播的位置结束撤销段。
       final played = cursor.clamp(item._start, item._boundary ?? written);
       frozenPosition = time(item._prefix + played - item._start);
       for (final other in retained) {
         if (other._done.isCompleted) continue;
-        if (_alsoRemoving case (final removed, final outcome)
-            when removed == other) {
+        if (_alsoRemoving[other] case final outcome?) {
           final consumed = cursor.clamp(
             other._start,
             other._boundary ?? written,
@@ -374,15 +383,12 @@ final class _PcmRun {
         return;
       }
       // 游标失败只阻止恢复。共享冻结期间另行撤销的段仍保留自己的终态。
-      final removed = _alsoRemoving;
       final failure = AudioResult(
         AudioOutcome.failed,
         error: _asAudioError(error),
       );
       for (final other in retained) {
-        other._finish(
-          removed != null && removed.$1 == other ? removed.$2 : failure,
-        );
+        other._finish(_alsoRemoving[other] ?? failure);
       }
       rethrow;
     } finally {

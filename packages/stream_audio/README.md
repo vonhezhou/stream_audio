@@ -6,7 +6,9 @@
 
 单个音频流使用 `StreamAudioPlayer.create()` 和 `start()`。按顺序播放多个独立文件或请求时使用 [AudioSequence](../../README.md#有序播放多个独立字节流)。每个逻辑输入只调用一次 `openStream`，依次等待各块 `write` 和最后的 `endInput`。可在上一段 `done` 之前提交下一段。用每段的 `done` 区分完成、停止和失败，结束时等待 `sequence.dispose()`。
 
-默认接纳当前段和一个后继段。解码容量 500 ms，起播水位 60 ms，恢复水位 120 ms。兼容格式可共享 PCM 输出。MP3、ADTS 和 Ogg Opus 分段独立解码，单个文件的网络分块始终属于同一输入。序列无需依赖 TTS 框架。若 `needsRecreation` 为真，销毁失效序列并给新请求创建新序列。
+普通序列默认接纳当前段和一个后继段。同格式短 PCM 会根据剩余播放时长和设备容量自动增加预取，最多六段。用 `AudioBufferLimits(maxPcmSegments: 2)` 可固定为双段。
+
+解码容量 500 ms，起播水位 60 ms，恢复水位 120 ms。兼容格式可共享 PCM 输出。MP3、ADTS 和 Ogg Opus 分段独立解码，单个文件的网络分块始终属于同一输入。序列无需依赖 TTS 框架。若 `needsRecreation` 为真，销毁失效序列并给新请求创建新序列。
 
 ## 单流接口
 

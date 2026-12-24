@@ -187,7 +187,7 @@ final class _ChannelConnection extends AudioConnection
                     // 旧插件只声明支持标记。额外名额必须由当前连接明确协商。
                     final capacity = value['maxPendingPcmBoundaries'];
                     _boundaryCapacity = capacity is int && capacity >= 3
-                        ? 3
+                        ? capacity.clamp(3, 6)
                         : 2;
                     supportsDecoding = value['sequenceDecoder'] == true;
                   }

@@ -639,6 +639,144 @@ void main() {
     });
   });
 
+  group('adaptive raw PCM', () {
+    test('targets 60 ms beyond the head and refills after crossing', () async {
+      device.maxPendingPcmBoundaries = 6;
+      final first = await add(Uint8List(576));
+      await add(Uint8List(576));
+      expect(sequence.canPrefetchPcm(mono), isTrue);
+      expect(
+        sequence.canPrefetchPcm(PcmInput(sampleRate: 16000, channels: 1)),
+        isFalse,
+      );
+      await add(Uint8List(2304));
+      expect(sequence.canPrefetchPcm(mono), isFalse);
+      final pending = add(Uint8List(576));
+      await tick();
+      expect(device.writes, hasLength(3));
+      device.advance(288);
+      await first.done;
+      await pending;
+      expect(device.writes, hasLength(4));
+    });
+    test(
+      'long head, fixed limits and pauses suppress speculative synthesis',
+      () async {
+        await add(Uint8List(4800));
+        await add([1, 2]);
+        expect(sequence.canPrefetchPcm(mono), isFalse);
+        device.advance(2400);
+        await tick();
+        await add([3, 4]);
+        expect(sequence.canPrefetchPcm(mono), isTrue);
+        await sequence.pause();
+        expect(sequence.canPrefetchPcm(mono), isFalse);
+        await sequence.resume();
+        expect(sequence.canPrefetchPcm(mono), isTrue);
+      },
+    );
+    test('explicit false and a limited device keep two slots', () async {
+      for (final explicit in [false, true]) {
+        await sequence.dispose();
+        final platform = _Platform();
+        StreamAudioPlatform.instance = platform;
+        device = platform.device..maxPendingPcmBoundaries = explicit ? 6 : 2;
+        sequence = await AudioSequence.create(
+          prefetchThirdPcm: explicit ? false : null,
+        );
+        await add([1, 2]);
+        await add([3, 4]);
+        expect(sequence.canPrefetchPcm(mono), isFalse);
+        final pending = sequence.openStream(mono);
+        await tick();
+        sequence.cancelPendingOpen();
+        await expectLater(pending, throwsA(code('cancelled')));
+      }
+    });
+
+    test('explicit double buffering retains the old gate', () async {
+      await sequence.dispose();
+      final platform = _Platform();
+      StreamAudioPlatform.instance = platform;
+      device = platform.device;
+      sequence = await AudioSequence.create(
+        buffers: AudioBufferLimits(maxPcmSegments: 2),
+      );
+      await add([1, 2]);
+      await add([3, 4]);
+      expect(sequence.canPrefetchPcm(mono), isFalse);
+      final pending = add([5, 6]);
+      await tick();
+      expect(device.writes, hasLength(2));
+      sequence.cancelPendingOpen();
+      await expectLater(pending, throwsA(code('cancelled')));
+    });
+  });
+
+  group('bounded short PCM lookahead', () {
+    Future<void> configure(int capacity) async {
+      await sequence.dispose();
+      final platform = _Platform();
+      StreamAudioPlatform.instance = platform;
+      device = platform.device..maxPendingPcmBoundaries = capacity;
+      sequence = await AudioSequence.create(
+        buffers: AudioBufferLimits(maxPcmSegments: 6),
+      );
+    }
+
+    for (final capacity in [2, 3, 6, 9]) {
+      test(
+        'admission is bounded by both peers at capacity $capacity',
+        () async {
+          await configure(capacity);
+          final count = capacity.clamp(2, 6);
+          final items = <SequenceStream>[];
+          for (var i = 0; i < count; i++) {
+            items.add(await add([i, 0]));
+          }
+          final pending = add([99, 0]);
+          await tick();
+          expect(device.writes, hasLength(count));
+          device.advance(count - 1);
+          await pending;
+          for (final item in items.take(count - 1)) {
+            expect((await item.done).outcome, AudioOutcome.completed);
+          }
+          expect(sequence.currentStream, items.last);
+          expect(device.writes.last, [99, 0]);
+        },
+      );
+    }
+
+    test(
+      'several stops share a freeze and replay only remaining PCM',
+      () async {
+        await configure(6);
+        final items = <SequenceStream>[];
+        for (var i = 0; i < 6; i++) {
+          items.add(await add([i, 0, i, 1]));
+        }
+        final gate = device.freezeGate = Completer<int>();
+        final stops = [
+          for (final i in [1, 3, 4]) items[i].stop(),
+        ];
+        await tick();
+        expect(device.commands.where((c) => c == 'freeze'), hasLength(1));
+        gate.complete(1);
+        await Future.wait(stops);
+        await tick();
+        expect(device.writes.skip(6), [
+          [0, 1],
+          [2, 0, 2, 1],
+          [5, 0, 5, 1],
+        ]);
+        for (final i in [1, 3, 4]) {
+          expect((await items[i].done).outcome, AudioOutcome.stopped);
+        }
+      },
+    );
+  });
+
   group('opt-in third PCM stream', () {
     Future<void> openSequence([AudioBufferLimits? buffers]) async {
       await sequence.dispose();
@@ -1814,7 +1952,28 @@ void main() {
     });
   }
 
+  test('route loss fails a third stream already admitted adaptively', () async {
+    final first = await add([1, 2]);
+    final second = await add([3, 4]);
+    final third = await sequence.openStream(mono);
+    final gate = device.freezeGate = Completer<int>();
+    final stopping = second.stop();
+    device.emit(
+      AudioState.failed,
+      error: const AudioException('routeChanged', 'lost'),
+    );
+    for (final item in [first, second, third]) {
+      expect((await item.done).error, code('routeChanged'));
+    }
+    await stopping;
+    gate.complete(0);
+    final fresh = await add([5, 6]);
+    expect(device.opened, [1, 2]);
+    await fresh.stop();
+  });
+
   test('route loss releases a pending freeze before the old reply', () async {
+    device.maxPendingPcmBoundaries = 2;
     final first = await add([1, 2]);
     final second = await add([3, 4]);
     final waiting = sequence.openStream(mono);

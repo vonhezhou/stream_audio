@@ -9,9 +9,12 @@ final class AudioSequence {
   AudioSequence._(
     this._player,
     this.buffers,
-    this._prefetchThirdPcm,
+    bool? prefetchThirdPcm,
     this._prefetchDecoderAfterPcm,
-  ) {
+  ) : _adaptivePcm = buffers.maxPcmSegments == null && prefetchThirdPcm == null,
+      _pcmSlots = prefetchThirdPcm == true
+          ? (buffers.maxPcmSegments ?? 3).clamp(3, 6)
+          : buffers.maxPcmSegments ?? (prefetchThirdPcm == false ? 2 : 6) {
     _player._onDisconnect = _disconnect;
   }
 
@@ -32,14 +35,17 @@ final class AudioSequence {
     }
   }
 
-  /// [prefetchThirdPcm] permits a third matching raw PCM stream only on
-  /// outputs with three boundary slots. Decoder capacity stays at two.
+  /// Omit [prefetchThirdPcm] for adaptive lookahead. Passing false retains
+  /// the old two-slot default. Passing true permits a third PCM stream only on
+  /// outputs with at least three boundary slots. For short raw PCM sequences,
+  /// [AudioBufferLimits.maxPcmSegments] can request a deeper queue.
+  /// Decoder capacity stays at two.
   /// [prefetchDecoderAfterPcm] allows one independently decoded input after
   /// two sealed raw PCM streams on such outputs. Its first decoded block
   /// determines whether it joins the output or waits for a fresh one.
   static Future<AudioSequence> create({
     AudioBufferLimits? buffers,
-    bool prefetchThirdPcm = false,
+    bool? prefetchThirdPcm,
     bool prefetchDecoderAfterPcm = false,
   }) async => AudioSequence._(
     await StreamAudioPlayer.create(),
@@ -49,7 +55,8 @@ final class AudioSequence {
   );
 
   final AudioBufferLimits buffers;
-  final bool _prefetchThirdPcm;
+  final bool _adaptivePcm;
+  final int _pcmSlots;
   final bool _prefetchDecoderAfterPcm;
   final StreamAudioPlayer _player;
   final _items = <SequenceStream>[];
@@ -87,24 +94,39 @@ final class AudioSequence {
   Future<void>? _stopping;
   SequenceStream? get currentStream => _items.firstOrNull;
 
+  /// Whether another matching short PCM request can be synthesized now.
+  /// No reservation is made. Fixed limits and paused outputs give no hint.
+  bool canPrefetchPcm(PcmInput input) =>
+      _adaptivePcm &&
+      !_paused &&
+      !_clearing &&
+      !_disposed &&
+      !needsRecreation &&
+      _slot == null &&
+      _items.length >= 2 &&
+      !_full(input, false);
+
   bool _full(ByteAudioInput input, bool decode) {
     if (_items.length < 2) return false;
-    if (_items.length >= 3) return true;
-    if (decode
-        ? !_prefetchDecoderAfterPcm
-        : !_prefetchThirdPcm || input is! PcmInput) {
+    // 新额度只给同格式裸 PCM。解码器仍最多接在两段 PCM 后。
+    if (decode) {
+      if (!_prefetchDecoderAfterPcm || _items.length >= 3) return true;
+    } else if (input is! PcmInput || _items.length >= _pcmSlots) {
       return true;
     }
     final run = currentStream?._pcm;
     return run == null ||
         run.device is! PcmBoundaryCapacity ||
-        (run.device as PcmBoundaryCapacity).maxPendingPcmBoundaries < 3 ||
+        (run.device as PcmBoundaryCapacity).maxPendingPcmBoundaries <=
+            _items.length ||
         _items.any((s) => s.input is! PcmInput || s._pcm != run) ||
         // 仅允许预解码。等首块带回真实格式，仍由 _schedule 判定能否合流。
-        (decode ? !run.acceptingNext : !run.canJoin(input));
+        (decode ? !run.acceptingNext : !run.canJoin(input)) ||
+        (!decode && _adaptivePcm && !run.needsLookahead);
   }
 
-  /// One serial producer. By default at most one stream may be prefetched.
+  /// One serial producer. Matching short PCM streams adapt between two and
+  /// six slots. Other inputs retain one stream of lookahead by default.
   Future<SequenceStream> openStream(ByteAudioInput input) async {
     if (_disposed) throw _cancelled;
     if (_slot != null || (_items.isNotEmpty && !_items.last._closed)) {
@@ -149,7 +171,11 @@ final class AudioSequence {
   // 后一解码器可以提前准备首块。前一段所有 PCM 已确认后才能写入同一设备。
   void _schedule() {
     if (_items.isEmpty || _disposed || _clearing || needsRecreation) return;
-    final next = _items.last;
+    // 冻结重开可能保留多段，必须先接回首个尚未恢复的流。
+    final next = _items.firstWhere(
+      (item) => item._pcm == null,
+      orElse: () => _items.last,
+    );
     final format = next._format;
     final run = currentStream?._pcm;
     if (run != null &&
