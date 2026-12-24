@@ -1,6 +1,6 @@
 name: stream_audio_linux
 description: Desktop PCM, MP3, AAC and Opus streaming playback for stream_audio.
-version: 0.0.1
+version: 0.1.0
 publish_to: none
 resolution: workspace
 environment:

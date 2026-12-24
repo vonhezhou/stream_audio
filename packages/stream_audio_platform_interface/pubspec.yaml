@@ -1,6 +1,6 @@
 name: stream_audio_platform_interface
 description: Shared contracts for stream_audio platform implementations.
-version: 0.0.1
+version: 0.1.0
 publish_to: none
 resolution: workspace
 environment:

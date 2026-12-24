@@ -1,6 +1,6 @@
 name: stream_audio
 description: App-facing API for incremental native audio playback.
-version: 0.0.1
+version: 0.1.0
 publish_to: none
 resolution: workspace
 environment:

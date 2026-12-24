@@ -1,5 +1,5 @@
 group = "dev.streamaudio.stream_audio_android"
-version = "1.0-SNAPSHOT"
+version = "0.1.0"
 
 buildscript {
     val kotlinVersion = "2.4.0"

@@ -21,7 +21,7 @@ dependencies:
   stream_audio:
     git:
       url: https://github.com/vonhezhou/stream_audio.git
-      ref: 54bd1942ec37e1aa984730c22a8d1545ba001a24
+      ref: v0.1.0
       path: packages/stream_audio
 ```
 
@@ -29,7 +29,7 @@ dependencies:
 Flutter 自动选择 Android、iOS、macOS、Windows 和 Linux 的实现。仓库内 7 个包来自同一提交，
 无需逐个添加子包。若过去为这些包配置过 `dependency_overrides`，请移除对应覆盖。
 
-示例固定到与 tts_flow 联调的完整提交。升级时替换 `ref`，重新执行 `flutter pub get` 并核对应用的 `pubspec.lock`。
+示例固定到七个库包共用的 Git 标签。升级时替换 `ref`，重新执行 `flutter pub get` 并核对应用的 `pubspec.lock`。
 各端仍需满足下文的 SDK 和系统音频依赖，Linux 安装命令见下方使用说明。
 
 ## 工程结构
@@ -88,7 +88,7 @@ dart run tool/publish.dart --dry-run
 ```
 
 [发布脚本](tool/publish.dart)默认只预演。它在临时目录复制 Git 跟踪的工作区文件，
-排除 example，按各内部包的实际版本把路径依赖转换为版本约束（例如 `^0.0.1`），
+排除 example，按各内部包的实际版本把路径依赖转换为版本约束（例如 `^0.1.0`），
 合并项目许可与第三方声明，最后按依赖顺序运行 `flutter pub publish --dry-run`。
 临时 workspace 允许首发时解析尚未上架的包。预演无法确认线上包名、发布权限或服务端审核结果。
 
